@@ -1,0 +1,51 @@
+<!DOCTYPE CrossStudio_Session_File>
+<session>
+ <Bookmarks/>
+ <Breakpoints groups="Breakpoints" active_group="Breakpoints"/>
+ <ExecutionProfileWindow/>
+ <FrameBuffer/>
+ <Memory1/>
+ <Memory2/>
+ <Memory3/>
+ <Memory4/>
+ <Project>
+  <ProjectSessionItem path="weecorder"/>
+  <ProjectSessionItem path="weecorder;weecorder"/>
+  <ProjectSessionItem path="weecorder;weecorder;Application"/>
+  <ProjectSessionItem path="weecorder;weecorder;Board Definition"/>
+  <ProjectSessionItem path="weecorder;weecorder;FATFS"/>
+  <ProjectSessionItem path="weecorder;weecorder;nRF_Drivers"/>
+ </Project>
+ <Register1/>
+ <Register2/>
+ <Register3/>
+ <Register4/>
+ <Threads>
+  <ThreadsWindow showLists=""/>
+ </Threads>
+ <TraceWindow>
+  <Trace enabled="Yes"/>
+ </TraceWindow>
+ <Watch1>
+  <Watches active="1" update="Never"/>
+ </Watch1>
+ <Watch2>
+  <Watches active="0" update="Never"/>
+ </Watch2>
+ <Watch3>
+  <Watches active="0" update="Never"/>
+ </Watch3>
+ <Watch4>
+  <Watches active="0" update="Never"/>
+ </Watch4>
+ <Files>
+  <SessionOpenFile windowGroup="DockEditLeft" x="24" y="492" useTextEdit="1" path="../../../main.c" left="0" selected="1" top="483" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="20" y="51" useTextEdit="1" path="../../../../../../components/libraries/log/nrf_log.h" left="0" top="41" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="../../../../../../components/libraries/util/sdk_common.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="32" y="121" useTextEdit="1" path="../../../../../../integration/nrfx/legacy/nrf_drv_uart.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="2" useTextEdit="1" path="../config/config.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="23" y="60" useTextEdit="1" path="../config/sdk_config.h" left="0" top="298" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="71" useTextEdit="1" path="../../../../../../modules/nrfx/drivers/nrfx_common.h" left="0" top="57" codecName="Default"/>
+ </Files>
+ <EMStudioWindow activeProject="weecorder" fileDialogDefaultFilter="*.h" autoConnectTarget="J-Link" buildConfiguration="Debug" sessionSettings="" debugSearchFileMap="" fileDialogInitialDirectory="D:/Nordic nRF5 SDK/nRF5_SDK_17.1.0_ddde560/examples/peripheral/weecorder/pca10040/blank/config" debugSearchPath="" autoConnectCapabilities="3199"/>
+</session>
