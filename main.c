@@ -51,15 +51,17 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include <nrfx_saadc.h>
 
-#include "nrf_drv_saadc.h"
-#include "nrf_drv_ppi.h"
-#include "nrf_drv_timer.h"
-#include "boards.h"
+#include <nrfx_ppi.h>
+#include <nrfx_timer.h>
+#include <nrf_delay.h>
+#include <boards.h>
 
-#include "app_error.h"
-#include "nrfx_gpiote.h"
-#include "nrf_pwr_mgmt.h"
+#include <app_error.h>
+#include <nrfx_gpiote.h>
+#include <nrfx_lpcomp.h>
+#include <nrf_pwr_mgmt.h>
 
 #include "ff.h"
 #include "diskio_blkdev.h"
@@ -72,6 +74,8 @@
 volatile bool full_buffer_ready = false;
 volatile nrf_saadc_value_t *full_buffer;
 
+int saadc_channel = 0;
+
 // Define number of SAADC samples per DMA buffer.
 #define SAMPLES_IN_BUFFER 8192
 
@@ -82,7 +86,7 @@ volatile nrf_saadc_value_t *full_buffer;
 // volatile uint8_t state = 1;
 
 /* A TIMER instance to drive periodic sampling triggers. */
-static const nrf_drv_timer_t m_timer = NRF_DRV_TIMER_INSTANCE(0);
+static const nrfx_timer_t m_timer = NRFX_TIMER_INSTANCE(0);
 
 /**
  * Two DMA buffers form a "ping-pong" (double-buffer) pool.
@@ -118,30 +122,35 @@ char file_name[14];                                 // File name string
 static FATFS fs;      // filesystem object (one per volume)
 static DIR dir;       // directory object
 static FILINFO fno;   // file entry info when listing directories
-static FIL file;      // file object for reading/writing
+static FIL data_file;      // file object for reading/writing
 FRESULT ff_result;    // Status codes for FatFs operations
 
 /* ---------- PICK YOUR SAMPLE PERIOD HERE ---------- *
  * This example triggers every X ms (1000/X Hz) just to keep logs sparse.
  * For audio (e.g., 44.1 kHz), compute ticks from microseconds instead:
  *   double Ts_us = 1e6 / 44100.0;          //  22.67573696 us
- *   uint32_t ticks = nrf_drv_timer_us_to_ticks(&m_timer, (uint32_t)Ts_us);
+ *   uint32_t ticks = nrfx_timer_us_to_ticks(&m_timer, (uint32_t)Ts_us);
  * Or use a crystal-backed base and precompute an integer ratio.
  * -------------------------------------------------- */
 /* setup m_timer for compare event every X us */
-const double Fs_Hz = 100000.0; // 44100.0;
+const double Fs_Hz = 10000.0; // 44100.0;
 const double Ts_us = 1e6 / Fs_Hz;
 uint32_t ticks;
 
 /*  # of buffer-fills between calling f_sync (forces SD card to flush
       buffer and actually write all queued data.
  */ 
-const int f_sync_period = (int) (10.0 * Fs_Hz / SAMPLES_IN_BUFFER + 0.5);
+int f_sync_period_buffers;
+float f_sync_period_seconds;
 // Counter variable to keep track of how many times buffer has been filled
-int f_sync_countdown = f_sync_period;
+int f_sync_countdown;
 
-bool acquisition_enabled = false;
-#define ACQUISITION_ENABLE_BUTTON_PIN_NUMBER 13
+uint32_t ACQUISITION_ENABLE_BUTTON_PIN_NUMBER;
+volatile bool acquisition_enabled = false;
+volatile bool acquisition_initializing = false;
+volatile bool acquisition_uninitializing = false;
+
+uint32_t LPCOMP_TEST_BUTTON_PIN_NUMBER;
 
 /**
  * @brief SDC block device definition.
@@ -182,7 +191,7 @@ void timer_handler(nrf_timer_event_t event_type, void * p_context) {
 // Placeholder, required by API
 }
 
-uint32_t timer_actual_hz(const nrf_drv_timer_t *t, uint32_t ticks)
+uint32_t timer_actual_hz(const nrfx_timer_t *t, uint32_t ticks)
 {
     uint32_t prescaler = t->p_reg->PRESCALER;
     uint32_t clk = 16000000UL >> prescaler;   // timer frequency in Hz
@@ -193,89 +202,118 @@ uint32_t timer_actual_hz(const nrf_drv_timer_t *t, uint32_t ticks)
  * Configure: TIMER + PPI so that a periodic TIMER compare event
  * automatically triggers an SAADC sample (hardware ? hardware).
  */
-void saadc_sampling_event_init(void) {
-    ret_code_t err_code;
+nrfx_err_t saadc_sampling_event_init(void) {
+    nrfx_err_t err_code;
 
     /* Initialize the PPI subsystem (idempotent; safe to call once). */
-    err_code = nrf_drv_ppi_init();
-    APP_ERROR_CHECK(err_code);
+    //err_code = nrf_drv_ppi_init();
+    //if (err_code) {
+    //    NRF_LOG_INFO("Failed to initialize PPI system with err code %d", err_code);
+    //    return err_code;
+    //}
+    //APP_ERROR_CHECK(err_code);
 
     /* Configure a 32-bit TIMER for periodic compare events. */
-    nrf_drv_timer_config_t timer_cfg = NRF_DRV_TIMER_DEFAULT_CONFIG;
+    nrfx_timer_config_t timer_cfg = NRFX_TIMER_DEFAULT_CONFIG;
     timer_cfg.bit_width = NRF_TIMER_BIT_WIDTH_32;
-    err_code = nrf_drv_timer_init(&m_timer, &timer_cfg, timer_handler);
-    APP_ERROR_CHECK(err_code);
+    err_code = nrfx_timer_init(&m_timer, &timer_cfg, timer_handler);
+    if (err_code) {
+        NRF_LOG_INFO("Failed to initialize sampling timer with err code %d", err_code);
+        return err_code;
+    }
+    //APP_ERROR_CHECK(err_code);
 
-    ticks = nrf_drv_timer_us_to_ticks(&m_timer, (uint32_t) Ts_us);
+    ticks = nrfx_timer_us_to_ticks(&m_timer, (uint32_t) Ts_us);
 
     /* Set CC0 compare value and auto-clear (SHORT) on compare:
      * - When CC0 matches, the timer clears to 0 automatically,
      *   producing a stable periodic event without software. */
-    nrf_drv_timer_extended_compare(&m_timer,
+    nrfx_timer_extended_compare(&m_timer,
                                    NRF_TIMER_CC_CHANNEL0,
                                    ticks,
                                    NRF_TIMER_SHORT_COMPARE0_CLEAR_MASK,
                                    false);  // no interrupt (we don't need a CPU ISR)
-    nrf_drv_timer_enable(&m_timer);
+    nrfx_timer_enable(&m_timer);
 
     /* Addresses for the event (TIMER COMPARE[0]) and the task (SAADC SAMPLE). */
-    uint32_t timer_compare_event_addr = nrf_drv_timer_compare_event_address_get(&m_timer,
+    uint32_t timer_compare_event_addr = nrfx_timer_compare_event_address_get(&m_timer,
                                                                                 NRF_TIMER_CC_CHANNEL0);
-    uint32_t saadc_sample_task_addr   = nrf_drv_saadc_sample_task_get();
+    uint32_t saadc_sample_task_addr   = nrfx_saadc_sample_task_get();
 
     /* setup ppi channel so that timer compare event is triggering sample task in SAADC */
-    err_code = nrf_drv_ppi_channel_alloc(&m_ppi_channel);
-    APP_ERROR_CHECK(err_code);
+    err_code = nrfx_ppi_channel_alloc(&m_ppi_channel);
+    if (err_code) {
+        NRF_LOG_INFO("Failed to allocate PPI channel with err code %d", err_code);
+        return err_code;
+    }
+    //APP_ERROR_CHECK(err_code);
 
     /* Allocate and connect a PPI channel: EVENT ? TASK */
-    err_code = nrf_drv_ppi_channel_assign(m_ppi_channel,
+    err_code = nrfx_ppi_channel_assign(m_ppi_channel,
                                           timer_compare_event_addr,
                                           saadc_sample_task_addr);
-    APP_ERROR_CHECK(err_code);
+    if (err_code) {
+        NRF_LOG_INFO("Failed to assign PPI channel with err code %d", err_code);
+        return err_code;
+    }
+    //APP_ERROR_CHECK(err_code);
+
+    return err_code;
 }
 
 /**
  * Enable the PPI link so the hardware routing goes live.
  * (Call after SAADC is fully initialized and buffers are queued.)
  */
-void saadc_sampling_event_enable(void) {
-    ret_code_t err_code = nrf_drv_ppi_channel_enable(m_ppi_channel);
-
-    APP_ERROR_CHECK(err_code);
+nrfx_err_t saadc_sampling_event_enable(void) {
+    nrfx_err_t err_code = nrfx_ppi_channel_enable(m_ppi_channel);
+    if (err_code) {
+        NRF_LOG_INFO("Failed to enable SAADC sampling event with err code %d", err_code);
+    }
+    return err_code;
+    //APP_ERROR_CHECK(err_code);
 }
 
 /**
  * SAADC driver event callback - fires when a buffer is full
  *
- * We only care about NRF_DRV_SAADC_EVT_DONE, which fires when a DMA buffer
+ * We only care about NRFX_SAADC_EVT_DONE, which fires when a DMA buffer
  * has been filled by the SAADC (EasyDMA). At that moment:
  *  - The filled buffer is available at p_event->data.done.p_buffer.
  *  - We must promptly provide a fresh buffer back to the driver with
- *    nrf_drv_saadc_buffer_convert(), or sampling will stall once the next
+ *    nrfx_saadc_buffer_convert(), or sampling will stall once the next
  *    buffer fills.
  */
-void saadc_callback(nrf_drv_saadc_evt_t const * p_event) {
-    if (p_event->type == NRF_DRV_SAADC_EVT_DONE) {
+void saadc_callback(nrfx_saadc_evt_t const * p_event) {
+    if (p_event->type == NRFX_SAADC_EVT_DONE) {
+        if (!acquisition_enabled) {
+            return;
+        }
         if (full_buffer_ready) {
             /* Buffer overrun check - SD card has not finished writing this 
              *  buffer, but we're already ready to write to it again.
              */
 
             //Stop sampling so we dont keep corrupting data
-            nrf_drv_ppi_channel_disable(m_ppi_channel);
-            nrf_drv_timer_disable(&m_timer);
+            nrfx_ppi_channel_disable(m_ppi_channel);
+            nrfx_timer_disable(&m_timer);
 
             NRF_LOG_INFO("Buffer overrun! Tried to start filling a buffer that has not been written to the SD card yet.");
 
             // Could also light an LED or similar here if desired.
+            return;
         }
 
-        ret_code_t err_code;
+        nrfx_err_t err_code;
 
         /* Hand the same (now-free) buffer back to the driver so it can be refilled.
          * This keeps the ping-pong buffers cycling. */
-        err_code = nrf_drv_saadc_buffer_convert(p_event->data.done.p_buffer, SAMPLES_IN_BUFFER);
-        APP_ERROR_CHECK(err_code);
+        err_code = nrfx_saadc_buffer_convert(p_event->data.done.p_buffer, SAMPLES_IN_BUFFER);
+        if (err_code) {
+            NRF_LOG_INFO("Failed to hand completed buffer back to SAADC with error code %d", err_code);
+            return;
+        }
+        //APP_ERROR_CHECK(err_code);
 
         // Copy pointer to buffer so main loop can access it and write the data to the SD card
         full_buffer = p_event->data.done.p_buffer;
@@ -288,9 +326,9 @@ void saadc_callback(nrf_drv_saadc_evt_t const * p_event) {
  * Initialize SAADC, configure one single-ended channel on AIN1,
  * and queue the two DMA buffers for double-buffered sampling.
  */
-void saadc_init(void) {
+nrfx_err_t saadc_init(void) {
     /* Channel configuration:
-     * - NRF_DRV_SAADC_DEFAULT_CHANNEL_CONFIG_SE() sets up single-ended mode
+     * - NRFX_SAADC_DEFAULT_CHANNEL_CONFIG_SE() sets up single-ended mode
      *   on the given input pin (AIN0 here). It also sets default gain/ref/acq time.
      * - For audio or precise measurements, you may tweak:
      *     .reference   (internal 0.6 V or VDD/4 via internal ref ladder)
@@ -298,28 +336,46 @@ void saadc_init(void) {
      *     .acq_time    (tradeoff between speed and input impedance)
      *     .burst       (oversampling of a single trigger)
      */
-    ret_code_t err_code;
-    nrf_saadc_channel_config_t channel_config =
-        NRF_DRV_SAADC_DEFAULT_CHANNEL_CONFIG_SE(NRF_SAADC_INPUT_AIN1);
+    nrfx_err_t err_code;
 
     /* Initialize SAADC driver with our callback. Default config is fine here. */
-    err_code = nrf_drv_saadc_init(NULL, saadc_callback);
-    APP_ERROR_CHECK(err_code);
+    nrfx_saadc_config_t saadc_config = NRFX_SAADC_DEFAULT_CONFIG;
+    err_code = nrfx_saadc_init(&saadc_config, saadc_callback);
+    if (err_code) {
+        NRF_LOG_INFO("Failed to initialize SAADC with error code %d", err_code);
+        return err_code;
+    }
+
+    nrf_saadc_channel_config_t saadc_channel_config = NRFX_SAADC_DEFAULT_CHANNEL_CONFIG_SE(NRF_SAADC_INPUT_AIN1);
+
+    //APP_ERROR_CHECK(err_code);
 
     /* Enable internal SAADC channel with the config above (note that the
      *  internal hardware channel number here (0 - 7) is separate from the
      *  physical pin that we're mapping it to.
      */
-    err_code = nrf_drv_saadc_channel_init(0, &channel_config);
-    APP_ERROR_CHECK(err_code);
+    err_code = nrfx_saadc_channel_init(saadc_channel, &saadc_channel_config);
+    if (err_code) {
+        NRF_LOG_INFO("Failed to initialize SAADC channel %d", saadc_channel);
+        return err_code;
+    }
+    //APP_ERROR_CHECK(err_code);
 
     /* Provide two DMA buffers up front (ping-pong). The driver will
      * start by filling one; on DONE we recycle it while the other fills. */
-    err_code = nrf_drv_saadc_buffer_convert(m_buffer_pool[0], SAMPLES_IN_BUFFER);
-    APP_ERROR_CHECK(err_code);
-    err_code = nrf_drv_saadc_buffer_convert(m_buffer_pool[1], SAMPLES_IN_BUFFER);
-    APP_ERROR_CHECK(err_code);
-
+    err_code = nrfx_saadc_buffer_convert(m_buffer_pool[0], SAMPLES_IN_BUFFER);
+    if (err_code) {
+        NRF_LOG_INFO("Failed to hand SAADC peripheral buffer #1.");
+        return err_code;
+    }
+    //APP_ERROR_CHECK(err_code);
+    err_code = nrfx_saadc_buffer_convert(m_buffer_pool[1], SAMPLES_IN_BUFFER);
+    if (err_code) {
+        NRF_LOG_INFO("Failed to hand SAADC peripheral buffer #2.");
+        return err_code;
+    }
+    //APP_ERROR_CHECK(err_code);
+    return NRFX_SUCCESS;
 }
 
 /* Increment the file naming index until an unused filename is found. */
@@ -360,7 +416,7 @@ static bool get_next_file_name(char *file_name,
  *   - List the root directory
  *   - Append text to a file
  */
-static bool initialize_sd_card() {
+static int initialize_sd_card() {
     DSTATUS disk_state = STA_NOINIT;   // Disk status flags, initially not initialized
 
     /* Connect FatFs disk I/O layer to Nordic block device.
@@ -394,7 +450,8 @@ static bool initialize_sd_card() {
      */
     if (disk_state) {
         NRF_LOG_INFO("Disk initialization failed with disk state %d.", disk_state);
-        return false;
+        // Attempt do de-initialize disk
+        return 1;
     }
 
     /* Compute card capacity in MB using the block device geometry:
@@ -409,17 +466,18 @@ static bool initialize_sd_card() {
      * (the 3rd argument = 1).
      */
     NRF_LOG_INFO("Mounting volume...");
-    ff_result = f_mount(&fs, "", 1);
+    FRESULT ff_result = f_mount(&fs, "", 1);
     if (ff_result) {
-        NRF_LOG_INFO("Mount failed.");
-        return false;
+        NRF_LOG_INFO("Mount failed with result %d", ff_result);
+        // Attempt do de-initialize disk
+        return 1;
     }
 
-    return true;
+    return 0;
 }
 
-static bool uninitialize_sd_card() {
-    DSTATUS disk_state = STA_NOINIT;   // Disk status flags, initially not initialized
+static int uninitialize_sd_card() {
+    DSTATUS disk_state = 0;   // Disk status flags, initially not initialized
 
     /* Try to uninitialize disk 0 up to five times.
      */
@@ -431,19 +489,19 @@ static bool uninitialize_sd_card() {
      * wrong voltage, bad card, etc.). Bail out.
      */
     if (disk_state == STA_NOINIT) {
-        return true;
+        return 0;
     } else {
         NRF_LOG_INFO("Disk uninitialization failed with disk state %d.", disk_state);
-        return false;
+        return 1;
     }
 }
 
-static bool initialize_file() {
+static int initialize_file(FIL *file) {
     bool got_file;
     got_file = get_next_file_name(file_name, sizeof(file_name));
     if (!got_file) {
         NRF_LOG_INFO("Failed to get a new filename.");
-        return false;
+        return 1;
     }
 
     NRF_LOG_RAW_INFO("");
@@ -457,38 +515,72 @@ static bool initialize_file() {
      * FA_OPEN_ALWAYS	Open if exists; else create
      * FA_OPEN_APPEND	Like OPEN_ALWAYS, but seek to end
      */
-    ff_result = f_open(&file, file_name, FA_WRITE | FA_CREATE_ALWAYS);
+    ff_result = f_open(file, file_name, FA_WRITE | FA_CREATE_ALWAYS);
     if (ff_result != FR_OK) {
         NRF_LOG_INFO("Unable to open or create file: %s (error %d)", file_name, ff_result);
-        return false;
+        return 1;
     }
-    return true;
+    return 0;
 }
 
 void button_callback(nrfx_gpiote_pin_t pin, nrf_gpiote_polarity_t action) {
+    NRF_LOG_INFO("button edge detected");
+
+    // Log button press
     NRF_LOG_INFO("button pressed");
-    (void)pin;
-    (void)action;
+
+    if (acquisition_initializing || acquisition_uninitializing) {
+        // Button press while acquisition is starting up or closing down, ignore it.
+        NRF_LOG_INFO("Please wait...");
+        return;
+    }
+
+    // Wait 100 ms to allow button contact to settle
+    nrf_delay_ms(100);
+
+    //(void)pin;
+    //(void)action;
+
+    // Toggle acquisition
     acquisition_enabled = !acquisition_enabled;
 }
 
-static bool write_buffer(FIL file, volatile nrf_saadc_value_t *buffer) {
+static int write_buffer(FIL* file, volatile nrf_saadc_value_t *buffer) {
     FRESULT ff_result;
     UINT bytes_written;            // How many bytes FatFs says it actually wrote
 
-    ff_result = f_write(&file, 
-                        (const void *) buffer, 
-                        SAMPLES_IN_BUFFER * sizeof(buffer[0]), 
-                        &bytes_written);
-    if (ff_result != FR_OK || bytes_written != SAMPLES_IN_BUFFER * sizeof(buffer[0])) {
-        NRF_LOG_INFO("SAADC buffer write failed: res=%d, written=%u",
-                     ff_result, bytes_written);
-        return false;
+    DSTATUS st;
+    st = disk_status(0);
+    // bits: STA_NOINIT, STA_NODISK, STA_PROTECT
+    NRF_LOG_INFO("disk_status: 0x%02X", st);
+
+    for (int attempts = 0; attempts < 5; attempts++) {
+        ff_result = f_write(file, 
+                            (const void *) buffer, 
+                            SAMPLES_IN_BUFFER * sizeof(buffer[0]), 
+                            &bytes_written);
+        if (ff_result != FR_OK || bytes_written != SAMPLES_IN_BUFFER * sizeof(buffer[0])) {
+            NRF_LOG_INFO("Buffer write attempt #%d to file failed: res=%d, written=%u",
+                         attempts, ff_result, bytes_written);
+            // Buffer write failed - wait 10 ms and try again
+            nrf_delay_ms(100);
+        } else {
+            // Buffer write succeeded - return success
+            return 0;
+        }
     }
-    return true;
+
+    // All attempts failed
+    NRF_LOG_INFO("Buffer write to file failed: res=%d, written=%u",
+                 ff_result, bytes_written);
+    st = disk_status(0);
+    // bits: STA_NOINIT, STA_NODISK, STA_PROTECT
+    NRF_LOG_INFO("disk_status: 0x%02X", st);
+
+    return 1;
 }
 
-static bool button_event_init(void) {
+static bool button_event_init(uint32_t button_pin) {
     nrfx_err_t err;
     err = nrfx_gpiote_init();
     if (err != NRFX_SUCCESS) {
@@ -496,7 +588,8 @@ static bool button_event_init(void) {
         return false;
     }
     nrfx_gpiote_in_config_t config = NRFX_GPIOTE_CONFIG_IN_SENSE_LOTOHI(true);
-    err = nrfx_gpiote_in_init(ACQUISITION_ENABLE_BUTTON_PIN_NUMBER, &config, button_callback);
+    config.pull = NRF_GPIO_PIN_PULLUP;
+    err = nrfx_gpiote_in_init(button_pin, &config, button_callback);
     if (err != NRFX_SUCCESS) {
         NRF_LOG_INFO("Failed to initialize button pin.");
         return false;
@@ -504,14 +597,144 @@ static bool button_event_init(void) {
     return true;
 }
 
-void button_event_enable(void) {
-    nrfx_gpiote_in_event_enable(ACQUISITION_ENABLE_BUTTON_PIN_NUMBER, true);
+void button_event_enable(uint32_t button_pin) {
+    nrfx_gpiote_in_event_enable(button_pin, true);
+}
+
+/**
+ * @brief LPCOMP event handler is called when LPCOMP detects voltage drop.
+ *
+ * This function is called from interrupt context so it is very important
+ * to return quickly. Don't put busy loops or any other CPU intensive actions here.
+ * It is also not allowed to call soft device functions from it (if LPCOMP IRQ
+ * priority is set to APP_IRQ_PRIORITY_HIGH).
+ */
+static void IR_event_handler(nrf_lpcomp_event_t event) {
+    if (event == NRF_LPCOMP_EVENT_DOWN) {
+        NRF_LOG_INFO("LPCOMP event!");
+    }
+}
+
+/**
+ * @brief Initialize LPCOMP driver.
+ */
+static nrfx_err_t IR_lpcomp_init(void) {
+    nrfx_err_t err_code;
+
+    nrfx_lpcomp_config_t config = NRFX_LPCOMP_DEFAULT_CONFIG;
+    config.input = NRF_LPCOMP_INPUT_2;          // Input pin - corresponds to AI2
+    config.hal.reference = NRF_LPCOMP_REF_SUPPLY_4_8;  // Threshold voltage
+    config.hal.detection = NRF_LPCOMP_DETECT_UP;       // Detect rising edge only
+    config.hal.hyst      = NRF_LPCOMP_HYST_NOHYST;     // Hysteresis setting
+
+    // initialize LPCOMP driver, from this point LPCOMP will be active and provided
+    // event handler will be executed when defined action is detected
+    NRF_LOG_INFO("Initializing LPCOMP input...");
+    err_code = nrfx_lpcomp_init(&config, IR_event_handler);
+    if (err_code) {
+        NRF_LOG_INFO("Failed to initialize LPCOMP input: %d", err_code);
+        return err_code;
+    }
+    //APP_ERROR_CHECK(err_code);
+
+    nrfx_lpcomp_enable();
+    if (err_code) {
+        NRF_LOG_INFO("Failed to enable LPCOMP input: %d", err_code);
+        return err_code;
+    }
+
+    NRF_LOG_INFO("Done LPCOMP input... %d", err_code);
+}
+
+void clean_up(void) {
+    NRF_LOG_INFO("Cleaning up peripherals...");
+    // Disable ppi channel
+    nrfx_ppi_channel_disable(m_ppi_channel);
+    // Disable buffer juggling timer
+    nrfx_timer_disable(&m_timer);
+    // Uninit saadc channel
+    nrfx_saadc_channel_uninit(saadc_channel);
+    // Clean up SAADC system
+    nrfx_saadc_uninit();
+    // Close file
+    f_close(&data_file);
+    // Uninitialize SD card
+    uninitialize_sd_card();
+    // Wait for an event
+    NRF_LOG_INFO("Done cleaning up peripherals");
+    NRF_LOG_FLUSH();    // push pending logs out (can be rate-limited)
+}
+
+int initialize_peripherals(void) {
+    int err;
+
+    /* Get the SD card ready */
+    err = initialize_sd_card();
+    if (err) {
+        NRF_LOG_INFO("Failed to initialize SD card.");
+        return 1;
+    }
+
+    /* Get a new file name and open the file*/
+    err = initialize_file(&data_file);
+    if (err) {
+        NRF_LOG_INFO("Failed to initialize data file.");
+        return 1;
+    }
+
+    nrfx_err_t err_code;
+    /* 1) Configure SAADC and queue DMA buffers. */
+    err_code = saadc_init();
+    if (err_code) {
+        NRF_LOG_INFO("Failed to initialize SAADC system with err_code %d", err_code);
+        return 1;
+    }
+    /* 2) Set up TIMER & PPI so TIMER compare triggers SAADC SAMPLE. */
+    err_code = saadc_sampling_event_init();
+    if (err_code) {
+        NRF_LOG_INFO("Failed to initialize SAADC sampling event with err_code %d", err_code);
+        return 1;
+    }
+
+    f_sync_period_buffers = (int) (10.0 * Fs_Hz / SAMPLES_IN_BUFFER + 0.5);
+    if (f_sync_period_buffers < 1) {
+        f_sync_period_buffers = 1;
+    }
+    f_sync_period_seconds = f_sync_period_buffers * SAMPLES_IN_BUFFER / Fs_Hz;  
+    // Counter variable to keep track of how many times buffer has been filled
+    f_sync_countdown = f_sync_period_buffers;
+
+
+    NRF_LOG_INFO("Sample rate (req): %d.%03d Hz", 
+                  (int)Fs_Hz, 
+                  (int)((Fs_Hz - (int)Fs_Hz) * 1000));
+    NRF_LOG_INFO("Sample period:     %d.%03d us => %d ticks", 
+                  (int)Ts_us, 
+                  (int)((Ts_us - (int)Ts_us) * 1000), 
+                  ticks);
+    NRF_LOG_INFO("f_sync rate:       %d buffers", 
+                  f_sync_period_buffers);
+    NRF_LOG_INFO("f_sync period:     %d.%03d s", 
+                  (int) f_sync_period_seconds, 
+                  (f_sync_period_seconds - (int) f_sync_period_seconds) * 1000);
+              
+    // Initialize IR sync light detection system
+    //IR_lpcomp_init();
+
+     /* 3) Enable the PPI channel (hardware link goes live). */
+    err_code = saadc_sampling_event_enable();
+    if (err_code) {
+        NRF_LOG_INFO("Failed to enable SAADC sampling event.");
+        return 1;
+    }
+    return 0;
 }
 
 /**
  * @brief Function for main application entry.
  */
 int main(void) {
+    acquisition_initializing = true;
     /* Initialize board support, in this case configure LEDs as outputs. */
     bsp_board_init(BSP_INIT_LEDS);
 
@@ -528,45 +751,48 @@ int main(void) {
     ret_code_t ret_code = nrf_pwr_mgmt_init();
     APP_ERROR_CHECK(ret_code);
 
+    // Just take a breath
+    nrf_delay_ms(1000);
+
+    NRF_LOG_INFO("Weecorder started.");
+
+    // Just take a breath
+    nrf_delay_ms(1000);
+
+    // Set acquisition enable pin to correspond to DK button 1
+    ACQUISITION_ENABLE_BUTTON_PIN_NUMBER = bsp_board_button_idx_to_pin(0);
+    // Set up acquisition enable listener system
+    button_event_init(ACQUISITION_ENABLE_BUTTON_PIN_NUMBER);
+    button_event_enable(ACQUISITION_ENABLE_BUTTON_PIN_NUMBER);
+
+    // Set LPCOMP test button pin to correspond to DK button 2
+    //LPCOMP_TEST_BUTTON_PIN_NUMBER = bsp_board_button_idx_to_pin(1);
+    //nrf_gpio_cfg_input(LPCOMP_TEST_BUTTON_PIN_NUMBER, NRF_GPIO_PIN_PULLUP);
+    
+    acquisition_initializing = false;
+
     while (true) {
-        bool success;
+        int err;
 
-        button_event_init();
-        button_event_enable();
+        NRF_LOG_INFO("Waiting for acquisition start signal...");
+        while (!acquisition_enabled) {
+          nrf_pwr_mgmt_run();
+        }
+        NRF_LOG_INFO("Acquisition start signal received!");
 
-        /* Get the SD card ready */
-        success = initialize_sd_card();
-        if (!success) {
-          return 1;
+        err = initialize_peripherals();
+        if (err) {
+            NRF_LOG_INFO("Failed to initialize peripherals");
+            clean_up();
+            return false;
         }
 
-        /* Get a new file name and open the file*/
-        success = initialize_file();
-        if (!success) {
-          return 1;
-        }
-
-        /* 1) Configure SAADC and queue DMA buffers. */
-        saadc_init();
-        /* 2) Set up TIMER & PPI so TIMER compare triggers SAADC SAMPLE. */
-        saadc_sampling_event_init();
-         /* 3) Enable the PPI channel (hardware link goes live). */
-        saadc_sampling_event_enable();
-
-        NRF_LOG_INFO("Weecorder started.");
-        NRF_LOG_INFO("Sample rate:   %f Hz", Fs_Hz);
-        NRF_LOG_INFO("Sample period: %f us", Ts_us);
-        NRF_LOG_INFO("Sample period: %d ticks", ticks);
-        NRF_LOG_INFO("f_sync rate: %d buffers", f_sync_period);
-
-        bool write_successful;
         while (acquisition_enabled) {
             if (full_buffer_ready) {
-                write_successful = write_buffer(file, full_buffer);
-                if (write_successful) {
-                    //NRF_LOG_INFO("Wrote buffer to SD card");
-                } else {
+                err = write_buffer(&data_file, full_buffer);
+                if (err) {
                     NRF_LOG_INFO("Buffer write failed");
+                    clean_up();
                     return 1;
                 }
 
@@ -575,8 +801,8 @@ int main(void) {
                  */ 
                 f_sync_countdown--;
                 if (f_sync_countdown == 0) {
-                    f_sync_countdown = f_sync_period;
-                    ff_result = f_sync(&file);
+                    f_sync_countdown = f_sync_period_buffers;
+                    ff_result = f_sync(&data_file);
                     if (ff_result == FR_OK) {
                         NRF_LOG_INFO("Send f_sync request to SD card");
                     } else {
@@ -585,17 +811,13 @@ int main(void) {
                 }
                 full_buffer_ready = false;
             }
+            NRF_LOG_FLUSH();    // push pending logs out (can be rate-limited)
             nrf_pwr_mgmt_run(); // enters low-power until an event/interrupt occurs
-            NRF_LOG_FLUSH();    // push pending logs out (can be rate-limited in real apps)
         }
-        (void) f_close(&file);
-        // Disable ppi channel
-        nrf_drv_ppi_channel_disable(m_ppi_channel);
-        // Disable buffer juggling timer
-        nrf_drv_timer_disable(&m_timer);
-        // Uninitialize SD card
-        uninitialize_sd_card();
-        // Wait for an event
+        acquisition_uninitializing = true;
+        NRF_LOG_INFO("Acquisition stopped by user.");
+        clean_up();
+        acquisition_uninitializing = false;
         nrf_pwr_mgmt_run();
     }
 }
