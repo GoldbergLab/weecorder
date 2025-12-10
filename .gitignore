@@ -65,3 +65,4 @@ Listings/
 
 .DS_Store
 Thumbs.db
+*.emSession
