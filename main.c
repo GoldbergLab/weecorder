@@ -133,7 +133,7 @@ FRESULT ff_result;    // Status codes for FatFs operations
  * Or use a crystal-backed base and precompute an integer ratio.
  * -------------------------------------------------- */
 /* setup m_timer for compare event every X us */
-const double Fs_Hz = 10000.0; // 44100.0;
+const double Fs_Hz = 44100.0; // 44100.0;
 const double Ts_us = 1e6 / Fs_Hz;
 uint32_t ticks;
 
@@ -150,7 +150,7 @@ volatile bool acquisition_enabled = false;
 volatile bool acquisition_initializing = false;
 volatile bool acquisition_uninitializing = false;
 
-uint32_t LPCOMP_TEST_BUTTON_PIN_NUMBER;
+//uint32_t LPCOMP_TEST_BUTTON_PIN_NUMBER;
 
 /**
  * @brief SDC block device definition.
@@ -346,6 +346,7 @@ nrfx_err_t saadc_init(void) {
         return err_code;
     }
 
+    // Create config struct for saadc analog input 1, which corresponds to P0.03
     nrf_saadc_channel_config_t saadc_channel_config = NRFX_SAADC_DEFAULT_CHANNEL_CONFIG_SE(NRF_SAADC_INPUT_AIN1);
 
     //APP_ERROR_CHECK(err_code);
@@ -550,9 +551,9 @@ static int write_buffer(FIL* file, volatile nrf_saadc_value_t *buffer) {
     UINT bytes_written;            // How many bytes FatFs says it actually wrote
 
     DSTATUS st;
-    st = disk_status(0);
-    // bits: STA_NOINIT, STA_NODISK, STA_PROTECT
-    NRF_LOG_INFO("disk_status: 0x%02X", st);
+    //st = disk_status(0);
+    //// bits: STA_NOINIT, STA_NODISK, STA_PROTECT
+    //NRF_LOG_INFO("disk_status: 0x%02X", st);
 
     for (int attempts = 0; attempts < 5; attempts++) {
         ff_result = f_write(file, 
