@@ -66,7 +66,7 @@
 // <e> LPCOMP_ENABLED - nrf_drv_lpcomp - LPCOMP peripheral driver - legacy layer
 //==========================================================
 #ifndef LPCOMP_ENABLED
-#define LPCOMP_ENABLED 0
+#define LPCOMP_ENABLED 1
 #endif
 // <o> LPCOMP_CONFIG_REFERENCE  - Reference voltage
 

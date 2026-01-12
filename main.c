@@ -619,13 +619,14 @@ static void IR_event_handler(nrf_lpcomp_event_t event) {
 /**
  * @brief Initialize LPCOMP driver.
  */
-static nrfx_err_t IR_lpcomp_init(void) {
+static int IR_lpcomp_init(void) {
+    int error;
     nrfx_err_t err_code;
 
     nrfx_lpcomp_config_t config = NRFX_LPCOMP_DEFAULT_CONFIG;
     config.input = NRF_LPCOMP_INPUT_2;          // Input pin - corresponds to AI2
-    config.hal.reference = NRF_LPCOMP_REF_SUPPLY_4_8;  // Threshold voltage
-    config.hal.detection = NRF_LPCOMP_DETECT_UP;       // Detect rising edge only
+    config.hal.reference = NRF_LPCOMP_REF_SUPPLY_6_8;  // Threshold voltage
+    config.hal.detection = NRF_LPCOMP_DETECT_DOWN;       // Detect rising edge only
     config.hal.hyst      = NRF_LPCOMP_HYST_NOHYST;     // Hysteresis setting
 
     // initialize LPCOMP driver, from this point LPCOMP will be active and provided
@@ -634,17 +635,18 @@ static nrfx_err_t IR_lpcomp_init(void) {
     err_code = nrfx_lpcomp_init(&config, IR_event_handler);
     if (err_code) {
         NRF_LOG_INFO("Failed to initialize LPCOMP input: %d", err_code);
-        return err_code;
+        return 1;
     }
     //APP_ERROR_CHECK(err_code);
 
     nrfx_lpcomp_enable();
     if (err_code) {
         NRF_LOG_INFO("Failed to enable LPCOMP input: %d", err_code);
-        return err_code;
+        return 1;
     }
 
     NRF_LOG_INFO("Done LPCOMP input... %d", err_code);
+    return 0;
 }
 
 void clean_up(void) {
@@ -718,9 +720,6 @@ int initialize_peripherals(void) {
     NRF_LOG_INFO("f_sync period:     %d.%03d s", 
                   (int) f_sync_period_seconds, 
                   (f_sync_period_seconds - (int) f_sync_period_seconds) * 1000);
-              
-    // Initialize IR sync light detection system
-    //IR_lpcomp_init();
 
      /* 3) Enable the PPI channel (hardware link goes live). */
     err_code = saadc_sampling_event_enable();
@@ -752,6 +751,15 @@ int main(void) {
     ret_code_t ret_code = nrf_pwr_mgmt_init();
     APP_ERROR_CHECK(ret_code);
 
+    int err;
+
+    // Initialize IR sync light detection system
+    //err = IR_lpcomp_init();
+    //if (err) {
+    //    NRF_LOG_INFO("Failed to initialize IR LPCOMP system...aborting setup.");
+    //    return 1;
+    //}
+
     // Just take a breath
     nrf_delay_ms(1000);
 
@@ -773,8 +781,6 @@ int main(void) {
     acquisition_initializing = false;
 
     while (true) {
-        int err;
-
         NRF_LOG_INFO("Waiting for acquisition start signal...");
         while (!acquisition_enabled) {
           nrf_pwr_mgmt_run();
