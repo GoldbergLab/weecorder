@@ -60,7 +60,6 @@
 
 #include <app_error.h>
 #include <nrfx_gpiote.h>
-#include <nrfx_lpcomp.h>
 #include <nrf_pwr_mgmt.h>
 
 #include "ff.h"
@@ -74,10 +73,17 @@
 volatile bool full_buffer_ready = false;
 volatile nrf_saadc_value_t *full_buffer;
 
-int saadc_channel = 0;
+// ADC pins:
+const unsigned long audioInputPin = NRF_SAADC_INPUT_AIN1;
+const unsigned long IRInputPin = NRF_SAADC_INPUT_AIN2;
+
+// Internal ADC hardware channel
+#define AUDIO_SAADC_CHANNEL 0
+#define IR_SAADC_CHANNEL 0
+#define NUM_SAADC_CHANNELS 2
 
 // Define number of SAADC samples per DMA buffer.
-#define SAMPLES_IN_BUFFER 8192
+#define SAMPLES_IN_BUFFER 11000
 
 /**
  * 'state' is unused by the logic; often left from template examples.
@@ -133,7 +139,7 @@ FRESULT ff_result;    // Status codes for FatFs operations
  * Or use a crystal-backed base and precompute an integer ratio.
  * -------------------------------------------------- */
 /* setup m_timer for compare event every X us */
-const double Fs_Hz = 44100.0; // 44100.0;
+const double Fs_Hz = 22050.0; // 44100.0;
 const double Ts_us = 1e6 / Fs_Hz;
 uint32_t ticks;
 
@@ -149,8 +155,6 @@ uint32_t ACQUISITION_ENABLE_BUTTON_PIN_NUMBER;
 volatile bool acquisition_enabled = false;
 volatile bool acquisition_initializing = false;
 volatile bool acquisition_uninitializing = false;
-
-//uint32_t LPCOMP_TEST_BUTTON_PIN_NUMBER;
 
 /**
  * @brief SDC block device definition.
@@ -347,7 +351,9 @@ nrfx_err_t saadc_init(void) {
     }
 
     // Create config struct for saadc analog input 1, which corresponds to P0.03
-    nrf_saadc_channel_config_t saadc_channel_config = NRFX_SAADC_DEFAULT_CHANNEL_CONFIG_SE(NRF_SAADC_INPUT_AIN1);
+    nrf_saadc_channel_config_t audio_saadc_channel_config = NRFX_SAADC_DEFAULT_CHANNEL_CONFIG_SE(audioInputPin);
+    // Create config struct for saadc analog input 2, which corresponds to P0.04
+    nrf_saadc_channel_config_t IR_saadc_channel_config = NRFX_SAADC_DEFAULT_CHANNEL_CONFIG_SE(IRInputPin);
 
     //APP_ERROR_CHECK(err_code);
 
@@ -355,9 +361,14 @@ nrfx_err_t saadc_init(void) {
      *  internal hardware channel number here (0 - 7) is separate from the
      *  physical pin that we're mapping it to.
      */
-    err_code = nrfx_saadc_channel_init(saadc_channel, &saadc_channel_config);
+    err_code = nrfx_saadc_channel_init(AUDIO_SAADC_CHANNEL, &audio_saadc_channel_config);
     if (err_code) {
-        NRF_LOG_INFO("Failed to initialize SAADC channel %d", saadc_channel);
+        NRF_LOG_INFO("Failed to initialize audio SAADC channel %d", AUDIO_SAADC_CHANNEL);
+        return err_code;
+    }
+    err_code = nrfx_saadc_channel_init(IR_SAADC_CHANNEL, &IR_saadc_channel_config);
+    if (err_code) {
+        NRF_LOG_INFO("Failed to initialize IR SAADC channel %d", IR_SAADC_CHANNEL);
         return err_code;
     }
     //APP_ERROR_CHECK(err_code);
@@ -467,7 +478,7 @@ static int initialize_sd_card() {
      * (the 3rd argument = 1).
      */
     NRF_LOG_INFO("Mounting volume...");
-    FRESULT ff_result = f_mount(&fs, "", 1);
+    FRESULT ff_result = f_mount(&fs, "0:", 1);
     if (ff_result) {
         NRF_LOG_INFO("Mount failed with result %d", ff_result);
         // Attempt do de-initialize disk
@@ -602,53 +613,6 @@ void button_event_enable(uint32_t button_pin) {
     nrfx_gpiote_in_event_enable(button_pin, true);
 }
 
-/**
- * @brief LPCOMP event handler is called when LPCOMP detects voltage drop.
- *
- * This function is called from interrupt context so it is very important
- * to return quickly. Don't put busy loops or any other CPU intensive actions here.
- * It is also not allowed to call soft device functions from it (if LPCOMP IRQ
- * priority is set to APP_IRQ_PRIORITY_HIGH).
- */
-static void IR_event_handler(nrf_lpcomp_event_t event) {
-    if (event == NRF_LPCOMP_EVENT_DOWN) {
-        NRF_LOG_INFO("LPCOMP event!");
-    }
-}
-
-/**
- * @brief Initialize LPCOMP driver.
- */
-static int IR_lpcomp_init(void) {
-    int error;
-    nrfx_err_t err_code;
-
-    nrfx_lpcomp_config_t config = NRFX_LPCOMP_DEFAULT_CONFIG;
-    config.input = NRF_LPCOMP_INPUT_2;          // Input pin - corresponds to AI2
-    config.hal.reference = NRF_LPCOMP_REF_SUPPLY_6_8;  // Threshold voltage
-    config.hal.detection = NRF_LPCOMP_DETECT_DOWN;       // Detect rising edge only
-    config.hal.hyst      = NRF_LPCOMP_HYST_NOHYST;     // Hysteresis setting
-
-    // initialize LPCOMP driver, from this point LPCOMP will be active and provided
-    // event handler will be executed when defined action is detected
-    NRF_LOG_INFO("Initializing LPCOMP input...");
-    err_code = nrfx_lpcomp_init(&config, IR_event_handler);
-    if (err_code) {
-        NRF_LOG_INFO("Failed to initialize LPCOMP input: %d", err_code);
-        return 1;
-    }
-    //APP_ERROR_CHECK(err_code);
-
-    nrfx_lpcomp_enable();
-    if (err_code) {
-        NRF_LOG_INFO("Failed to enable LPCOMP input: %d", err_code);
-        return 1;
-    }
-
-    NRF_LOG_INFO("Done LPCOMP input... %d", err_code);
-    return 0;
-}
-
 void clean_up(void) {
     NRF_LOG_INFO("Cleaning up peripherals...");
     // Disable ppi channel
@@ -656,7 +620,8 @@ void clean_up(void) {
     // Disable buffer juggling timer
     nrfx_timer_disable(&m_timer);
     // Uninit saadc channel
-    nrfx_saadc_channel_uninit(saadc_channel);
+    nrfx_saadc_channel_uninit(AUDIO_SAADC_CHANNEL);
+    nrfx_saadc_channel_uninit(IR_SAADC_CHANNEL);
     // Clean up SAADC system
     nrfx_saadc_uninit();
     // Close file
@@ -699,7 +664,7 @@ int initialize_peripherals(void) {
         return 1;
     }
 
-    f_sync_period_buffers = (int) (10.0 * Fs_Hz / SAMPLES_IN_BUFFER + 0.5);
+    f_sync_period_buffers = (int) (10.0 * Fs_Hz * NUM_SAADC_CHANNELS / SAMPLES_IN_BUFFER + 0.5);
     if (f_sync_period_buffers < 1) {
         f_sync_period_buffers = 1;
     }
@@ -754,11 +719,7 @@ int main(void) {
     int err;
 
     // Initialize IR sync light detection system
-    //err = IR_lpcomp_init();
-    //if (err) {
-    //    NRF_LOG_INFO("Failed to initialize IR LPCOMP system...aborting setup.");
-    //    return 1;
-    //}
+    // ADD HERE
 
     // Just take a breath
     nrf_delay_ms(1000);
@@ -774,10 +735,6 @@ int main(void) {
     button_event_init(ACQUISITION_ENABLE_BUTTON_PIN_NUMBER);
     button_event_enable(ACQUISITION_ENABLE_BUTTON_PIN_NUMBER);
 
-    // Set LPCOMP test button pin to correspond to DK button 2
-    //LPCOMP_TEST_BUTTON_PIN_NUMBER = bsp_board_button_idx_to_pin(1);
-    //nrf_gpio_cfg_input(LPCOMP_TEST_BUTTON_PIN_NUMBER, NRF_GPIO_PIN_PULLUP);
-    
     acquisition_initializing = false;
 
     while (true) {

@@ -60,13 +60,20 @@
 #ifdef USE_APP_CONFIG
 #include "app_config.h"
 #endif
+
+// Fatfs settings
+#define FF_MIN_SS 512
+#define FF_MAX_SS 512
+#define SDC_SECTOR_SIZE 512
+
+
 // <h> nRF_Drivers
 
 //==========================================================
 // <e> LPCOMP_ENABLED - nrf_drv_lpcomp - LPCOMP peripheral driver - legacy layer
 //==========================================================
 #ifndef LPCOMP_ENABLED
-#define LPCOMP_ENABLED 1
+#define LPCOMP_ENABLED 0
 #endif
 // <o> LPCOMP_CONFIG_REFERENCE  - Reference voltage
 
