@@ -1,13 +1,17 @@
-function data = readWeecorderData(path, normalize)
+function [audio, IR] = readWeecorderData(path, normalizeAudio)
 arguments
     path {mustBeText}
-    normalize logical = true
+    normalizeAudio logical = true
 end
 
 fid = fopen(path, 'r');
 data = fread(fid, Inf, "uint16");
-if normalize
-    data = data - mean(data);
-    data = data / max(abs(data));
+
+audio = data(1:2:end);
+IR = data(2:2:end);
+
+if normalizeAudio
+    audio = audio - mean(audio);
+    audio = audio / max(abs(audio));
 end
 fclose(fid);

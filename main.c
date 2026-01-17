@@ -71,7 +71,7 @@
 #include "nrf_log_default_backends.h"
 
 // Number of data buffers to allocate
-#define NUM_BUFFERS 3
+#define NUM_BUFFERS 2
 
 // Define number of SAADC samples per DMA buffer.
 #define SAMPLES_IN_BUFFER 7300
@@ -213,6 +213,21 @@ NRF_BLOCK_DEV_SDC_DEFINE(
       * These strings show up in some diagnostics; not required for basic operation. */
      NFR_BLOCK_DEV_INFO_CONFIG("Nordic", "SDC", "1.00")
 );
+
+static const char* nrfx_err_str(nrfx_err_t e)
+{
+    switch (e) {
+    case NRFX_SUCCESS: return "NRFX_SUCCESS";
+    case NRFX_ERROR_INTERNAL: return "NRFX_ERROR_INTERNAL";
+    case NRFX_ERROR_NO_MEM: return "NRFX_ERROR_NO_MEM";
+    case NRFX_ERROR_NOT_SUPPORTED: return "NRFX_ERROR_NOT_SUPPORTED";
+    case NRFX_ERROR_INVALID_PARAM: return "NRFX_ERROR_INVALID_PARAM";
+    case NRFX_ERROR_INVALID_STATE: return "NRFX_ERROR_INVALID_STATE";
+    case NRFX_ERROR_BUSY: return "NRFX_ERROR_BUSY";
+    // add others you care about...
+    default: return "NRFX_ERROR_<unknown>";
+    }
+}
 
 /**
  * TIMER event handler (required by the driver signature but unused here).
@@ -389,7 +404,7 @@ nrfx_err_t saadc_init(void) {
     nrfx_saadc_config_t saadc_config = NRFX_SAADC_DEFAULT_CONFIG;
     err_code = nrfx_saadc_init(&saadc_config, saadc_callback);
     if (err_code) {
-        NRF_LOG_INFO("Failed to initialize SAADC with error code %d", err_code);
+        NRF_LOG_INFO("Failed to initialize SAADC with error code %d (%s)", err_code, nrfx_err_str(err_code));
         return err_code;
     }
 
@@ -687,7 +702,7 @@ int initialize_peripherals(void) {
     /* 1) Configure SAADC and queue DMA buffers. */
     err_code = saadc_init();
     if (err_code) {
-        NRF_LOG_INFO("Failed to initialize SAADC system with err_code %d", err_code);
+        NRF_LOG_INFO("Failed to initialize SAADC system with err_code %d (%s)", err_code, nrfx_err_str(err_code));
         return 1;
     }
     /* 2) Set up TIMER & PPI so TIMER compare triggers SAADC SAMPLE. */
@@ -825,7 +840,7 @@ int main(void) {
                  * This keeps the ping-pong buffers cycling. */
                 err_code = nrfx_saadc_buffer_convert(next_buffer, SAMPLES_IN_BUFFER);
                 if (err_code) {
-                    NRF_LOG_INFO("Failed to hand completed buffer back to SAADC with error code %d", err_code);
+                    NRF_LOG_INFO("Failed to hand completed buffer back to SAADC with error code %d (%s)", err_code, nrfx_err_str(err_code));
                     clean_up();
                     return 1;
                 }
