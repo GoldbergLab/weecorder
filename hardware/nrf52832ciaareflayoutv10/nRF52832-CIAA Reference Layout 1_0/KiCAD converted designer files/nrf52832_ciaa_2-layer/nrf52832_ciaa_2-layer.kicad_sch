@@ -1,0 +1,56 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "47845648-1e4b-4c8f-a7c6-97c1cd81b7e7")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 25.4 25.4)
+		(size 12.7 3.81)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "45575a49-6f91-4807-960e-fc090786696d")
+		(property "Sheetname" ""
+			(at 25.4 24.6884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "D:/Dropbox/Documents/Work/Cornell Lab Tech/Projects/WirelessAcquisition/weecorder/nrf52832ciaareflayoutv10/nRF52832-CIAA Reference Layout 1_0/Altium Designer files/nRF52832-CIAA/nrf52832_ciaa_2-layer.SchDoc"
+			(at 25.4 29.7946 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nrf52832_ciaa_2-layer"
+				(path "/47845648-1e4b-4c8f-a7c6-97c1cd81b7e7"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "#")
+		)
+	)
+	(embedded_fonts no)
+)

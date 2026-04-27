@@ -56,6 +56,9 @@ Debug/
 Release/
 Obj/
 Listings/
+private/
+*-backups/
+Production Files/
 
 *.jlink
 *.bin
