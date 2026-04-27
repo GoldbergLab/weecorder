@@ -70,6 +70,44 @@
 #include "nrf_log_ctrl.h"
 #include "nrf_log_default_backends.h"
 
+typedef wee_err uint8_t;
+
+// Error list:
+// 0 => 0 0 0 1
+#define WEECORDER_OK = 0U;
+// 1 => 0 0 1 0
+#define WEECORDER_NO_DISK = 1U;
+// 2 => 0 0 1 1
+#define WEECORDER_BAD_DISK = 2U;
+// 3 => 0 1 0 0
+#define WEECORDER_FILE_ERROR = 3U;
+// 4 => 0 1 0 1
+#define WEECORDER_ADC_ERROR = 4U;
+// 5 => 0 1 1 0
+#define WEECORDER_BUFFER_OVERRUN_ERROR = 5U;
+// 6 => 0 1 1 1
+#define WEECORDER_WRITE_ERROR = 6U;
+// 7 => 1 0 0 0
+#define WEECORDER_PPI_ERROR = 7U;
+// 8 => 1 0 0 1
+#define WEECORDER_TIMER_ERROR = 8U;
+// 9 => 1 0 0 1
+#define WEECORDER_FSYNC_ERROR = 9U;
+// 10 => 1 0 1 1
+#define WEECORDER_LOW_BAT_ERROR = 10U;
+// 11 => 1 1 0 0
+#define WEECORDER_UNKNOWN_ERROR1 = 11U;
+// 12 => 1 1 0 1
+#define WEECORDER_UNKNOWN_ERROR2 = 12U;
+// 13 => 1 1 1 0
+#define WEECORDER_UNKNOWN_ERROR3 = 13U;
+// 14 => 1 1 1 1
+#define WEECORDER_UNKNOWN_ERROR4 = 14U;
+// 15 => 0 0 0 0
+#define WEECORDER_UNKNOWN_ERROR = 15U;
+
+volatile uint8_t weecorder_status = WEECORDER_OK;
+
 // Number of data buffers to allocate
 #define NUM_BUFFERS 2
 
@@ -284,14 +322,6 @@ nrfx_err_t start_debug_timer(void) {
  */
 nrfx_err_t saadc_sampling_event_init(void) {
     nrfx_err_t err_code;
-
-    /* Initialize the PPI subsystem (idempotent; safe to call once). */
-    //err_code = nrf_drv_ppi_init();
-    //if (err_code) {
-    //    NRF_LOG_INFO("Failed to initialize PPI system with err code %d", err_code);
-    //    return err_code;
-    //}
-    //APP_ERROR_CHECK(err_code);
 
     /* Configure a 32-bit TIMER for periodic compare events. */
     nrfx_timer_config_t timer_cfg = NRFX_TIMER_DEFAULT_CONFIG;
@@ -580,14 +610,14 @@ static int initialize_file(FIL *file) {
     return 0;
 }
 
-void button_callback(nrfx_gpiote_pin_t pin, nrf_gpiote_polarity_t action) {
+void ir_trigger_callback(nrfx_gpiote_pin_t pin, nrf_gpiote_polarity_t action) {
     (void)pin;
     (void)action;
 
-    NRF_LOG_INFO("button edge detected");
+    // Toggle acquisition
+    acquisition_enabled = !acquisition_enabled;
 
-    // Log button press
-    NRF_LOG_INFO("button pressed");
+    NRF_LOG_INFO("IR edge detected");
 
     if (acquisition_initializing || acquisition_uninitializing) {
         // Button press while acquisition is starting up or closing down, ignore it.
@@ -595,8 +625,20 @@ void button_callback(nrfx_gpiote_pin_t pin, nrf_gpiote_polarity_t action) {
         return;
     }
 
-    // Wait 100 ms to allow button contact to settle
-    nrf_delay_ms(100);
+    NRF_LOG_INFO("New acquisition state: %d", acquisition_enabled);
+}
+
+void button_callback(nrfx_gpiote_pin_t pin, nrf_gpiote_polarity_t action) {
+    (void)pin;
+    (void)action;
+
+    NRF_LOG_INFO("button edge detected");
+
+    if (acquisition_initializing || acquisition_uninitializing) {
+        // Button press while acquisition is starting up or closing down, ignore it.
+        NRF_LOG_INFO("Please wait...");
+        return;
+    }
 
     // Toggle acquisition
     acquisition_enabled = !acquisition_enabled;
@@ -673,8 +715,8 @@ void clean_up(void) {
     NRF_LOG_FLUSH();    // push pending logs out (can be rate-limited)
 }
 
-int initialize_peripherals(void) {
-    int err;
+wee_err initialize_peripherals(void) {
+    wee_err err;
     nrfx_err_t err_code;
 
     fatal_error = false;
@@ -709,6 +751,7 @@ int initialize_peripherals(void) {
     err_code = saadc_sampling_event_init();
     if (err_code) {
         NRF_LOG_INFO("Failed to initialize SAADC sampling event with err_code %d", err_code);
+        weecorder_status = WEECORDER_ADC_INIT_ERROR;
         return 1;
     }
 
@@ -743,11 +786,27 @@ int initialize_peripherals(void) {
     return 0;
 }
 
+
+void setErrorIndication(uint8_t error) {
+    for (uint8_t led_num = 0; led_num < 4; led_num++) {
+        if ((error + 1) & (1 << led_num) >> led_num) {
+            bsp_board_led_on(led_num);
+        } else {
+            bsp_board_led_off(led_num);
+        }
+    }
+}
+
+void clearErrorIndication() {
+    setErrorIndication(WEECORDER_NO_STATUS);
+}
+
+
 /**
  * @brief Function for main application entry.
  */
-int main(void) {
-    int err;
+wee_err main(void) {
+    wee_err err;
     nrfx_err_t err_code;
     nrf_saadc_value_t * next_buffer;
 
@@ -779,6 +838,8 @@ int main(void) {
     // Just take a breath
     nrf_delay_ms(1000);
 
+    bsp_board_led_on(0);
+
     // Set acquisition enable pin to correspond to DK button 1
     ACQUISITION_ENABLE_BUTTON_PIN_NUMBER = bsp_board_button_idx_to_pin(0);
     // Set up acquisition enable listener system
@@ -793,6 +854,8 @@ int main(void) {
           nrf_pwr_mgmt_run();
         }
         NRF_LOG_INFO("Acquisition start signal received!");
+
+        bsp_board_led_off(0);
 
         err = initialize_peripherals();
         if (err) {
@@ -829,12 +892,16 @@ int main(void) {
                     break;
                 }
 
+                bsp_board_led_on(0);
+
                 err = write_buffer(&data_file, next_buffer);
                 if (err) {
                     NRF_LOG_INFO("Buffer write failed");
                     clean_up();
                     return 1;
                 }
+
+                bsp_board_led_off(0);
 
                 /* Hand the buffer back to the SAADC driver so it can be refilled.
                  * This keeps the ping-pong buffers cycling. */
@@ -844,6 +911,7 @@ int main(void) {
                     clean_up();
                     return 1;
                 }
+
 
                 /*
                  * Periodically tell SD card to flush buffer and write data
