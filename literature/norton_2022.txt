@@ -1,0 +1,1247 @@
+                                                                                                      387
+
+© 2022 Universities Federation for Animal Welfare                                                     Animal Welfare 2022, 31: 387-401
+The Old School, Brewhouse Hill,Wheathampstead,                                                                            ISSN 0962-7286
+Hertfordshire AL4 8AN, UK
+www.ufaw.org.uk                                                                                       doi: 10.7120/09627286.31.1.013
+
+On the use of body mass measures in severity assessment in laboratory
+                                     passerine birds
+
+                                                                                          CP Andrews
+
+University of Stirling, Division of Psychology, Faculty of Natural Sciences, Stirling FK9 4LA, UK
+Newcastle University, Population Health Sciences Institute, Henry Wellcome Building, Framlington Place, Newcastle-upon-Tyne
+NE2 4HH, UK
+Contact for correspondence: clare.andrews@stir.ac.uk
+
+Abstract
+
+Criteria for assessing the severity of scientific procedures in laboratory rodents include the loss of body mass. However, guidance is
+limited for passerine birds and application of criteria developed for mammals risks poor welfare decisions. Here, I ask whether, and
+how, body mass criteria could be incorporated into laboratory welfare assessment of passerines. Passerine birds strategically adjust
+their body mass to minimise combined mortality risk from starvation and predation. A systematic literature review found that strategic
+mass changes can be sizeable (sometimes > 10%) even over short timescales. Many aspects of a bird's current or past environment,
+including husbandry and experimental procedures, may alter perceived starvation or predation risks and thus drive strategic mass
+change via evolved mechanisms.Therefore, body mass criteria used for rodents may be too stringent for passerines, potentially leading
+to over-estimated severity. Strategic mass changes might obscure those stemming from experimental interventions yet could also offer
+insights into whether birds perceive an intervention or altered husbandry as a threat. Mass criteria for severity assessment should be
+species- and context-specific in order to balance needs for refinement and reduction.To guide the development of appropriate criteria,
+a future research priority is for greater data collection and sharing based on standardised routine monitoring of mass variation under
+a representative range of husbandry conditions and procedures.
+
+Keywords: animal welfare, avian model, body mass, mass regulation, passerine, severity
+
+Introduction                                                                              Mass is commonly used in severity assessment in rodents
+                                                                                          (Wallace et al 1990; Jones et al 1996; Ullman-Culleré &
+A key component of laboratory animal welfare and a                                        Foltz 1999; LASA/APC 2008; European Comission 2012;
+legislative requirement in many countries is the assess-                                  Home Office 2014). An advantage is that measures are
+ment and minimisation of `severity' during planning and                                   objective and straightforward to monitor. Guidelines for
+undertaking scientific procedures (eg UK Animals                                          rodents suggest mass loss of up to 10% over a seven-day
+[Scientific Procedures] Act 1986; EU Directive                                            period to rate as `mild' severity, while 10­25% is `moderate'
+2010/63/EU). A severity limit sets an absolute maximal                                    (Jones et al 1996). Mass loss of 20% compared to baseline
+limit to any pain, suffering or lasting harm experienced                                  has been adopted as a convention for a humane end-point
+(Home Office 2014). General severity assessment guide-                                    (European Commission 2013). As in rodents, mass loss in
+lines have been developed for laboratory rodents, based                                   birds can be a symptom of ill-health (eg Bonneaud et al 2003;
+on physiological parameters and clinical signs (Jones                                     Garamszegi et al 2004). Guidance for refinement in the use
+etal 1996). However, there is a paucity of guidance for                                   of birds also lists mass-loss as a component of health moni-
+passerine birds despite them being important animal                                       toring (Hawkins et al 2001). Mass changes have been used as
+models (Bateson & Feenders 2010; Schmidt 2010a,b;                                         a welfare indicator in zebra finches (Taeniopygia guttata)
+Scott et al 2010; Mello 2014; Clayton & Emery 2015;                                       (Krause & Ruploh 2016; Yamahachi et al 2017).
+Mori & Wada 2015; Flores-Santin & Burggren 2021).
+Applying existing criteria developed for rodents to                                       However, the biology of mass-regulation in birds may
+passerines could result in poor welfare decisions and                                     differ markedly to mammals due to fundamental differ-
+poor science (Schmidt 2010a,b). Here, I ask whether, and                                  ences in energetic physiology and the requirements of
+how, body mass measures could offer a useful component                                    flight (Ricklefs et al 2018). My objective is to consider
+for severity assessment in passerines.                                                    the biology and ecology of mass-regulation in passerine
+
+Universities Federation for Animal Welfare                                                            Science in the Service of Animal Welfare
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+388 Andrews
+
+Figure 1                                                                                  (for review methods, see Appendix1). I consider possible
+                                                                                          proximate mechanisms and discuss how strategic mass-
+This illustrates the theory of strategic mass-regulation whereby (a)                      regulation may be relevant in laboratory environments.
+the starvation-predation trade-off implies animals should adopt a                         Based on this evidence, I evaluate the appropriateness of
+body mass (green arrow) which minimises the joint probability of                          applying mass criteria similar to those currently used in
+starvation (blue solid line) and predation (red solid line), (b) carrying                 rodents to passerine severity assessment. Since passerines
+greater body mass increases the risk of predation, hence when predation                   are a diverse group, ranging widely in ecology, physi-
+risk in the environment increases (dotted red line), the optimum body                     ology and behaviour, it would not be feasible to define
+mass declines and (c) carrying greater body mass reduces the risk                         specific, single severity criteria appropriate for all
+of starvation, hence when starvation risk in the environment                              species. Instead, my goal is to stimulate further consider-
+increases (dotted blue line), the optimum body mass increases.                            ation, and appropriate data collection and sharing, in
+birds, and whether mass loss criteria are appropriate for                                 order to refine future guidance concerning severity
+severity assessment. I discuss the theory of strategic                                    assessment to the benefit of laboratory bird welfare.
+mass-regulation and systematically review the magnitude
+of strategic mass changes observed in passerines in                                       Theory of optimal body mass and strategic
+response to manipulations of starvation or predation risks                                mass-regulation
+
+                                                                                          Wild animals face a trade-off between finding food and
+                                                                                          avoiding predators (Clinchy et al 2004). Storage of body
+                                                                                          fat is an adaptation enabling survival and reproduction
+                                                                                          in the face of temporary food shortages -- carrying too
+                                                                                          little fat risks starvation (Nettle et al 2017). Fat can also
+                                                                                          serve in thermoregulation (Knight 2018). However, an
+                                                                                          increase in fatness also has disadvantages. As mass
+                                                                                          increases, so too do metabolic requirements (Johnstone
+                                                                                          et al 2005). Moreover, in birds, increased body mass
+                                                                                          hampers flight performance (Witter et al 1994; Metcalfe
+                                                                                          & Ure 1995; Kullberg et al 1996; Van Den Hout et al
+                                                                                          2010; O'Hagan etal 2015), reducing the ability to
+                                                                                          escape predators (Witter & Cuthill 1993; Gosler et al
+                                                                                          1995; Kullberg et al 1996). Heavier birds also pay
+                                                                                          higher energetic costs of flight (Pennycuick 1990;
+                                                                                          Brodin 2001; Ward et al 2004), necessitating more
+                                                                                          foraging and hence greater exposure to possible
+                                                                                          predation (McNamara & Houston 1990).
+
+                                                                                          Behavioural ecologists recognise that there is an optimal
+                                                                                          amount of fat for an individual to carry at which the
+                                                                                          benefits balance the disadvantages (Figure 1[a]).
+                                                                                          Optimum fatness varies depending on environmental
+                                                                                          conditions (Lima 1986; McNamara & Houston 1990;
+                                                                                          Houston & McNamara 1993; Houston et al 1993, 1997;
+                                                                                          Bednekoff & Houston 1994a; Adriaensen et al 1998;
+                                                                                          Gosler 2002; Macleod et al 2005a; Brodin 2007;
+                                                                                          Higginson et al 2012). If predation risk increases (eg
+                                                                                          predator numbers rise), then optimal mass will be lower
+                                                                                          in order to reduce the risk of being captured
+                                                                                          (Figure1[b]). Conversely, if predators decline, optimal
+                                                                                          mass increases to guard against starvation. If starvation
+                                                                                          risk goes up (eg cold weather or unreliable food avail-
+                                                                                          ability), optimal mass will shift upwards (Figure1[c]). In
+                                                                                          other words, if food supplies are uncertain then fat has to
+                                                                                          be carried as an insurance against starvation, to be paid
+                                                                                          for in terms of the drawbacks for predation. Vertebrates
+                                                                                          possess decision-making mechanisms that strategically
+                                                                                          regulate energy intake and expenditure, and thus mass,
+                                                                                          according to the environments individuals find them-
+                                                                                          selves in (Nettle et al 2017).
+
+© 2022 Universities Federation for Animal Welfare
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+                                                                                          Mass-regulation and severity assessment in passerines 389
+
+           Biology and ecology of strategic mass-regulation                               environment: if food is plentiful and predictable, birds have
+           in passerines                                                                  the option to avoid foraging at times or places of highest risk.
+                                                                                          But, by interrupting foraging in this way, they increase their
+            Strategic mass regulation may be more pronounced in                           starvation risk and thus should carry more fat. However, in
+            passerine birds compared to non-flying mammals due to                         poor foraging environments, birds may face no option but to
+            physical and energetic requirements of flight (Butler &                       continue to forage despite risking predation -- they should
+            Bishop 2000). Passerines have higher metabolic rates and                      then reduce their mass to improve their escape prospects --
+            body temperatures for their size compared to non-passerines                   the `Mass Dependent Predation Risk (MDPR)' response
+            or mammals, giving higher energy requirements (Lasiewski                      (MacLeod et al 2007). Several studies corroborate these
+            & Dawson 1967; Schmidt-Nielsen 1997). Combined with                           predictions (Krams 2000; Rands & Cuthill 2001; Macleod &
+            heat loss and fewer total reserves due to small size, this                    Gosler 2006; MacLeod et al 2007; Morosinotto et al 2017;
+            makes starvation a real threat -- particularly overnight.                     Walters et al 2017). If predation risk is chronically elevated,
+            Small passerines rely on stored fat since they cannot sustain                 foraging behaviour may be altered in such a way as to
+            themselves overnight on food carried in the gut (Brodin                       impose food-limitation even in environments with abundant
+            2007). Excess mass may carry greater penalty for locomo-                      food, with consequent reduction in mass (Brown & Kotler
+            tion by birds than by flightless mammals. Consequently,                       2004; Travers et al 2013; Gallagher et al 2017). Which
+            birds have evolved different mechanisms of fat storage and                    strategy birds adopt in response to predation risk may also
+            usage compared to rodents, as well as differences in                          depend on their size (Cucco et al 2002; Zimmer et al 2010,
+            digestive and energetic physiology and regulation mecha-                      2011), the time of day when predators are encountered
+            nisms (Braun & Sweazea 2008; Guglielmo 2018; Ricklefs                         (Macleod & Gosler 2006), or on seasonal processes
+            et al 2018). Bird physiology is highly plastic, with muscles,                 (Fransson & Weber 1997).
+            digestive system and other organs undergoing considerable
+            atrophy or hypertrophy when flight or dietary demands                         Seasonal variation in starvation or predation risks
+            change (Piersma & Lindström 1997; Bauchinger et al 2005;
+            McWilliams & Karasov 2005). In this section, I review                         Many wild birds increase mass in response to, or in anticipa-
+            evidence that passerines' body mass is altered by manipula-                   tion of, times of year when starvation risks rise due to
+            tions of actual or perceived starvation and predation risk,                   reduced food availability or higher energy demands for ther-
+            and that mass varies with environmental factors that likely                   moregulation (Witter & Cuthill 1993; Rogers et al 1994;
+            affect birds' perceptions of these risks.                                     Cresswell 1998; Gosler 2002; Rintamäki et al 2003; Rogers
+                                                                                          & Reed 2003; Macleod et al 2005a, 2008; Krams et al 2010;
+           Experimental manipulations of starvation or predation                          Rogers 2015). Fattening thus occurs in winter for temperate
+           risk                                                                           birds or in the dry season for tropical species (Cox et al
+                                                                                          2011; Nwaogu et al 2017), with temperature playing a causal
+            Experiments varying the predictability of food supplies                       role (Ekman & Hake 1990; Gosler 2002; Goymann et al
+            generally confirm the prediction that birds are heavier under                 2006; Lilliendahl et al 2011). Fattening also increases with
+            heightened starvation risk: a systematic literature review (see               latitude, shortening days (Witter & Cuthill 1993; Rintamäki
+            Table S1) demonstrates that such mass changes are                             et al 2003; Rogers & Reed 2003; Polo et al 2007), or cues of
+            commonly of the order of < 10%, although sometimes larger.                    impending bad weather (Middleton 1982; Kelly et al 2002;
+            Fat storage also increases when starvation risk is raised by                  Krams et al 2010; Breuner et al 2013; Metcalfe et al 2013).
+            shortening the time food is available, or if energetic require-               Seasonal mass variations can be substantial. For example,
+            ments increase due to lowering temperatures (Bednekoff &                      starlings (Sturnus vulgaris) may be up to ~11% heavier in
+            Krebs 1995; Rogers 1995; Lilliendahl et al 2011).                             winter and blackbirds (Turdusmerula) up to 25% (Meijer
+            Responsiveness may depend on whether birds are in the                         etal 1994; Cresswell 1998; Cuthill et al 2000; Macleod et al
+            photosensitive or photorefractory period (Witter et al 1995).                 2005a, 2008), with similar or even greater variation among
+                                                                                          tropical passerines (Cox et al 2011).
+            The prediction that individuals adopt lower mass when they
+            perceive predation risk to be elevated is well supported                      Larger mass increases occur in preparation for increased
+            (although not universally so, see Table S2 and below). A                      energy demands made by seasonal biological processes,
+            systematic literature review (Table S2) demonstrates that                     such as migration or breeding (Blem 1976; Scott et al 1994;
+            generally mass decreases < 10% under heightened predation.                    Kullberg et al 1996, 2000; Burns & Ydenberg 2002), with
+            Effects of this size are nevertheless biologically relevant                   birds sometimes reaching obese levels by human standards
+            relative to daily energy budgets or diurnal mass changes                      (Clark 1979; Scott et al 1994; Gómez et al 2017; Guglielmo
+            (Gentle & Gosler 2001; Macleod et al 2008). However,                          2018). Conversely, birds can undergo voluntary anorexia
+            some studies report the opposite effect to that predicted, with               and mass reduction (even though food is readily available)
+            birds becoming heavier in response to increased predation                     during breeding, incubating, moult, territorial or harem
+            (TableS2). A suggested explanation is that predators                          defence, or migration itself (for a review, see Dunn et al
+            interrupt foraging and thus increase perceived starvation                     2015), in some cases to compensate for increased predation
+            risk, incentivising mass gain -- termed the `interrupted                      risk (Norberg 1981; Senar 2002; Carrascal & Polo 2006).
+            foraging (IF)' response (MacLeod et al 2007). How a bird                      Some species increase mass in anticipation of these inter-
+            responds to increased predation risk depends on the foraging                  ruptions to feeding (Nwaogu et al 2017).
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press                                  Animal Welfare 2022, 31: 387-401
+                                                                                                                           doi: 10.7120/09627286.31.1.013
+390 Andrews
+
+Diurnal variation in starvation or predation risks                                        predation overall (Verhulst & Hogstad 1996). This is one
+                                                                                          explanation proposed to explain why dominants are
+Many passerines gain mass in anticipation of night-time,                                  sometimes heavier than subordinates (Koivula et al 1995;
+when predation risks are lower (due to inactivity, and                                    Verhulst & Hogstad 1996; Krams 2000; Krams et al 2012).
+absence of diurnal predators) and starvation risks rise (due                              Reduced predation in groups perhaps also contributes to
+to cessation of foraging and lower temperature). Observed                                 seasonal fattening in passerines that flock only during
+diurnal changes are often moderate compared to seasonal                                   autumn/winter.
+changes, typically < 10% (Table S3). Diurnal variations are
+greatest ahead of predicted colder nights or in harsher envi-                             Disease risk or early-life experience may alter mass
+ronments (Bednekoff et al 1994; Thomas & Cuthill 2002;
+Krams et al 2012), for smaller species (Cresswell 1998),                                  A recent hypothesis is that the risk of disease alters mass
+species that do not hoard food (Brodin 2000; Lilliendahl                                  strategically because immune responses incur metabolic costs,
+2002; but see Pravosudov & Grubb 1998) or that occupy                                     and sickness reduces foraging efficiency or increases suscep-
+niches with less predictable food availability (Rogers 1987;                              tibility to predation (Speakman 2018). Conditions experi-
+Rogers & Smith 1993; Barluenga et al 2001).                                               enced early in life may also influence adult mass because they
+                                                                                          carry information about the starvation or predation risks likely
+Predicted patterns of diurnal mass change depend on the                                   to be faced later, allowing individuals to strategically adapt
+balance between starvation and predation risks (Houston                                   their physiology and behaviour in anticipation (Nettle &
+etal 1993; Bednekoff & Houston 1994b; McNamara et al                                      Bateson 2015). Starlings competitively disadvantaged as
+1994; Polo & Bautista 2006a): If starvation risk is greatest                              nestlings went on to become heavier in adulthood (Andrews
+or foraging interruption likely, it is optimal to gain mass                               etal 2015), while starlings made to beg harder for food as
+early in the day because starvation risk is highest following                             nestlings were lighter as adults (Dunn et al 2018).
+overnight mass-loss. However, if predation risk is greatest,
+it is optimal to delay mass-gain to avoid paying a predation                              Strategic mass-regulation in a laboratory
+cost throughout the day (Macleod et al 2005b). When both                                  environment
+starvation and predation are important, a bimodal pattern is
+expected with mass gained around dawn and dusk. All three                                 Laboratory environments are free from predators, harsh
+diurnal patterns are observed (Houston et al 1993; Witter &                               winters and many pathogens, yet animals' evolved decision-
+Cuthill 1993; Polo & Bautista 2006b; Brandt & Cresswell                                   making mechanisms controlling strategic mass-regulation
+2009; Moiron et al 2018). As expected, the diurnal pattern                                could nevertheless respond to cues present in captivity
+is affected by changes in predation or starvation risk (van                               which affect perceptions of predation or starvation risk.
+der Veen & Sivars 2000; Polo & Bautista 2006b), and can                                   Reliable food supplies may, counterintuitively, lead animals
+vary seasonally (Rintamäki et al 2003; Polo et al 2007).                                  to perceive low starvation risk and hence strategically adopt
+                                                                                          low mass. Short-term food deprivations during experiments
+Social competition affects starvation and predation                                       could induce strategic mass gains.
+risks
+                                                                                          Birds in outdoor housing may be exposed to real predator
+Subordinates are, by definition, often displaced from food                                cues. Many anxiogenic husbandry or scientific proce-
+resources during competition, making their access to food                                 dures could increase perceived predation risk, including
+less reliable than dominants and environmental starvation                                 human disturbances (eg Zimmer et al 2011), capture and
+risks disproportionately affect subordinates (Clark &                                     handling (Lilliendahl 1997; van der Veen & Sivars 2000;
+Ekman 1995). As expected therefore, subordinates of many                                  Gosler 2001; Macleod & Gosler 2006), or unfamiliar
+passerines are fatter than dominants (Ekman & Lilliendahl                                 objects (Van Den Hout et al 2006). Some instances of
+1993; Witter & Swaddle 1995; Gosler 1996; Hake 1996;                                      stress-induced voluntary anorexia in response to restraint
+Witter & Goldsmith 1997; Pravosudov et al 1999; Haftorn                                   might be evolved responses to perceived predation. For
+2000; Pravosudov & Lucas 2000; Krams et al 2012).                                         example, a brief escape-and-recapture of zebra finches by
+Subordinates lost mass in experiments where dominants                                     humans resulted in mass loss averaging 11% (Yamahachi
+were removed from the group (Ekman & Lilliendahl 1993;                                    et al 2017). Handling and room transfer of yellowham-
+Witter & Swaddle 1995). Subordinate starlings gained more                                 mers (Emberiza citrinella) caused mass loss similar to
+mass than dominants when food was unpredictable (Witter                                   that following exposure to a model predator (van der
+& Swaddle 1995), while dominant great tits (Parus major)                                  Veen & Sivars 2000). Capture or change of environment
+reduced their reserves more than subordinates when                                        can have long-lasting effects on mass. Wild great tits
+predation increased (Krams 2000; Gentle & Gosler 2001).                                   altered their mass for at least seven days after capture
+Subordinates can also differ in diurnal mass variations                                   (Macleod & Gosler 2006; Lilliendahl et al 2011), while
+compared to dominants (Cuthill et al 1997; Krams et al                                    greenfinches (Chloris chloris) and house sparrows
+2012). While group living intensifies competition for food,                               (Passer domesticus) took several weeks to stabilise in
+it also reduces the predation risk of group members (Krause                               mass after capture and transfer to an aviary (Ekman &
+& Ruxton 2002), perhaps particularly dominants.                                           Hake 1990; Love et al 2017; Fischer et al 2018). Reliable
+Dominants may also win preferential access to feeding sites                               food as well as capture and handling may contribute to
+with lower predation risk (Ekman 2004), or suffer lower                                   mass-loss when wild birds are brought into captivity
+                                                                                          (Dickens et al 2009; Fischer et al 2018).
+
+© 2022 Universities Federation for Animal Welfare
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+                                                                                          Mass-regulation and severity assessment in passerines 391
+
+Subtleties of husbandry could also alter birds' perceived                                 In summary, changes to feeding, husbandry, enrichment,
+predation risk. Water-bath enrichments influence starlings'                               and experimental procedures potentially interact, leading to
+perceived predation risk (Brilot & Bateson 2012), although                                mass losses or gains. Lowered appetite or mass ought not
+bathing provision did not affect zebra finches' mass (Krause                              necessarily be interpreted as a sign of poor welfare in
+& Ruploh 2016). Birds could perceive husbandry counterin-                                 passerines (as previously noted by Bateson & Feenders
+tuitively; an individual captured then released (direct                                   2010). The effect of capture and handling should be an
+`predation' event) may perceive the threat to have ceased,                                important experimental design consideration when studying
+while exposure to alarm-calling might be perceived as                                     mass changes or monitoring mass. The food, social and
+longer-term elevated predation risk (Rands & Cuthill 2001).                               physical environmental context, as well as the time of day
+Birds with plentiful food might adopt an IF response (see                                 of measurement, will require consideration and standardisa-
+Experimental manipulations of starvation or predation risk)                               tion if using mass to monitor welfare. Recent changes to
+to perceived predation risk and so gain mass. Responses to                                husbandry could obscure mass changes from informing us
+human handling versus real or model predators might differ                                about welfare. But, with careful interpretation informed by
+in this regard (Macleod & Gosler 2006). Which response a                                  an ecological perspective, changes in mass could offer clues
+bird adopts could be influenced by enrichments providing                                  as to how laboratory birds perceive alterations to their
+refuges from (perceived) predators. Indeed, captive starlings                             husbandry in terms of predation or starvation threats. The
+carried least fat when there was no protective cover (Witter                              hypothesis that fattening is an evolved strategy to survive
+et al 1994). Toxins could also affect how birds respond to                                periods of disease (Speakman 2018) predicts that animals
+altered predation risk -- zebra finches exposed to                                        perceiving an increased prevalence or vulnerability to
+methylmercury lost more mass than controls when perceived                                 disease will gain mass. Thus, could poor welfare disease
+predation risk increased (Kobiela et al 2015). Similar influ-                             states, or models of chronic disease, sometimes counterintu-
+ences in pharmacological studies warrant investigation.                                   itively drive mass upwards? Experiments will be needed to
+                                                                                          test this possibility, but it could pose difficulties for using
+Seasonal variations in mass can occur even in laboratories.                               mass criteria in severity assessment.
+Birds taken from the field and kept under constant labora-
+tory conditions may continue to exhibit seasonal mass fluc-                               What mechanisms regulate mass, and is this
+tuations for over a year (Clark 1979). Differences between                                really `strategic'?
+species are likely, with some species (or age or sex classes)
+thought to follow a fixed seasonal pattern of mass-change                                 Four non-exclusive mechanisms exist by which birds could
+coinciding with the predicted environmental conditions in                                 adjust their mass: (i) altering food consumption (quantity or
+which they evolved, while others directly monitor their                                   energy-density); (ii) altering energy expenditure by varying
+environment and adjust mass according to current experi-                                  activity levels; (iii) altering energy expenditure by varying
+ences (for a review, see Dall & Witter 1998). Alterations to                              metabolic rate (including nocturnal hypothermia) or amount
+the light cycle, temperature or humidity could serve as cues                              of metabolically active tissue; (iv) altering energy extraction
+triggering evolved seasonal mass changes.                                                 from food via changes to digestive efficiency (Witter etal
+                                                                                          1995; Bateson et al 2021). The role of each is not yet well
+Husbandry, as well as experimental procedures, frequently                                 understood. Starlings experiencing experimentally elevated
+require altering social groups or moving birds between                                    starvation risk gained mass without increasing food intake, an
+group- and individual-housing, thus altering competitive                                  effect partly explained by increased roosting and digestive
+interactions and so driving strategic mass changes. An indi-                              efficiency (Bateson et al 2021). Zebra finches experiencing
+vidual's social status likely affects the direction of mass                               unpredictable food spent more time inactive (Dall & Witter
+changes: a subordinate taken from a group (where access to                                1998). Birds can also regulate overnight energy expenditure
+food is competitive) to an individual cage (where food is                                 by adjusting nocturnal hypothermia according to the night-
+freely available) might strategically reduce mass owing to                                time starvation and predation risks (Bednekoff et al 1994).
+lowered perceived starvation risk. If it perceives solitary
+housing as increasing its predation risk (because predation                               Stress hormones could serve as a proximate mechanism for
+risk is no longer `diluted' nor vigilance shared), this could be                          responding to perceived predation or starvation risks (van der
+further impetus for mass loss. Starlings, zebra finches and                               Veen & Sivars 2000). Stressors activate the hypothalamic-
+Carolina chickadees (Poecile carolinensis) are indeed heavier                             pituitary-adrenal (HPA) axis, releasing glucocorticoid
+when housed socially than when caged individually (Witter                                 hormones that co-ordinate physiological and behaviour
+& Goldsmith 1997; Pravosudov & Lucas 2000; Yamahachi                                      responses to situations that are energetically demanding or
+etal 2017; Dunn et al 2018). Many factors affect competi-                                 potentially life-threatening (Wingfield et al 1998).
+tion: the enclosure size and position, number or design of                                Corticosterone (CORT), the most important avian glucocorti-
+feeders influences the ability of dominants to monopolise                                 coid, is involved in the `fight or flight' response, regulating
+food. Species' ecology may play a role -- for instance subor-                             food intake and metabolism (Wingfield et al 1998; Hiebert
+dinate parids carry food to handle it away from interference                              etal 2000; Sapolsky et al 2000; Remage-Healey & Romero
+by dominants, while zebra finches do not (Pravosudov &                                    2001; Yau & Potenza 2013). CORT is elevated by predation
+Lucas 2000). Changes in mass will be difficult to interpret for                           risk and unpredictable food (Pravosudov et al 2001; Clinchy
+welfare assessment if social group structure or husbandry that                            et al 2004, 2011; Bauer et al 2011; Fokidis et al 2012),
+affects competition has been recently altered.                                            simulated predation (eg capture-handling-restraint; Remage-
+
+                                                                                                                          Animal Welfare 2022, 31: 387-401
+                                                                                                                           doi: 10.7120/09627286.31.1.013
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+392 Andrews
+
+Healey & Romero 2001), unpredictable environments and                                     How could mass monitoring contribute to
+seasonal processes (Witter et al 1995; Schultner et al 2013).                             severity assessment in passerines?
+However, overall, there is mixed evidence for CORT
+elevation in birds under chronic unpredictable food stress or                             Many aspects of husbandry or experimental procedures
+predator cues (Clinchy et al 2013; Harris & Carr 2016).                                   could alter birds' perceived predation or starvation risks
+                                                                                          and thus trigger mass changes as an evolved response. We
+The suggested involvement of glucocorticoids has begged the                               must therefore decide whether any mass changes
+question as to whether changes in mass underpinned by                                     observed are likely strategic rather than due to chronic
+elevated CORT imply a pathological chronic stress response                                undernutrition or illness, and if so, whether strategic
+rather than adaptive regulation (Clinchy et al 2013). This                                changes themselves indicate potential welfare concern. I
+dichotomy is false because it confuses proximate mecha-                                   turn now to these issues.
+nisms with ultimate evolutionary explanations: chronic
+CORT elevation could be a mechanism underlying adaptive                                   Establishing a baseline
+mass-regulation, and chronic stress could occur when an indi-
+vidual is adaptively `making the best of a bad job', adopting                             Baseline mass should be sought at the individual level,
+the optimal mass for a challenging environment (Clinchy                                   due to between-individual variation in factors such as
+etal 2004). Nevertheless, evidence in at least one case                                   dominance (see Social competition affects starvation and
+indicates pathological changes in mass alongside chronic                                  predation risks). Baselines should be obtained when
+stress: curved-billed thrashers (Toxostoma curvirostre)                                   birds are believed to be healthy and in positive welfare
+exposed to variable food supplies increased in activity and in                            states, under stable husbandry, housing and social
+baseline CORT while losing mass -- the opposite effect to                                 grouping, and with ad libitum food. Multiple measure-
+the expected adaptive response (Fokidis et al 2012).                                      ments should be taken over a period of weeks to obtain
+                                                                                          stable, representative baselines, because changes to the
+Could mass-loss in response to predation risk be a non-                                   environment can have long-lasting effects (see Strategic
+adaptive direct consequence of energy expended in                                         mass-regulation in a laboratory environment). Time of
+predator avoidance? Predation attempts and vigilance                                      measurement relative to the light cycle should be stan-
+interrupt foraging, while energy is expended during                                       dardised and reported, due to diurnal mass variations (see
+escape, vigilance and movement to avoid areas of high                                     Diurnal variation in starvation or predation risks).
+predation. Ecologists have widely documented the                                          Ideally, mass should be obtained using automated
+impact of an `ecology of fear' induced by predator                                        weighing perches (for an example method, see Bateson &
+presence (or anthropogenic disturbances perceived as                                      Nolan 2022) because capture and handling might itself
+predation) on the movement and foraging of many wild                                      drive strategic mass-regulation (see Strategic mass-regu-
+animals, in some cases elevating glucocorticoids and                                      lation in a laboratory environment).
+reducing body mass (Clinchy et al 2004, 2013; Harris &
+Carr 2016; Gallagher et al 2017). For the reasons stated                                  Is observed mass change strategic or not?
+above, however, elevated glucocorticoids could be a
+mechanism by which energy-balance is compensated                                          Understanding strategic mass-regulation allows us to antic-
+and adaptive mass-regulation achieved under predation.                                    ipate laboratory situations in which birds may perceive
+In captivity, escape attempts from `predators' (humans)                                   altered starvation or predation risk and hence change mass:
+may be thwarted, sometimes involving birds repeatedly                                     capture or handling, changes to the feeding regime, social
+flying around their enclosure. Energetic costs or eleva-                                  grouping, light, temperature or humidity, environmental
+tions in CORT might be sustained compared to in the                                       enrichments or presence of novel apparatus (see Strategic
+wild where escape is possible. Mass loss as a non-                                        mass-regulation in a laboratory environment). A range of
+adaptive side-effect might arguably therefore be a                                        stressors may activate the HPA-axis, perhaps triggering
+greater possibility. When exposed to artificial chronic                                   mass-regulation. Strategic mass changes of ~10% appear
+stress paradigms (repeated restraint/disturbance),                                        common (see Seasonal variation in starvation or predation
+starlings decreased in mass ~3­5% (Rich & Romero                                          risks), with greater magnitude possible. Other normal
+2005; Cyr et al 2007), however blackbirds' mass did not                                   biological processes could also cause greater mass
+alter (Hau et al 2015). However, energy costs of escape                                   changes, eg gravid females typically gain 10% in mass
+may be lowered in the laboratory since captive birds                                      (Kullberg etal 2002) while migrants can gain over 40%
+(particularly captive-bred) show reduced fear responses                                   (Blem 1976). Knowledge of the species along with longitu-
+to predators and humans compared to wild birds                                            dinal mass records also detailing husbandry conditions
+(Feenders & Bateson 2011; Feenders et al 2011; Carrete                                    could be used to refine estimates of the likely magnitude of
+& Tella 2015). Moreover, when food is available                                           strategic mass variations. If mass alters following recent
+adlibitum in captivity, it seems likely that birds could                                  husbandry changes (including at least a month afterwards)
+compensate for energetic costs of escape behaviours or                                    it should be considered whether these are likely strategic
+foraging interruptions.                                                                   responses, based on the magnitude and direction. As
+                                                                                          corollary, mass change in the absence of husbandry or
+                                                                                          seasonal changes are likely cause for welfare concern.
+
+            © 2022 Universities Federation for Animal Welfare
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+                                                                                          Mass-regulation and severity assessment in passerines 393
+
+Is strategic mass change of welfare concern?                                              intervention or a failure to implement humane endpoints.
+                                                                                          False alarms carry economic and scientific costs, and
+Even strategic responses could offer insight into whether                                 unnecessary treatment could be detrimental to welfare or
+birds perceive a procedure or husbandry alteration as threat-                             result in animals being euthanased unnecessarily,
+ening -- hence a potential welfare concern. Mass loss could                               increasing the number of animals used. Therefore, appro-
+indicate an anxiety-like affective state due to perceived                                 priate mass criteria even for a given species, may differ to
+predation risk, although the psychological component                                      take account of circumstances affecting the costs to
+remains under debate (Clinchy et al 2013). Mass gain could                                refinement and reduction of false versus failed alarms.
+indicate perceived insecure food access -- whether this is
+accompanied by negative affective states like anxiety or                                  Ideal data to derive mass criteria would be obtained by
+hunger awaits investigation. In addition to psychological                                 experimentally inducing welfare states of different severity,
+welfare, strategic mass changes could indicate lower                                      as verified by independent welfare measures of affective
+physical welfare -- for example, mass loss driven by                                      state, while recording concomitant effects on mass.
+reduced predator escape ability due to poor health (Kobiela                               However, this would be a large-scale undertaking, carry
+et al 2015) or mass gain due to increased perceived starva-                               ethical considerations, and obtaining affect measures could
+tion risk following immune challenge (Nord et al 2014;                                    be challenging in animals experiencing a `severe' state.
+Speakman 2018). Even strategic mass changes might have                                    Instead, could wild birds' masses inform criteria? There are
+knock-on consequences for disease vulnerability. For                                      two key drawbacks. First, in the wild, it is often uncertain
+instance, birds with relatively high mass have stronger cell-                             for how long an animal survived after being weighed.
+mediated immunity than lighter birds (for a review, see                                   Hence, this approach risks judging as acceptable masses
+Alonso-Alvarez & Tella 2001), while blood parasite                                        which were in fact seriously detrimental to welfare. To illus-
+infection was found more prevelant in heavier birds                                       trate, the majority of juvenile starlings die of starvation over
+(Scheuerlein & Ricklefs 2004). In some domestic and labo-                                 winter (Feare 1984), meaning criteria based on a sample of
+ratory animals overweight or obesity has been identified as                               wild birds would not prevent laboratory birds entering
+a welfare problem (D'Eath et al 2009; McMillan 2013), but                                 severe states close to death. Second, natural environments
+this is not the case in passerines.                                                       are often harsher and more variable than captivity, likely
+                                                                                          resulting in greater strategic mass variation (Krams et al
+How should mass criteria for passerine severity                                           2012). A valid contribution would be to use the minimum
+assessment be determined?                                                                 recorded wild masses to set absolute minimum thresholds at
+                                                                                          the extreme end of severity: a mass below which birds
+Mass loss of the order of 10­25% is used in rodent severity                               rarely survive. Even this should be attempted cautiously.
+assessments (Jones et al 1996). However, changes in mass                                  For example, in harsh winter conditions, mass loss of great
+of ~10% are common in passerines (see Seasonal variation                                  tits that died overnight was ~17% compared to ~13% for
+in starvation or predation risks and Experimental manipu-                                 survivors, yet their absolute evening mass did not differ
+lations of starvation or predation), with changes of greater                              (Krams et al 2012). Hence, evening mass would not have
+magnitude possible, stemming from strategic mass-regula-                                  warned of impending mortality.
+tion rather than necessarily ill-health or undernourishment.
+Therefore, criteria used in rodents (especially close to 10%                              In the first instance, guidelines should be informed by data
+loss) would be excessively stringent for passerines, poten-                               on mass variation in laboratory birds in good health and
+tially resulting in over-classification of severity. Mass gain                            believed to have good welfare at the time of measurement
+in passerines could be driven by conditions associated with                               and long afterwards, under a representative range of stable
+poor welfare (such as insecure access to food) and thus                                   husbandry conditions. For example, long-term monitoring
+ought potentially to be considered in severity criteria too.                              of starlings showed individuals were lighter when individu-
+How then do we set thresholds to identify cases of mass-                                  ally caged than in aviary groups (Dunn et al 2018).
+change caused by reduced welfare?                                                         Published data of this kind appear rare even for common
+                                                                                          laboratory species. More studies comparing variation in
+First, we should consider the cost of `false alarms.' The                                 mass with that in measures of body condition (mass
+species' biology will determine how sensitive criteria are                                corrected for skeletal size) or fat stores are needed. In mice
+to detect reduced welfare; if the distribution of masses in                               (Mus musculus), body condition may be preferable over
+birds with good welfare differs greatly from those with                                   mass for assessing health (Ullman-Culleré & Foltz 1999)
+poor welfare then criteria will be more sensitive to detect                               and it is a commonly used measure in avian field studies.
+compromised welfare. But we ourselves set the bias in our                                 Which measure is the more sensitive measure for laboratory
+criteria for deciding when to raise the alarm -- a trade-off                              passerine welfare assessment will depend on how much the
+between accepting frequent false alarms (concluding                                       species in question varies in skeletal size. Fat scores are less
+welfare is compromised when truly it is not) versus                                       well suited for routine monitoring, since handling is always
+failing to alert on true welfare concern. Appropriate                                     required, and scores can change rapidly and suffer low
+criteria balance the ethical consequences of false versus                                 between-observer repeatability (Brown 1996).
+failed alarms. Failure to detect a true welfare compromise
+may carry serious consequences -- missed veterinary
+
+                                                                                          Animal Welfare 2022, 31: 387-401
+                                                                                          doi: 10.7120/09627286.31.1.013
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+394 Andrews
+
+Animal welfare implications                                                               References
+
+Many aspects of laboratory passerine husbandry and exper-                                 Abbey-Lee RN, Mathot KJ and Dingemanse NJ 2016
+imental procedures may alter perceived starvation or
+predation risks, likely driving changes in mass that can be                               Behavioral and morphological responses to perceived predation
+of sizeable magnitude (sometimes > 10%) over diurnal or
+longer timescales. Mass changes of the magnitude                                          risk: A field experiment in passerines. Behavioral Ecology 27: 857-
+currently used in rodent severity assessments could, in
+passerines, result from strategic mass-regulation rather                                  864. https://doi.org/10.1093/beheco/arv228
+than ill-health or undernutrition. Hence, rodent criteria are
+likely overly stringent for passerines, causing excessive                                 Acquarone C, Cucco M, Cauli SL and Malacarne G 2002
+false alarms. Since passerines have evolved to tightly
+regulate mass to balance starvation and predation risks, it                               Effects of food abundance and predictability on body condition
+remains possible that other stressors unrelated to these risks
+might have limited effect on mass, perhaps causing `false                                 and health parameters: experimental tests with the Hooded
+negatives' in welfare assessment. Further research is
+needed to resolve this question, although some evidence                                   Crow. Ibis 144: E155-E163. https://doi.org/10.1046/j.1474-
+suggests a broad range of stressors affect mass, possibly via
+HPA-axis activation.                                                                      919X.2002.t01-2-00094_1.x
+
+Mass monitoring strategies should control for time of day                                 Adriaensen F, Dhondt A, Dongen SV, Lens L and Matthysen
+and season and be aware that husbandry or procedures
+could inadvertently induce strategic mass changes which                                   E 1998 Stabilizing selection on blue tit fledgling mass in the pres-
+may obscure early detection of those stemming directly
+from interventions such as disease induction. Even                                        ence of sparrowhawks. Proceedings of the Royal Society B: Biological
+strategic mass changes potentially offer insight into
+whether animals perceive an intervention as a threat --                                   Sciences 265: 1011-1016. https://doi.org/10.1098/rspb.1998.0392
+hence a potential welfare concern. Mass criteria for
+severity assessment need to consider mass-gain as well as                                 Alonso-Alvarez C and Tella JL 2001 Effects of experimental
+loss and be species- and context-specific to balance the
+needs for refinement and reduction. Greater data collection                               food restriction and body-mass changes on the avian T-cell-medi-
+and sharing based on long-term, standardised routine moni-
+toring of mass variations in laboratory passerines under a                                ated immune response. Canadian Journal of Zoology 79: 101-105.
+representative range of husbandry conditions and proce-
+dures is needed to enumerate and refine appropriate                                       https://doi.org/10.1139/z00-190
+criteria. Consideration of strategic mass-regulation could
+also benefit welfare monitoring for exhibition or                                         Andrews C,Viviani J, Egan E, Bedford T, Brilot B, Nettle D
+companion passerines in addition to laboratory birds.
+                                                                                          and Bateson M 2015 Early life adversity increases foraging and
+Declaration of interest
+                                                                                          information gathering in European starlings. Animal Behaviour 109:
+None.
+                                                                                          123-132. https://doi.org/10.1016/j.anbehav.2015.08.009
+Acknowledgements
+                                                                                          Barluenga M, Barbosa A and Moreno E 2001 Differences in
+Melissa Bateson (Newcastle University) kindly
+contributed a version of Figure 1. I warmly thank Melissa                                 daily mass gain between subordinate species are explained by dif-
+Bateson, Daniel Nettle, Jonathon Dunn, Ryan Nolan, Tom
+Smulders, Lindsay Henderson, Chris Blau, Michelle                                         ferences in ecological plasticity. Écoscience 8: 437-440.
+Waddle and her team of technicians in the Comparative
+Biology Centre at Newcastle University for useful discus-                                 https://doi.org/10.1080/11956860.2001.11682672
+sions on the topic. Melissa Bateson, Lindsay Henderson,
+two anonymous reviewers and the Editor provided helpful                                   Bateson M, Andrews C, Dunn J, Egger CBCM, Gray F,
+feedback on earlier versions of the manuscript. Clare
+Andrews was supported by European Research Council                                        McHugh M and Nettle D 2021 Food insecurity increases ener-
+funding under the European Union's Horizon 2020
+research and innovation programme (AdG 666669,                                            getic efficiency, not food consumption: an exploratory study in
+COMSTAR, awarded to Daniel Nettle). The funders had
+no role in the preparation of the manuscript.                                             European    starlings.           PeerJ        9:        e11541.
+
+                                                                                          https://doi.org/10.7717/peerj.11541
+
+                                                                                          Bateson M and Feenders G 2010 The use of passerine bird
+
+                                                                                          species in laboratory research: implications of basic biology for
+
+                                                                                          husbandry and welfare. ILAR Journal/National Research Council,
+
+                                                                                          Institute of Laboratory Animal Resources 51: 394-408.
+
+                                                                                          https://doi.org/10.1093/ilar.51.4.394
+
+                                                                                          Bateson M and Nolan R 2022 A refined method for studying
+
+                                                                                          foraging behaviour and body mass in group-housed European star-
+
+                                                                                          lings. Animals 12: 1159. https://doi.org/10.3390/ani12091159
+
+                                                                                          Bauchinger U, Wohlmann A and Biebach H 2005 Flexible
+
+                                                                                          remodeling of organ size during spring migration of the garden
+
+                                                                                          warbler Sylvia borin. Zoology 108: 97-106.
+
+                                                                                          https://doi.org/10.1016/j.zool.2005.03.003
+
+                                                                                          Bauer CM, Glassman LW, Cyr NE and Romero LM 2011
+
+                                                                                          Effects of predictable and unpredictable food restriction on the
+
+                                                                                          stress response in molting and non-molting European starlings
+
+                                                                                          (Sturnus vulgaris). Comparative Biochemistry and Physiology - A
+
+                                                                                          Molecular and Integrative Physiology 160: 390-399.
+
+                                                                                          https://doi.org/10.1016/j.cbpa.2011.07.009
+
+                                                                                          Bautista LM,Tinbergen J,Wiersma P and Kacelnik A 1998
+
+                                                                                          Optimal foraging and beyond: How starlings cope with changes in
+
+                                                                                          food availability. The American Naturalist 152: 543-561.
+
+                                                                                          https://doi.org/10.1086/286189
+
+                                                                                          Bednekoff PA, Biebach H and Krebs J 1994 Great tit fat
+
+                                                                                          reserves under unpredictable temperatures. Journal of Avian Biology
+
+                                                                                          25: 156-160. https://doi.org/10.2307/3677035
+
+© 2022 Universities Federation for Animal Welfare
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+                                                                                          Mass-regulation and severity assessment in passerines 395
+
+Bednekoff PA and Houston AI 1994a Optimising fat reserves                                 Brown ME 1996 Assessing body condition in birds. In: Nolan V
+over the entire winter: A dynamic model. Oikos 71: 408-415.                               and Ketterson ED (eds) Current Ornithology, Volume 13 pp 67-135.
+https://doi.org/10.2307/3545828                                                           Springer: Boston MA, USA. https://doi.org/10.1007/978-1-4615-
+Bednekoff PA and Houston AI 1994b Avian daily foraging pat-                               5881-1_3
+terns: Effects of digestive constraints and variability. Evolutionary                     Burns JG and Ydenberg RC 2002 The effects of wing loading and
+Ecology 8: 36-52. https://doi.org/10.1007/BF01237664                                      gender on the escape flights of least sandpipers (Calidris minutilla) and
+Bednekoff PA and Krebs JR 1995 Great tit fat reserves: Effects                            western sandpipers (Calidris mauri). Behavioral Ecology and Sociobiology
+of changing and unpredictable feeding day length. Functional Ecology                      52: 128-136. https://doi.org/10.1007/s00265-002-0494-y
+9: 457-462. https://doi.org/10.2307/2390009                                               Butler PJ and Bishop CM 2000 Flight. In: Whittow G (ed)
+Ben-Hamo M, Burns DJ, Bauchinger U, Mukherjee S,                                          Sturkie's Avian Physiology, Fifth Edition pp 391-435. Elsevier Science:
+Embar K and Pinshow B 2016 Behavioural responses during                                   London, UK. https://doi.org/10.1016/B978-012747605-6/50016-X
+feather replacement in house sparrows. Journal of Avian Biology 47:                       Carrascal LM and Polo V 1999 Coal tits, Parus ater, lose weight
+103-108. https://doi.org/10.1111/jav.00651                                                in response to chases by predators. Animal Behaviour 58: 281-285.
+Blem CR 1976 Patterns of lipid storage and utilization in birds.                          https://doi.org/10.1006/anbe.1999.1142
+American Zoologist 16: 671-684. https://doi.org/10.1093/icb/16.4.671                      Carrascal LM and Polo V 2006 Effects of wing area reduction
+Bonneaud C, Mazuc J, Gonzalez G, Haussy C, Chastel O,                                     on winter body mass and foraging behaviour in coal tits: field and
+Faivre B and Sorci G 2003 Assessing the cost of mounting an                               aviary experiments. Animal Behaviour 72: 663-672.
+immune response. The American Naturalist 161: 367-379.                                    https://doi.org/10.1016/j.anbehav.2005.11.027
+https://doi.org/10.1086/346134                                                            Carrete M and Tella JL 2015 Rapid loss of antipredatory
+Brandt MJ and Cresswell W 2009 Diurnal foraging routines in                               behaviour in captive-bred birds is linked to current avian invasions.
+a tropical bird, the rock finch Lagonosticta sanguinodorsalis: How                        Scientific Reports 5: 1-8. https://doi.org/10.1038/srep18274
+important is predation risk? Journal of Avian Biology 40: 90-94.                          Clark A 1979 Bodyweights of birds - a review. Condor 81: 193-
+https://doi.org/10.1111/j.1600-048X.2008.04389.x                                          202. https://doi.org/10.2307/1367288
+Braun EJ and Sweazea KL 2008 Glucose regulation in birds.                                 Clark CW and Ekman J 1995 Dominant and subordinate fat-
+Comparative Biochemistry and Physiology - B Biochemistry and Molecular                    tening strategies: A dynamic game. Oikos 72: 205-212.
+Biology 151: 1-9. https://doi.org/10.1016/j.cbpb.2008.05.007                              https://doi.org/10.2307/3546222
+Breuner C, Sprague R, Patterson S and Woods H 2013                                        Clayton NS and Emery NJ 2015 Avian models for human cog-
+Environment, behavior and physiology: do birds use barometric                             nitive neuroscience: A proposal. Neuron 86: 1330-1342.
+pressure to predict storms? Journal of Experimental Biology 216:                          https://doi.org/10.1016/j.neuron.2015.04.024
+1982-1990. https://doi.org/10.1242/jeb.081067                                             Clinchy M, Sheriff MJ and Zanette LY 2013 Predator-induced
+Bridge ES, Schoech SJ, Bowman R and Wingfield JC 2009                                     stress and the ecology of fear. Functional Ecology 27: 56-65.
+Temporal predictability in food availability: Effects upon the repro-                     https://doi.org/10.1111/1365-2435.12007
+ductive axis in Scrub-Jays. Journal of Experimental Zoology Part A:                       Clinchy M, Zanette L, Boonstra R,Wingfield JC and Smith
+Ecological Genetics and Physiology 311: 35-44.                                            JNM 2004 Balancing food and predator pressure induces chronic
+https://doi.org/10.1002/jez.493                                                           stress in songbirds. Proceedings of the Royal Society B: Biological
+Brilot BO and Bateson M 2012 Water bathing alters threat                                  Sciences 271: 2473-2479. https://doi.org/10.1098/rspb.2004.2913
+perception in starlings. Biology Letters 8: 379-381.                                      Clinchy M, Zanette L, Charlier TD, Newman AEM,
+https://doi.org/10.1098/rsbl.2011.1200                                                    Schmidt KL, Boonstra R and Soma KK 2011 Multiple mea-
+Brodin A 2000 Why do hoarding birds gain fat in winter in the                             sures elucidate glucocorticoid responses to environmental varia-
+wrong way? Suggestions from a dynamic model. Behavioral Ecology                           tion in predation threat. Oecologia 166: 607-614.
+11: 27-39. https://doi.org/10.1093/beheco/11.1.27                                         https://doi.org/10.1007/s00442-011-1915-2
+Brodin A 2001 Mass-dependent predation and metabolic expen-                               Cooper SJ 2007 Daily and seasonal variation in body mass and vis-
+diture in wintering birds: is there a trade-off between different                         ible fat in mountain chickadees and juniper titmice. The Wilson
+forms of predation? Animal Behaviour 62: 993-999.                                         Journal of Ornithology 119: 720-724. https://doi.org/10.1676/06-183.1
+https://doi.org/10.1006/anbe.2001.1844                                                    Cornelius EA, Vézina F, Regimbald L, Hallot F, Petit M,
+Brodin A 2007 Theoretical models of adaptive energy manage-                               Love OP and Karasov WH 2017 Chickadees faced with unpre-
+ment in small wintering birds. Philosophical Transactions of the Royal                    dictable food increase fat reserves but certain components of
+Society B: Biological Sciences 362: 1857-1871.                                            their immune function decline. Physiological and Biochemical Zoology
+https://doi.org/10.1098/rstb.2006.1812                                                    90: 190-200. https://doi.org/10.1086/689913
+Broggi J, Koivula K, Lahti K and Orell M 2003 Seasonality in                              Cox DTC, Brandt MJ, McGregor R, Ottosson U, Stevens
+daily body mass variation in a hoarding boreal passerine. Oecologia                       MC and Cresswell W 2011 Patterns of seasonal and yearly mass
+137: 627-633. https://doi.org/10.1007/s00442-003-1355-8                                   variation in West African tropical savannah birds. Ibis 153: 672-683.
+Brown JS and Kotler BP 2004 Hazardous duty pay and the for-                               https://doi.org/10.1111/j.1474-919X.2011.01150.x
+aging cost of predation. Ecology Letters 7: 999-1014.                                     Cresswell W 1998 Diurnal and seasonal mass variation in black-
+https://doi.org/10.1111/j.1461-0248.2004.00661.x                                          birds Turdus merula: consequences for mass-dependent prdation
+                                                                                          risk. Journal of Animal Ecology 67: 78-90.
+                                                                                          https://doi.org/10.1046/j.1365-2656.1998.00174.x
+
+                                                                                          Animal Welfare 2022, 31: 387-401
+                                                                                          doi: 10.7120/09627286.31.1.013
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+396 Andrews
+
+Cucco M, Ottonelli R, Raviola M and Malacarne G 2002                                              Feare C 1984 The Starling. Oxford University Press: Oxford, UK
+
+Variations of body mass and immune function in response to food                                   Feenders G and Bateson M 2011 Hand-rearing reduces fear of
+
+unpredictability in magpies. Acta Oecologica 23: 271-276.                                         humans in European starlings, Sturnus vulgaris. PLOS ONE 6:
+
+https://doi.org/10.1016/S1146-609X(02)01154-2                                                     e17466. https://doi.org/10.1371/journal.pone.0017466
+
+Cuthill IC, Hunt S, Cleary C and Clark C 1997 Colour                                              Feenders G, Klaus K and Bateson M 2011 Fear and explo-
+
+bands, dominance, and body mass regulation in male zebra finches                                  ration in European starlings (Sturnus vulgaris): a comparison of
+
+(Taeniopygia guttata). Proceedings: Biological Sciences 264: 1093-1099.                           hand-reared and wild-caught birds. PLOS ONE 6: e19074.
+
+https://doi.org/10.1098/rspb.1997.0151                                                            https://doi.org/10.1371/journal.pone.0019074
+
+Cuthill IC, Maddocks SA, Weall CV and Jones EKM 2000                                              Fischer CP,Wright-Lichter J and Romero LM 2018 Chronic
+
+Body mass regulation in response to changes in feeding pre-                                       stress and the introduction to captivity: How wild house sparrows
+
+dictability and overnight energy expenditure. Behavioral Ecology 11:                              (Passer domesticus) adjust to laboratory conditions. General and
+
+189-195. https://doi.org/10.1093/beheco/11.2.189                                                  Comparative        Endocrinology                259:                 85-92.
+
+Cyr NE, Earle K,Tam C and Romero LM 2007 The effect of                                            https://doi.org/10.1016/j.ygcen.2017.11.007
+
+chronic psychological stress on corticosterone, plasma metabo-                                    Flores-Santin J and Burggren WW 2021 Beyond the chicken:
+
+lites, and immune responsiveness in European starlings. General                                   Alternative avian models for developmental physiological research. Frontiers
+
+and     Comparative          Endocrinology     154:                                       59-66.  in Physiology 12: 712633. https://doi.org/10.3389/fphys.2021.712633
+
+https://doi.org/10.1016/j.ygcen.2007.06.016                                                       Fokidis HB, des Roziers MB, Sparr R, Rogowski C,
+
+Dall SRX and Witter MS 1998 Feeding interruptions, diurnal                                        Sweazea K and Deviche P 2012 Unpredictable food availability
+
+mass changes and daily routines of behaviour in the zebra finch.                                  induces metabolic and hormonal changes independent of food
+
+Animal       Behaviour                  55:                 715-725.                              intake in a sedentary songbird. Journal of Experimental Biology 215:
+
+https://doi.org/10.1006/anbe.1997.0749                                                            2920-2930. https://doi.org/10.1242/jeb.071043
+
+D'Eath RB,Tolkamp BJ, Kyriazakis I and Lawrence AB 2009                                           Fransson T and Weber TP 1997 Migratory fuelling in blackcaps
+
+`Freedom from hunger' and preventing obesity: the animal welfare                                  (Sylvia atricapilla) under perceived risk of predation. Behavioral Ecology
+
+implications of reducing food quantity or quality. Animal Behaviour                               and Sociobiology 41: 75-80. https://doi.org/10.1007/s002650050366
+
+77: 275-288. https://doi.org/10.1016/j.anbehav.2008.10.028                                        Gallagher AJ, Creel S,Wilson RP and Cooke SJ 2017 Energy
+
+Dickens MJ, Earle KA and Romero LM 2009 Initial transfer-                                         landscapes and the landscape of fear. Trends in Ecology and Evolution
+
+ence of wild birds to captivity alters stress physiology. General and                             32: 88-96. https://doi.org/10.1016/j.tree.2016.10.010
+
+Comparative  Endocrinology                   160:                                         76-83.  Garamszegi LZ, Møller AP,Török J, Michl G, Péczely P and
+
+https://doi.org/10.1016/j.ygcen.2008.10.023                                                       Richard M 2004 Immune challenge mediates vocal communica-
+
+Dunn IC, Wilson PW, Smulders TV, Sandilands V, D'Eath                                             tion in a passerine bird: An experiment. Behavioral Ecology 15: 148-
+
+RB and Boswell T 2015 Hypothalamic agouti-related protein                                         157. https://doi.org/10.1093/beheco/arg108
+
+expression is affected by both acute and chronic experience of                                    Gentle LK and Gosler AG 2001 Fat reserves and perceived
+
+food restriction and re-feeding in chickens. Journal of                                           predation risk in the great tit, Parus major. Proceedings: Biological
+
+Neuroendocrinology 25: 920-928. https://doi.org/10.1111/jne.12088                                 Sciences 268: 487-491. https://doi.org/10.1098/rspb.2000.1405
+
+Dunn J,Andrews C, Nettle D and Bateson M 2018 Early-life                                          Gómez C, Bayly NJ, Norris DR, Mackenzie SA, Rosenberg
+
+begging effort reduces adult body mass but strengthens                                            KV, Taylor PD, Hobson KA and Cadena C 2017 Fuel loads
+
+behavioural defence of the rate of energy intake in European star-                                acquired at a stopover site influence the pace of intercontinental
+
+lings. Royal Society Open Science 5: 171918.                                                      migration in a boreal songbird. Scientific Reports 7: 1-11.
+
+https://doi.org/10.1098/rsos.171918                                                               https://doi.org/10.1038/s41598-017-03503-4
+
+Ekman J 2004 Mass-dependence in the predation risk of unequal                                     Gosler A 2001 The effects of trapping on the perception, and
+
+competitors; some models. Oikos 105: 109-116.                                                     trade-off, of risks in the great tit Parus major. Ardea 89: 75-84
+
+https://doi.org/10.1111/j.0030-1299.2004.10804.x                                                  Gosler AG 1996 Environmental and social determinants of win-
+
+Ekman JB and Hake MK 1990 Monitoring starvation risk:                                             ter fat storage in the great tit (Parus major). Journal of Animal
+
+adjustment of body reserves in greenfinches (Carduleis chloris L)                                 Ecology 65: 1-17. https://doi.org/10.2307/5695
+
+during periods of unpredictable foraging success. Behavioral                                      Gosler AG 2002 Strategy and constraint in the winter fattening
+
+Ecology 1: 62-67. https://doi.org/10.1093/beheco/1.1.62                                           response to temperature in the great tit Parus major. Journal of
+
+Ekman JB and Lilliendahl K 1993 Using priority to food access                                     Animal Ecology 71: 771-779. https://doi.org/10.1046/j.1365-
+
+- fattening stretegies in dominance structured willow tits (Parus                                 2656.2002.00642.x
+
+montanus) flocks. Behavioural Ecology 4: 232-238.                                                 Gosler AG, Greenwood JJD and Perrins C 1995 Predation
+
+https://doi.org/10.1093/beheco/4.3.232                                                            risk and the cost of being fat. Nature 377: 621-623.
+
+European Comission 2012 Caring for animals aiming for better                                      https://doi.org/10.1038/377621a0
+
+science. Directive 2010/63/EU on protection of animals used for scien-                            Goymann W,Trappschuh M, Jensen W and Schwabl I 2006
+
+tific purposes. EC: Brussels, Belgium                                                             Low ambient temperature increases food intake and dropping
+
+European Commission 2013 Examples to illustrate the process of                                    production, leading to incorrect estimates of hormone metabolite
+
+severity classification, day-to-day assessment and actual severity assess-                        concentrations in European stonechats. Hormones and Behavior 49:
+
+ment. EC: Brussels, Belgium                                                                       644-653. https://doi.org/10.1016/j.yhbeh.2005.12.006
+
+© 2022 Universities Federation for Animal Welfare
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+                                                                                          Mass-regulation and severity assessment in passerines 397
+
+Guglielmo CG 2018 Obese super athletes: fat-fueled migration                              Johnstone AM, Murison SD, Duncan JS, Rance KA and
+                                                                                          Speakman JR 2005 Factors influencing variation in basal
+in birds and bats. The Journal of Experimental Biology 221:                               metabolic rate include fat-free mass, fat mass, age, and circulating
+                                                                                          thyroxine but not sex, circulating leptin, or triiodothyronine.
+jeb165753. https://doi.org/10.1242/jeb.165753                                             American Journal of Clinical Nutrition 82: 941-948.
+                                                                                          https://doi.org/10.1093/ajcn/82.5.941
+Haftorn S 1989 Seasonal and diurnal body weight variations in                             Jones HRP, Oates J and Trussell BA 1996 An applied approach
+                                                                                          to the assessment of severity. In: Hendriksen CFM and Morton DB
+titmice, based on analyses of individual birds. The Wilson Bulletin                       (eds) Humane Endpoints in Animal Experiments for Biomedical
+                                                                                          Research. Proceedings of the International Conference pp 40-47. 22-25
+101: 217-235                                                                              November 1998, Zeist, The Netherlands. Royal Society for
+                                                                                          Medicine Press Ltd: London, UK
+Haftorn S 1992 The diurnal body weight cycle in titmice Parus spp.                        Katti M and Price T 1999 Annual variation in fat storage by a
+                                                                                          migrant warbler overwintering in the Indian tropics. Journal of
+Ornis Scandinavica 23: 435-443. https://doi.org/10.2307/3676674                           Animal Ecology 68: 815-823. https://doi.org/10.1046/j.1365-
+                                                                                          2656.1999.00331.x
+Haftorn S 2000 Rank-dependent winter fattening in the willow                              Kelly JP, Warnock N, Page GW and Weathers WW 2002
+                                                                                          Effects of weather on daily body mass regulation in wintering dun-
+tit Parus montanus. Ornis Fennica 77: 49-56                                               lin. Journal of Experimental Biology 205: 109-120.
+                                                                                          https://doi.org/10.1242/jeb.205.1.109
+Hake MK 1996 Fattening strategies in dominance-structured                                 Knight K 2018 The biology of fat. The Journal of Experimental
+                                                                                          Biology 221: jeb178020. https://doi.org/10.1242/jeb.178020
+greenfinch (Carduelis chloris) flocks in winter. Behavioral Ecology and                   Kobiela ME, Cristol DA and Swaddle JP 2015 Risk-taking
+                                                                                          behaviours in zebra finches affected by mercury exposure. Animal
+Sociobiology 39: 71-76. https://doi.org/10.1007/s002650050268                             Behaviour 103: 153-160. https://doi.org/10.1016/j.anbehav.2015.02.024
+                                                                                          Koivula K, Orell M and Lahti K 2002 Plastic daily fattening
+Harris BN and Carr JA 2016 The role of the hypothalamus-                                  routines in willow tits. Journal of Animal Ecology 71: 816-823.
+                                                                                          https://doi.org/10.1046/j.1365-2656.2002.00646.x
+pituitary-adrenal/interrenal axis in mediating predator-avoidance                         Koivula K, Orell M, Rytkönen S, Lahti K, Koivula K, Orell
+                                                                                          M, Rytkonen S and Lahti K 1995 Fatness, sex and dominance;
+trade-offs. General and Comparative Endocrinology 231: 110-142.                           seasonal and daily body mass changes in willow tits. Journal of Avian
+                                                                                          Biology 26: 209-216. https://doi.org/10.2307/3677321
+https://doi.org/10.1016/j.ygcen.2016.04.006                                               Krams I 2000 Length of feeding day and body weight of great tits
+                                                                                          in a single- and a two-predator environment. Behavioral Ecology and
+Hau M, Haussmann MF, Greives TJ, Matlack C, Costantini                                    Sociobiology 48: 147-153. https://doi.org/10.1007/s002650000214
+                                                                                          Krams I 2002 Mass-dependent take-off ability in wintering great
+D, Quetting M,Adelman JS, Miranda A and Partecke J 2015                                   tits (Parus major): Comparison of top-ranked adult males and sub-
+                                                                                          ordinate juvenile females. Behavioral Ecology and Sociobiology 51:
+Repeated stressors in adulthood increase the rate of biological                           345-349. https://doi.org/10.1007/s00265-002-0452-8
+                                                                                          Krams I, Cirule D, Suraka V, Krama T, Rantala MJ and
+ageing. Frontiers in Zoology 12: 4. https://doi.org/10.1186/s12983-                       Ramey G 2010 Fattening strategies of wintering great tits sup-
+                                                                                          port the optimal body mass hypothesis under conditions of
+015-0095-z                                                                                extremely low ambient temperature. Functional Ecology 24: 172-
+                                                                                          177. https://doi.org/10.1111/j.1365-2435.2009.01628.x
+Hawkins P, Morton DB, Cameron D, Cuthill I, Francis R,                                    Krams I, Vrublevska J, Nord A, Krama T, Cirule D and
+                                                                                          Rantala MJ 2012 Nocturnal loss of body reserves reveals high
+Freire R, Gosler A, Healy S, Hudson A, Inglis I, Jones A,                                 survival risk for subordinate great tits wintering at extremely low
+                                                                                          ambient temperatures. Oecologia 172: 339-346.
+Kirkwood J, Lawton M, Monaghan P, Sherwin C and                                           https://doi.org/10.1007/s00442-012-2505-7
+                                                                                          Krause ET and Ruploh T 2016 Captive domesticated zebra finch-
+Townsend P 2001 Laboratory birds: refinements in husbandry                                es (Taeniopygia guttata) have increased plasma corticosterone con-
+                                                                                          centrations in the absence of bathing water. Applied Animal Behaviour
+and procedures. Laboratory Animals 35(S1): 1-163.                                         Science 182: 80-85. https://doi.org/10.1016/j.applanim.2016.06.003
+                                                                                          Krause J and Ruxton GD 2002 Living in Groups. Oxford
+https://doi.org/10.1258/0023677011911967                                                  University Press: Oxford, UK
+
+Hiebert SM, Salvante KG, Ramenofsky M and Wingfield
+
+JC 2000 Corticosterone and nocturnal torpor in the rufous hum-
+
+mingbird (Selasphorus rufus). General and Comparative Endocrinology
+
+120: 220-234. https://doi.org/10.1006/gcen.2000.7555
+
+Higginson AD, McNamara JM and Houston AI 2012 The
+
+starvation-predation trade-off predicts trends in body size, muscu-
+
+larity, and adiposity between and within taxa. The American
+
+Naturalist 179: 338-350. https://doi.org/10.1086/664457
+
+Home Office 2014 Guidance on the operation of the Animals (Scientific
+
+Procedures) Act 1986. https://www.gov.uk/guidance/guidance-on-the-
+
+operation-of-the-animals-scientific-procedures-act-1986
+
+Houston AI and McNamara JM 1993 A theoretical investigation
+
+of the fat reserves and mortality levels of small birds in winter. Ornis
+
+Scandinavica 24: 205-219. https://doi.org/10.2307/3676736
+
+Houston AI, McNamara JM and Hutchinson JMC 1993
+
+General results concerning the trade-off between gaining energy
+
+and avoiding predation. Philosophical Transactions of the Royal Society
+
+B:  Biological  Sciences                     341:            375-397.
+
+https://doi.org/10.1098/rstb.1993.0123
+
+Houston AI,Welton NJ and McNamara JM 1997 Acquisition
+
+and maintenance costs in the long-term regulation of avian fat
+
+reserves. Oikos 78: 331-340. https://doi.org/10.2307/3546301
+
+Hudin NS, Strubbe D,Teyssier A, De Neve L,White J, Janssens
+
+GPJ and Lens L 2016 Predictable food supplies induce plastic shifts
+
+in avian scaled body mass. Behavioral Ecology 27: 1833-1840
+
+Hurly TA 1992 Energetic reserves of marsh tits (Parus palustris):
+
+Food and fat storage in response to variable food supply. Behavioral
+
+Ecology 3: 181-188. https://doi.org/10.1093/beheco/3.2.181
+
+                                                                                          Animal Welfare 2022, 31: 387-401
+                                                                                          doi: 10.7120/09627286.31.1.013
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+398 Andrews
+
+Kullberg C 1998 Does diurnal variation in body mass affect take-                          Macleod R, Barnett P, Clark JA and Cresswell W 2005a
+off ability in wintering willow tits? Animal Behaviour 56: 227-233.
+https://doi.org/10.1006/anbe.1998.0765                                                    Body mass change strategies in blackbirds Turdus merula:The star-
+Kullberg C, Fransson T and Jakobsson S 1996 Impaired preda-
+tor evasion in fat blackcaps. Proceedings of the Royal Society B: Biological              vation-predation risk trade-off. Journal of Animal Ecology 74: 292-
+Sciences 263: 1671-1675. https://doi.org/10.1098/rspb.1996.0244
+Kullberg C, Jakobsson S and Fransson T 1998 Predator-                                     302. https://doi.org/10.1111/j.1365-2656.2005.00923.x
+induced take-off strategy in great tits (Parus major). Proceedings of
+the Royal Society B: Biological Sciences 265: 1659-1664.                                  Macleod R, Clark J and Cresswell W 2008 The starvation-pre-
+https://doi.org/10.1098/rspb.1998.0485
+Kullberg C, Jakobsson S and FranssonT 2000 High migratory                                 dation risk trade-off, body mass and population status in the com-
+fuel loads impair predator evasion in sedge warblers. The Auk 117:
+1034-1038. https://doi.org/10.1093/auk/117.4.1034                                         mon starling Sturnus vulgaris. Ibis 150: 199-208.
+Kullberg C, Metcalfe NB and Houston DC 2002 Impaired
+flight ability during incubation in the pied flycatcher. Journal of Avian                 https://doi.org/10.1111/j.1474-919X.2008.00820.x
+Biology 33: 179-183. https://doi.org/10.1034/j.1600-
+048X.2002.330209.x                                                                        Macleod R and Gosler AG 2006 Capture and mass change: per-
+Lange H and Leimar O 2004 Social stability and daily body
+mass gain in great tits. Behavioral Ecology 15: 549-554.                                  ceived predation risk or interrupted foraging? Animal Behaviour 71:
+https://doi.org/10.1093/beheco/arh044
+LASA/APC 2008 Final report of a LASA/APC Working Group to                                 1081-1087. https://doi.org/10.1016/j.anbehav.2005.07.022
+examine the feasibility of reporting data on the severity of scientific pro-
+cedures on animals. https://assets.publishing.service.gov.uk/govern-                      Macleod R, Gosler AG and Cresswell W 2005b Diurnal mass
+ment/uploads/system/uploads/attachment_data/file/118989/sever-
+ity-scientific-procedures.pdf                                                             gain strategies and perceived predation risk in the great tit Parus
+Lasiewski RC and Dawson WR 1967 A re-examination of the
+relation between standard metabolic rate and bodyweight in birds.                         major. Journal of Animal Ecology 74: 956-964.
+The Condor 69: 13-23. https://doi.org/10.2307/1366368
+Lehikoinen E 1987 Seasonality of the daily weight cycle in win-                           https://doi.org/10.1111/j.1365-2656.2005.00993.x
+tering passerines and its consequences. Ornis Scandinavica 18: 216-
+226. https://doi.org/10.2307/3676769                                                      MacLeod R, Lind J, Clark J and Cresswell W 2007 Mass reg-
+Lilliendahl K 1997 The effect of predator presence on body
+mass in captive greenfinches. Animal Behaviour 53: 75-81.                                 ulation in response to predation risk can indicate population
+https://doi.org/10.1006/anbe.1996.0279
+Lilliendahl K 1998 Yellowhammers get fatter in the presence of                            declines.  Ecology         Letters             10:     945-955.
+a predator. Animal Behaviour 55: 1335-1340.
+https://doi.org/10.1006/anbe.1997.0706                                                    https://doi.org/10.1111/j.1461-0248.2007.01088.x
+Lilliendahl K 2000 Daily accumulation of body reserves under
+increased predation risk in captive Greenfinches Carduelis chloris.                       Marasco V, Boner W, Heidinger B, Griffiths K and
+Ibis 142: 587-595. https://doi.org/10.1111/j.1474-
+919X.2000.tb04458.x                                                                       Monaghan P 2015 Repeated exposure to stressful conditions
+Lilliendahl K 2002 Daily patterns of body mass gain in four
+species of small wintering birds. Journal of Avian Biology 3: 212-218.                    can have beneficial effects on survival. Experimental Gerontology 69:
+https://doi.org/10.1034/j.1600-048X.2002.330302.x
+Lilliendahl K, Carlson A, Welander J, Ekman JB and Jonas                                  170-175. https://doi.org/10.1016/j.exger.2015.06.011
+W 2011 Behavioural control of daily fattening in great tits (Parus
+major). Canadian Journal of Zoology 74: 1612-1616.                                        Mathot KJ, Abbey-Lee RN, Kempenaers B and
+https://doi.org/10.1139/z96-178
+Lima SLSL 1986 Predation risk and unpredictable feeding con-                              Dingemanse NJ 2016 Do great tits (Parus major) suppress basal
+ditions: Determinants of body mass in birds. Ecology 67: 377-385.
+https://doi.org/10.2307/1938580                                                           metabolic rate in response to increased perceived predation dan-
+Love A, Lovern M and DuRant S 2017 Captivity influences
+immune responses, stress endocrinology, and organ size in house                           ger? A field experiment. Physiology and Behavior 164: 400-406.
+sparrows (Passer domesticus). General and Comparative Endocrinology
+252: 18-26. https://doi.org/10.1016/j.ygcen.2017.07.014                                   https://doi.org/10.1016/j.physbeh.2016.06.029
+
+                                                                                          McMillan FD 2013 Stress-induced and emotional eating in animals:
+
+                                                                                          A review of the experimental evidence and implications for compan-
+
+                                                                                          ion animal obesity. Journal ofVeterinary Behavior: Clinical Applications and
+
+                                                                                          Research 8: 376-385. https://doi.org/10.1016/j.jveb.2012.11.001
+
+                                                                                          McNamara JM and Houston AI 1990 The value of fat reserves
+
+                                                                                          and the tradeoff between starvation and predation. Acta
+
+                                                                                          Biotheoretica 38: 37-61. https://doi.org/10.1007/BF00047272
+
+                                                                                          McNamara JM, Houston AI, Lima SL, Mcnamara JM,
+
+                                                                                          Houston AI and Lima SL 1994 Foraging routines of small birds
+
+                                                                                          in winter: A theoretical investigation. Journal of Avian Biology 25:
+
+                                                                                          287-302. https://doi.org/10.2307/3677276
+
+                                                                                          McWilliams SR and Karasov WH 2005 Migration takes
+
+                                                                                          guts: Digestive physiology of migratory birds and its ecological
+
+                                                                                          significance. In: Greenberg R and Marra PP (eds) Birds of Two
+
+                                                                                          Worlds: The Ecology and Evolution of Migration pp 67-78. JHU
+
+                                                                                          Press: Baltimore, MD, USA
+
+                                                                                          Meijer T, Möhring FJ and Trillmich F 1994 Annual and daily
+
+                                                                                          variation in body mass and fat of starlings Sturnus vulgaris. Journal
+
+                                                                                          of Avian Biology 25: 98-104. https://doi.org/10.2307/3677026
+
+                                                                                          Meijer T, Rozman J, Schulte M and StachDreesmann C
+
+                                                                                          1996 New findings in body mass regulation in zebra finches
+
+                                                                                          (Taeniopygia guttata) in response to photoperiod and temperature.
+
+                                                                                          Journal of Zoology 240: 717-734. https://doi.org/10.1111/j.1469-
+
+                                                                                          7998.1996.tb05317.x
+
+                                                                                          Mello CV 2014 The zebra finch (Taeniopygia guttata). An avian
+
+                                                                                          model for investigating the neurobiological basis of vocal learning.
+
+                                                                                          Cold Spring Harbor Protocols 12: 1237-1242.
+
+                                                                                          https://doi.org/10.1101/pdb.emo084574
+
+            © 2022 Universities Federation for Animal Welfare
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+                                                                                          Mass-regulation and severity assessment in passerines 399
+
+Metcalfe J, Schmidt KL, Bezner W, Guglielmo CG and                                        Polo V and Bautista LM 2006a Daily routines of body mass gain
+MacDougall-Shackleton SA 2013 White-throated sparrows
+adjust behaviour in response to manipulations of barometric pres-                         in birds: 1. An exponential model. Animal Behaviour 72: 503-516.
+sure and temperature. Animal Behaviour 86: 1285-1290.
+https://doi.org/10.1016/j.anbehav.2013.09.033                                             https://doi.org/10.1016/j.anbehav.2005.09.024
+Metcalfe NB and Ure SE 1995 Diurnal variation in flight perfor-
+mance and hence potential predation risk in small birds. Proceedings:                     Polo V and Bautista LM 2006b Daily routines of body mass gain
+Biological Sciences 261: 395-400. https://doi.org/10.1098/rspb.1995.0165
+Middleton A 1982 Response by American goldfinches, Carduelis                              in birds: 2. An experiment with reduced food availability. Animal
+tristis, to a severe winter storm. Canadian Field-Naturalist 96: 202-204
+Moiron M, Mathot KJ and Dingemanse NJ 2018 To eat and                                     Behaviour 72: 517-522. https://doi.org/10.1016/j.anbehav.2005.09.025
+not be eaten: Diurnal mass gain and foraging strategies in winter-
+ing great tits. Proceedings of the Royal Society B: Biological Sciences                   Polo V, Carrascal LM and Metcalfe NB 2007 The effects of
+285: 20172868. https://doi.org/10.1098/rspb.2017.2868
+Mori C and Wada K 2015 Songbird: a unique animal model for                                latitude and day length on fattening strategies of wintering coal tits
+studying the molecular basis of disorders of vocal development
+and communication. Experimental Animals 64(3): 221-230.                                   Periparus ater (L): A field study and aviary experiment. Journal of
+https://doi.org/10.1538/expanim.15-0008
+Morosinotto C,Villers A,Varjonen R and Korpimäki E 2017                                   Animal Ecology 76: 866-872. https://doi.org/10.1111/j.1365-
+Food supplementation and predation risk in harsh climate: inter-
+active effects on abundance and body condition of tit species.                            2656.2007.01270.x
+Oikos 126: 863-873. https://doi.org/10.1111/oik.03476
+Mueller HC and Berger DD 1966 Analyses of weight and fat                                  Pravosudov VV and Grubb TC 1997 Management of fat
+variations in transient Swainson's thrushes. Bird-Banding 37: 83-
+112. https://doi.org/10.2307/4511260                                                      reserves and food caches in tufted titmice (Parus bicolor) in rela-
+Nettle D,Andrews C and Bateson M 2017 Food insecurity as a
+driver of obesity in humans:The insurance hypothesis. Behavioral and                      tion to unpredictable food supply. Behavioral Ecology 8: 332-339.
+Brain Sciences 40: e105. https://doi.org/10.1017/S0140525X16000947
+Nettle D and Bateson M 2015 Adaptive developmental plastic-                               https://doi.org/10.1093/beheco/8.3.332
+ity: what is it, how can we recognize it and when can it evolve?
+Proceedings of the Royal Society B282: 20151005.                                          PravosudovVV and GrubbTC 1998b Management of fat reserves
+https://doi.org/10.1098/rspb.2015.1005
+Norberg RA 1981 Temporary weight decrease in breeding birds                               in tufted titmice Baelophus bicolor in relation to risk of predation.
+may result in more fledged young. The American Naturalist 118:
+838-850. https://doi.org/10.1086/283874                                                   Animal Behaviour 56: 49-54. https://doi.org/10.1006/anbe.1998.0739
+Nord A, Sköld-Chiriac S, Hasselquist D and Nilsson JÅ
+2014 A tradeoff between perceived predation risk and energy                               Pravosudov VV and Grubb TCJ 1998a Management of fat
+conservation revealed by an immune challenge experiment. Oikos
+123: 1091-1100. https://doi.org/10.1111/oik.01221                                         reserves in tufted titmice (Parus bicolor): Evidence against a trade-
+Nwaogu CJ, Dietz MW, Tieleman BI and Cresswell W 2017
+Breeding limits foraging time: evidence of interrupted foraging                           off with food hoards. Behavioral Ecology and Sociobiology 42: 57-62.
+response from body mass variation in a tropical environment. Journal
+of Avian Biology 48: 563-569. https://doi.org/10.1111/jav.01132                           https://doi.org/10.1007/s002650050411
+O'Hagan D,Andrews CP, Bedford T, Bateson M and Nettle
+D 2015 Early life disadvantage strengthens flight performance                             Pravosudov VV, Grubb Jr TC, Doherty Jr PF, Pravosudova
+trade-offs in European starlings, Sturnus vulgaris. Animal Behaviour
+102: 141-148. https://doi.org/10.1016/j.anbehav.2015.01.016                               EV and Dolby AS 1999 Social dominance and energy reserves
+Pennycuick CJ 1990 Bird Flight Performance: A Practical Calculation
+Manual. Oxford University Press: Oxford, UK                                               in wintering woodland birds. The Condor 101: 880-884.
+Piersma T and Lindström Å 1997 Rapid reversible changes in
+organ size as a component of adaptive behaviour. Trends in Ecology                        https://doi.org/10.2307/1370081
+and Evolution 12: 134-138. https://doi.org/10.1016/S0169-
+5347(97)01003-3                                                                           Pravosudov VV, Kitaysky AS,Wingfield JC and Clayton NS
+Polo V and Bautista LM 2002 Daily body mass regulation in
+dominance- structured coal tit (Parus ater) flocks in response to                         2001 Long-term unpredictable foraging conditions and physiolog-
+variable food access: a laboratory study. Behavioral Ecology 13: 696-
+704. https://doi.org/10.1093/beheco/13.5.696                                              ical stress response in mountain chickadees (Poecile gambeli).
+
+                                                                                          General and Comparative Endocrinology 123: 324-331.
+
+                                                                                          https://doi.org/10.1006/gcen.2001.7684
+
+                                                                                          Pravosudov VV and Lucas JR 2000 The effect of social domi-
+
+                                                                                          nance on fattening and food-caching behaviour in Carolina chick-
+
+                                                                                          adees, Poecile carolinensis. Animal Behaviour 60: 483-493.
+
+                                                                                          https://doi.org/10.1006/anbe.2000.1506
+
+                                                                                          Rands SA and Cuthill IC 2001 Separating the effects of preda-
+
+                                                                                          tion risk and interrupted foraging upon mass changes in the blue
+
+                                                                                          tit Parus caeruleus. Proceedings of the Royal Society B: Biological
+
+                                                                                          Sciences 268: 1783-1790. https://doi.org/10.1098/rspb.2001.1653
+
+                                                                                          Remage-Healey L and Romero LM 2001 Corticosterone and
+
+                                                                                          insulin interact to regulate glucose and triglyceride levels during
+
+                                                                                          stress in a bird. American Journal of Physiology - Regulatory Integrative
+
+                                                                                          and  Comparative   Physiology               281:  994-1003.
+
+                                                                                          https://doi.org/10.1152/ajpregu.2001.281.3.R994
+
+                                                                                          Rich EL and Romero LM 2005 Exposure to chronic stress down-
+
+                                                                                          regulates corticosterone responses to acute stressors. American
+
+                                                                                          Journal of Physiology-Regulatory, Integrative and Comparative Physiology
+
+                                                                                          288: R1628-R1636. https://doi.org/10.1152/ajpregu.00484.2004
+
+                                                                                          Ricklefs RE, Konarzewski M and Daan S 2018 The relation-
+
+                                                                                          ship between basal metabolic rate and daily energy expenditure in
+
+                                                                                          birds and mammals. The American Naturalist 147: 1047-1071.
+
+                                                                                          https://doi.org/10.1086/285892
+
+                                                                                          Rintamäki PT, Stone JR and Lundberg A 2003 Seasonal and
+
+                                                                                          diurnal body mass fluctuations for two nonhoarding species of
+
+                                                                                          parus in Sweden modeled using path analysis. The Auk 120: 658-
+
+                                                                                          668. https://doi.org/10.1093/auk/120.3.658
+
+                                                                                                             Animal Welfare 2022, 31: 387-401
+                                                                                                             doi: 10.7120/09627286.31.1.013
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+400 Andrews
+
+Rogers CM 1987 Predation risk and fasting capacity: Do winter-                            Senar JC 2002 Great tits (Parus major) reduce body mass in
+ing birds maintain optimal body mass? Ecology 68: 1051-1061.
+https://doi.org/10.2307/1938377                                                           response to wing area reduction: a field experiment. Behavioral
+Rogers CM 1995 Experimental evidence for temperature-depen-
+dent winter lipid storage in the dark-eyed junco (Junco hyemalis ore-                     Ecology 13: 725-727. https://doi.org/10.1093/beheco/13.6.725
+ganus) and song sparrow (Melospiza melodia morphna). Physiological
+Zoology 68: 277-289. https://doi.org/10.1086/physzool.68.2.30166504                       Smith RD and Metcalfe NB 1997 Diurnal, seasonal and altitudinal
+Rogers CM 2015 Testing optimal body mass theory: Evidence for
+cost of fat in wintering birds. Ecosphere 6: 1-12.                                        variation in energy reserves of wintering snow buntings. Journal of
+https://doi.org/10.1890/ES14-00317.1
+Rogers CM, Nolan Jr V and Ketterson ED 1994 Winter fat-                                   Avian Biology 28: 216-222. https://doi.org/10.2307/3676972
+tening in the dark-eyed junco: plasticity and possible interaction
+with migration trade-offs. Oecologia 97: 526-532.                                         Speakman JR 2018 The evolution of body fatness: trading off dis-
+https://doi.org/10.1007/BF00325892
+Rogers CM and Reed AK 2003 Does avian winter fat storage                                  ease and predation risk. The Journal of Experimental Biology 221:
+integrate temperature and resource conditions? A long-term
+study. Journal of Avian Biology 34: 112-118.                                              jeb167254. https://doi.org/10.1242/jeb.167254
+https://doi.org/10.1034/j.1600-048X.2003.02984.x
+Rogers CM and Smith JN 1993 Life-history theory in the non-                               Thomas RJ and Cuthill IC 2002 Body mass regulation and the
+breeding period: Trade-offs in avian fat reserves. Ecology 74: 419-
+426. https://doi.org/10.2307/1939303                                                      daily singing routines of European robins. Animal Behaviour 63: 285-
+Rozman J, Runciman D and Zann RA 2003 Seasonal variation
+in body mass and fat of Zebra Finches in south-eastern Australia.                         295. https://doi.org/10.1006/anbe.2001.1926
+Emu 103: 11-19. https://doi.org/10.1071/MU02003
+Ruuskanen S, Morosinotto C,Thomson RL, Ratnayake CP                                       Travers M, Zanette LY, Williams TD, Clinchy M and Hobson
+and Korpimäki E 2017 Food supplementation, but not preda-
+tion risk, alters female antioxidant status during breeding.                              KA 2013 Food use is affected by the experience of nest predation:
+Behavioral Ecology and Sociobiology 71: 69.
+https://doi.org/10.1007/s00265-017-2299-z                                                 implications for indirect predator effects on clutch size. Oecologia
+Sapolsky RM, Romero LM and Munck AU 2000 How do glu-
+cocorticoids influence stress responses? Integrating permissive,                          172: 1031-1039. https://doi.org/10.1007/s00442-012-2570-y
+suppressive, stimulatory, and preparative actions. Endocrine Reviews
+21: 55-89. https://doi.org/10.1210/edrv.21.1.0389                                         Ullman-Culleré MH and Foltz CJ 1999 Body condition scor-
+Scheuerlein A and Ricklefs RE 2004 Prevalence of blood par-
+asites in European passeriform birds. Proceedings of the Royal                            ing: a rapid and accurate method for assessing health status in
+Society B: Biological Sciences 271: 1363-1370.
+https://doi.org/10.1098/rspb.2004.2726                                                    mice. Laboratory Animal Science 49: 319-323
+Schmidt MF 2010a Contributions of bird studies to behavioral
+and neurobiological research. ILAR Journal 51: 305-309.                                   Van Den Hout PJ, Mathot KJ, Maas LRM and Piersma T 2010
+https://doi.org/10.1093/ilar.51.4.305
+Schmidt MF 2010b An IACUC perspective on songbirds and                                    Predator escape tactics in birds: Linking ecology and aerodynamics.
+their use in neurobiological research. ILAR Journal 51: 424-430.
+https://doi.org/10.1093/ilar.51.4.424                                                     Behavioral Ecology 21: 16-25. https://doi.org/10.1093/beheco/arp146
+Schmidt-Nielsen K 1997 Animal Physiology: Adaptation &
+Environment, Fifth Edition. Cambridge University Press: Cambridge,                        Van Den Hout PJ, Piersma T, Dekinga A, Lubbe SK and
+UK. https://doi.org/10.1017/9780511801822
+Schultner J, Kitaysky AS,Welcker J and Hatch S 2013 Fat or                                Henk Visser G 2006 Ruddy turnstones Arenaria interpres rapidly
+lean: Adjustment of endogenous energy stores to predictable and
+unpredictable changes in allostatic load. Functional Ecology 27: 45-                      build pectoral muscle after raptor scares. Journal of Avian Biology
+55. https://doi.org/10.1111/j.1365-2435.2012.02058.x
+Scott BB, Velho TA, Sim S and Lois C 2010 Applications of                                 37: 425-430. https://doi.org/10.1111/j.0908-8857.2006.03887.x
+avian transgenesis. ILAR Journal 51: 353-361.
+https://doi.org/10.1093/ilar.51.4.353                                                     van der Veen IT 1999 Effects of predation risk on diurnal mass
+Scott I, Mitchell PI and Evans PR 1994 Seasonal changes in
+body mass, body composition and food requirements in wild                                 dynamics and foraging routines of yellowhammers (Emberiza citrinella).
+migratory birds. Proceedings of the Nutrition Society 53: 521-531.
+https://doi.org/10.1079/PNS19940062                                                       Behavioral Ecology 10: 545-551. https://doi.org/10.1093/beheco/10.5.545
+
+© 2022 Universities Federation for Animal Welfare                                         van der Veen ITT and Sivars LEE 2000 Causes and conse-
+
+                                                                                          quences of mass loss upon predator encounter: feeding interrup-
+
+                                                                                          tion, stress or fit-for-flight. Functional Ecology 14: 638-664.
+
+                                                                                          https://doi.org/10.1046/j.1365-2435.2000.t01-1-00465.x
+
+                                                                                          Verhulst S and Hogstad O 1996 Social dominance and energy
+
+                                                                                          reserves in flocks of willow tits. Journal of Avian Biology 27: 203-208.
+
+                                                                                          https://doi.org/10.2307/3677223
+
+                                                                                          Vézina F, Charlebois D and Thomas DW 2009 An automated
+
+                                                                                          system for the measurement of mass and identification of birds at
+
+                                                                                          perches. Journal of Field Ornithology 72: 211-220.
+
+                                                                                          https://doi.org/10.1648/0273-8570-72.2.211
+
+                                                                                          Wallace J, Sanford DJ, Smith MW and Spencer KV 1990
+
+                                                                                          The assessment and control of the severity of scientific proce-
+
+                                                                                          dures on laboratory animals. Laboratory Animals 24: 97-130.
+
+                                                                                          https://doi.org/10.1258/002367790780890185
+
+                                                                                          Walters BT, Cheng TNN, Doyle J, Guglielmo CG, Clinchy
+
+                                                                                          M and Zanette LY 2017 Too important to tamper with: preda-
+
+                                                                                          tion risk affects body mass and escape behaviour but not escape
+
+                                                                                          ability.  Functional  Ecology                31:  1405-1417.
+
+                                                                                          https://doi.org/10.1111/1365-2435.12851
+
+                                                                                          Ward S, Möller U, Rayner JMV, Jackson DM, Nachtigall W
+
+                                                                                          and Speakman JR 2004 Metabolic power of European starlings
+
+                                                                                          Sturnus vulgaris during flight in a wind tunnel, estimated from heat
+
+                                                                                          transfer modelling, doubly labelled water and mask respirometry.
+
+                                                                                          The Journal of Experimental Biology 207: 4291-4298.
+
+                                                                                          https://doi.org/10.1242/jeb.01281
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+                                                                                          Mass-regulation and severity assessment in passerines 401
+
+Wingfield JC, Maney DL, Breuner CW, Jacobs JD, Lynn S,                                    Witter MS and Swaddle JP 1997 Mass regulation in juvenile
+Ramenofsky M and Richardson RD 1998 Ecological bases of                                   starlings: response to change in food availability depends on initial
+hormone-behavior interactions: The `emergency life history stage'.                        body mass. Functional Ecology 11: 11-15.
+American Zoologist 38: 191-206. https://doi.org/10.1093/icb/38.1.191                      https://doi.org/10.1046/j.1365-2435.1997.00041.x
+Witter M, Swaddle JP and Cuthill IC 1995 Periodic food                                    Yamahachi H, Zai AT, Tachibana RO, Stepien AE,
+availability and strategic regulation of body mass in the European                        Rodrigues DI, Cavé-Lopez S, Narula G, Lee J, Huang Z,
+Starling, Sturnus vulgaris. Functional Ecology 9: 568-574.                                Hörster H, Düring D and Hahnloser RHR 2017 Welfare of
+https://doi.org/10.2307/2390146                                                           zebra finches used in research. bioRxiv: 154567.
+Witter MS and Cuthill IC 1993 The ecological costs of avian                               https://doi.org/10.1101/154567
+fat storage. Philosophical Transactions of the Royal Society B: Biological                Yau YHC and Potenza MN 2013 Stress and eating behaviors.
+Sciences 340: 73-92. https://doi.org/10.1098/rstb.1993.0050                               Minerva Endocrinologica 38: 255-267
+Witter MS, Cuthill IC and Bonser RHC 1994 Experimental                                    Zimmer C, Boos M, Petit O and Robin JP 2010 Body mass
+investigations of mass-dependent predation risk in the European                           variations in disturbed mallards Anas platyrhynchos fit to the
+starling, Sturnus vulgaris. Animal Behaviour 48: 201-222.                                 mass-dependent starvation-predation risk trade-off. Journal of
+https://doi.org/10.1006/anbe.1994.1227                                                    Avian Biology 41: 637-644. https://doi.org/10.1111/j.1600-
+Witter MS and Goldsmith AR 1997 Social stimulation and                                    048X.2010.05110.x
+regulation of body mass in female starlings. Animal Behaviour 54:                         Zimmer C, Boos M, Poulin N, Gosler A, Petit O and Robin
+279-287. https://doi.org/10.1006/anbe.1996.0443                                           JP 2011 Evidence of the trade-off between starvation and preda-
+Witter MS and Swaddle JP 1995 Dominance, competition, and                                 tion risks in ducks. PLoS ONE 6: e22352.
+energetic reserves in the European starling, Sturnus vulgaris. Behavioral                 https://doi.org/10.1371/journal.pone.0022352
+Ecology 6: 343-348. https://doi.org/10.1093/beheco/6.3.343
+
+                                                                                          Animal Welfare 2022, 31: 387-401
+                                                                                          doi: 10.7120/09627286.31.1.013
+
+https://doi.org/10.7120/09627286.31.1.013 Published online by Cambridge University Press
+

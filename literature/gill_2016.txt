@@ -1,0 +1,643 @@
+Methods in Ecology and Evolution 2016, 7, 1349­1358                                     doi: 10.1111/2041-210X.12610
+
+A minimum-impact, flexible tool to study vocal
+communication of small animals with precise
+individual-level resolution
+
+Lisa F. Gill, Pietro B. D'Amelio, Nicolas M. Adreani*,, Hannes Sagunsky, Manfred C. Gahr and
+Andries ter Maat
+
+Max Planck Institute for Ornithology, Eberhard-Gwinner-Str., 82319 Seewiesen, Germany
+
+Summary
+
+1. To understand both proximate and ultimate factors shaping vocal communication, it is fundamental to obtain
+reliable information of participating individuals on different levels: First, it is necessary to separate and assign the
+individuals' vocalisations. Secondly, the precise timing of vocal events needs to be retained. Thirdly, vocal beha-
+viour should be recorded from undisturbed animals in meaningful settings. A growing number of studies used
+animal-attached microphones to tackle these issues, but the implications for the study species and the research
+question often receded into the background. Here, we aim to initiate a discussion about the limitations, possible
+applications and the broader potential of such methods.
+2. Using lightweight wireless microphone backpacks (0Á75 g including customised leg-loop harness) combined
+with multi-channel recording equipment, we captured vocal behaviour of small songbirds. We evaluated the
+effect of the devices at various levels, including an assessment of how vocal and locomotor activities were affected
+by initial device attachment and battery exchange. We compared our approach to existing studies and identified
+suitable research examples.
+3. We acquired continuous vocalisation recordings of zebra finches, and unequivocally assigned them to inter-
+acting individuals, with system-based synchrony, irrespective of background noise. We found effects of initial
+backpack attachment and of battery replacement on vocal and locomotor activity, but they were minimised
+through the extended recording duration (ca. 16 days) that outlasted habituation effects (ca. 3 days).
+4. This method provides the tools to integrate individual vocal communications into a group setting, while
+enabling animals to behave freely in undisturbed, structured and acoustically complex environments. By min-
+imising the effects on the animals, the behaviour under study, and ultimately on the research question, this
+approach will revolutionise the ability to capture individual-level vocalisations in a variety of communication
+contexts, opening up many new opportunities to address novel research questions.
+
+Key-words: backpack microphones, habituation curve, individual vocalisation recordings, short-
+term effects, telemetry
+
+Introduction                                                       Brumm 2004; Furrer & Manser 2009; Clemmons & Howitz
+                                                                   2010; Bousquet, Sumpter & Manser 2011). For example, when
+Due to technological limitations in obtaining good quality         studying highly synchronised vocal interactions in social con-
+vocalisation recordings from individual animals, many open         texts, like in duetting birds, the role of individuals has been
+questions remain about animal vocal communication, espe-           very difficult (Thorpe et al. 1972; Mann, Dingess & Slater
+cially in naturalistic settings. A growing body of studies has     2006) or even impossible (Elie et al. 2010) to investigate. Using
+recently come to use animal-borne devices on species ranging       modern remote sensing technology, such as microphone trans-
+from whales (Johnson, Aguilar de Soto & Madsen 2009) to            mitters (TerMaat et al. 2014; Gill et al. 2015) or audio loggers
+chipmunks (Couchoux et al. 2015), opening up new fields of         (Johnson, Aguilar de Soto & Madsen 2009; Ilany et al. 2013;
+communication research. Before this, it was challenging to         Anisimov et al. 2014; Goldbogen et al. 2014; Couchoux et al.
+record and assign vocalisations of focal animals that were         2015), vocalisations are recorded directly from the sound-pro-
+behaving freely inside their natural habitats, or in the presence  ducing animal and can be assigned unequivocally. It is how-
+of multiple sound sources, such as vocalising conspecifics or      ever just as fundamental to retain the precise temporal
+other background noises (Otter, Chruszcz & Ratcliffe 1997;         information of vocal events (Brumm & Slater 2007). This has
+                                                                   been achieved through post hoc synchronisation (Anisimov
+*Correspondence author. E-mail: mnadreani@orn.mpg.de               et al. 2014) or multi-channel recordings (TerMaat et al. 2014;
+Joint first authors.,                                              Gill et al. 2015). Now that it is becoming increasingly feasible
+
+© 2016 The Authors. Methods in Ecology and Evolution © 2016 British Ecological Society
+1350 L. F. Gill et al.                                                                                                                      2041210x, 2016, 11, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12610 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+to obtain data with individual information and temporal preci-      transient effects on vocal and locomotor behaviour of the ini-
+sion, mechanisms and function of vocal interactions can be          tial backpack attachment and of handling associated with bat-
+investigated with individual-level resolution. In some cases,       tery exchange on zebra finches (Taeniopygia guttata); (ii) the
+vocalisations could even be recorded while the animals covered      system's performance at accurately and selectively recording
+large distances or moved freely in otherwise inaccessible natu-     individual vocalisations, even in loud noise; (iii) as well as its
+ral habitats (Johnson, Aguilar de Soto & Madsen 2009; Cvikel        system-based between-transmitter synchrony. In combination
+et al. 2014; Couchoux et al. 2015). However, it has been shown      with an extended recording duration that outlasts habituation,
+that animal-attached devices may not only lead to short-term        these features allow tracking individual vocal behaviour, even
+changes in movement patterns (Hooge 1991; Schregardus               of small animals, in acoustically and physically complex envi-
+et al. 2006; Chipman et al. 2007; Anisimov et al. 2014), but        ronments.
+may also have longer-term fitness consequences (Phillips,
+Xavier & Croxall 2003; Barron, Brawn & Weatherhead 2010;            Materials and methods
+Arlt, Low & Part 2013). Such results, often coming from the
+field of movement ecology, suggest that the devices have the        BACKPACKS
+potential to influence exactly those behaviours that were stud-
+ied (Ropert-Coudert & Wilson 2005). In vocal communication          The backpacks (Fig. 1) consisted of a circuit board including the
+research, it would therefore be important to assess the effect of   transmitter (TerMaat et al. 2014) (12Á3 9 5Á5 9 4Á5 mm), a minia-
+on-board devices on vocal behaviour (Anisimov et al. 2014),         ture condenser microphone (FB-23359; Knowles, Itasca, IL, USA),
+in addition to more general behavioural patterns such as loco-      as well as a battery (Zn Air, p10; Power One, Ellwangen, Germany)
+motion. But due to the novelty of the field itself (Wilmers et al.  and an established leg-loop harness (Rappole & Tipton 1991). In
+2015), and in view of new exciting discoveries, this and other      total, backpack weight was 0Á56 g without and 0Á75 g including the
+methodological aspects often receded into the background. So        harness (4Á78% of an average 15Á7 g zebra finch in our colony). To
+far, most studies did not quantify any direct effects of device     build the harness, we attached an elastic cord (1 mm diameter, Kor-
+attachment on normal behaviour (Hiryu et al. 2008; Cvikel           del elastic; Veno Hermann Veddeler GmbH, Bad Bentheim, Ger-
+et al. 2014; TerMaat et al. 2014; Gill et al. 2015), or neglected   many) to a custom-built silicon casing (Fig. 1c). During attachment,
+to investigate related aspects, such as handling before each        harness length was customised for each bird to decrease the impact
+recording period (Anisimov et al. 2014). In addition, on-board      (Barron, Brawn & Weatherhead 2010). An earlier study on an elec-
+devices may have specific technical requirements that impose        trophysiology transmitter showed that the effects of anaesthesia on
+further constraints on animal well-being [e.g. frequent han-        singing behaviour and locomotion exceeded the effects of handling
+dling for data retrieval and/or battery exchange; unstructured      (Schregardus et al. 2006). Therefore, and because backpack attach-
+environments necessary for infrared-based logger synchroni-         ment was easy and fast (see Results, Video S1), birds were not
+sation (Anisimov et al. 2014)]. Because most investigations         anaesthetised.
+did not address in detail the implications of a specific
+approach for the study animals (Ropert-Coudert & Wilson             WORKFLOW
+2005; McIntyre 2015), it is not clear how this could affect the
+design and outcome of the respective study. Therefore, the          Each transmitter had a specific non-overlapping transmission fre-
+current literature is also lacking a thorough discussion of the     quency (270­320 MHz) which was received by its own antenna
+limitations, of possible applications and of the broader poten-     (crossed Yagi directional antenna for 300 MHz; Winkler Spezialanten-
+tial of such methods.                                               nen, Annaberg, Germany) and radio receiver (AOR8600; AOR Ltd.,
+                                                                    Tokyo, Japan, modified to have an audio bandwidth of 12 kHz), and
+   Here, we propose a flexible method that could overcome           the signal was tracked by an oscilloscope (DSO-X 2004A; Agilent
+many of such limitations and describe in detail its technical       Technologies, Santa Clara, CA, USA). This allowed stable recordings
+specifications, set-up and workflow. By focusing on the meth-       of single channels. To digitise the acoustic signals, we used a multi-
+od's direct and indirect consequences on the animals and the        channel A/D converter (Fast Track Ultra 8R; M-Audio, Cumberland,
+research questions involved, we discuss possible applications       RI, USA) connected to a PC. Each of the resulting digitised signals
+and the potential for understanding mechanisms and function         were recorded in parallel using multi-channel software (16-bit,
+of vocal communication. In vocal communication research,            44 100 Hz; ASIO Rec, adapted by Markus Abels, MPIO Seewiesen).
+songbirds have often been used as model organisms. Record-          For a flow diagram, see Fig. 4.
+ing birds with on-board devices represents an especial chal-
+lenge, because flight and other behaviours can easily be            ANIMALS
+impaired (Pennycuick et al. 2012; Vandenabeele et al. 2012;
+Anisimov et al. 2014). Therefore, we validate the applicability     We used a total of 10 adult, parent-raised, domesticated zebra
+of on-board microphones for detailed investigations of animal       finches (9 males, 1 female) that were kept on a 12-h/12-h light/
+vocal communication, using the example of small songbirds           dark cycle with food and water ad libitum. Seven males (aged ca.
+and an improved version of a previously published micro-            1 year) were used for evaluating the effects of backpack attach-
+phone transmitter (TerMaat et al. 2014). This latest version is     ment and of battery exchange (see `Effects of backpack attachment
+currently the lightest on-board device for sound recordings         and battery exchange') and had been held previously in non-breed-
+(0Á56 g, 0Á75 g including harness). In our study, we evaluate (i)   ing mixed-sex group aviaries. The remaining three birds (2 males,
+                                                                    1 female, and ca. 6 months old) were used to assess the selectivity
+                                                                    of sound recordings (see `Selective sound recordings'). They had
+
+© 2016 The Authors. Methods in Ecology and Evolution © 2016 British Ecological Society, Methods in Ecology and Evolution, 7, 1349­1358
+                                                                            Backpack mics overcome bioacoustic challenges 1351                     2041210x, 2016, 11, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12610 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+                                                    (a)                (c)
+
+                                                    (b)
+
+                                                    (d)                     (e)
+
+Fig. 1. Transmitter and leg-loop harness.
+Close-up pictures of microphone transmitter
+(a) lateral view, including battery; (b) top view,
+without battery; (c) silicon casing and leg-loop
+harness; (d) male with backpack exposed; (e)
+male in normal posture (backpack covered by
+feathers).
+
+been housed together for 3 months after reaching sexual maturity       recorded by the external microphones during the 4-h periods.
+(as part of a different experiment).                                   Locomotor activity of the birds was measured through a quantifi-
+                                                                       cation of automated motion-detected multi-channel videos
+EXPERIMENTS                                                            (Surveillance System V8.5.0.0; Geovision, Wagenhofen, Ger-
+                                                                       many). Whenever a bird changed its location in the cage, continu-
+Effects of backpack attachment and battery exchange                    ous recording was triggered. If there was no further movement of
+                                                                       the bird within 5 s, the recording stopped. The duration of all the
+To evaluate direct behavioural effects of backpack attachment on       videos was extracted (MediaInfo, 0.7.71) and summed up using R
+zebra finches, we measured individual calling and locomotor activ-     (R Core Team 2015) for each bird on each morning and was sub-
+ity in a standardised environment. Because handling is often neces-    sequently used as a proxy for locomotor activity.
+sary during an ongoing experiment (e.g. to change batteries or
+download data), we also quantified changes in these behaviours            Isolating zebra finches impacts vocal activity (Perez et al. 2012), but
+due to battery exchange.                                               on day 7, the calling activity of all birds reached a stable plateau (<15%
+                                                                       day-to-day change for minimum 4 days; mean of all birds) which
+   For this, seven male zebra finches were housed in individual cages  means this value could be used as baseline (i.e. habituation to cage). On
+(54 9 40 9 28 cm) inside custom-built sound-proof chambers             the next morning (day 8), the birds were caught about 20 min before
+(70 9 50 9 50 cm) equipped with a microphone (TC20; Earthworks,        `lights on' and were equipped with a microphone backpack dummy
+Milford, NH, USA) connected to the sound recording system men-         (same weight and external case). Subsequently, the birds were released
+tioned above and a video camera (Handykam, Cornwall, UK). Sound        back inside their cages, and the above-mentioned sound and video
+and video recordings began as soon as the birds were placed in the     recording scheme were continued. Once vocal activity had again
+sound chambers and continued throughout the day, for 20 days           reached a stable plateau (day 15, see above), with no statistical differ-
+in total. The first 4 h after `lights on' were used to anal-           ence to baseline levels (day 7, Fig. 2), we proceeded with the next step
+yse and track vocal and locomotor activity (data available at          of the experiment. To investigate the effect of battery exchange, we
+http://datadryad.org/review?doi=doi:10.5061/dryad.h8h35). As a         caught the birds on day 16 about 20 min before `lights on', and
+proxy for the birds' vocal activity, we used the number of calls       exchanged the backpack batteries. Subsequently, the birds were
+
+© 2016 The Authors. Methods in Ecology and Evolution © 2016 British Ecological Society, Methods in Ecology and Evolution, 7, 1349­1358
+1352 L. F. Gill et al.                                                                                                                            2041210x, 2016, 11, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12610 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+(a)
+
+                                                                          Fig. 2. Calling behaviour (a) and movement
+
+                                                                          (b) before and after backpack attachment. (a)
+
+                                                                          Number of calls and (b) amount of movement
+
+                                                                          (= duration of motion-detected video record-
+
+                                                                          ings) for each day before (grey background)
+
+                                                                          and after backpack attachment (turquoise
+
+(b)                                                                       background). Black points and vertical lines
+
+                                                                          indicate Bayesian estimates and credible inter-
+
+                                                                          vals (CrI). Dashed horizontal black lines show
+
+                                                                          model estimate of calling activity (a) or of
+
+                                                                          movement (b) on day 7 (= baseline). If credible
+
+                                                                          intervals of 1 day do not overlap with this line
+
+                                                                          in the same graph, there is a difference between
+
+                                                                          the amount of calling (a) or of movement (b)
+
+                                                                          compared to the baseline. Data points from
+
+                                                                          different individuals are represented by differ-
+
+                                                                          ent white empty shapes (Bird ID). See Tables
+
+                                                                          S1 and S2 for exact fitted values and credible
+
+                                                                          intervals. Data available at http://datadryad.
+
+                                                                          org/review?doi=doi:10.5061/dryad.h8h35.
+
+returned to their cages, and the recording procedures described above     of the `non-focal' individuals had been recorded in the `focal'
+were resumed. The experiment ended on day 20 because bird activity        individual's backpack. Within each male's recording, we used
+levels had returned to baseline values and had not changed significantly  spectral differences to assign syllables to the `focal' or the `non-
+during the four previous days.                                            focal' bird. Backpack vocalisation recordings of the `focal' bird
+                                                                          showed higher amplitudes (Fig. S1) and contained higher power
+Selective sound recordings                                                in the low-frequency bands than the `non-focal' birds (TerMaat
+                                                                          et al. 2014; Gill et al. 2015) (Fig. 3). These vocalisations are indi-
+The aim of the next experiment was to evaluate the performance            vidual-specific (each bird has a unique structure, Zann 1984), and
+and selectivity of the backpack recordings in challenging acoustic        therefore, we were able to validate the above described assign-
+environments, such as loud noise or the presence of conspecifics.         ment based on spectral differences alone.
+We thus fitted 3 zebra finches (2 males; 1 female for vocal stimu-
+lation) with microphone backpacks, and subsequently housed                Performance of backpack vs. external microphone
+them together in a cage (1 9 1 9 1 m) equipped with a micro-              recordings. Next, to assess the system's efficiency at recording indi-
+phone (TC20; Earthworks) and a loudspeaker (KENWOOD                       vidual vocalisations despite loud external noise, we counted the song
+KFC-1761S; Kenwood Electronics, London, UK). After a 5-day                events recorded by the backpack and by an external microphone, in the
+habituation period, vocalisations were recorded via the backpack          two noise conditions. We assigned the songs to either of the two males
+microphones as well as by the external microphone for the first           based on spectro-temporal differences and used the most characteristic
+4 h after `lights on', on two subsequent days, during different           syllable as a proxy for song. Subsequently, we counted the number of
+conditions. On day 1, we recorded the vocalisations without               song occurrences recorded by the external microphone and by the
+changing the set-up (`no-noise' condition). On day 2, we recorded         backpack microphone, for both males.
+the vocalisations during playback of loud, constant white noise
+(`noise' condition; 80 dB, measured at 1 m from the speaker               Synchronous sound recordings
+using an SPL meter, HD600; Extech, Nashua, NH, USA).
+                                                                          Although the multichannel recording procedure results in synchro-
+Assigning focal vs. non-focal vocalisations. First, we evaluated          nised audio recordings (system-based), we performed a simple
+the system's performance at assigning the vocalisations to the bird       playback experiment to demonstrate this empirically. Six audio
+carrying the backpack (`focal bird') in the presence of vocalising        transmitters were distributed equidistantly on a wooden platform,
+conspecifics, in both noise conditions. For each male (1, 2),             at 80 cm from a loudspeaker (KENWOOD KFC-1761S; Ken-
+we identified the loudest vocalisation type by comparing wave-            wood Electronics). During a period of 24 h, we automatically
+form amplitudes. Due to the similarity of some song syllables             broadcasted a zebra finch call from the loudspeaker three times
+and distance calls, we combined these two categories as `loudest          per hour at 75 dB (measured at 80 cm from the loudspeaker
+syllable type'. We counted how many syllables of the `focal' and          using an SPL meter, see above) while continuously recording
+
+     © 2016 The Authors. Methods in Ecology and Evolution © 2016 British Ecological Society, Methods in Ecology and Evolution, 7, 1349­1358
+                                                                            Backpack mics overcome bioacoustic challenges 1353                           2041210x, 2016, 11, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12610 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+sound via the backpacks. The six resulting sound files were anal-           types), because, unlike song, calls were produced by the isolated birds
+ysed using custom software, following the paradigm described                in sufficient numbers for a sound statistical evaluation. In the backpack
+below (see Sound analyses). The timings of call onsets, as                  recordings, we measured the mean amplitudes of the background noise
+recorded by the different transmitters, were plotted against each           and of the loudest syllables coming from the focal and non-focal bird.
+other (e.g. Fig. 4b,c, data available at http://datadryad.org/              All amplitude values were obtained by calculating the mean amplitude
+review?doi=doi:10.5061/dryad.h8h35).                                        of the Hilbert transform of a given sound type using the package `see-
+                                                                            wave' (Sueur, Aubin & Simonis 2008) in R (R Core Team 2015)
+Battery life                                                                (Fig. S1). We used 10 samples for noise and 15 each for focal and non-
+                                                                            focal birds' vocalisations. All power spectra and sonograms (Figs 3
+Theoretical battery life of the transmitters was calculated as the bat-     and 5) were drawn in R (R Core Team 2015) using the package `see-
+tery's rated capacity divided by the device's consumption of current        wave' (Sueur, Aubin & Simonis 2008) (Spectrum size 4096 points, FFT
+(100 mAh/0Á22 mA = 454 h, 18Á9 days). For an empirical test, five           size 512,' hanning' window).
+transmitters were supplied with a new battery (1Á45 V, see above) and
+placed in a room with constant humidity and temperature (45%,               Vocal interaction analyses
+24°C). Their signal reception was checked once a day. Battery life was
+noted as expired when there was no signal.                                  For vocal interaction analyses, we used vocalisation recordings from
+                                                                            the 2 males and 1 female in both noise conditions (see `Selective sound
+Transmission distance                                                       recordings', 4 h per bird per day). We focused on the most frequent
+                                                                            call, the `stack' (TerMaat et al. 2014). As previously described (Anisi-
+Transmission distance was empirically tested using three devices. It was    mov et al. 2014; TerMaat et al. 2014; Gill et al. 2015), zebra finches
+defined as the furthest point that allowed signal reception and was         are likely to `reply' to another within 0Á5 s. Therefore, we used the
+assessed in three different conditions: outside a building, without (i)     number of vocalisations emitted within this narrow time window as
+and with (ii) an amplifier (Rohde and Schwartz, Berg am Laim, Ger-          the number of `answers'. Based on this, we drew vocal networks
+many, 20 dB rf amplifier), and inside a building (without amplification)    between three interacting individuals (Fig. 5b), with the direction and
+(iii).                                                                      thickness of the arrows reflecting the direction and the number of
+                                                                            answers (ranging from 76 to 645). To visualise in more detail the tim-
+ANALYSES                                                                    ing of vocalisations between each set of two birds (data available at
+                                                                            http://datadryad.org/review?doi=doi:10.5061/dryad.h8h35), we plot-
+Sound analyses                                                              ted peri-stimulus time histograms (Abeles 1982) (PSTHs, Figs 5b and
+                                                                            S2) in addition to the arrows. In these PSTHs, vocalisation onsets of
+All sound files were processed and analysed semi-automatically using        two birds were aligned and summed up in 20-ms bins. For plotting,
+custom software, to `cluster' (k-means) the individual vocalisations into   all bin values were normalised by the overall maximum value of a sin-
+calls and song (TerMaat et al. 2014; Gill et al. 2015). In the habituation  gle bin (150). The confidence intervals, indicated by horizontal red
+experiment, we focused on the number of calls per individual (all call      lines, are the result of a simulation of 1000 calls placed at random
+                                                                            times in the recording (TerMaat et al. 2014).
+
+Fig. 3. Spectral analysis of the focal and non-focal recording of a distance call. Power spectra (left) and sonograms (right) of the same male distance
+call recorded separately by the `focal' (top row, red) and by the `non-focal' bird's backpack (bottom row, blue). Both recordings were normalised for
+spectral analysis. Note that the maximum-power frequency differed greatly between `focal' and `non-focal' recordings which allowed an unequivocal
+identification of the sound-emitting individual. Grey dashed lines indicate frequency of maximum power (peak). Also see Audio S2.
+
+© 2016 The Authors. Methods in Ecology and Evolution © 2016 British Ecological Society, Methods in Ecology and Evolution, 7, 1349­1358
+1354 L. F. Gill et al.                                                                                                                                                                                2041210x, 2016, 11, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12610 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+(a)                                                                        (b)                                                                                Few hours
+
+      Birds with  Antennas,  Signal processing  Single, synchronous               23Time of transmitter B [h]
+     backpacks    Receivers      + recording         audio tracks
+
+                                                                                                                                                      22
+
+                                                                                                                                                      21
+
+External                                                                                                                                                  21      22      23
+  microphone
+                                                                                          (c)                                                                 Time of transmitter A [h]
+                                                                                                                                                                  = Reference time
+                                                                                                                      20
+                                                                                                                      15                                      24 hours
+                                                                                                                      10
+                                                                                                                       5   Time of transmitter B [h]                                    Values:
+
+                                                                                                                        0                                                                Recorded
+                                                                                                                          0                                                              Theoretical
+
+                                                External group recording                                                                                  5   10      15  20
+
+                                                                                                                                                             Time of transmitter A [h]
+                                                                                                                                                                  = Reference time
+
+Fig. 4. Synchronous audio recordings: (a) Workflow, (b) 4-h and (c) 24-h test recording. (a) Workflow of recording process: Each group
+member carries a backpack that transmits acoustic signals via a unique transmission frequency. Signals are received by one antenna and
+receiver per individual. After digitisation (`A­D converter'), multi-channel software records all audio tracks simultaneously, in real-time.
+External microphones (blue) may be connected to the system, for example as reference. (b, c) Time [hours] of two transmitters plotted
+against each other (x-axis: transmitter A; y-axis: transmitter B). Dashed lines indicate theoretical examples of clock drift (black upper: B
+faster than A; black lower: B slower than A; white: zero clock drift). Light blue dots show real values from a few hours at the end (b) of
+a 24-h test recording (c). Data available at http://datadryad.org/review?doi=doi:10.5061/dryad.h8h35.
+
+(a)                                             (b)
+
+Fig. 5. Vocal communication in noise. (a) Sonograms of a loud syllable in the `no-noise' (left) and `noise' (right, 80 dB) condition. Exact same sylla-
+bles were recorded by the backpack (top) and external microphone (bottom). Note that the noise completely masks the syllable in the external micro-
+phone (bottom right), but does not appear in the backpack recording (top right). (b) Vocal network of three birds (1 female, 2 males) recorded via
+backpack microphones in the `no-noise' (left) and `noise' (right) condition. Arrows indicate the direction and line thickness the amount of calls used
+to answer each individual (see Materials and methods). White rectangles represent peri-stimulus time histograms (see Materials and methods,
+Fig. S2, Audio S1).
+
+Statistical Analyses                                                       residuals. We used the day of the experiment as a categorical explana-
+                                                                           tory variable. For modelling the number of calls, we used individual id,
+All statistical analyses were performed using R (R Core Team 2015).        the centred (xcentred = x À mean(x)) tarsus length and scorer id as ran-
+We modelled the number of calls and of video duration (proxy for loco-     dom factors to account for between-individual differences in calling
+motor activity, see above) using linear mixed models, specifically apply-  activity and size, as well as a possible observer bias, respectively. For
+ing the function lmer [package `lme4' (Bates et al. 2015)]. Both           the locomotor activity model, we used the same random factors,
+outcome variables, the number of calls and the video duration, were        excluding scorer id (automated scoring). Models including all combina-
+square root-transformed to approach a normal distribution of               tions of random factors were compared to each other using AIC scores
+
+© 2016 The Authors. Methods in Ecology and Evolution © 2016 British Ecological Society, Methods in Ecology and Evolution, 7, 1349­1358
+                                                                              Backpack mics overcome bioacoustic challenges 1355                2041210x, 2016, 11, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12610 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+(Akaike 1970). Highest ranking models were the ones that included all         SELECTIVE SOUND RECORDINGS IN NORMAL AND NOISY
+random factors. These models were used for subsequent analyses of             CONDITIONS
+calling and locomotor activity. For both linear models, standard diag-
+nostic plots were used to assess whether assumptions were met. For the        Bird song can be strongly directional (Brumm & Todt 2003;
+model parameters, we used flat prior distributions. This means the            Brumm, Robertson & Nemeth 2011), and even without noise,
+credible intervals (CrI) were equal to confidence intervals obtained by       the external microphone picked up fewer song events than the
+frequentist methods, and sensitivity analyses of prior distributions are      backpack microphones. As explained above (see Materials and
+not required. To obtain the new set of parameters, we simulated 10000         methods `Assigning focal vs. non-focal vocalisations'), this was
+values from the joint posterior distribution of the model parameters          not due to an incorrect assignment of `focal' birds' vocalisa-
+using the function `sim' of the package `arm'. The 95% CrIs shown in          tions (Figs 3 and S1). Instead, this means that backpack
+Fig. 2 were calculated from the 2Á5% and 97Á5% quantiles of the simu-         recordings give a more accurate representation of vocalisation
+lated values as lower and upper limits, and we used the means as esti-        events than external microphones.
+mates (fitted values). We used the derived parameters from the
+posterior distributions to test specific hypotheses (e.g. differences from    Focal vs. non-focal
+the baseline). To calculate the probability of a difference between activ-
+ity levels on different days, we calculated the proportion of differing       Assuming that `focal' birds' syllables had higher overall ampli-
+simulated values (e.g. number of calls on different days). We considered      tudes (Fig. S1) and contained more power in the low-frequency
+them to be statistically different from each other (significant) if the pos-  bands than the recordings of `non-focal' birds (TerMaat et al.
+terior probability was larger than 0Á95. See Tables S1 and S2 for exact       2014; Gill et al. 2015; Fig. 3, Audio S2, see Materials and
+fitted values and CrI plotted in Fig. 2 (negative values set to 0).           methods) resulted in 0­10% of `non-focal' syllables recorded
+                                                                              by the `focal' backpacks during both noise conditions. Specifi-
+Results                                                                       cally, in the `no-noise' condition, we counted 936 (1) and 777
+                                                                              syllables (2) in the `focal', and 92 (1) and 4 (2) in the `non-
+EFFECTS OF BACKPACK ATTACHMENT AND BATTERY                                    focal' backpack recordings (i.e. 9Á8 and 0Á5%, respectively). In
+EXCHANGE                                                                      the `noise' condition, we found 1353 (1) and 1244 (2) sylla-
+                                                                              bles in the `focal' and 88 (1) and 0 (2) in the `non-focal'
+Attaching the established and customised leg-loop harness                     backpack recordings (9Á3 and 0%, respectively). Using the
+(Rappole & Tipton 1991) lasted 53Á7 Æ 18Á2 s (mean Æ stan-                    individually distinct syllables for validation gave identical
+dard deviation, n = 7), and birds were able to fly immediately                results. The differences in spectral features alone were enough
+afterwards (Video S1). Handling duration while fitting the                    to accurately assign the signaller: none of these syllables were
+backpacks was thus comparable to, or even shorter than, regu-                 assigned to an incorrect signaller. Therefore, there was no need
+lar bird banding ­ a standard procedure in ornithology.                       for any additional device, for example accelerometers (Anisi-
+                                                                              mov et al. 2014), to reliably assign the vocalisations.
+   Calling behaviour (Fig. 2a, Table S1) strongly decreased
+immediately after backpack attachment ((fitday À fitbaseline)/                Backpack vs. external
+fitbaseline: by 99Á97%; P < 0Á001) and gradually increased from
+the next day onwards. After 72 h, there was no statistical differ-            In the `no-noise' condition, fewer events were detected by the
+ence (see `Materials and methods' for definition) between pre-                external microphone than by the backpacks. Specifically, we
+and post-backpack calling activity (P = 0Á102; but remaining                  found 492 (1) and 607 songs (2) in the external and 525 (1)
+42Á5% decrease). Locomotor activity (Fig. 2b, Table S2)                       and 655 (2) in the backpack recordings. During `noise', songs
+decreased immediately (by 70Á16%; P < 0Á001), but returned to                 were completely masked in the external recordings and were
+pre-backpack values after 24 h (27Á96% decrease; P = 0Á202).                  only detectable in the backpack recordings (950 (1) and 247
+                                                                              (2) songs, Fig. 5a, Audio S1). Thus, the on-board micro-
+   Capturing the birds and replacing the transmitter batteries                phones were more accurate than conventional ones at collect-
+(battery exchange: 5­10 s, total handling time including catch-               ing data from interacting birds across different environmental
+ing: <1 min) after birds had habituated to the backpacks sig-                 conditions. Therefore, it is possible to draw vocal networks
+nificantly decreased calling only on the day of manipulation                  and investigate vocal interactions with individual-level resolu-
+(by 61Á05%; P = 0Á024, Fig. 2a; next day: 3Á34% increase;                     tion, even in acoustically challenging conditions (Fig. 5b,
+P = 0Á532; all comparisons with baseline, see Fig. 2a,                        Audio S1).
+Table S1). Locomotor activity was not affected statistically
+but decreased by 45Á31% (P = 0Á079, see Fig. 2b, Table S2).                   SYNCHRONOUS RECORDINGS, BATTERY LIFE AND
+Thus, this disturbance was weaker and birds recovered faster                  TRANSMISSION DISTANCE
+than after initial backpack attachment. Additionally, they did
+not impede successful reproduction. Copulations, egg-laying                   The set-up we describe here involved a single, multichannel
+and parental care were frequently observed (P.B.D' Amelio &                   recording device. This resulted in identical stimulus onsets in
+N.M. Adreani, unpublished data). Also, using an older ver-                    different recordings (n = 6) (Fig. 4, http://datadryad.org/
+sion of the backpacks on previously unmated birds resulted in                 review?doi=doi:10.5061/dryad.h8h35), that is precise system-
+a mean clutch size of 4Á55 eggs (unpublished data from Gill                   based temporal alignment of multiple audio tracks.
+et al. 2015) which was similar to the mean in one of the insti-
+tute's breeding colonies (W. Forstmeier, pers. comm.).
+
+© 2016 The Authors. Methods in Ecology and Evolution © 2016 British Ecological Society, Methods in Ecology and Evolution, 7, 1349­1358
+1356 L. F. Gill et al.                                                                                                                   2041210x, 2016, 11, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12610 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+   Transmission distance (n = 3) without using an amplifier         comes at a cost of precision. Moreover, such devices could
+ranged from 11Á3 to 15Á8 m inside and from 11Á3 to 13Á72 m          affect potential research questions by increasing animal weight
+outside. With amplification, higher values were obtained            load or by imposing specific technical requirements, for exam-
+(25Á1­26Á7 m).                                                      ple unstructured environments [necessary for infrared-based
+                                                                    synchronisation (Anisimov et al. 2014)]. Telemetric devices
+   Battery life (n = 5) amounted to 16Á2 Æ 0Á83 days in stan-       (transmitters), on the other hand, do not store information on
+dardised conditions (see Materials and methods).                    the animals and thus allow extended, continuous recording
+                                                                    periods and system-based synchrony while maintaining small
+Discussion                                                          size and light weight (TerMaat et al. 2014; Gill et al. 2015).
+                                                                    Therefore, they may not only have smaller direct effects on the
+Using our transmitters, we were able to record multiple vocal-      animals (Wilson & McMahon 2006), but also allow longer
+ising individuals unequivocally, even in noise, without any         continuous recordings that can bypass handling-related effects.
+additional identification technique (e.g. accelerometry in Anisi-   However, their application can be restricted by transmission
+mov et al. 2014). For many questions in vocal communication,        range. In our set-up, the signals were received up to a distance
+it is also important to reconstruct the precise timing of vocal     of 26 m which allows recording animals in large enclosures
+events (Brumm & Slater 2007; TerMaat et al. 2014; Gill et al.       and even in the field under certain conditions, if an adequate
+2015). Our approach involved system-based synchrony of mul-         power supply is provided. Specifically, if the position of an ani-
+tiple audio tracks, thus eliminating clock drift. Also, our         mal can be anticipated, it is possible to capture its vocalisations
+microphone backpacks were fast and easy to apply and                by placing the receiving antenna accordingly, for example close
+allowed the birds to fly immediately afterwards (Video S1).         to the nest, roost, lek or colony. Or, if the species allows being
+From quantifying activity levels, we found that attaching back-     approached (Radford & Ridley 2008; Bousquet, Sumpter &
+packs affected not only locomotor, but also vocal behaviour,        Manser 2011), it could even be possible to follow a set of vocal-
+that is the behaviour which this methodology was intended to        ising individuals. Additionally, transmission distance and
+capture. Moreover, vocal activity was also affected by handling     recording time could be increased if the study species could
+necessary for battery replacement or data retrieval (Anisimov       cope with an augmented weight.
+et al. 2014; Couchoux et al. 2015) which, to our knowledge,
+has not been evaluated before. All measured behavioural                In small animals, particularly in birds, devices need to be
+effects were only temporary, with vocal and locomotor activity      light weight and ergonomic to prevent constraints on locomo-
+recovering after 72 and 24 h after backpack attachment, and         tion and other behaviours (Hooge 1991; Barron, Brawn &
+vocal activity recovering within 24 h after battery exchange.       Weatherhead 2010; Vandenabeele et al. 2012, 2014; Blackburn
+Because stress levels are lower in non-isolated zebra finches       et al. 2016). So far, the effects on vocal behaviour in addition
+(Perez et al. 2012), it is possible that more naturalistic experi-  to locomotor activity were reported only once (Anisimov et al.
+mental settings could result in even faster recovery rates.         2014), and, compared to in our study, ceased after a longer per-
+                                                                    iod of time. This was probably due to a device with higher pro-
+   An ideal way to study the ecology and evolution of vocal         portional weight and less ergonomic harness whose
+communication would be to capture all vocalisations and their       attachment required anaesthesia. Especially in the field, it is
+drivers in natural settings. But complex social and physical        important to ensure that such devices do not hamper normal
+contexts can be acoustically challenging (Brumm 2004; Clem-         locomotion (Barron, Brawn & Weatherhead 2010; Blackburn
+mons & Howitz 2010; Bousquet, Sumpter & Manser 2011),               et al. 2016). Our device is currently the lightest on-board
+especially when individual-level information is important.          microphone method and can be applied to animals as small as
+Compared to most data commonly collected via remote sens-           hummingbirds (ongoing study on black jacobins, Florisuga
+ing, acoustic recordings require high sampling rates and thus       fusca, pers. comm. Monte & Gahr, 2016). However, deploying
+have high storage and energy demands. Therefore, vocal com-         observation devices on living animals may influence various
+munication has not been frequently studied using backpacks          aspects of their lives (Hooge 1991; Ludynia et al. 2012; Anisi-
+(Wilmers et al. 2015). Recent technology has made previously        mov et al. 2014), and weight is not the only property of a back-
+unexplored questions more accessible by providing data from         pack that may affect them. Therefore, it is important to pay
+individuals behaving in more biologically meaningful settings       attention to unexpected complications that may arise. For
+than ever before. Animal-borne recorders (loggers) have pro-        example, during earlier stages of the device, we noted strong
+ven useful in gaining normalised sound recordings, irrespective     behavioural effects of the protruding antenna. In fact, in a pre-
+of the distance towards any receiving base station (Johnson,        vious study, the antenna had to be incorporated into the har-
+Aguilar de Soto & Madsen 2009; Cvikel et al. 2014; Couchoux         ness for females to ensure normal reproductive behaviours
+et al. 2015). However, they are subject to weight, storage and      (Gill et al. 2015), which came at a cost of transmission quality.
+battery constraints. In addition, whenever multiple devices         In the device's current version, this has been overcome by
+have internal clocks, their timing eventually drifts apart (clock   incorporating the antenna wire in the backpack (coil). Thus,
+drift). Post hoc synchronisation of audio tracks is possible by     our backpacks allow successful reproduction (pers. obs., see
+using additional signals, such as a master device (Levin et al.     Results `Effects of backpack attachment and battery
+2015), GPS (Walker et al. 2015) or infrared pulses (Anisimov        exchange') and can be used in various complex physical and
+et al. 2014) as an external reference (e.g. Fig. 4b). However,      social settings.
+this requires a substantial amount of data processing and
+
+© 2016 The Authors. Methods in Ecology and Evolution © 2016 British Ecological Society, Methods in Ecology and Evolution, 7, 1349­1358
+                                                                            Backpack mics overcome bioacoustic challenges 1357                                       2041210x, 2016, 11, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12610 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+   In general, if recordings are made before animals have recov-            Acknowledgements
+ered from backpack attachment, there can be confounding
+effects in the outcome of an experiment. One way of overcoming              We are grateful to Lisa Trost and Markus Abels for technical support and advice.
+this is through a thorough assessment and subsequent exclusion              We thank Damien Farine and Rudolf Alexander Steinbrecht for useful comments
+of any affected recordings, which is possible only when record-             and suggestions. We also thank the IMPRS research school for training and
+ing duration (up to 16 days in our study) exceeds the habitua-              support.
+tion period (up to 3 days in our study). Such long-term
+continuous recordings thus further extend the scope of scientific           Data accessibility
+questions that can be addressed by enabling us to track within-
+individual changes in vocal behaviour of undisturbed animals,               All processed data used in this publication are provided within the text and in the
+for example in response to changing contexts. For instance, it              data repository dryad (http://dx.doi.org/10.5061/dryad.h8h35) (Gill et al. 2016).
+would be possible to investigate with minimal impact the vocal
+ontogeny of individuals, by following the development of all                Author contributions
+their vocalisations, even in complex social environments.
+                                                                            L.F.G.*, P.B.D.* and M.N.A.* share the first authorship and the order in which
+   Because the multi-channel recording procedure results in                 the names appear was chosen at random. L.F.G.*, P.B.D.* and M.N.A.* carried
+perfectly synchronised tracks, it is not only possible to study             out conception and study design. L.F.G.*, P.B.D.* and M.N.A.* performed
+spectro-temporal features of vocalisations, but also the tempo-             experiments and analysed results. A.T. and M.C.G. advised on the analyses and
+ral relationships between vocal events. This method would                   on the interpretation of the results. A.T. and M.C.G. conceptualised the wireless
+therefore be suitable for investigating vocal networks of highly            microphones and drove their development. H.S provided key technical expertise.
+vocal, group-living animals (see Fig. 5b). For example, the                 L.F.G.*, P.B.D.* and M.N.A.* wrote the manuscript with support from all
+white-browed sparrow weaver (Plocepasser mahali) produces                   authors.
+complex duets and chorus song that seem to be linked with
+social status and pair bond (Voigt, Gahr & Leitner 2006).                   Conflict of interest
+However, their vocalisations are difficult to assign to specific
+individuals. Because the singing behaviour is predictable in                The authors declare no competing financial interests.
+time and place, this species seems a promising candidate for
+field studies (ongoing pilot project, pers. comm. Leitner &                 References
+Voigt, 2016). But fine-scale temporal precision and synchrony
+are not only important for studying vocal interactions. They                Abeles, M. (1982) Quantification, smoothing, and confidence limits for single-
+are also a prerequisite for other subjects of investigation, such              units' histograms. Journal of Neuroscience Methods, 5, 317­325.
+as the coordination of high-speed multimodal courtship beha-
+viours (Bostwick 2003; Ota, Gahr & Soma 2015), echolocation                 Akaike, H. (1970) Statistical predictor identification. Annals of the Institute of Sta-
+(Cvikel et al. 2014), or electrophysiology (TerMaat et al.                     tistical Mathematics, 22, 203­217.
+2014). Because the recording process allows connecting and
+recording further channels in parallel (e.g. spiking neurons,               Anisimov, V.N., Herbst, J.A., Abramchuk, A.N., Latanov, A.V., Hahnloser,
+heart rate), it is possible to investigate the meaning of vocal                R.H.R. & Vyssotski, A.L. (2014) Reconstruction of vocal interactions in a
+signals by integrating them into a variety of contexts.                        group of small songbirds. Nature Methods, 11, 1135­1137.
+
+   In conclusion, it is important to evaluate potential effects of          Arlt, D., Low, M. & Part, T. (2013) Effect of geolocators on migration and subse-
+a given methodology in order to minimise an influence on the                   quent breeding performance of a long-distance passerine migrant. PLoS One,
+study species and ultimately on the research question. Using                   8, e82316.
+our method, it is possible to quantify vocal behaviour with
+individual-level resolution in largely undisturbed subjects.                Barron, D.G., Brawn, J.D. & Weatherhead, P.J. (2010) Meta-analysis of trans-
+Therefore, challenging aspects of vocal communication can be                   mitter effects on avian behaviour and ecology: meta-analysis of avian transmit-
+investigated in small animals, even in small birds, while they                 ter effects. Methods in Ecology and Evolution, 1, 180­187.
+behave freely in structured, acoustically complex or changing
+environments, even in the field. Animal-attached microphones                Bates, D., Machler, M., Bolker, B. & Walker, S. (2015) Fitting linear mixed-
+thus allow collecting unbiased vocal information from individ-                 effects models using "lme4.". Journal of Statistical Software, 67, 1­48.
+uals in previously unexplored situations ranging from large
+groups to loud anthropogenic noise, which in turn will advance              Blackburn, E., Burgess, M., Freeman, B., Risely, A., Izang, A., Ivande, S., Hew-
+our understanding of mechanisms and evolution of animal                        son, C. & Cresswell, W. (2016) An experimental evaluation of the effects of
+communication.                                                                 geolocator design and attachment method on between-year survival on Whin-
+                                                                               chats Saxicola rubetra. Journal of Avian Biology, 47, 1­10.
+Ethics statement
+                                                                            Bostwick, K.S. (2003) High-speed video analysis of wing-snapping in two mana-
+All housing and experimental procedures were approved by the Government of     kin clades (Pipridae: Aves). Journal of Experimental Biology, 206, 3693­3706.
+Upper Bavaria (55.2-1-54-2532-25-09 and 55.2-1-2532-181-12).
+                                                                            Bousquet, C.A.H., Sumpter, D.J.T. & Manser, M.B. (2011) Moving calls: a vocal
+                                                                               mechanism underlying quorum decisions in cohesive groups. Proceedings of
+                                                                               the Royal Society of London B: Biological Sciences, 278, 1482­1488.
+
+                                                                            Brumm, H. (2004) The impact of environmental noise on song amplitude in a ter-
+                                                                               ritorial bird. Journal of Animal Ecology, 73, 434­440.
+
+                                                                            Brumm, H., Robertson, K.A. & Nemeth, E. (2011) Singing direction as a tool to
+                                                                               investigate the function of birdsong: an experiment on sedge warblers. Animal
+                                                                               Behaviour, 81, 653­659.
+
+                                                                            Brumm, H. & Slater, P. (2007) Animal communication: timing counts. Current
+                                                                               Biology, 17, R521­R523.
+
+                                                                            Brumm, H. & Todt, D. (2003) Facing the rival: directional singing behaviour in
+                                                                               nightingales. Behaviour, 140, 43­53.
+
+                                                                            Chipman, E.D., McIntyre, N.E., Ray, J.D., Wallace, M.C. & Boal, C.W. (2007)
+                                                                               Effects of radiotransmitter necklaces on behaviors of adult male western bur-
+                                                                               rowing owls. The Journal of Wildlife Management, 71, 1662­1668.
+
+                                                                            Clemmons, J. & Howitz, J.L. (2010) Development of early vocalizations and the
+                                                                               Chick-a-dee Call in the Black-capped Chickadee, Parus atricapillus. Ethology,
+                                                                               86, 203­223.
+
+© 2016 The Authors. Methods in Ecology and Evolution © 2016 British Ecological Society, Methods in Ecology and Evolution, 7, 1349­1358
+1358 L. F. Gill et al.                                                                                                                                                       2041210x, 2016, 11, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12610 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+Couchoux, C., Aubert, M., Garant, D. & Reale, D. (2015) Spying on small wild-          Radford, A.N. & Ridley, A.R. (2008) Close calling regulates spacing between for-
+   life sounds using affordable collar-mounted miniature microphones: an inno-            aging competitors in the group-living pied babbler. Animal Behaviour, 75, 519­
+   vative method to record individual daylong vocalisations in chipmunks.                 527.
+   Scientific Reports, 5, 10118.
+                                                                                       Rappole, J.H. & Tipton, A.R. (1991) New harness design for attachment of radio
+Cvikel, N., Levin, E., Hurme, E., Borissov, I., Boonman, A., Amichai, E. &                transmitters to small passerines. Journal of Field Ornithology, 62, 335­337.
+   Yovel, Y. (2014) On-board recordings reveal no jamming avoidance in wild
+   bats. Proceedings of the Royal Society of London B: Biological Sciences, 282,       Ropert-Coudert, Y. & Wilson, R.P. (2005) Trends and perspectives in animal-
+   20142274­20142274.                                                                     attached remote sensing. Frontiers in Ecology and the Environment, 3, 437.
+
+R Core Team, 2015 R: A Language and Environment for Statistical Computing. R           Schregardus, D.S., Pieneman, A.W., Ter Maat, A., Jansen, R.F., Brouwer, T.J.F.
+   Foundation for Statistical Computing, Vienna, Austria. Available at: http://           & Gahr, M.L. (2006) A lightweight telemetry system for recording neuronal
+   www.R-project.org/.                                                                    activity in freely behaving small animals. Journal of Neuroscience Methods,
+                                                                                          155, 62­71.
+Elie, J.E., Mariette, M.M., Soula, H.A., Griffith, S.C., Mathevon, N. & Vignal,
+   C. (2010) Vocal communication at the nest between mates in wild zebra               Sueur, J., Aubin, T. & Simonis, C. (2008) Seewave: a free modular tool for sound
+   finches: a private vocal duet? Animal Behaviour, 80, 597­605.                          analysis and synthesis. Bioacoustics, 18, 213­226.
+
+Furrer, R.D. & Manser, M.B. (2009) Banded mongoose recruitment calls                   TerMaat, A., Trost, L., Sagunsky, H., Seltmann, S. & Gahr, M. (2014) Zebra
+   convey information about risk and not stimulus type. Animal Behaviour,                 finch mates use their forebrain song system in unlearned call communication.
+   78, 195­201.                                                                           PLoS One, 9, e109334.
+
+Gill, L.F., Goymann, W., Ter Maat, A. & Gahr, M. (2015) Patterns of call com-          Thorpe, W.H., Hall-Craggs, J., Hooker, B., Hooker, T. & Hutchinson, R., 1972.
+   munication between group-housed zebra finches change during the breeding               Duetting and Antiphonal Song in Birds: Its Extent and Significance, Behaviour
+   cycle. eLife, 4.                                                                       Supplements. Brill, Leiden.
+
+Gill, L.F., D'Amelio, P.B., Adreani, N.M., Sagunsky, H., Gahr, M.C. & ter              Vandenabeele, S.P., Shepard, E.L., Grogan, A. & Wilson, R.P. (2012) When
+   Maat, A. (2016) Data from: A minimum-impact, flexible tool to study vocal              three per cent may not be three per cent; device-equipped seabirds experience
+   communication of small animals with precise individual-level resolution.               variable flight constraints. Marine Biology, 159, 1­14.
+   Dryad Digital Repository, http://dx.doi.org/10.5061/dryad.h8h35
+                                                                                       Vandenabeele, S.P., Grundy, E., Friswell, M.I., Grogan, A., Votier, S.C. & Wil-
+Goldbogen, J.A., Stimpert, A.K., DeRuiter, S.L., Calambokidis, J., Friedlaender,          son, R.P. (2014) Excess baggage for birds: inappropriate placement of tags on
+   A.S., Schorr, G.S., Moretti, D.J., Tyack, P.L. & Southall, B.L. (2014) Using           gannets changes flight patterns. PLoS One, 9, e92657.
+   accelerometers to determine the calling behavior of tagged baleen whales. Jour-
+   nal of Experimental Biology, 217, 2449­2455.                                        Voigt, C., Gahr, M. & Leitner, S. (2006) Repertoire and structure of duet and solo
+                                                                                          songs in cooperatively breeding white-browed sparrow weavers. Behaviour,
+Hiryu, S., Shiori, Y., Hosokawa, T., Riquimaroux, H. & Watanabe, Y. (2008)                143, 159­182.
+   On-board telemetry of emitted sounds from free-flying bats: compensation for
+   velocity and distance stabilizes echo frequency and amplitude. Journal of Com-      Walker, J.S., Jones, M.W., Laramee, R.S., Holton, M.D., Shepard, E.L., Wil-
+   parative Physiology. A, Neuroethology, Sensory, Neural, and Behavioral Physi-          liams, H.J. et al. (2015) Prying into the intimate secrets of animal lives; soft-
+   ology, 194, 841­851.                                                                   ware beyond hardware for comprehensive annotation in "Daily Diary" tags.
+                                                                                          Movement Ecology, 3, 1­16.
+Hooge, P.N. (1991) The effects of radio weight and harnesses on time budgets
+   and movements of acorn woodpeckers (El Efecto del Peso de Radio Trans-              Wilmers, C.C., Nickel, B., Bryce, C.M., Smith, J.A., Wheat, R.E. & Yovovich, V.
+   misores y Arneses en la Inversion del Tiempo y los Movimientos de Melaner-             (2015) The golden age of bio-logging: how animal-borne sensors are advancing
+   pes formicivorus). Journal of Field Ornithology, 62, 230­238.                          the frontiers of ecology. Ecology, 96, 1741­1753.
+
+Ilany, A., Barocas, A., Kam, M., Ilany, T. & Geffen, E. (2013) The energy cost of      Wilson, R.P. & McMahon, C.R. (2006) Measuring devices on wild animals: what
+   singing in wild rock hyrax males: evidence for an index signal. Animal Beha-           constitutes acceptable practice? Frontiers in Ecology and the Environment, 4,
+   viour, 85, 995­1001.                                                                   147­154.
+
+Johnson, M., Aguilar de Soto, N. & Madsen, P. (2009) Studying the behaviour            Zann, R.A. (1984) Structural variation in the zebra finch distance call. Zeitschrift
+   and sensory ecology of marine mammals using acoustic recording tags: a                 fur Tierpsychologie, 66, 328­345.
+   review. Marine Ecology Progress Series, 395, 55­73.
+                                                                                       Received 7 March 2016; accepted 12 June 2016
+Levin, I.I., Zonana, D.M., Burt, J.M. & Safran, R.J. (2015) Performance of             Handling Editor: Robert Freckleton
+   encounternet tags: field tests of miniaturized proximity loggers for use on small
+   birds. PLoS One, 10, e0137242.                                                      Supporting Information
+
+Ludynia, K., Dehnhard, N., Poisbleau, M., Demongin, L., Masello, J.F. & Quill-         Additional Supporting Information may be found online in the support-
+   feldt, P. (2012) Evaluating the impact of handling and logger attachment on         ing information tab for this article:
+   foraging parameters and physiology in southern rockhopper penguins. PLoS
+   One, 7, e50429.                                                                     Fig. S1. Amplitudes of different sound events recorded by backpack.
+
+Mann, N.I., Dingess, K.A. & Slater, P.J. (2006) Antiphonal four-part synchro-          Fig. S2. Interaction details from Fig. 5 (PSTH).
+   nized chorusing in a Neotropical wren. Biology Letters, 2, 1­4.
+                                                                                       Audio S1. Sound files corresponding to Fig. 3a.
+McIntyre, T. (2015) Animal telemetry: tagging effects. Science, 349, 596­597.
+Ota, N., Gahr, M. & Soma, M. (2015) Tap dancing birds: the multimodal mutual           Audio S2. Sound files corresponding to Fig. S3.
+
+   courtship display of males and females in a socially monogamous songbird.           Video S1. Backpack attachment (real time).
+   Scientific Reports, 5, 16614.
+Otter, K., Chruszcz, B. & Ratcliffe, L. (1997) Honest advertisement and song out-      Table S1. Estimated parameters for calling activity.
+   put during the dawn chorus of black-capped chickadees. Behavioral Ecology,
+   8, 167­173.                                                                         Table S2. Estimated parameters for locomotor activity.
+Pennycuick, C.J., Fast, P.L.F., Ballerstadt, N. & Rattenborg, N. (2012) The effect
+   of an external transmitter on the drag coefficient of a bird's body, and hence on
+   migration range, and energy reserves after migration. Journal of Ornithology,
+   153, 633­644.
+Perez, E.C., Elie, J.E., Soulage, C.O., Soula, H.A., Mathevon, N. & Vignal, C.
+   (2012) The acoustic expression of stress in a songbird: does corticosterone drive
+   isolation-induced modifications of zebra finch calls? Hormones and Behavior,
+   61, 573­581.
+Phillips, R.A., Xavier, J.C. & Croxall, J.P. (2003) Effects of satellite transmitters
+   on albatrosses and petrels. The Auk, 120, 1082.
+
+© 2016 The Authors. Methods in Ecology and Evolution © 2016 British Ecological Society, Methods in Ecology and Evolution, 7, 1349­1358
+

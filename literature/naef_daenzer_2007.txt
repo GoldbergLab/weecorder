@@ -1,0 +1,265 @@
+                                                                                   J. Avian Biol. 38: 404 Á 407, 2007
+                                                                              doi: 10.1111/j.2007.0908-8857.03863.x
+                                                               Copyright # J. Avian Biol. 2007, ISSN 0908-8857
+
+                                                              Received 15 December 2005, accepted 29 June 2006
+
+An allometric function to fit leg-loop harnesses to
+terrestrial birds
+
+Beat Naef-Daenzer
+
+B. Naef-Daenzer, Swiss Ornithological Institute, Luzernerstrasse 6, CH-6204 Sempach, Switzerland. E-mail: beat.naef@vogelwarte.ch
+
+     Harnesses are indispensable for a long-term attachment of instruments to animals, particularly birds. The exact
+     fit is crucial for both the reliability of the tags and the animals' health and natural behaviour. Using data from 19
+     bird species ranging from 8 Á400 g, I present an allometric function to calculate the dimension of leg-loop
+     harnesses for birds on the basis of body mass data. The model greatly facilitates determining the correct loop
+     span for new species without time-consuming experiments. More importantly, the equation permits calculation
+     of the excess span that is required for tagging juvenile, still growing birds.
+
+The proper attachment of radio-tags and other instru-         with very short thighs (e.g. ducks). This type of harness
+ments is of prime importance for avoiding adverse             leaves critical parts such as the flight muscles and major
+effects to study animals. Although few studies are            fat deposits untouched. Furthermore, there is little
+specifically designed to assess possible effects of tagging,  possibility of the bird becoming entangled. However, it
+researchers are aware of the methodological problems          is important that the loops fit accurately. If they are too
+and ethical responsibility. Many authors report no            large, the bird will step out in a short time, if they are
+adverse effects (birds: e.g. Brigham 1989, Hill and           too tight, hopping or walking will be restricted, and the
+Talent 1990, Neudorf and Pitcher 1997, Naef-Daenzer           bird is at risk of physical harm. Therefore, determining
+et al. 2001a, Sunde 2006), however, others indi-              the appropriate loop size for a particular species requires
+cate considerable impact, for example, on activity            some experimentation, which is difficult where keeping
+time allocation (Hooge 1991), foraging performance            a few animals in captivity for a short period is
+(Massey et al. 1988, Ackermann et al. 2004), and              impractical. Here, I present an allometric model for
+survival (Petty et al. 2004). Glue and tail-mounts are        determining the appropriate loop span of leg-loop
+very suitable for short-term studies. Harnesses are           harnesses. Since body mass data are available for most
+indispensable for the long-term instrumentation of            bird species, such a function will allow predicting the
+animals (reviewed by Kenward 2001). However, har-             correct loop span without extensive experimentation.
+ness mounts pose the problem that they may inhibit, for
+example, the action of flight muscles or the deposition       Methods
+of fat if they are too snug. On the other hand, birds may
+entangle a wing, leg or the bill if harnesses are loose,      I used data from research conducted at the Swiss
+which can result in immobilization and fatal harm. The        Ornithological Institute as well as information provided
+fitting problems are particularly tricky when juvenile        by foreign researchers in response to an inquiry to the
+animals are tagged before their growth is completed           Biotelem mailing list (biotelem@bgu.listserv.ac.il). Data
+(Sunde 2006).                                                 on body mass and the empirically determined harness
+                                                              span for 19 species were used. These ranged from coal tit
+   The Rappole-type harness for birds fits around the         Parus ater (8 Á11 g) to grey partridge Perdix perdix
+thighs, and is an alternative to back-packs or under-         (350 Á400 g). Each species provided one independent
+wing loop harnesses (Rappole and Tipton 1991). It
+proved very reliable for many bird species, except those
+
+404
+data point (average mass in g, and average span in mm),       Fig. 1. Illustration of how harness loop span was measured      1600048x, 2007, 3, Downloaded from https://nsojournals.onlinelibrary.wiley.com/doi/10.1111/j.2007.0908-8857.03863.x by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+except species with large body mass variation or sex          for modelling the allometric relationship with body mass. The
+dimorphism. For one species, two independent esti-            drawing shows a standard transmitter design (grey) with the
+mates from different research projects were supplied          two loops stretched out but unextended. The length of cord
+(thus, total n 024 data pairs). The list of sample species,   required for a specific span depends on the geometry and is
+raw data and data sources is given in Table 1. I measured     best measured on a drawing.
+loop dimensions using the span of the loops, including
+the width of the transmitter case, with the loops
+stretched but not extended (where elastic cords were
+used, Fig. 1). The number of individuals that were
+tagged was not included in the analysis.
+
+   Since no independent data were available to validate
+the model I used a cross-validation procedure. Each
+species was excluded from the calculation of the allo-
+metric function, and the residuals of the empirically
+determined harness span to the predicted span were used
+as a test value. Additional validation was obtained by test-
+ing calculated harness sizes in the field for two small
+passerine species and the bearded vulture Gypaetus barb-
+atus , a species far out of the range of body mass for which
+the equation was calculated, and by comparing the calcu-
+lated values with the empirically determined harness size.
+
+Table 1. Raw data and data sources for the bird species included into the allometric model.
+
+Species                                    No. in Fig. 2 Body mass, g Loop span, mm                    Data source
+
+Coal tit Parus ater                        1                       8  34                     Own data
+                                                                 11
+Coal tit Parus ater                        1                     12   38                     Own data
+                                                                 13
+Blue tit Parus caeruleus                   2                     18   40                     Own data
+                                                                 19
+Kentucky warbler Oporornis formosus        3                     22   42                     Rappole and Tipton 1991
+
+Barn swallow Hirundo rustica               4                     23   42                     Own data
+                                                                 26
+Great tit Parus major                      5                     28   44                     Own data
+
+House finch Carpodacus mexicanus           6                     36   44                     E. Swarthout, Cornell Lab.
+                                                                 40
+                                                                 40                          es243@cornell.edu
+                                                                 43
+Nightingale Luscinia megarhynchos          7                     61   48                     V. Amrhein v.amrhein@unibas.ch
+                                                                 71
+Wood lark Lullula arborea                  8                   100    51                     Own data
+                                                               220
+Bicknell's thrush Catharus bicknelli       9                          49                     K. McFarland
+                                                               220
+                                                               230                           kmcfarland@vinsweb.org
+                                                               300
+Alpine accentor Prunella collaris, female  10                  330    54                     L. Heer, pers. comm.
+                                                               340
+Alpine accentor Prunella collaris, male    10                  410    56                     L. Heer, pers. comm.
+                                                              5150
+Wood thrush Hylocichla mustelina           11                         58                     Rappole and Tipton 1991
+                                                              6000
+Wood thrush Hylocichla mustelina           11                         56                     Powell et al. 1998
+                                                              8000
+White throated robin Turdus assimilis      12                         60                     E. Cohen emlcohen@hotmail.com
+
+White throated robin Turdus assimilis      12                         70                     E. Cohen emlcohen@hotmail.com
+
+Common grackle Quiscalus quiscula          13                         80                     Rappole and Tipton, 1991
+
+Black stilt Himantopus novezelandiae       14                         98                     R. Maloney, Twizel NZ
+
+                                                                                             maloney@doc.govt.nz
+
+Kestrel Falco tinnunculus                  15                         100                    Own data
+
+Woodcock Scolopax rusticola                16                         110                    Own data
+
+Long-eared owl Asio otus                   17                         115                    Own data
+
+Grey partridge Perdix perdix               18                         120                    Own data
+
+Barn owl Tyto alba                         19                         121                    Own data
+
+Grey partridge Perdix perdix, large        18                         130                    Own data
+
+Bearded vulture Gypaetus barbatus (not                                358                    D. Hegglin, pers. comm.
+
+in model)
+
+Bearded vulture Gypaetus barbatus (not                                385                    D. Hegglin, pers. comm.
+
+in model)
+
+Bearded vulture Gypaetus barbatus (not                                450                    D. Hegglin, pers. comm.
+
+in model)
+
+                                                                                                                         405
+Results                                                      Discussion                                                 1600048x, 2007, 3, Downloaded from https://nsojournals.onlinelibrary.wiley.com/doi/10.1111/j.2007.0908-8857.03863.x by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+There was a very strong relationship between bird            The strong allometric relationship between body mass
+body mass and harness span following a power function        and loop span of Rappole-type harnesses provides a
+(y 014.16'8.34 )body mass0.437, r2 00.994, F23 0             useful tool to dimension the harnesses for bird species
+1895.3, PB0.001, Fig. 2). Accordingly, the birds' body       for which no field experience is available. Most of the
+mass explains the major proportion of variance in loop       example species were passerines, however, since the
+span.                                                        non-passerine species did not deviate from the equa-
+                                                             tion, this model is likely to apply also to other taxa.
+   The cross-validation of the model confirmed the           Therefore, the model predicts the required span of leg-
+good fit. The average residual of the empirically            loop harnesses and minimizes the potential risk where
+determined harness span from the predicted value (for        tests with captive birds are impractical. Indeed, the
+the species that was excluded from fitting the equation)     calculated harness span for winchats Saxicola rubetra
+was (0.1293.8 (SD) percent of the predicted loop             (18 g) and reed buntings Emberiza schoeniclus (20 g)
+span. The extremes were Á8.6% (white throated robin          proved to fit accurately and no further modifications
+Turdus assimilis ) and 6.05% (kentucky warbler Opor-         were required (pers. comm: H. Schuler, winchat and
+ornis formosus), hence no species deviated widely from       G. Pasinelli, reed bunting).
+the regression curve. Accordingly, the correlation of the
+observed versus the expected span (excluding the                Any attachment must allow for frequent and quick
+particular data point) was very high (observed 0             changes in body mass. The Rappole-type harness is less
+0.026'1.002 )predicted, r2 00.996). To test the              likely than e.g. body harnesses to cause problems in this
+effect of the species on the resulting regression equation,  respect because neither transmitter nor loops touch
+I calculated the expected span for a 100 g bird for all      areas with large muscles or fat deposits. Experience
+cross-validation functions. The variance in the expected     from species in which large numbers individuals were
+values was very small (expected loop span 076.7 mm9          tagged suggests that a standard span (as calculated from
+0.29 SD, range 76.0Á77.3 mm). This indicates that the        the equation) would fit for ca. 90% of the individuals.
+allometric relationship is very robust against the effect    For example, in a study on great tit fledglings, a
+of a single data point. Also, the 6 data sets from non-      standard span of 44 mm proved reliable for birds of
+passerine species did not deviate significantly from the     14.5 Á20.0 g, i.e. a range of 85Á125% of the average
+regression curve (ANOVA on residuals, effect of taxon:       body mass (Naef-Daenzer et al. 2001b). I did not
+F1,22 00.191, P 00.67).                                      observe frequent losses in individuals of low mass, while
+                                                             there was still a slack of ca 1 mm between body and
+Fig. 2. The relationship of harness loop span (as measured   transmitter in the heaviest individuals. However, with
+according to Fig. 1) to body mass as calculated for 19 bird  extremely large or very small individuals, or in species
+species. Span 014.16'8.34 )body mass0.437, r2 00.994,        that accumulate exceptionally large fat deposits, adjust-
+PB0.001. The fitted curve and 95% confidence intervals       ments may be required.
+for the fit are shown. Numbers refer to the species number
+given in Table 1.                                               Where juvenile birds have to be tagged, taking into
+                                                             account the expected growth to adult size is an
+                                                             important issue (e.g. Hill et al. 1999). The present
+                                                             equation allows the excess loop span to be calculated
+                                                             and therefore greatly facilitates the optimal harnessing
+                                                             of growing individuals. Similarly, species with a
+                                                             pronounced sex dimorphism require different loop
+                                                             spans (Kenward et al. 2001), which can be predicted
+                                                             using the present relationship. The use of elastic cords
+                                                             to account for future growth or for variation in body
+                                                             size is limited because a permanent extension of the
+                                                             loops causes pressure, and hence, the risk of injuries.
+                                                             On the other hand, elastic loops can considerably
+                                                             reduce short-term pressure on the animal's skin due
+                                                             to movements.
+
+                                                                Although the data cover a range of about 10 to 400 g,
+                                                             the allometric relationship can probably be extrapolated
+                                                             to larger species. In context of a study of the bearded
+                                                             vulture in Switzerland, a few individuals were instru-
+                                                             mented with ARGOS transmitters using leg-loop har-
+                                                             nesses. The empirically fitted harness size (e.g. 380 mm
+
+406
+for a 6 kg bird, D. L. Ohrmeyer pers. comm.) corres-              Ohrmeyer, D. L. 2004. Effects of radio transmitters on         1600048x, 2007, 3, Downloaded from https://nsojournals.onlinelibrary.wiley.com/doi/10.1111/j.2007.0908-8857.03863.x by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+ponded well with the predicted span of 387 mm using               the reproductive performance of Cassin's auklets.
+the above function.                                               Á Wildl. Soc. Bulletin 32: 1229 Á1241.
+                                                              Brigham, R. M. 1989. Effects of radio transmitters on the
+Research implications                                             foraging behaviour of barn swallows. Á Wilson Bull. 101:
+                                                                  505 Á506.
+Despite the near-perfect fit of the allometric equation,      Hill, L. A. and Talent, L. G. 1990. Effects of capture,
+researchers should carefully evaluate the calculated              handling, banding and radio-marking on breeding
+harness span when a particular species is to be                   least terns and snowy plovers. Á J. Field Orn. 61: 310 Á
+equipped. A cautious approach to the perfect fit would            319.
+be to begin with loops that are relatively large, that is,    Hill, I. F., Cresswell, B. H. and Kenward, R. E. 1999. Field-
+about 105% of the calculated span. Potential problems             testing the suitability of a new back-pack harness
+with fitting harnesses to a species not included into the         for radio-tagging passerines. Á J. Avian Biol. 30: 135 Á
+above model may arise because the structural con-                 142.
+formation rather than body mass is the critical issue for     Hooge, P. N. 1991. The effects of radio weight and harnesses
+proper fit of the harness. Unfortunately, a standardized          on time budgets and movements of acorn woodpeckers.
+estimate of skeletal size was not available for a sufficient      Á J. Field Orn. 62: 230 Á238.
+number of species. Species of similar size may differ in      Kenward, R. E. 2001. A manual for wildlife radio tagging.
+mass. For example, in a radio-tracking study of juvenile          Á Academic Press, London.
+barn owls, the calculated harness span proved to be too       Kenward, R. E., Pfeffer, R. H., Al-Bowardi, M. A.
+loose, and various transmitters were lost (B. Almasi                and Fox, N. C., Riddle, K. E., Bragin, E. A., Levin,
+pers. comm.). The reason was, that the fledging mass of           A., Walls, S. S., Hodder, K. H. 2001. Setting harness
+barn owls normally is considerably higher than the final          sizes and other marking techniques for a falcon
+mass as an adult bird, although the structural growth is          with strong sexual dimorphism. Á J. Field Orn. 72:
+completed. Recalculating the harness span according to            244 Á257.
+average adult weights solved the problem satisfactorily.      Massey, B. W., Keane, K. and Boardman, C. 1988. Adverse
+                                                                  effects of radio transmitters on the behaviour of nesting
+   Many bird species do not wear Rappole-type                     least terns. Á Condor 90: 945 Á947.
+harnesses well because their thighs or pelvis is too          Naef-Daenzer, B., Widmer, F. and Nuber, M. 2001a. A test
+short. Also behavioural peculiarities may be involved in          for effects of radio-tagging on survival and movements of
+the loss of instruments with such birds (Walker et al.            small birds. Á Avian Science 1: 15 Á23.
+2006). In such species an alternative solution should be      Naef-Daenzer, B., Widmer, F. and Nuber, M. 2001b.
+sought instead of tightening harnesses to a dangerous             Differential post-fledging survival of great and coal tits
+extent (e.g. Weimerskirch et al. 2006).                           in relation to their condition and fledging date. Á J.
+                                                                  Anim. Ecol. 70: 730 Á738.
+   Harnesses may be attached to the transmitter in            Neudorf, D. L. and Pitcher, T. E. 1997. Radio transmitters
+many different ways. As a result the length of cord               do not affect nestling feeding rates by female hooded
+required for a given harness size is larger than twice the        warblers. Á J. Field Orn. 68: 64 Á68.
+loop span. I suggest that the required cord length is best    Petty, S. J., Appleby, B. M., Coles, C. F. and Julliard, R.
+measured using a drawing similar to Fig. 2.                       2004. The long-term effect of fitting back-mounted radio
+                                                                  tags to juvenile tawny owls Strix aluco . Á Wildlife Biol.
+Acknowledgements Á I am very grateful to all persons who          10: 161 Á170.
+contributed their experience and data. R. Bowman, D. G.       Rappole, J. H. and Tipton, A. R. 1991. New harness design
+Nicholls, M. Gru¨ebler and D. Hegglin provided valuable           for attachment of radio transmitters to small passerines.
+reviews of the manuscript. The research was financially           Á J. Field Orn. 62: 335 Á337.
+supported by the Swiss National Science Foundation (Grant     Sunde, P. 2006. Effects of backpack radio tags on tawny owls.
+No. 31-65382.01).                                                 Á J. Wildl. Manage. 70: 594 Á599.
+                                                              Walker, K. J., Elliott, G. P. and Nicholls, D. G. 2006. At-sea
+References                                                        distribution of gibson's and antipodean wandering alba-
+                                                                  trosses, and relationships to longline fisheries. Á Notornis.
+Ackermann, J. T., Adams, J., Takekawa, J. Y., Carter, H. R.,      53: 265 Á290.
+    Whitworth, D. L., Newman, S. H., Golightly, R. T. and     Weimerskirch, H., .A° kesson, S. and Pinaud, D. 2006.
+                                                                  Postnatal dispersal of wandering albatrosses Diomedea
+                                                                  exulans : implications for the conservation of the species.
+                                                                  Á J. Avian Biol. 37: 23 Á28.
+
+                                                              407
+

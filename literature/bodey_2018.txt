@@ -1,0 +1,592 @@
+| Received: 21 September 2017  Accepted: 24 October 2017
+
+DOI: 10.1111/2041-210X.12934
+
+RESEARCH ARTICLE
+
+A phylogenetically controlled meta-analysis of biologging
+device effects on birds: Deleterious effects and a call for more
+standardized reporting of study data
+
+Thomas W. Bodey1* |Ian R. Cleasby1* |Fraser Bell1|Nicole Parr1|
+Anthony Schultz2|Stephen C. Votier3|Stuart Bearhop1
+
+1Centre for Ecology and                      Abstract
+Conservation, University of Exeter, Penryn,  1. The use of biologging devices continues to increase with technological advances
+Cornwall, UK
+2GeneCology Research Centre, University          yielding remarkable ecological insights and generating new research questions.
+of the Sunshine Coast, Sunshine Coast, Qld,      However, as devices develop and are deployed more widely, there is a need to
+Australia                                        update our knowledge of the potential ethical impacts to allow scientists to balance
+3Environment and Sustainability                  these against the knowledge gained.
+Institute, University of Exeter, Penryn,     2. We employed a suite of phylogenetically controlled meta-analyses on a dataset
+Cornwall, UK                                     comprising more than 450 published effect sizes across 214 different studies to
+                                                 examine the effects of biologger tagging on five key traits in birds.
+Correspondence                               3. Overall, we found small but significant negative effects of tagging on survival, re-
+Thomas W. Bodey                                  production, parental care. In addition, tagging was positively associated with forag-
+Email: t.w.bodey@exeter.ac.uk                    ing trip duration, but had no effect on body mass. Meta-regressions revealed that
+and                                              flying style, migration distance and proportional tag mass were significant influ-
+Ian R. Cleasby                                   ences producing these deleterious effects, with attachment type and position ad-
+Email: i.r.cleasby@gmail.com                     ditionally important covariates influencing survival- and reproduction-based effect
+and                                              sizes.
+Stuart Bearhop                               4. There was a positive correlation between the effects of tagging on survival and
+Email: s.bearhop@exeter.ac.uk                    reproduction, highlighting that effects may be cumulative, with the full effects of
+                                                 tagging not necessarily apparent in studies focused on single traits. We discuss the
+Funding information                              tradeoff between these negative effects and the advances gained through the use
+ERC grant STATEMIG, Grant/Award Number:          of biologgers.
+310820                                       5. Finally, given the number of studies from our initial literature search that lacked
+                                                 sufficient data for inclusion in analyses, we provide recommendations on the es-
+Handling Editor: Emmanuel Paradis                sential information that all biologging studies should report in order to facilitate
+                                                 future assessments of impacts on animals.
+
+                                             KEYWORDS
+                                             Avian, geolocator, GPS, mass, radio, satellite, tag, tracking
+
+*These authors contributed equally to this work.         wileyonlinelibrary.com/journal/mee3  Methods Ecol Evol. 2018;9:946­955.
+
+946 | © 2017 The Authors. Methods in Ecology and
+
+            Evolution © 2017 British Ecological Society
+BODEY et al.                                                                                       | Methods in Ecology and Evoluon  947              2041210x, 2018, 4, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12934 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+1|INTRODUCTION                                                            2004; Sergio et al., 2015). The incorrect device deployment can af-
+                                                                          fect survival rates, and even carefully considered choices may re-
+The biologging revolution, with the use of small, lightweight devices to  duce return rates in migrating birds (Thaxter et al., 2016), or impair
+record spatial and physiological parameters of animals, has increased     foraging or breeding success (Barron et al., 2010). In efforts to sum-
+our understanding of the natural world (Hussey et al., 2015; Kays,        marize the impacts of tagging, negative effects have generally been
+Crofoot, Jetz, & Wikelski, 2015). It has transformed the study of mi-     found in meta-analyses looking at particular tag types (e.g. geoloca-
+gration (Milner-Gulland, Fryxell, & Sinclair, 2011), and has provided     tors Costantini & Møller, 2013), particular species groups (e.g. wad-
+remarkable insights into foraging (Adachi et al., 2016; Bodey et al.,     ers Weiser et al., 2016) or across the literature as a whole (Barron
+2014; Wakefield et al., 2013) and physiology (Bishop et al., 2015;        et al., 2010). However, as new empirical evidence accumulates,
+Watanabe, Goldman, Caselle, Chapman, & Papastamatiou, 2015), gen-         meta-analyses need to be revised, especially as effect sizes (which
+erating a new understanding of these processes in many animal spe-        provide a measure of the magnitude of a treatment effect) tend to
+cies. Increasingly, biologging devices carried by animals are being used  decline over time in fields such as ecology (Jennions & Møller, 2001),
+as monitoring tools, providing insights into abiotic environmental pro-   and more powerful meta-analytical techniques develop (Hadfield &
+cesses, ecosystem function and human activities (Kays et al., 2015).      Nakagawa, 2010). In addition, the available technology is continu-
+                                                                          ally changing and, in particular, miniaturizing, resulting in an increas-
+    While there is a natural temptation to exploit this technology in     ing range of positional and physiological devices being deployed
+order to reveal hidden processes and gain deeper insights, there are      across an expanding range of species (Figure S1). There is, there-
+important questions surrounding the ethics of obtaining such data,        fore, an urgent need for a more complete assessment of the effects
+and the reliability of estimates derived from it. An overly instrumented  of biologging devices in order to provide researchers with the best
+animal may behave in atypical ways, for example, through reduced          information and guidance. Moreover, previous studies have focused
+movement, excessive comfort behaviours and, in the most extreme           on limited sets of traits or tag types, or combined data from wild and
+cases, death (Thaxter et al., 2016). This is of particular relevance as   captive organisms operating under very different constraints, and
+new and more sophisticated devices become available that are ex-          none have controlled for phylogeny.
+tremely attractive due to an increase in quantity/quality of data re-
+corded and thus the questions that can be addressed (Hussey et al.,           Here, we provide the first phylogenetically controlled meta-analysis
+2015; Kays et al., 2015). Obtaining accurate and "typical" data is key    of the principle biologging devices (listed in methods) and the extent
+to all scientific enquiry and there is a long-standing concern with in-   of their impacts on birds for a suite of key traits: survival, reproduc-
+strumenting animals and the effects this may have (Casper, 2009;          tion, body mass, parental care and foraging behaviour. We use meta-
+Kenward, 2001; Vandenabeele, Shepard, Grogan, & Wilson, 2012;             regression techniques (Nakagawa & Santos, 2012) to explore how
+Wilson & McMahon, 2006). Indeed, guidelines on animal welfare in          factors such as device mass, attachment method or position moderate
+research have evolved significantly in many countries over the period     the effect of tagging. We also employ a multivariate procedure to exam-
+that biologger use has increased (Anonymous 2012; Casper, 2009;           ine whether the effects of tagging are correlated between traits across
+Sergio et al., 2015; Wilson & McMahon, 2006). Such concerns often         species, providing a more complete assessment of potential cumulative
+play a critical role in the choice of biologging device and the attach-   impacts. Together this enables us to highlight the (in)appropriateness
+ment type a particular study will adopt. While the literature can offer   of various attachment types for different species groups, particularly if
+guidance, protocols are frequently copied from "similar" species with     these are considered functionally in terms of flying style, migration dis-
+the expectation that what works for one will apply to another (Casper,    tance, etc. rather than purely taxonomically. Lastly, we provide specific
+2009; Kenward, 2001; Vandenabeele et al., 2012; Wilson & McMahon,         recommendations as to the type of data that should be supplied with
+2006). Assessing the extent to which this is a valid approach is made     all publications that employ biologgers in order that the effect of cur-
+difficult due to the range and type of data reported as a result of dif-  rent, and new, technologies can be thoroughly assessed through similar
+ferent study aims, the disparate publishing locations of the research,    approaches. This will ensure that both animal welfare and data quality
+and the reduced likelihood of publication of negative consequences        standards are as high as possible, and that recommendations for best
+(but see: Thaxter et al., 2016). In addition, although reviews and "how   practice can be re-evaluated and updated as necessary.
+to" guides on tagging and animal welfare have previously sought to
+address this issue (Casper, 2009; Phillips, Silk, Croxall, Afanasyev, &   2|MATERIALS AND METHODS
+Briggs, 2004; Vandenabeele et al., 2012; Wilson & McMahon, 2006),
+some rules-of-t humb, such as the 5% or 3% proportion of body mass        2.1|Literature search and data compilation
+that devices may not exceed, have become accepted "standards" de-
+spite limited evidence as to their broad applicability (Barron, Brawn, &  We searched the literature using ISI Web of Science (http://wok.
+Weatherhead, 2010; Casper, 2009; Gannon & Sikes, 2007; Kenward,           mimas.ac.uk/) and Google Scholar (https://scholar.google.co.uk/),
+2001; Phillips et al., 2004).                                             using the search term bird* alongside device-specific terms: ARGOS,
+                                                                          Geolocator, GLS, GPS, GSM, PTT, Satellite, UHF and VHF. As the lat-
+    In birds, there have been concerns as to the effects of biologging    ter two terms produced few results, we combined radio and bird*
+devices on the behaviour, and particularly the survival, of instru-       with additional terms backpack, collar, harness, satellite, telemetry and
+mented individuals for over a decade (Casper, 2009; Phillips et al.,
+| 948  Methods in Ecology and Evoluon                                                     BODEY et al.                                               2041210x, 2018, 4, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12934 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+transmitter. Using this approach for other device-specific terms did       2.4|Potential impacts on vital rates and other traits
+not produce additional relevant publications. Searches were con-
+ducted for papers published during the period January 2009 to April        In order to assess the impact of devices on birds, we categorized ef-
+2016. We incorporated papers published pre-2009 by adding all stud-        fect sizes based on the nature of the hypothesis tested and data avail-
+ies cited within reviews of specific tag types or species groups (Barron   able. The key traits we examined for tagging effects were as follows:
+et al., 2010; Costantini & Møller, 2013; Godfrey & Bryant, 2003;           survival, reproduction, body mass, parental care and foraging behav-
+Phillips et al., 2004; Vandenabeele et al., 2012; Watanabe & Nathan,       iour (Table S1). We calculated separate effect sizes for each measure
+2016; Weiser et al., 2016). We also performed a forward search to in-      from every independent population tested within a study (for totals
+clude any studies citing these reviews. Unpublished datasets were not      see Table 1 and Figure S1). Thus, if tag effects were examined across
+solicited to reduce the risk of biasing effect size estimates (Jennions,   two distinct populations in a given study, two independent effect sizes
+Lortie, Rosenberg, & Rothstein, 2013).                                     were calculated. Similarly, if studies assessed tag effects on independ-
+                                                                           ent samples of individuals over multiple years, separate effect sizes
+2.2|Inclusion/exclusion criteria                                           were calculated for each study year (to account for potential non-
+                                                                           independence when a study provides more than on effect size we
+Following the literature search, studies were retained based upon the      included study ID as a random effect, see below). We also collected
+following criteria: (1) only studies conducted in the wild were included,  data on a number of potentially important moderator variables includ-
+with studies of captive or released individuals excluded, (2) The sample   ing attachment location, flying style, etc. to allow us to examine what
+size for the study must have 5 individuals, (3) Data must be provided      factors influence the effect of tagging (Table 2).
+on both tagged and control birds; studies referencing earlier data or
+other studies as a control were excluded. Control birds were not fitted    2.5|Phylogenetic meta-analysis
+with biologger tags, but were fitted with identification markers (e.g.
+colour rings) and are best considered as procedural controls having        All analyses were conducted in the r environment (R Development
+been caught and handled, (4) A suitable effect size estimate, or suffi-    Core Team, 2016), using the r package MCMCglmm (Hadfield, 2010)
+cient information for an effect size calculation must be provided. These   unless specified otherwise. We ran separate Bayesian multilevel meta-
+criteria ensured that studies provided suitable information for under-     analyses for each of the five key traits. For each category, we present
+taking a meta-analysis. Although our initial collation from search terms   the results of an intercept-only model (Model A), providing the overall
+totaled over 13,000 publications, deploying these criteria ultimately      mean effect size across studies (i.e. standard meta-analysis), with ran-
+produced 451 effect sizes across 214 different studies. A detailed         dom effects for: study, species, year and phylogeny, and the meas-
+breakdown of our data search is provided in the Appendix (Figure S1).      urement error variance for each individual effect size set as 1/(N-3).
+                                                                           The inclusion of a phylogenetic random effect allowed us to account
+2.3|Data extraction                                                        for the potential non-independence of data due to shared ancestry.
+                                                                           To incorporate phylogeny, we used the Ericson backbone tree from
+Effect sizes came from numerous sources: (1) Direct reports e.g.           Jetz, Thomas, Joy, Hartmann, and Mooers (2012), downloaded from:
+Cohen's d (2) measures with magnitude and direction e.g. regression        http://birdtree.org/. As an index of the magnitude of the phyloge-
+coefficients (3) raw numbers e.g. contingency tables and (4) inferen-      netic signal in the data, we calculated the phylogenetic heritability H2
+tial test statistics e.g. t or 2 values. Data were converted into Fisher   (Hadfield & Nakagawa, 2010).
+transformed correlation coefficients Zr, following standard formulae
+(Nakagawa & Cuthill, 2007) and Zr was used as the response variable            For each key trait category, we then ran single factor meta-
+in our meta-analyses. Values of Zr = 0.1, 0.31 and 0.55 are used to        regression models (Model B) with the same random effects listed
+refer to small, medium and large effects respectively. We used Zr as       above, and entering each moderator variable in turn to obtain param-
+our effect size metric because it is normally distributed, permitting      eter estimates for each level in each factor. The continuous variables
+parametric analysis, and the sampling variance of Zr is easily estimated   proportional tag mass and duration of deployment were included
+as: 1/(N-3), where N represents the sample size on which the given         to control for their potential effect, but were removed if model
+effect size is based (Lipsey & Wilson, 2001).                              Deviance Information Criterion (DIC) scores indicated this did not re-
+                                                                           duce model fit. In addition, we tested whether there was a change in
+
+Variable           Mean effect         Lower 95% CRI  Upper 95% CRI        N effect       T A B L E 1  Results from the random-
+Survival           size (Zr)           -0.111         -0.019               sizes/studies  effects meta-analyses on the effect of
+Reproduction                           -0.10          -0.005                              tagging across the five different key traits.
+Body mass          -0.064              -0.094                              140/103        Significant results are highlighted in bold. N
+Parental care      -0.051              -0.24           0.094               149/77         is the number of effect sizes/individual
+Foraging duration  -0.004                             -0.025                              studies included for the relevant variable
+                   -0.13                0.004                               75/62
+                                                       0.264                50/27
+                    0.13                                                    37/28
+BODEY et al.                                                            | Methods in Ecology and Evoluon  949                                       2041210x, 2018, 4, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12934 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+T A B L E 2  Description of the moderator variables extracted during    the magnitude of reported effect sizes over time. However, we found
+the literature search for consideration in meta-regressions models      no time trend in reported effect sizes in any meta-analysis model and
+and details on how data on each was collected                           this term was subsequently removed from all models (for more details
+                                                                        see Appendix). We present I2 values as a measure of inconsistency in
+Data                 Description and extraction rules                   effect sizes across studies. Here, I2 is generally defined as the ratio of
+Organism variables                                                      true heterogeneity to the total variance across studies (Borenstein,
+                     We used the mean body mass recorded in the         Hedges, Higgins, & Rothstein, 2009), with I2 benchmark values of
+   Body mass (g)      study or collated from the data if available. If  25%, 50% and 75% representing low, moderate and high values re-
+                      this was not reported, we used the species        spectively (Higgins, Thompson, Deeks, & Altman, 2003). Due to the
+   Sex                body mass from Dunning (2008). If species         inclusion of random effects, we calculated a modified version of I2
+   Age                were sexually dimorphic in size and study         following Nakagawa and Santos (2012). For meta-regression mod-
+   Flying style       comparisons were reported separately, we          els, the calculation of I2 is inappropriate, so instead we report the
+                      used this separation. If comparisons were         marginal and conditional R2 values for each meta-regression model
+   Migration          merged, we took a mean across the masses          following Nakagawa and Schielzeth (2013).
+    strategy          of the sexes
+                                                                        2.6|Multivariate meta-analysis
+Device variables     Only males tagged, only females tagged or
+   Device mass        both sexes tagged                                 We performed a multivariate meta-analysis (Model C), using weighted
+                                                                        species mean effect sizes as the unit of analysis, using the WinBUGS
+   Device mass as %  Only adults tagged, only juveniles tagged or       program (Lunn, Thomas, Best, & Spiegelhalter, 2000; Cleasby &
+    of body mass      both adults and juveniles tagged                  Nakagawa, 2012). This allowed us to estimate whether the effects of
+                                                                        tagging on key traits are correlated across species. Due to the nature of
+   Device            Flight mode of species studied. Defined as         reported data we often encountered missing values whenever a species
+    mass > 1% of      follows: Flapping, Soaring, both flapping and     provided an effect size for one category but not another. To account
+    body mass         soaring, or flightless Watanabe and Nathan        for this, we used Bayesian data augmentation to prevent bias when es-
+                      (2016)                                            timating correlations among effect size categories (for more details see
+   Length of                                                            Appendix, for WinBUGS code see Cleasby & Nakagawa, 2012).
+    deployment       Birds classed as long-distance migrants,
+                      short-distance migrants, partial migrants or          For all meta-analysis models, we used parameter-expanded priors
+Statistical data      non-migrants BirdLife International (2016)        for the random effects, running 3 MCMC chains for 500,000 iterations,
+   How tested                                                           with a thinning interval of 25 after a burn-in of 100,000. Autocorrelation
+   Within or among   If study comparisons were separated by mass        between posterior samples was <.1 for all estimated parameters, and
+    individual?       then we used this separation. If comparisons      the Gelman-Rubin diagnostic was <1.2 for all parameters, indicating
+                      merged all data, then we took the mean            chain convergence. Results are reported with 95% Bayesian credible
+                      device mass unless studies had <10% of a          intervals (CRIs), and also more conservative 80% CRIs due to the impor-
+                      heavier device type, where we took the            tance of avoiding negative impacts on study organisms.
+                      modal device mass
+                                                                        2.7|Assessing publication bias
+                     This was calculated based on the combined or
+                      separated data as detailed above                  To test for possible publication bias, we ran Egger's regression test
+                                                                        (Egger, Davey Smith, Schneider, & Minder, 1997) on the residuals
+                     Was device mass >1% of species body mass?          from our meta-analysis models (Nakagawa & Santos, 2012). In addi-
+                      Initially, tag weights were split into three      tion, we ran trim-and-fill analyses (Duval & Tweedie, 2000) on model
+                      categories: (A) Tags <1% of the species body      residuals to identify and correct for potentially missing studies (more
+                      mass, (B) Tags between 1% and 3% of               details in Appendix).
+                      species body mass, and (C) Tags >3% of
+                      species body mass. These values are               3  |  R E S U LT S
+                      common benchmarks cited in the tagging
+                      literature. However, we never found               3.1|Model A: Standard random effects
+                      differences in the estimated effect size          meta-a nalysis
+                      between categories B and C and so these
+                      were amalgamated into one category                On average, tagging birds produced small but significant impacts on
+                      representing tags that were >1% of species        four of the five key traits examined, with tagged birds suffering re-
+                      body mass                                         ductions in survival, reproductive success and parental care (Table 1,
+
+                     We used the mean time length recorded in
+                      the study, or extracted from summary tables
+                      of individuals if available
+
+                     What statistical methods were used to test
+                      tag effects, e.g. Contingency table, means
+                      and standard deviations, etc
+
+                     Data collected for body mass effect sizes only.
+                      Was effect of body mass assessed compar-
+                      ing across individuals or within individuals
+                      (change in mass)
+| 950  Methods in Ecology and Evoluon                                       BODEY et al.                                                               2041210x, 2018, 4, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12934 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+F I G U R E 1  Forest plot of the meta-analytic means looking at the        (Table S3). Tagging was also associated with lower survival in studies
+effect of tagging across each of the meta-analyses conducted. Black         in which only one sex was tagged, but was not associated with sur-
+points and lines represent estimates from the standard random effects       vival in studies in which only juveniles were instrumented (though it
+meta-analysis. Red points and dashed lines represent effects sizes after    should be noted, the effect on juveniles was based on a sample size of
+correcting for potential missing studies identified by trim-and-fill tests  10). Neither proportional tag mass ( = -0.0051; 95% CRI: -0.039 to
+                                                                            0.031) or deployment duration ( = 0.017; 95% CRI: -0.006 to 0.039)
+Figure 1), and with increases in foraging trip length (Table 1), com-       significantly influenced survival. However, when categorizing propor-
+pared with controls. There was no evidence of significant publica-          tional tag mass as above or below 1% of species' body mass, we found
+tion bias in any of these analyses (Table S1). However, trim-and-fill       a negative effect of tagging upon survival when tags were >1%, but no
+methods suggested that there were potential missing studies, and            effect when tags were <1% of body mass (Figure 2a). The conditional
+adjusting for these slightly increased the negative effect of tagging       R2 (variance explained by both fixed and random factors) of our survival
+across all traits (Table S1, Figure 1). There was no evidence that tag-     meta-regression models was high (R2COND = .91). However, the marginal
+ging influenced the body mass of individuals, even after adjusting for      R2 (variance explained by fixed factors only) was lower (R2MARG = .18).
+potential missing studies, and again no evidence of publication bias.
+                                                                            3.2.2|Reproduction
+    Across all five meta-analyses, the random effects included ex-
+plained little of the variation in effect sizes, and there was no evidence  The significant effects of tags on reproduction were largely limited to
+of phylogenetic heritability in tag effects (Table S2). There was some      those associated with tagging with neck collars (negative impacts of
+evidence of between-species variation in survival, and between-study        collars, neck as a tag position and flapping flight at 95% CRI, Table S4,
+variation in body mass, although the variance component intervals           Figure 2b). Although, for certain tagging methods our sample size was
+were quite wide (Table S2). I2 values indicate that there was high het-     low, which may explain non-significant results in some instances. As
+erogeneity in survival and reproduction effect sizes, but lower levels      with survival, the effects of tagging on reproduction appeared more
+of heterogeneity in relation to body mass, parental care and foraging       negative in birds with flapping flight compared to other flight styles,
+trip length (Table S1).                                                     with long-distance migrants also negatively affected at the 80% CRI
+                                                                            (Table S4). Tags also had negative impacts on reproduction when >1%
+3.2|Model B: Meta-regression on key traits with                             of species' body mass (Figure 2b). There was no evidence that deploy-
+moderator variables                                                         ment duration ( = 0.007; 95% CRI: -0.036 to 0.051) influenced re-
+                                                                            production effect sizes. As with survival the fixed factors explained
+3.2.1|Survival                                                              little of the variation in effect sizes (R2COND = .51; R2MARG = .14).
+
+Effect sizes varied across methods of tag attachment, with harness          3.2.3|Body mass
+and tailmount attachment associated with significant negative ef-
+fects on survival at 95% CRI, while leg band and poncho methods             None of the moderator variables assessed was significant at the 95%
+also produced negative effects at more conservative 80% CRI (Table          CRI (Table S5). However, 80% CRIs suggest a trend for collars and
+S3, Figure 2a). Effect sizes were non-significant for other attachment      neck attachments (collars and ponchos) to reduce body mass (Table
+methods, however in certain cases, available sample sizes were small,       S5, although estimates were based on small sample sizes). Similarly,
+which will reduce statistical power. Reductions in survival when tags       at 80% CRIs, studies tagging only one sex showed greater negative
+were placed on a bird's back or tail are probably reflective of the         effects than those tagging both sexes. Neither deployment duration,
+negative effect of harnesses and tail-mounts.                               proportional or categorical tag mass produced significant effects
+                                                                            (Table S5). The R2 values were: R2COND = .92 and R2MARG = .31.
+    Examination of flight type revealed that tagged birds with flapping
+flight experienced reduced survival compared to other styles. Negative      3.2.4|Parental care
+effects were also greatest in species with long migration distances
+                                                                            Effect sizes for parental care were positively associated with
+                                                                            tail-mount attachment methods (Table S6), although this result
+                                                                            was based on a very small sample size (two effect sizes from two
+                                                                            studies) so should be treated with caution. Otherwise, 80% CRIs
+                                                                            revealed parental care tended to decline when tags were fitted
+                                                                            internally or via adhesive, and when attached on the back (Table
+                                                                            S6). No other attachment methods were associated with parental
+                                                                            care effect sizes, and there was no evidence for an association with
+                                                                            proportional tag mass or deployment duration, although there was
+                                                                            a tendency for tags weighing >1% body mass to reduce parental
+BODEY et al.                                                                                          | Methods in Ecology and Evoluon  951            2041210x, 2018, 4, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12934 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+   (a)
+                                                                            (b)
+
+F I G U R E 2  Forest plots showing the effect of key moderator variables--tag attachment method, whether a tag weighed >1% of body mass
+and flying style on survival (a) and reproduction (b). N = number of effect sizes
+
+care (Table S6). The R2 values were as follows: R2COND = .88 and            Thus, results are qualitatively unchanged whether analysed at the
+R2MARG = .39.                                                               population or species level (Table S8). There was a positive correlation
+                                                                            between survival and reproduction effect sizes at the species level
+3.2.5|Foraging trip duration                                                (Figure 3), indicating that when tagging negatively affects a species'
+                                                                            survival rates, it is also likely to reduce reproduction and vice versa.
+Fitting tags to male birds significantly increased foraging trip durations  There was little evidence of correlations between other effect size
+(Table S7). Otherwise there were tendencies at 80% CRIs for birds to        categories, although relatively small sample sizes limit the precision of
+increase foraging trip duration when tags were placed on the back, and      correlation estimates (Table S9).
+for all flying styles except soaring (Table S7). Deployment duration,
+proportional or categorical tag mass were not associated with foraging      4|DISCUSSION
+effect sizes. The R2 values were: R2COND = .94 and R2MARG = .11.
+
+3.3|Model C: Multivariate meta-analysis                                     Overall, phylogenetically corrected meta-analyses revealed that tag-
+                                                                            ging birds had small, but significant negative effects on a number of
+Effect sizes estimated using a multivariate meta-analysis were simi-        key traits. This was confirmed by both standard and multivariate meta-
+lar to those estimated by standard meta-analysis models (model A).          analyses, with tagging associated with small reductions in survival,
+| 952  Methods in Ecology and Evoluon                                       BODEY et al.                                                               2041210x, 2018, 4, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12934 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+F I G U R E 3  Correlation between survival-based and reproduction-         tag mass was <1% body mass. Assessing heavy devices is necessarily
+based effect sizes estimated at the species-level via multivariate          hampered by their rarity based on common sense and the longstanding
+meta-analysis regression. Data points on plot are proportional              adoption of the "5% rule", meaning that <5% of all studies located in
+to sample size per species (N survival effect size estimate + N             our literature search, and <1% retained for analysis, fitted devices even
+reproduction effect size estimate)                                          marginally above this threshold. However, given that proportional tag
+                                                                            weight had no effect when fitted as a continuous variable, as well as
+reproductive success and parental care, and an increase in foraging         the <1% threshold identified, it seems likely that relationships between
+trip durations (Figure 1). The only key trait unaffected by tagging was     tag mass and outcome will be nonlinear. While there are sound ethical
+individual body mass. Moderator variables that repeatedly influenced        and scientific grounds for ensuring that the tags used are as small as
+key trait effect sizes at both 95%, and more conservative 80%, CRIs         possible (Casper, 2009), we do not advocate 1% as the "new standard",
+were flying style, migration length and the weight of tag relative to       although it is clearly a desirable target. Rather, the use of biologgers
+body mass. In addition, attachment methods and device position were         should always be recognized as a trade-off between the importance
+associated with effects on survival and reproduction. We found little       of the knowledge gained and the potential deleterious effects caused.
+evidence for a phylogenetic signal, suggesting that these conclusions
+are not simply a result of more closely-related species suffering similar       The negative effects of tagging on both survival and reproduction
+impacts. There was also no evidence found of publication bias, and          were more apparent in species with flapping flight. A broad catego-
+accounting for likely missing studies led to a slight strengthening of      rization into "main flying style" (sensu Watanabe & Nathan, 2016)
+all effect sizes.                                                           revealed that flapping species were significantly affected by device
+                                                                            attachment, a result not seen in soaring or flightless species. While the
+    Standard meta-analysis models also identified a large degree of         latter incorporated fewer studies, the lower energetic costs of soaring
+heterogeneity in both survival and reproduction. While high hetero-         (between 2.5 and 9.5 times lower, Pennycuick, 2008) may reduce the
+geneity is expected in most ecological studies, our estimates of I2 for     impact of tagging, and flightless species, i.e. penguins, likely benefit
+survival and reproduction are similar to the median I2 of 85% reported      from the intensive work conducted on ensuring the streamlining of
+across ecology (Senior et al., 2016), and significant heterogeneity was     device profiles and optimal positioning (Wilson & McMahon, 2006).
+reported by Costantini and Møller (2013) in their meta-analysis of          Tagging was also negatively associated with survival (95% CRI) and
+geolocator effects. Heterogeneity was much lower in the case of             reproduction (80% CRI) of species with longer migration distances. We
+body mass, parental care and foraging trip duration. In particular, the     did not find an effect of deployment duration, which in part may be
+low I2 seen in the meta-analysis of parental care suggest declines in       due to a lack of clarity in reporting (Box 1). Nevertheless, these re-
+parental care may reflect a conserved response across species (Senior       sults suggest that particular caution and consideration be given to the
+et al., 2016); possibly as a means by which parents shift some of the       choice of biologging device and attachment type in such species, and
+costs of tagging onto their offspring (Mauck & Grubb, 1995).                again highlights the tradeoff inherent in biologging studies.
+
+    In many studies, the ratio of tag mass to body mass is frequently           Reduced survival of tagged birds was also related to specific at-
+used to justify tag choice, taking precedence over other considerations     tachment methods and positions of the device. Both harness and
+such as tag shape or profile (Bowlin et al., 2010; Vandenabeele et al.,     tailmount attachments were associated with negative effects on sur-
+2012). Most studies adhere to either a 5% or 3% "rule" when fitting         vival, and these results are also reflected in the negative positional
+devices. However, we found that negative effects upon survival, re-         effects of devices on the back and tail, the natural position for these
+production and parental care were apparent only when tags weighed           attachment types. There was also a tendency towards reduced sur-
+more than 1% of species' body mass. Thus, our results again do not          vival, using ponchos and leg bands at a more conservative 80% CRI.
+support a "5% rule" (Barron et al., 2010; Kenward, 2001), but also pro-     Tail-mounted and poncho-based effects were based on small sample
+vide little evidence to support a "3% rule" either (Phillips et al., 2004;  sizes and results should be treated with caution. However, harness
+Vandenabeele et al., 2012) as negative effects were apparent unless         and leg-mounted designs are the most commonly used attachment
+                                                                            methods (Tables S1 and S2), with robust effect size estimates. Indeed,
+                                                                            the negative mean effect size associated with harness attachments
+                                                                            suggests that such a design may not always be appropriate, partic-
+                                                                            ularly for flapping species, despite their current widespread use. In
+                                                                            contrast, declines in reproductive success were associated with collar
+                                                                            attachments (and thus necessarily neck position). Negative impacts of
+                                                                            neck collars may be expected given that basic identification collars can
+                                                                            reduce survival (Weegman et al., 2016), and demonstrate the need for
+                                                                            caution when using such attachments.
+
+                                                                                Importantly, our analyses highlight the potential for a cumulative
+                                                                            effect of fitting tags. Multivariate meta-analysis revealed a positive
+                                                                            correlation between mean effect sizes relating to survival and repro-
+                                                                            duction--such that if tagging produced deleterious effects on survival,
+BODEY et al.                                                             | Methods in Ecology and Evoluon  953                                        2041210x, 2018, 4, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12934 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+BOX 1Key information requirements for assessing device impacts
+
+Questions remain about how to accurately assess the impact of the increasing range of biologgers deployed on wild animals. Meta-analysis
+provides one means of synthesizing results across studies but also highlights certain shortcomings:
+1. It is critical to determine whether the return rates of tagged birds approximate those of untagged ones (Thaxter et al., 2016), yet this is
+
+   infrequently reported.
+2. Relevant data can be only partially reported e.g. mean values without SD/SE, or results of AIC model selection with no indication of ac-
+
+   tual effect size.
+3. Deployment times are frequently difficult to determine, particularly when devices are attached for longer periods (months-years), and
+
+   can be conflated with device failure time. This makes it difficult to ascertain any chronic impacts of tagging.
+4. Many biologging studies are observational rather than experimental, and may suffer from biases, particularly if devices need to be retrieved
+
+   to collect data (Weiser et al., 2016). In addition, Authier et al. (2013) suggest that control individuals may not be comparable with tagged
+   individuals as both may represent a non-random sample from the population and present a counterfactual study design to address this.
+Consequently, we recommend all biologging studies should, at a minimum, provide clear information on:
+1. Study Species
+2. Number of devices deployed and individuals tagged (including all instances where the tags failed or individuals did not return)
+3. mean mass of study individuals
+4. method of attachment used in repeatable detail
+5. mass of device(s) deployed
+6. total length of tag deployment (particularly if different to the length required to address the specific questions analysed).
+
+it was also likely to hinder reproduction (Figure 3). Consequently, the  although we did not detect such a time trend in the current analysis
+impact of tagging may be greater than apparent in most studies, which    (see Appendix). Both parental care and foraging trip duration mean
+typically focus on single responses.                                     effect sizes differed from 0 in our standard meta-analysis, suggest-
+                                                                         ing it is worthwhile monitoring both to assess tagging impacts. In
+    The absence of any strong phylogenetic signal does suggest           contrast, the lack of an effect on body mass suggests that this may
+that, when tagging a species for the first time, using techniques        not be a particularly suitable measure for assessing the impacts of
+previously employed on similar species is a practical approach           tagging.
+(Sergio et al., 2015). However, evidence of some species-level vari-
+ation in survival-based effect sizes after accounting for common             While we have identified that, on average, there is a negative as-
+ancestry signifies that caution is still required. In addition, given    sociation between tagging and different life-history traits, given the
+the low marginal R2 values reported for each of meta-regression          numerous examples where the benefits gained from biologging are
+models it is clear that other important moderator variables remain       substantial, it is reassuring that effect sizes are generally small, allow-
+unidentified. These may relate to both biotic and abiotic effects        ing researchers to consider whether the likely negative impacts to indi-
+including climatic influences, differences between specific study        viduals may potentially be offset by these gains. For example, working
+environments, and ecological differences at both inter-and intra-        with declining or rare species may bring such ethical trade-offs into
+specific levels. For example, one could imagine that in harsh en-        particular consideration. However, biologging has brought huge ad-
+vironmental conditions the effects of tagging are greater than in        vances in conservation biology, including discovering unknown breed-
+benign conditions. In addition, in many cases, the exact age and         ing locations (Rayner et al., 2015) and determining interactions with
+previous life-history of tagged and control birds were unknown.          anthropogenic influences (Bodey et al., 2014), all of which have the
+Consequently, we cannot exclude the role of such unmeasured              potential to enhance environmental protection. Biologging has also
+variables in contributing to heterogeneity in tagging effects be-        improved our understanding of disease transmission (Bengtsson et al.,
+tween studies, but are necessarily constrained by the variables          2016), nutrient transfer (Hussey et al., 2015) and the physiological
+reported in the original studies.                                        c apabilities of animals (Bishop et al., 2015).
+
+    We found few associations between moderator variables and                Although we found limited effects of many moderator variables,
+effect sizes relating to body mass, parental care or foraging dura-      our ability to detect effects was often hindered by the small sample
+tion. Although Barron et al. (2010) reported that tagging led to re-     sizes (and hence low power) involved when separating studies into
+ductions in body condition, we found little evidence to support this,    categories. This also prevented us from including potentially interest-
+a result also seen in a recent meta-analysis of tag effects (Costantini  ing interactions between variables. A key finding is, therefore, that the
+& Møller, 2013). Small but significant declines in effect size with      proportion of studies that provide the complete information neces-
+time are found in many research fields as a result of initial publica-   sary to assess the impact of the devices used, either within the pub-
+tion bias against non-significant findings (Jennions & Møller, 2001),    lished manuscript or associated appendices, remains small (just over
+| 954  Methods in Ecology and Evoluon                                       BODEY et al.                                                                         2041210x, 2018, 4, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12934 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+one-t hird). These omissions are easily remedied and we call for future     REFERENCES
+studies to include essential information (Box 1).
+                                                                            Adachi, T., Costa, D. P., Robinson, P. W., Peterson, S. H., Yamamichi,
+    Assessing the impacts of fitting biologgers is a critical part of any        M., Naito, Y., & Takahashi, A. (2016). Searching for prey in a three-
+tagging study, and omission of relevant data hinders assessment of               dimensional environment: Hierarchical movements enhance foraging
+whether identified survival rates (or other key life-history traits) are         success in northern elephant seals. Functional Ecology, 31, 361­369.
+biased by the attachment of biologging or other marking devices
+(Authier, Péron, Mante, Vidal, & Grémillet, 2013; Barron et al., 2010;      Anonymous. (2012). Guidelines for the treatment of animals in behavioural
+Costantini & Møller, 2013; Sergio et al., 2015). In addition, the impor-         research and teaching. Animal Behaviour, 83, 301­309.
+tance of variables such as attachment type and position suggest that
+efforts to alleviate any negative effects of tagging need not focus         Authier, M., Péron, C., Mante, A., Vidal, P., & Grémillet, D. (2013). Designing
+solely upon fitting smaller, lighter tags. Although we have only anal-           observational biologging studies to assess to causal effect of instru-
+ysed the impacts from studies on birds our results have ramifications            mentation. Methods in Ecology and Evolution, 4, 802­810. https://doi.
+for biologging studies on many other organisms. In this fast-moving              org/10.1111/2041-210X.12075
+field driven by both technology and scientific enquiry, it is crucial we
+have as comprehensive an understanding of the impacts of devices            Barron, D. G., Brawn, J. D., & Weatherhead, P. J. (2010). Meta-analysis of
+as possible. As such, we reissue the recommendation from previous                transmitter effects on avian behaviour and ecology. Methods Ecology
+reviews (Barron et al., 2010; Bowlin et al., 2010) that all biologging           and Evolution, 1, 180­187. https://doi.org/10.1111/j.2041-210X.2010.
+studies should provide key information in order to facilitate meta-              00013.x
+analyses such as those conducted here. This will ensure comprehen-
+sive comparisons can be undertaken, facilitating the dissemination of       Bengtsson, D., Safi, K., Avril, A., Fiedler, W., Wikelski, M., Gunnarsson,
+best practice and robust conclusions and generalizations, where ap-              G., & Waldenström, J. (2016). Does influenza a virus infection affect
+plicable. The reporting of this key information (Box 1) will ensure that         movement behaviour during stopover in its wild reservoir host? Royal
+protocols can be improved rather than simply being transferred be-               Society Open Science, 3, 150633. https://doi.org/10.1098/rsos.150633
+tween species. Such recommendations can be updated as additional
+information is acquired from the exponentially increasing number of         BirdLife International. (2016). IUCN Red list for birds. Downloaded from
+studies and species as device miniaturization continues.                         http://www.birdlife.org on 27/11/2016.
+
+ACKNOWLEDGEMENTS                                                            Bishop, C. M., Spivey, R. J., Hawkes, L. A., Batbayar, N., Chua, B., Frappell, P.
+                                                                                 B., ... Butler, P. J. (2015). The roller coaster flight strategy of bar-headed
+T.W.B., I.R.C. and S.B. are supported by ERC Consolidator's grant                geese conserves energy during Himalayan migrations. Science, 347,
+STATEMIG (310820) awarded to S.B. We thank three anonymous                       250­254. https://doi.org/10.1126/science.1258732
+reviewers and the Associate Editor for comments that improved
+the manuscript. We thank Ted Bedlington for assistance during the           Bodey, T. W., Cleasby, I. R., Bell, F., Parr, N., Schultz, A., Votier, S. C., &
+w riting of the manuscript.                                                      Bearhop, S. (2017). Data from: A phylogenetically controlled meta-
+                                                                                 analysis of biologging device effects on birds: Deleterious effects
+AUTHORS' CONTRIBUTIONS                                                           and a call for more standardized reporting of study data. Dryad Digital
+                                                                                 Repository, https://doi.org/10.5061/dryad.0rp52
+T.W.B., I.R.C., S.C.V. and S.B. conceived the study. T.W.B., I.R.C., F.B.,
+N.P. and A.S. collated and compiled the dataset. T.W.B. and I.R.C. con-     Bodey, T. W., Jessopp, M. J., Votier, S. C., Gerritsen, H. D., Cleasby, I. R.,
+ducted analyses. T.W.B., I.R.C. and S.B. wrote the first draft, with all         Hamer, K. C., ... Bearhop, S. (2014). Seabird movement reveals the
+authors contributing to interpretation of results, editing and approval          ecological footprint of fishing vessels. Current Biology, 24, R514­R515.
+of the final manuscript.                                                         https://doi.org/10.1016/j.cub.2014.04.041
+
+DATA ACCESSIBILITY                                                          Borenstein, M., Hedges, L. V., Higgins, J. P. T., & Rothstein, H. R. (2009).
+                                                                                 Introduction to meta-analysis. Chichester: John Wiley & Sons. https://
+Meta-analysis data and information on phylogenies used available                 doi.org/10.1002/9780470743386
+at the Dryad Digital Repository https://doi.org/10.5061/dryad.
+0rp52 (Bodey et al., 2017).                                                 Bowlin, M. S., Henningsson, P., Muijres, F. T., Vleugels, R. H. E., Liechti, F., &
+                                                                                 Hedenström, A. (2010). The effects of geolocator drag and weight on
+ORCID                                                                            the flight ranges of small migrants. Methods in Ecology and Evolution, 1,
+                                                                                 398­402. https://doi.org/10.1111/j.2041-210X.2010.00043.x
+Thomas W. Bodey http://orcid.org/0000-0002-5334-9615
+Ian R. Cleasby http://orcid.org/0000-0002-4443-0008                         Casper, R. M. (2009). Guidelines for the instrumentation of wild birds and
+                                                                                 mammals. Animal Behaviour, 78, 1477­1483. https://doi.org/10.1016/j.
+                                                                                 anbehav.2009.09.023
+
+                                                                            Cleasby, I. R., & Nakagawa, S. (2012). The influence of male age on within-
+                                                                                 pair and extra-pair paternity in passerines. Ibis, 154, 318­324. https://
+                                                                                 doi.org/10.1111/j.1474-919X.2011.01209.x
+
+                                                                            Costantini, D., & Møller, A. P. (2013). A meta-analysis of the effects of geo-
+                                                                                 locator application on birds. Current Zoology, 59, 697­706. https://doi.
+                                                                                 org/10.1093/czoolo/59.6.697
+
+                                                                            Dunning, J. B. Jr. (2008). CRC Handbook of avian body masses (2nd ed.). Boca
+                                                                                 Raton, FL: CRC Press.
+
+                                                                            Duval, S., & Tweedie, R. (2000). Trim and fill: A simple funnel-
+                                                                                 plot-based method of testing and adjusting for publication
+                                                                                 bias in meta-analysis. Biometrics, 56, 455­463. https://doi.
+                                                                                 org/10.1111/j.0006-341X.2000.00455.x
+
+                                                                            Egger, M., Davey Smith, G., Schneider, M., & Minder, C. (1997). Bias in
+                                                                                 meta-analysis detected by a simple, graphical test. BMJ, 315, 629­634.
+                                                                                 https://doi.org/10.1136/bmj.315.7109.629
+
+                                                                            Gannon, W. L., & Sikes, R. S. (2007). Guidelines of the American Society
+                                                                                 of Mammalogists for the use of wild mammals in research. Journal of
+                                                                                 Mammalogy, 88, 809­823.
+
+                                                                            Godfrey, J. D., & Bryant, D. M. (2003). Effects of radio transmitters: Review
+                                                                                 of recent radio-tracking studies. Science for Conservation, 214, 83­95.
+BODEY et al.                                                                             | Methods in Ecology and Evoluon  955                                                2041210x, 2018, 4, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12934 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+Hadfield, J. D. (2010). MCMC methods for multi-response generalized lin-                 Senior, A. M., Grueber, C. E., Kamiya, T., Lagisz, M., O'Dwyer, K., Santos,
+     ear mixed models: The MCMCglmm R package. Journal of Statistical                         E. S., & Nakagawa, S. (2016). Heterogeneity in ecological and evolu-
+     Software, 33, 1­22.                                                                      tionary meta-analyses: Its magnitude and implications. Ecology, 97,
+                                                                                              3293­3299.
+Hadfield, J. D., & Nakagawa, S. (2010). General quantitative genetic methods
+     for comparative biology: Phylogenies, taxonomies and multi-trait models             Sergio, F., Tavecchia, G., Tanferna, A., López Jiménez, L., Blas, J., De
+     for continuous and categorical characters. Journal of Evolutionary Biology,              Stephanis, R., ... Hiraldo, F. (2015). No effect of satellite tagging
+     23, 494­508. https://doi.org/10.1111/j.1420-9101.2009.01915.x                            on survival, recruitment, longevity, productivity and social dom-
+                                                                                              inance of a raptor, and the provisioning and condition of its off-
+Higgins, J. P. T., Thompson, S. G., Deeks, J. J., & Altman, D. G. (2003).                     spring. Journal of Applied Ecology, 52, 1665­1675. https://doi.
+     Measuring inconsistency in meta-analyses. BMJ, 327, 557­560.                             org/10.1111/1365-2664.12520
+     https://doi.org/10.1136/bmj.327.7414.557
+                                                                                         Thaxter, C. B., Ross-Smith, V. H., Clark, J. A., Clark, N. A., Conway, G. J.,
+Hussey, N. E., Kessel, S. T., Aarestrup, K., Cooke, S. J., Cowley, P. D., Fisk,               Masden, E. A., ... Burton, N. H. K. (2016). Contrasting effects of GPS de-
+     A. T., ... Whoriskey, F. G. (2015). Aquatic animal telemetry: A panoramic                vice and harness attachment on adult survival of Lesser Black-backed
+     window into the underwater world. Science, 348, 1255642. https://doi.                    Gulls Larus fuscus and Great Skuas Stercorarius skua. Ibis, 158, 279­290.
+     org/10.1126/science.1255642                                                              https://doi.org/10.1111/ibi.12340
+
+Jennions, M. D., Lortie, C. J., Rosenberg, M. S., & Rothstein, H. R. (2013).             Vandenabeele, S. P., Shepard, E. L., Grogan, A., & Wilson, R. P. (2012). When
+     Publication and related biases. In J. Koricheva, J. Gurevitch, & K.                      three per cent may not be three per cent; device-equipped seabirds ex-
+     Mengersen (Eds.), Handbook of meta-analysis in ecology and evolution                     perience variable flight constraints. Marine Biology, 159, 1­14. https://
+     (pp. 207­236). Princeton, NJ: University Press, Princeton.                               doi.org/10.1007/s00227-011-1784-6
+
+Jennions, M. D., & Møller, A. P. (2001). Relationships fade with time: A                 Wakefield, E. D., Bodey, T. W., Bearhop, S., Blackburn, J., Colhoun, K.,
+     meta-analysis of temporal trends in publication in ecology and evolu-                    Davies, R., ... Hamer, K. C. (2013). Space partitioning without terri-
+     tion. Proceedings of the Royal Society: Series B, 269, 43­48.                            toriality in gannets. Science, 341, 68­70. https://doi.org/10.1126/
+                                                                                              science.1236077
+Jetz, W., Thomas, G. H., Joy, J. B., Hartmann, K., & Mooers, A. O. (2012).
+     The global diversity of birds in space and time. Nature, 491, 444­448.              Watanabe, Y. Y., Goldman, K. J., Caselle, J. E., Chapman, D. D., &
+     https://doi.org/10.1038/nature11631                                                      Papastamatiou, Y. P. (2015). Comparative analyses of animal-tracking
+                                                                                              data reveal ecological significance of endothermy in fishes. Proceedings
+Kays, R., Crofoot, M. C., Jetz, W., & Wikelski, M. (2015). Terrestrial animal                 of the National Academy of Science of the United States of America, 112,
+     tracking as an eye on life and planet. Science, 348, 1222­1232.                          6104­6109. https://doi.org/10.1073/pnas.1500316112
+
+Kenward, R. (2001). A manual for wildlife radio tracking (2nd Ed.). Cambridge,           Watanabe, Y. Y., & Nathan, R. (2016). Flight mode affects allometry of
+     MA: Academic Press.                                                                      migration range in birds. Ecology Letters, 19, 907­914. https://doi.
+                                                                                              org/10.1111/ele.12627
+Lipsey, M. W., & Wilson, D. B. (2001). Practical meta-analysis. Beverly Hills,
+     CA: Sage Publishing.                                                                Weegman, M. D., Bearhop, S., Fox, A. D., Hilton, G. M., Walsh, A. J.,
+                                                                                              Mcdonald, J. L., & Hodgson, D. J. (2016). Integrated population mod-
+Lunn, D. J., Thomas, A., Best, N., & Spiegelhalter, D. (2000). WinBUGS-a                      elling reveals a perceived source to be a cryptic sink. Journal of Animal
+     Bayesian modelling framework: Concepts, structure, and extensibility.                    Ecology, 85, 467­475. https://doi.org/10.1111/1365-2656.12481
+     Statistics and Computing, 10, 325­337. https://doi.org/10.1023/A:10089
+     29526011                                                                            Weiser, E. L., Lanctot, R. B., Brown, S. C., Alves, J. A., Battley, P. F., Bentzen,
+                                                                                              R., ... Sandercock, B. K. (2016). Effects of geolocators on hatching suc-
+Mauck, R. A., & Grubb, T. C., Jr (1995). Petrel parents shunt all experimen-                  cess, return rates, breeding movements, and change in body mass in 16
+     tally increased reproductive costs to their offspring. Animal Behaviour,                 species of Arctic-breeding shorebirds. Movement Ecology, 4, 12. https://
+     49, 999­1008.                                                                            doi.org/10.1186/s40462-016-0077-6
+
+Milner-Gulland, E. J., Fryxell, J. M., & Sinclair, A. R. E. (2011). Animal mi-           Wilson, R. P., & McMahon, C. R. (2006). Measuring devices on wild an-
+     gration ­ A synthesis. Oxford, UK: Oxford University Press. https://doi.                 imals: What constitutes acceptable practice? Frontiers of Ecology &
+     org/10.1093/acprof:oso/9780199568994.001.0001                                            Environment, 4, 147­154. https://doi.org/10.1890/1540-9295(2006)
+                                                                                              004[0147:MDOWAW]2.0.CO;2
+Nakagawa, S., & Cuthill, I. C. (2007). Effect size, confidence interval and
+     statistical significance: A practical guide for biologists. Biological Review,      SUPPORTING INFORMATION
+     82, 591­605. https://doi.org/10.1111/j.1469-185X.2007.00027.x                       Additional Supporting Information may be found online in the
+                                                                                         s upporting information tab for this article.
+Nakagawa, S., & Santos, E. S. A. (2012). Methodological issues and ad-
+     vances in biological meta-analysis. Evolution Ecology, 26, 1253­1274.                   How to cite this article: Bodey TW, Cleasby IR, Bell F, et al. A
+     https://doi.org/10.1007/s10682-012-9555-5                                               phylogenetically controlled meta-analysis of biologging device
+                                                                                             effects on birds: Deleterious effects and a call for more
+Nakagawa, S., & Schielzeth, H. (2013). A general and simple method                           standardized reporting of study data. Methods Ecol Evol.
+     for obtaining R2 from generalized linear mixed-effects mod-                             2018;9:946­955. https://doi.org/10.1111/2041-210X.12934
+     els. Methods of Ecological Evolution, 4, 133­142. https://doi.
+     org/10.1111/j.2041-210x.2012.00261.x
+
+Pennycuick, C. J. (2008). Modelling the flying bird. London: Academic Press.
+Phillips, R. A., Silk, J. R. D., Croxall, J. P., Afanasyev, V., & Briggs, D. R. (2004).
+
+     Accuracy of geolocation estimates for flying seabirds. Marine Ecology
+     Progress Series, 266, 265­272. https://doi.org/10.3354/meps266265
+R Development Core Team (2016). R: A language and environment for statisti-
+     cal computing. Vienna, Austria: R Foundation for Statistical Computing.
+     Retrieved from https://www.R-project.org/
+Rayner, M. J., Gaskin, C. P., Fitzgerald, N. B., Baird, K. A., Berg, M. M., Boyle,
+     D., ... Ismar, S. M. H. (2015). Using miniaturised radio telemetry to dis-
+     cover the breeding grounds of the endangered New Zealand Storm Petrel
+     Fregetta maoriana. Ibis, 157, 754­766. https://doi.org/10.1111/ibi.12287
+

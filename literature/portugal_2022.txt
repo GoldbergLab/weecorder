@@ -1,0 +1,601 @@
+| Received: 9 September 2020  Accepted: 17 August 2021
+
+DOI: 10.1111/2041-210X.13754
+
+PERSPECTIVE
+
+Externally attached biologgers cause compensatory body mass
+loss in birds
+
+Steven J. Portugal1 | Craig R. White2
+
+1Department of Biological Sciences, School  Abstract
+of Life and Environmental Sciences, Royal   1. Animal-borne logging devices are now commonly used to record and monitor the
+Holloway University of London, Egham, UK
+2School of Biological Sciences, Monash          movements, physiology and behaviours of free-living animals. It is imperative that
+University, Clayton, Melbourne, Vic.,           the impacts these devices have on the animals themselves are minimised.
+Australia                                   2. One important consideration is the interaction between the body mass of the
+                                                animal and the mass of the device.
+Correspondence                              3. Using captive homing pigeons, we demonstrate that birds lose the equivalent
+Steven J. Portugal                              amount of body mass compared to that of the logging device attached. With our
+Email: steve.portugal@rhul.ac.uk                experiments, we calculated that the compensatory mass loss because of the log-
+                                                ging device equates to a total loss of 1,140 kJ of energy to the bird, over the 25-
+Handling Editor: Emily Shepard                  day period. This equates to 32% per day of their total daily energy budget.
+                                            4. We suggest that practitioners of biologging give due consideration to the possibil-
+                                                ity of a device-induced decrease in body mass when making decisions regarding
+                                                device size, and when considering the period of the time of the year at which
+                                                devices are attached.
+                                            5. It appears, based on the results of the present study, that device attachment is
+                                                likely to be most disruptive during periods of regulated mass change, especially
+                                                when periods of mass gain precede periods in which stored energy reserves are
+                                                extensively utilised.
+                                            6. These findings have significant consequences for anyone using biologging tech-
+                                                nology on both wild and captive volant animals. Further studies utilising captive
+                                                birds are now needed to fully understand how context-and species-d ependent
+                                                physiological responses to externally attached devices are.
+
+                                            KEYWORDS
+                                            biologging, GPS, homing pigeon, logger effects
+
+1|INTRODUCTION                                                         demonstrated physiological and aerodynamic energy-s aving mech-
+                                                                       anisms (Handrich et al., 1997; Portugal et al., 2014) and monitored
+Devices that measure the global positioning, acceleration, heart rate  the movements of critically endangered species (Block et al., 2011;
+and body temperature of animals have uncovered remarkable feats        Sims et al., 2008). The number of published studies deploying bi-
+concerning animal movement ecology that were not previously pos-       ologging devices now number in the thousands (Bodey et al., 2017;
+sible to record before the invention of such technology (Wilmers       Williams et al., 2020; Yoda, 2019) covering a multitude of animal
+et al., 2015). These miniaturised devices have revealed incredible     groups including birds (e.g. Voelkl et al., 2015), mammals (e.g. Curtin
+animal migratory feats (Bishop et al., 2015; Klaassen et al., 2011),   et al., 2018), amphibians (e.g. Halsey & White, 2010), reptiles (e.g.
+
+| 294   © 2021 British Ecological Society               wileyonlinelibrary.com/journal/mee3  Methods Ecol Evol. 2022;13:294­302.
+PORTUGAL and WHITE                                                         | Methods in Ecology and Evoluon  295                                      2041210x, 2022, 2, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.13754 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+Gutowsky et al., 2016), fish (e.g. Kawabata et al., 2014) and inverte-     physiological factor, both at a daily (e.g. Rogers, 1987) and annual
+brates (see Batsleer et al., 2020).                                        (e.g. Dittami & Gwinner, 1985) scale, with significant implications
+                                                                           for overall survival if the optimal mass is not achieved and main-
+    As the deployment of biologging technology has become more             tained (Piersma, 2002). Therefore, the addition of mass in the form
+commonplace, so too has an awareness of the ethical considerations         of a biologger, even when keeping within the generally agreed 5%
+involved with tagging animals (Williams et al., 2020). A combina-          limit (Barron et al., 2010), is likely to have implications for body mass
+tion of experimental (Bowlin et al., 2010; McIntyre, 2014; Paredes         regulation in birds. To understand whether birds adapt their body
+et al., 2005; Tomotani et al., 2019; Vandenabeele et al., 2012,            mass--both over a short-and long-term time scale--in response to
+2015) and meta-a nalytical approaches (Barron et al., 2010; Bodey          the addition of biologgers, we studied a captive flock of homing
+et al., 2017; Portugal & White, 2018; White et al., 2013) has demon-       p igeons Columba livia.
+strated the deleterious impacts that externally attached devices
+can have on traits such as breeding productivity, offspring quality,       2|MATERIALS AND METHODS
+energy expenditure and survival rate. These impacts have been
+particularly well documented in birds, where the effects of logging        2.1|Birds and housing
+devices can be intensified due to the increased mass and higher drag
+created by the device during flight and/or diving (Bowlin et al., 2010;    A group of 18 homing pigeons (here in referred to as pigeons) were
+Paredes et al., 2005; Vandenabeele et al., 2014, but see also Authier      housed at Royal Holloway University of London (Egham, UK). All
+et al., 2013; Brlik et al., 2020; Lamb et al., 2017). Empirical studies    birds were a minimum of 15 months old and had lived together since
+have demonstrated, for example, that upon the application of bi-           hatching. The sex of the birds was a 55/45% split (males/females;
+ologgers, birds flying in a wind tunnel experience increased costs         mean body mass at start of the study, 590 ± 75.6 (SD) g). Birds were
+of transport (Schmidt-W  ellenburg et al., 2008), while diving cormo-      kept in a pigeon loft (dimensions 3.6 m (long), 2.4 m (wide)) with ad
+rants experienced an increase in power requirements during diving          libitum access to food and water (see Portugal, Ricketts, et al., 2017;
+(Vandenabeele et al., 2012, 2015). While such studies have been            Portugal, Sivess, et al., 2017 for further husbandry details). Wooden
+pivotal in quantifying potential issues accompanying logger deploy-        perches (n = 20) were attached to the sides of the loft, in arrange-
+ments, it has been more difficult to tease apart the relative contribu-    ments of six perches in horizontal rows at three heights (1, 1.30 and
+tions of the increased drag and additional mass, or to understand the      1.60 m), plus two additional single perches (1.30 m). All procedures
+regulatory responses employed by instrumented birds with respect           described were conducted in accordance and with approval of the
+to a sudden increase in mass. This lack of knowledge regarding body        appropriate national regulations and approved by Royal Holloway
+mass regulation post instrumentation is largely due to the nature of       University of London ethics board. This work was deemed as exempt
+biologging studies of wild birds. Once the animal is fitted with the       from requiring a Home Office Licence.
+biologging device the individual is released, and as consequence, im-
+mediate monitoring of parameters such as body mass is either not           2.2|Body mass measurements and artificial
+feasible or is likely to cause further sustained stress. Causing extra     mass attachment
+stress through subsequent handling of the birds to regularly monitor
+body mass will likely exacerbate the negative impact of the device         Birds were weighed twice weekly for 4 weeks, by being placed in a
+itself.                                                                    cotton bag and weighed using digital scales (0.1 g accuracy, Scales
+                                                                           and Balances, Thetford, UK), before each pigeon was fitted with ar-
+    Body mass is an important component of the cost of flight in           tificial mass in week 5. The artificial devices mimicked the size and
+birds, both at the intraspecific and interspecific levels (Tobalske        mass of typical logging devices (30 g, 3.7 × 2.4 × 0.8 cm), both those
+et al., 2003) while also impacting the energetic costs and speed           that are generally used for studies with birds and those which have
+compromises associated with flying with other individuals (Sankey          been used previously with homing pigeons (Pettit et al., 2016; Taylor
+et al., 2019). Body mass not only impacts the energetic costs of           et al., 2019; Usherwood et al., 2011).
+flight, but can also dictate breeding success (Bryant, 1988; Croll
+et al., 1991), flight performance (Blem, 1976; Metcalfe & Ure, 1995),          The artificial mass was attached to the back of the pigeons using
+over-w inter survival (Rogers, 1987) and numerous physiological            Velcro strips and epoxy glue (total package mass 30­31 g, 5% of
+processes (Hiebert, 1991; Portugal et al., 2011). Moreover, mass           the mean body mass of the pigeon group at start of the study; see
+can determine, or interact with, behavioural components such as            Sankey and Portugal (2019) and Sankey et al. (2021) for further de-
+dominance (e.g. French, 2005; Portugal et al., 2017), personality          tails on logger attachment to the pigeons). Birds were then weighed
+(e.g. Bouwhuis et al., 2013; Ost et al., 2015), leadership (e.g. Pettit    twice weekly for the next 18 days (see Figure 1). On day 18, the
+et al., 2016) and group dynamics (e.g. Funghi et al., 2015; Sankey         artificial loggers were removed, and birds were again weighed twice
+et al., 2019). For many bird species, body mass is highly dynamic,         weekly for a 4-week period. Following the 4-w eek period, 10 birds
+varying substantially throughout the annual cycle in response to key       were randomly selected to have the artificial loggers reattached,
+life-h istory events such as breeding (Bryant, 1988; Croll et al., 1991),
+moult (van der Jeugd et al., 2003; Portugal et al., 2007) and migra-
+tion (Blem, 1976; Johnston, 1966). Thus, mass is a tightly regulated
+| 296  Methods in Ecology and Evoluon                                                                                      PORTUGAL and WHITE                                                 2041210x, 2022, 2, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.13754 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+with the remaining 8 birds having no devices attached. All birds were                                             intercept for individual identity and a random slope for the effect
+then weighed twice weekly for further 21 days (Figure 1).                                                         of time, which varied among measurement blocks. Data for time and
+                                                                                                                  mass were mean centred and scaled to unit variance prior to anal-
+2.3|Statistical analysis                                                                                          ysis. Full statistical findings are shown in Supporting Information:
+                                                                                                                  Statistical Outputs.
+
+Data were analysed using linear mixed models implemented in the                                                   3|RESULTS AND DISCUSSION
+lme4 (Bates et al., 2015) package of r v3.2.2 (R Core Team, 2016).
+The significance of random effects in mixed models was determined                                                 Upon attachment of the artificial mass, all 18 birds lost body mass
+using likelihood ratio tests, and the significance of fixed effects in                                            over the 18-day period (Figure 2a, mean end body mass 560 ± 76.4
+mixed models was determined using t tests with Satterthwaite ap-                                                  (SD) g, 5.1 ± % decrease). On day 18, the artificial loggers were re-
+proximations to degrees of freedom implemented in the lmerTest                                                    moved, and birds were again weighed twice weekly for a 4-w eek
+package (Kuznetsova et al., 2016). The model included a random                                                    period. All birds gained mass during this period, returning to the
+                                                                                                                  body mass measured prior to the attachment of the artificial loggers
+F I G U R E 1  Experimental design. 18 homing pigeons were                                                        (591 ± 75.5 g (SD); Figure 2). The total amount of body mass the
+used to determine the effects of artificial mass attachment (see                                                  pigeons lost while the artificial biologger was attached matched that
+Section 2). The two panels show the different treatments the birds                                                of the mass of the artificial device, suggesting the birds were losing
+were exposed to. All birds, however, were kept together at the                                                    body mass in a compensatory fashion. Short flights inside the loft
+time. The pigeons and loggers are not to scale and are purely for                                                 would have provided ample opportunity for the pigeons to experi-
+diagrammatic representation                                                                                       ence the instantaneous mass gain, and it is possible the body masses
+                                                                                                                  of the birds were responding in a compensatory fashion. The body
+                                                                                                                  mass of the birds at the end of the first deployment of artificial bi-
+                                                                                                                  ologgers is strongly related to their starting mass (r > 0.99, t16 = 56.3,
+                                                                                                                  p < 0.001), but the mass that the birds lose is independent of their
+                                                                                                                  starting mass (r = -0.16, t16 = -0.64, p = 0.52). Moreover, there is no
+                                                                                                                  difference in body mass between the last two measurement days of
+                                                                                                                  the first deployment on all 18 birds (day 45: mass = 561.2 ± 76.6 g,
+                                                                                                                  day 49: mass = 560.6 ± 76.4 g, paired t17 = 22.6, p = 0.43), suggest-
+                                                                                                                  ing the body mass of the birds had stabilised. By the last day of the
+
+                            (a)                            Change in body mass (g)  10 (b)
+
+                    700                                                              0
+                    600
+Body mass (g)       500                                                             -10
+                    400
+                                                                                    -20
+
+                                                                                    -30
+
+                                                                                    -40
+
+                          0      20  40  60       80  100                                0       20  40  60       80  100
+
+                                     Time (days)                                                     Time (days)
+
+                    1.02 (c)                                                                (d)
+
+                    1.00                                   Change in body mass (g)     0                                   F I G U R E 2  The effect of logger
+                                                                                    -10                                    deployments on birds. The effect of
+Relative body mass  0.98                                                            -20                                    artificial mass addition on body mass for
+                                                                                    -30                                    18 pigeons (a). Data in (b) are the same
+                    0.96                                                                                                   data expressed as differences from mean
+                                                                                                                           pre-treatment body mass. Data in (c) are
+                    0.94                                                                                                   the same data expressed relative to mean
+                                                                                                                           pre-treatment body mass, and data in (d)
+                    0.92                                                                                                   are treatments means (± SEM) of the data
+                                                                                                                           in (b). In all panels, birds with artificial
+                    0.90                                                                                                   weights added are shown in orange
+
+                          0      20  40  60       80  100                                0       20  40  60       80  100
+
+                                     Time (days)                                                     Time (days)
+PORTUGAL and WHITE                                                             | Methods in Ecology and Evoluon  297                                      2041210x, 2022, 2, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.13754 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+first deployment of artificial biologgers on all 18 birds, the pigeons         available to birds without attached devices. Such a reduction in en-
+                                                                               ergy stores is likely to result in decreased flight durations and in-
+had lost an average of 29.9 ± 5.5 g (95% CI: 27.1­32.6 g), which is            creased requirements for stop overs and refuelling. Previously, it has
+not significantly different from the mass of the artificial device (30 g;      been demonstrated that even on an intraspecific level, variations in
+                                                                               fat storage reflect differences in migration strategy and duration, and
+t17 = -0.10, p = 0.92). It is likely the majority of the body mass loss        whether migratory trajectories are taking place predominately over
+is fat, as the catabolism of fat stores typically account for the major-       land or sea (e.g. Åkesson et al., 1992). Fat storage is, therefore, fine-
+                                                                               tuned to ensure a successful migration, and the reduction of body
+ity of initial body mass loss in birds (Blem, 1990). The yield from the        fat stores in response to the addition of a biologging device is likely
+                                                                               to have deleterious effects on survival rates (Biebach et al., 1986;
+complete oxidation of fatty acids is approximately 9 kcal/g (38 kJ/g),         Newton, 2006). Biebach et al. (1986), for example, demonstrated
+                                                                               that small intraspecific differences in body mass upon arrival at key
+so a 30 g reduction in fat content is the equivalent to losing 1,140 kJ        stop over sites prior to-and within the Sahara Desert had signifi-
+                                                                               cant implications for migration strategies in three species of passer-
+in available energy stores (Blem, 1976, 1990). Based on a metabolic            ine bird. Individuals that were, on average, 10% lighter spent up to
+                                                                               3 weeks at stop-over sites, in comparison to just one day for those
+rate of 5 ml/min of oxygen (taken from Rashotte et al., 1996) for              individuals that were heavier. Moreover, only 60% of the individuals
+                                                                               who were lighter had sufficient mass to have completed the migra-
+a resting pigeon, we can calculate that this equates to 0.08 ml O2             tion, if they had not been able to stop and re-fuel. It is likely, there-
+per second, equivalent to 1.675 J/s, based on a standard conversion            fore, that a 5% reduction in body mass for migratory passerines will
+                                                                               have an impact on migration range, and stop-over frequency. The
+of 20.1 J/ml O2 (Taylor et al., 1982), thus 144,720 J/day (144.72 kJ).         impact of compensatory body mass loss is likely to differ depending
+The total estimate of energy lost through compensatory body mass               on the migration strategy of the species, particularly in passerines,
+                                                                               and what standard body mass dynamics they exhibit prior to and
+adjustment is estimated at 1,140 kJ over an approximate 25-d ay pe-            during migration (Yohannes et al., 2009).
+
+riod. Based on the assumption of a relatively constant rate of body                Based on our findings, we suggest the following recommenda-
+                                                                               tions for the external attachment of biologging devices, in addition
+mass loss (see Figure 2), this equates to 45.6 kJ/day potential loss           to those typically detailed with regard to both mass and placement
+                                                                               of the device.
+through fat catabolism. If a pigeon's total daily energy requirements
+                                                                               3.1|Birds on the borderline
+are 144.72 kJ, a daily loss of 45.6 kJ through mass loss equates to
+                                                                               Portugal and White (2018) detailed how the miniaturisation of bi-
+approximately 32% of their total daily energy budget.                          ologging devices was not helping alleviate the often cited 5% body
+                                                                               mass. We suggested that rather than the onset of smaller and lighter
+To ensure there was not an alternate explanation for the recorded              biologging technology driving the study of smaller animal species, it
+                                                                               would be better to focus on constructing a more robust approach
+body mass loss in response to artificial logger attachment, 10 birds           whereby the maximum permissible device mass is more clearly de-
+                                                                               fined, and less commonly exceeded. Our findings in the present study
+were randomly selected to have the artificial loggers reattached at            suggest, even more strongly, that (wild) species who are close to this
+                                                                               5% rule should not have biologging devices attached. As of 2018,
+the end of the 4-week period, with the remaining eight birds having            numerous studies have breached the 5% rule, based on species-level
+                                                                               body mass values (Portugal & White, 2018). Individuals within a spe-
+no devices attached. After 14 days, the 10 selected birds had lost             cies will of course be lighter than the published mean body mass,
+                                                                               meaning that those individuals in `borderline species' will already
+body mass (mean 555.9 ± 27.9 g (SD)), whereas the body mass of the             be experiencing a >5% addition to their mass, with the deployment
+remaining eight birds without artificial loggers varied by less than           of a logger. If these lighter individuals and/or lighter species, then
+                                                                               lose a mass of fat equal to the mass of the logger in response to
+1% (Figure 2). Further analysis demonstrated that body mass varied             the artificial mass of the biologging attachment, this will dramati-
+                                                                               cally drop their mass well below the recommended 5% level. Thus,
+significantly among individuals (  2  =  2,883.7,  p  <  0.0001,  Figure  2)   we recommend that the 5% rule (although see Brlik et al., 2020) be
+                                   1                                           calculated assuming that, following device attachment, an individual
+
+and the relationship between body mass and measurement day
+
+varied among measurement blocks (        2  =  331.8,    p  <  0.0001;  here,
+                                         1
+
+measurement blocks are the pre-d eployment period, the first de-
+
+ployment period, the recovery period and the second deployment
+
+period). In a model including a random intercept for individual iden-
+
+tify and a random slope that varied among measurement blocks,
+
+there was a significant interaction between measurement day and
+
+mass (t250 = -13.1, p < 0.001) indicating that rates of mass change
+differed among birds fitted with a device and those not fitted with
+
+a device. Birds either maintained or gained mass when not fitted
+
+with a device, and lost mass when fitted with a device (Figure 2; see
+
+Supporting Information: Statistical Outputs, for full details).
+
+Body mass in the pigeons showed a dynamic response to the ad-
+
+dition of the artificial mass. This is despite the birds being limited
+
+to a loft for the duration of the study, and only able to undertake
+
+very short flights; a maximum of eight wingbeats were possible be-
+
+fore landing or turning. The implications on flight itself of logger
+
+attachments are less clear, as evidence for the effect of additional
+
+mass on flight performance in birds is not ubiquitous, and is not just
+
+dependent on total mass added but positioning of the logger itself,
+
+and the total frontal area (Pennycuick et al., 2012). Nevertheless,
+
+even if birds are able to compensate for the addition of mass through
+
+an alteration of flight kinematics, for example, the amount of fuel
+
+available to them via their fat stores is still reduced relative to that
+| 298  Methods in Ecology and Evoluon                                     PORTUGAL and WHITE                                                        2041210x, 2022, 2, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.13754 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+bird will decrease in body mass by an amount equal to the mass of         are an exception, as safety is provided by being holed into a tree
+the attached device. Bodey et al. (2017) demonstrated, through            cavity during incubation, with food provided by the male (Stanback
+meta-analytical approaches, that a logger had to be less than 1% of       et al., 2018). For many species, simultaneous flight moult is energeti-
+the body mass of the species to truly detect no deleterious impacts       cally demanding (Guillemette et al., 2007; Guozhen & Hongfa, 1986;
+of the device. The authors clarified, however, that a 1% rule was         Portugal et al., 2007) and significant decreases in body mass are
+not being promoted, but rather a trade-o ff recognised between the        observed (e.g. Fox et al., 1998). This body mass loss has been in-
+value of the data gathered and the possible negative effects caused.      terpreted as a response to the increase in metabolic rate (Dolnik &
+Other authors have advocated for a possible 3% approach, as a more        Gavrilov, 1979), the reduced foraging time due to the increased risk
+conservative approach to the more established 5% rule (Phillips           of being predated upon (Fox & Kahlert, 1999) and an adaptive strat-
+et al., 2004; Vandenabeele et al., 2012). A 3% threshold could be         egy to allow the regaining of flight quicker due to the lower body
+particularly helpful for birds that are considered borderline, and        mass (DuBowy, 1985; Geldenhuys, 1983; Sjöberg, 1986). It is evident
+based on our findings, may leave more energy for migration and/or         that simultaneous flight feather moult involves finely tuned tempo-
+moulting (however, see caveats for discussion on the use of arbitrary     ral dynamics in body mass, and as such, the addition of an externally
+threshold values).                                                        attached logger at this time may result in a compensatory body mass
+                                                                          loss in addition to the mass loss typically observed. Many species
+3.2|Migratory birds                                                       of Anatidae, for example, deposit fat prior to flight feather moult
+                                                                          (Hohman et al., 1992; Sjöberg, 1986). In captive birds, it has been
+Migratory birds undergo intense periods of hyperphagia prior to           demonstrated that the daily percentage of time spent resting was
+departure, with many species doubling their body mass during this         positively correlated with initial body mass at the start of wing moult
+time (Eikenaar, 2017; Guillemette et al., 2012; Ramenofsky, 1990).        (Portugal et al., 2011), and many species increase mass, in the form
+The function of hyperphagia is to ensure sufficient stores to fuel        of increased fat deposition, prior to moult (Hohman et al., 1992). It is
+migration, particularly for species that are undertaking water or         assumed this storage of energy before the start of wing moult helps
+desert crossings, where refuelling and stops will not be possible         birds to reduce exposure to the dangers of predation by being able to
+(Barlein, 1985; Goymann et al., 2010; Scott et al., 1994; Weber &         reduce foraging. Therefore, compensatory body mass adjustments
+Houston, 1997). Body mass dynamics in general are known to have           via fat loss could have significant implications for the associated
+significant impacts on the energetic costs of flight (Pennycuick, 1975);  foraging and moulting strategies for species which undergo a simul-
+migratory birds in particular have to trade-o ff the necessary fat stor-  taneous flight feather moult. The initial attachment of externally at-
+age requirements for fuelling migration against the heightened cost       tached loggers during simultaneous flight feather moult is therefore
+of transporting the increased mass. Body mass and, in particular,         not recommended.
+body composition, are also known to significantly impact migration
+strategies (see above), and the frequency of migratory stop overs         3.4|`Capital' breeding birds
+required (Biebach et al., 1986; Yohannes et al., 2009). Such fine-scale
+temporal body mass dynamics at these typically two critical junc-         Birds which are characterised as capital breeders are those
+tions of the year (spring and autumn) likely mean that the addition       which use energy stores acquired prior to reproduction to breed
+of an artificial mass via a biologger will impact both pre-migratory      (Jonsson, 1997). While the precise definition of capital breeding
+fattening, and migratory range. The initial deployment of biologgers      has been refined and modified through time (Meijer & Drent, 1999),
+should, therefore, avoid pre-m igratory periods. This should assist       overall it is agreed that such a breeding approach involves the ac-
+in alleviating any potential issues surrounding pre-migratory body        cumulation of fat stores and then the subsequent use of them to
+mass dynamics. This is particularly pertinent for species which are       produce eggs and, for some, provision the young. Often the acqui-
+close to the 5% traditional rule already.                                 sition of the fat stores is undertaken in a different locality to the
+                                                                          reproductive event, such as in many Arctic breeding species of
+3.3|Birds which undergo simultaneous flight                               Anatidae. Many species of the Anatidae use late-winter and spring
+feather moult                                                             stop-o ver sites to deposit fat reserves which are then used for the
+                                                                          production of the eggs upon arrival at the breeding grounds, often
+For many groups of birds, moulting their flight feathers involves si-     when available food is limited due to the snow not yet retreating.
+multaneously dropping all their feathers at once and entering a flight-   Such fat stores are fine-t uned to trade off future reproductive effort
+less period of about 4­6 weeks (Hohman et al., 1992). This moulting       against the energy required for maintaining the fat stores and the
+strategy is seen in bird groups which can still get to safety while       associated locomotory cost of transporting this increased mass (e.g.
+flightless, and access a food source (e.g. Gaviidae, Podicipedidae,       Alexander, 2005). The reliance on acquired fat stores for breeding
+Alcidae, Anatidae). Such an approach to moulting is typically asso-       can be as much as 100% (e.g. common eider ducks, Somateria mollis-
+ciated with aquatic species, although females of the Bucerotidae          sima; Guillemette & Ouellet, 2005), and substantial body mass gains
+                                                                          are observed during the pre-reproductive fattening period ahead of
+PORTUGAL and WHITE                                                        | Methods in Ecology and Evoluon  299                                          2041210x, 2022, 2, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.13754 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+incubation (Guillemette et al., 2012). These finely tuned temporal        body mass loss is ubiquitous in bird species. In particular, more stud-
+body mass dynamics are similar to those experienced by species that       ies should utilise captive birds under tightly controlled experimental
+undergo a simultaneous flight feather moult (see above), and sug-         conditions to further understand the mechanisms behind any body
+gests that capital breeding birds should not have externally attached     mass adjustments in response to externally attached devices, and
+loggers deployed during the pre-r eproductive fattening period, or at     most importantly, how context-d ependent and species-d ependent
+spring stop-o ver sites for those species that are migratory.             changes are. While this study and associated recommendations
+                                                                          focus on birds, it is highly likely similar implications need to be con-
+3.5|Caveats                                                               sidered for other flying animals which are studied through the use of
+                                                                          biologging technology, such as bats and insects.
+
+The present study was conducted on a domesticated species which           ACKNOWLEDGEMENTS
+exhibit natural cyclic changes in body mass throughout the year           This work was supported by a Office of the Royal Society Grant to
+(Sargisson et al., 2007; see discussion below). Different species will    S.J.P. (R10952).
+vary in the extent of their natural changes in body mass throughout
+the year, and their propensity for losing mass at all. Thus, we are       CONFLICT OF INTEREST
+not suggesting that our study should present a new arbitrary rule by      We have no competing interests.
+which biologging devices should adhere to prior to deployment, but
+rather, another factor to be taken into consideration when designing      AUTHORS' CONTRIBUTIONS
+biologging experiments. Indeed, an ideal scenario would be to move        Conceptualisation and methodology, S.J.P. and C.R.W.; data col-
+away from arbitrary percentage rules and to adopt a more nuanced          lection, S.J.P.; formal analysis, C.R.W.; resources, S.J.P. and C.R.W.;
+holistic approach to the ethics surrounding biologger deployment.         writing, S.J.P. with input from C.R.W.
+
+    Any deleterious effects of biologgers are likely to be linked to      PEER REVIEW
+specific life-history traits of a species. Moving forward, a rubric de-   The peer review history for this article is available at https://publo
+sign to determine the appropriate biologger mass would be a more          ns.com/publon /10.1111/2041-2 10X.13754.
+appropriate, species specific, approach. Such a rubric can take into
+account life-h istory factors which are known to influence the ex-        DATA AVAIL ABILIT Y STATEMENT
+tent to which biologgers impact a species. For example, Bodey             All data are available visa Dryad Digital Repository https://doi.
+et al. (2017) highlighted migration distance and flight style as life-    org/10.5061/dryad.6q573n606 (Portugal & White, 2021).
+history traits which, together with the duration of deployment, de-
+termined the degree of negative effects a logger can produce. For         ORCID
+example, survival and reproduction were negatively affected to a          Steven J. Portugal https://orcid.org/0000-0002-2438-2352
+greater extent by logger attachment in birds which exhibit greater        Craig R. White https://orcid.org/0000-0002-0200-2187
+flapping flight, than soaring or flightless species (Bodey et al., 2017;
+Watanabe & Nathan, 2016). Thus, a rubric approach could integrate         REFERENCES
+other facets to be considered include hunting or foraging style, re-      Åkesson, S., Karlsson, L., Pettersson, J., & Wlainder, G. (1992). Body com-
+liance on rapid acceleration, longevity and typical lifetime recruit-
+ment, and general activity levels. One issue being, however, that                position and migration strategies: A comparison between robins
+often the purpose of the logger deployment itself is to determine                from two stop-over sites in Sweden. Vogelwarte, 36, 188­1 95.
+and investigate these traits.                                             Alexander, R. M. (2005). Models and scaling of energy costs for locomo-
+                                                                                 tion. Journal of Experimental Biology, 208, 1645­1 652.
+    Given the extent to which body mass can change throughout an          Authier, M., Peron, C., Mante, A., Vidal, P., & Gremillet, D. (2013).
+annual cycle in many bird species, it is feasible that the response, or          Designing observational biologging studies to assess the causal
+the degree of response, in body mass to the attachment of a logger               effect of instrumentation. Methods in Ecology and Evolution, 4, 802­
+may be season dependent (e.g. Hiebert, 1991). The current study                  810. https://doi.org/10.1111/2041-2 10X.12075
+was conducted from January through to April, a period of the year         Barlein, F. (1985). Body weights and fat deposition of Palearctic passer-
+typically associated with stable body mass in captive homing pigeons             ine migrants in the central Sahara. Oecologia, 66, 141­1 46.
+(Sargisson et al., 2007), meaning that this is a period within the year   Barron, D. G., Brawn, J. D., & Weatherheard, P. J. (2010). Meta-
+where the birds are not typically experiencing changes in body mass.             analysis of transmitter effects on avian behaviour and ecol-
+Therefore, a sudden increase in mass above what had plateaued                    ogy. Methods in Ecology and Evolution, 1, 180­187. https://doi.
+and could be potentially thought of as optimal on an individual basis            org/10.1111/j.2041-210X.2010.00013.x
+may be responsible for the observed compensation in body mass,            Bates, D. M., Bolker, M. B., & Walker, S. (2015). Fitting linear mixed-
+through loss of mass. Further study is required in a greater range of            effects models using lme4. Journal of Statistical Software, 67, 1­4 8.
+species encompassing a mix of life-history traits (e.g. short-and long-   Batsleer, F., Bonte, D., Dekeukeleire, D., Gooseens, S., Poelmans, W., Van
+distance migrants, sedentary species) to ascertain if compensatory               der Cruyssen, E., Maes, D., & Vandegehuchte, M. L. (2020). The
+                                                                                 neglected impacts of tracking devices on terrestrial arthropods.
+                                                                                 Methods in Ecology and Evolution, 11, 350­361.
+| 300  Methods in Ecology and Evoluon                                              PORTUGAL and WHITE                                                              2041210x, 2022, 2, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.13754 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+Biebach, H. B., Friedrich, W., & Heine, G. (1986). Interaction of body             French, A. R. (2005). Importance of body size in determining domi-
+       mass, fat, foraging and stopover period in trans-sahara migrating                  nance hierarchies among diverse tropical frugivores. Biotropica, 37,
+       passerine birds. Oecologia, 69, 370­379. https://doi.org/10.1007/                  96­101.
+       BF00377059
+                                                                                   Funghi, C., Leitao, A. V., Ferreiea, A. C., Mota, P. G., & Cardoso, G. C.
+Bishop, C. M., Spivey, R. J., Hawkes, L. A., Bathbayar, N., Chua, B.,                     (2015). Social dominance in a gregarious bird is related to body
+       Frappell, P. B., Milsom, W. K., Nastagdorj, T., Hewman, S. H., Scott,              size but not to standard personality assays. Ethology, 121, 84­9 3.
+       G. R., Takekawa, J. Y., Wikelski, M., & Butler, P. J. (2015). The roller           https://doi.org/10.1111/eth.12318
+       coaster flight strategy of bar-headed geese conserves energy
+       during Himalayan migrations. Science, 347, 250­254. https://doi.            Geldenhuys, J. N. (1983). Morphological variation in wing-moulting
+       org/10.1126/science.1258732                                                        South African Shelduck. Ostrich, 54, 19­25.
+
+Blem, C. R. (1976). Patterns of lipid storage and utilization in birds.            Goymann, W., Spina, F., Ferri, A., & Fusani, L. (2010). Body fat influences
+       American Zoologist, 16, 671­684. https://doi.org/10.1093/                          departure stopover sites in migratory birds: Evidence from whole-
+       icb/16.4.671                                                                       island telemetry. Biology Letters, 6, 478­4 81.
+
+Blem, C. R. (1990). Avian energy storage. Current Ornithology, 7, 59­1 13.         Guillemette, M., & Ouellet, J. F. (2005). Temporary flightlessness as a
+Block, B. A., Jonsen, I. D., Jorgensen, S. J., Winship, A. J., Shaffer, S. A.,            potential cost of reproduction in pre-laying common eiders. Ibis,
+                                                                                          147, 301­306.
+       Bograd, S. J., Hazen, E. L., Foley, D. G., Breed, G. A., Harrison, A.-L .,
+       Ganong, J. E., Swithenbank, A., Castleton, M., Dewar, H., Mate, B.          Guillemette, M., Pelletier, D., Grandbois, J.-M., & Butler, P. J. (2007).
+       R., Shillinger, G. L., Schaefer, K. M., Benson, S. R., Weise, M. J., ...           Flightlessness and the energetic cost of wing moult in a large sea
+       Costa, D. P. (2011). Tracking apex marine predator movements in a                  duck. Ecology, 88, 2936­2945.
+       dynamic ocean. Nature, 475, 86­9 0. https://doi.org/10.1038/natur
+       e10082                                                                      Guillemette, M., Richman, S. E., And, P. S. J., & Butler, P. J. (2012).
+Bodey, T. W., Cleasby, I. R., Bell, F., Parr, N., Schultz, A., Votier, S. C., &           Behavioural compensation reduces energy expenditure during mi-
+       Bearhop, S. (2017). A phylogenetically controlled meta-analysis of                 gration hyperphagia in a large bird. Functional Ecology, 26, 876­8 83.
+       biologging device effects on birds: Deleterious effects and a call for             https://doi.org/10.1111/j.1365-2435.2012.01993.x
+       more standardized reporting of study data. Methods in Ecology and
+       Evolution, 9, 946­955. https://doi.org/10.1111/2041-210X.12934              Guozhen, Q., & Hongfa, X. (1986). Molt and resting metabolic rate in
+Bouwhuis, S., Quinn, J. L., Sheldon, B. C., & Verhulst, S. (2013). Personality            the common teal Anas crecca and the shoveller Anas clypeata. Acta
+       and basal metabolic rate in a wild population. Oikos, 123, 56­6 2.                 Zoologica Sinica, 32, 73­84.
+Bowlin, M. S., Henningsson, P., Muirjes, F. T., Vleugel, R. H. E., Liechti, F., &
+       Hedenstrom, A. (2010). The effects of geolocator drag and weight on         Gutowsky, L. F. G., Stoot, L. J., Cairns, N. A., Thiem, J. D., Brownscombe,
+       the flight ranges of small migrants. Methods in Ecology and Evolution,             J. W., Danylchuk, A. J., Blouin-Demers, G., & Cooke, S. J. (2016).
+       1, 398­402. https://doi.org/10.1111/j.2041-210X.2010.00043.x                       Biologgers reveal post-release behavioural impairments of fresh-
+Brlík, V., Kolecek, J., Burgess, M., Hahn, S., Humple, D., Krist, M.,                     water turtles following interactions with fishing nets. Animal
+       Ouwehand, J., Weiser, E. L., Adamík, P., Alves, J. A., Arlt, D., Barisi,           Conservation, 20, 350­3 59. https://doi.org/10.1111/acv.12323
+       S., Becker, D., Belda, E. J., Beran, V., Both, C., Bravo, S. P., Briedis,
+       M., Chutný, B., ... Procházka, P. (2020). Weak effects of geoloca-          Halsey, L. G., & White, C. R. (2010). Measuring energetics and behaviour
+       tors on small birds: A meta-a nalysis controlled for phylogeny and                 using accelerometry in cane toads Bufo marinus. PLoS One, 5,
+       publication bias. Journal of Animal Ecology, 89, 207­2 20. https://doi.            e10170.
+       org/10.1111/1365-2656.12962
+Bryant, D. M. (1988). Energy expenditure and body mass changes as                  Handrich, Y., Bevan, R. M., Charrassin, J. B., Butler, P. J., Ptz, K., Woakes,
+       measures of reproductive costs in birds. Functional Ecology, 2, 23­                A. J., Lage, J., & Le Maho, Y. (1997). Hypothermia in foraging king
+       34. https://doi.org/10.2307/2389456                                                penguins. Nature, 388, 64­6 7. https://doi.org/10.1038/40392
+Croll, D. A., Gaston, A. J., & Noble, D. G. (1991). Loss of mass in thick-
+       billed murres. Condor, 93, 496­502.                                         Hiebert, S. M. (1991). Differences in the response of rufous humming-
+Curtin, N. A., Bartlam-B rooks, H. L. A., Hubel, T. Y., Lowe, J. C., Gardner-             birds to food restriction: Body mass and the use of torpor. Condor,
+       Medwin, A. R., Bennitt, E., Amos, S. J., Lorenc, M., And, W. T. G., &              93, 526­5 37.
+       Wilson, A. M. (2018). Remarkable muscles, remarkable locomotion
+       in desert-dwelling wildebeest. Nature, 563, 393­396.                        Hohman, W. L., Ankney, C. D., & Gordon, D. H. (1992). Ecology and man-
+Dittami, J. P., & Gwinner, E. (1985). Annual cycles in the African stonechat              agement of postbreeding waterfowl. In B. D. J. Batt, A. D. Afton,
+       and their relationship to environmental factors. Journal of Zoology,               M. G. Anderson, C. D. Ankney, D. H. Johnson, J. A. Kadlec, & G.
+       207, 357­3 70.                                                                     L. Krapu (Eds.), Ecology and management of breeding waterfowl (pp.
+Dolnik, R. D., & Gavrilov, V. M. (1979). Bioenergetics of molt in the chaf-               128­189). University of Minnesota.
+       finch (Fringilla coelebs). The Auk, 96, 253­264.
+DuBowy, P. J. (1985). Moult and plumages and testicular regression of              Johnston, D. W. (1966). A review of the vernal fat deposition picture
+       postbreeding male Blue-winged Teal (Anas discors) and Northern                     in overland migrant birds. Bird-Banding, 37, 172­183. https://doi.
+       Shovelers (Anas clypeata). Journal of Zoology, 207, 459­466.                       org/10.2307/4511284
+Eikenaar, C. (2017). Endocrine regulation of fueling by hyperphagia in
+       migratory birds. Journal of Comparative Physiology A, 203, 439­445.         Jönsson, K. I., & Jonsson, K. I. (1997). Capital and income breeding as al-
+       https://doi.org/10.1007/s00359 -0 17-1 152-1                                       ternative tactics of resource use in reproduction. Oikos, 78, 57­66.
+Fox, A. D., & Kahlert, J. (1999). Adjustments to nitrogen metabolism                      https://doi.org/10.2307/3545800
+       during wing moult in Greylag Geese Anser anser. Functional Ecology,
+       13, 661­669.                                                                Kawabata, Y., Noda, T., Nakashima, Y., Nanami, A., Sato, T., Takebe, T.,
+Fox, A. D., Kahlert, J., Walsh, A. J., Stroud, D. A., Mitchell, C., Kristiansen,          Mitamura, H., Arai, N., Yamaguchi, T., & Soyano, K. (2014). Use
+       J. N., & Hansen, E. B. (1998). Patterns of body mass change during                 of a gyroscope/accelerometer data logger to identify alternative
+       moult in three different goose populations. Wildfowl, 49, 45­5 6.                  feeding behaviours in fish. Journal of Experimental Biology, 217,
+                                                                                          3204­3208.
+
+                                                                                   Klaassen, R. H. G., Alerstam, T., Carlsson, P., Fox, J. W., & Lindstrom, A.
+                                                                                          (2011). Great flights by great snipes: Long and fast non-s top migra-
+                                                                                          tion over benign habitats. Biology Letters, 7, 833­835. https://doi.
+                                                                                          org/10.1098/rsbl.2011.0343
+
+                                                                                   Kuznetsova, A. P., Brockhoff, B., & Christensen, R. H. B. (2016). lmerTest:
+                                                                                          Tests in linear mixed effects models. R package version 2.0-3 3.
+
+                                                                                   Lamb, J. S., Satge, Y. G., Fiorello, C. V., & Jodice, P. G. R. (2017).
+                                                                                          Behavioural and reproductive effects of bird-b orne data logger at-
+                                                                                          tachment on brown pelicans on three temporal scales. Journal of
+                                                                                          Ornithology, 158, 617­627.
+PORTUGAL and WHITE                                                                   | Methods in Ecology and Evoluon  301                                            2041210x, 2022, 2, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.13754 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+McIntyre, T. (2014). Trends in tagging of marine mammals: A re-                      R Core Team. (2016). R: A language and environment for statistical comput-
+       view of marine mammal biologging studies. African Journal of                         ing. R Foundation for Statistical Computing.
+       Marine Science, 36, 409­422. https://doi.org/10.2989/18142
+       32X.2014.976655                                                               Ramenofsky, M. (1990). Fat storage and fat metabolism in relation to mi-
+                                                                                            gration. In E. Gwinner (Ed.), Bird migration (pp. 214­231). Springer.
+Meijer, T., & Drent, R. (1999). Re-examination of the capital and in-                       https://doi.org/10.1007/978-3-642-74542-3 _15
+       come dichotomy in breeding birds. Ibis, 141, 399­414. https://doi.
+       org/10.1111/j.1474-919X.1999.tb0440 9.x                                       Rashotte, M. E., Basco, P. S., & Henderson, R. P. (1996). Daily cycles
+                                                                                            in body temperature, metabolic rate and substrate utilization in
+Metcalfe, N. B., & Ure, S. E. (1995). Diurnal variation in flight perfor-                   pigeons: Influence of amount and timing of food consumption.
+       mance and hence potential predation risk in small birds. Proceedings                 Physiology & Behavior, 57, 731­7 46.
+       of the Royal Society B: Biological Sciences, 261, 395­400.
+                                                                                     Rogers, C. M. (1987). Predation risk and fasting capacity: Do wintering
+Newton, I. (2006). Can conditions experienced during migration limit                        birds maintain optimal body mass? Ecology, 68, 1051­1 061.
+       the population levels of birds? Journal of Ornithology, 147, 146­1 66.
+       https://doi.org/10.1007/s10336-006-0058-4                                     Sankey, D. W. E., & Portugal, S. J. (2019). When flocking is costly:
+                                                                                            Reduced cluster-flock density over long-d uration flight in pigeons.
+Ost, M., Seltmann, M. W., & Jaatinen, K. (2015). Personality, body con-                     The Science of Nature, 106, 47.
+       dition and breeding experience drive sociality in a facultatively so-
+       cial bird. Animal Behavior, 100, 166­173. https://doi.org/10.1016/j.          Sankey, D. W. E., Shepard, E. L. C., Biro, D., & Portugal, S. J. (2019). Speed
+       anbehav.2014.12.008                                                                  consensus and the `Goldilocks principle' in flocking birds (Columba
+                                                                                            livia). Animal Behaviour, 157, 105­119. https://doi.org/10.1016/j.
+Paredes, R., Jones, I. L., & Boness, D. J. (2005). Reduced parental care,                   anbehav.2019.09.001
+       compensatory behaviour and reproductive costs of thick-billed
+       murres equipped with data loggers. Animal Behavior, 69, 197­208.              Sankey, D. W. E., Storms, R. F., Musters, R. J., Russell, T. W., Hemelrijk,
+       https://doi.org/10.1016/j.anbehav.2003.12.029                                        C. K., & Portugal, S. J. (2021). Absence of `selfish-herd' dynamics in
+                                                                                            bird flocks under threat. Current Biology, 31, 1­7.
+Pennycuick, C. J. (1975). Mechanics of flight. In D. S. Farner & J. R. King
+       (Eds.), Avian biology (Vol. V, pp. 1­75). Academic Press.                     Sargisson, R. J., McLean, I. G., Brown, G. S., & White, K. G. (2007).
+                                                                                            Seasonal variation in pigeon body weight and delayed
+Pennycuick, C. J., Fast, P. L. F., Ballerstadt, N., & Rattenborg, N. (2012).                matching-to-sample performance. Journal of the Experimental
+       The effect of an external transmitter on the drag coefficient of a                   Analysis of Behavior, 88, 395­404. https://doi.org/10.1901/
+       bird's body, and hence on migration range, and energy reserves                       jeab.2007.88-395
+       after migration. Journal of Ornithology, 153, 633­644. https://doi.
+       org/10.1007/s10336-011-0 781-3                                                Schmidt-W  ellenburg, C. A., Engel, S., & Visser, G. H. (2008). Energy ex-
+                                                                                            penditure during flight in relation to body mass: Effects of natu-
+Pettit, B., Akos, Z., Vicsek, T., & Biro, D. (2016). Speed determines lead-                 ral increases in mass and artificial load in Rose Coloured Starlings.
+       ership and leadership determines learning during pigeon flock-                       Journal of Comparative Physiology B, 178, 767­777. https://doi.
+       ing. Current Biology, 25, 3132­3137. https://doi.org/10.1016/j.                      org/10.1007/s00360-008-0267-7
+       cub.2015.10.044
+                                                                                     Scott, I. S., Mitchell, I., & Evans, P. R. (1994). Seasonal changes in body
+Phillips, R. A., Silk, J. R. D., Croxall, J. P., Afanasyev, V., & Briggs, D.                mass, body composition and food requirements in wild migratory
+       R. (2004). Accuracy of geolocation estimates for flying sea-                         birds. Proceedings of the Nutrition Society, 53, 521­5 31. https://doi.
+       birds. Marine Ecology Progress Series, 266, 265­272. https://doi.                    org/10.1079/PNS199 40062
+       org/10.3354/meps266265
+                                                                                     Sims, D. W., Southall, E. J., Humphries, N. E., Hays, G. C., Bradshaw,
+Piersma, T. (2002). Energetic bottlenecks and other design constraints in                   C. J. A., Pitchford, J. W., James, A., Ahmed, M. Z., Brierley, A. S.,
+       avian annual cycles. Integrative and Comparative Biology, 42, 51­67.                 Hindell, M. A., Morritt, D., Musyl, M. K., Righton, D., Shepard, E.
+       https://doi.org/10.1093/icb/42.1.51                                                  L. C., Wearmouth, V. J., Wilson, R. P., Witt, M. J., & Metcalfe, J. D.
+                                                                                            (2008). Scaling laws of marine predator search behaviour. Nature,
+Portugal, S. J., Green, J. A., & Butler, P. J. (2007). Annual changes in                    451, 1098­1 102. https://doi.org/10.1038/nature 06518
+       body mass and resting metabolism in captive barnacle geese: The
+       importance of wing moult. Journal of Experimental Biology, 210,               Sjöberg, K. (1986). The flightless period of free-living male Teal Anas
+       1391­1397.                                                                           crecca in northern Sweden. Ibis, 130, 164­171. https://doi.
+                                                                                            org/10.1111/j.1474-9 19X.1988.tb00968.x
+Portugal, S. J., Green, J. A., Piersma, T., Eichhorn, G., & Butler, P. J. (2011).
+       Energy stores enable flightless moulting geese to maintain cryptic            Stanback, M., Millican, D., Visser, P., & Marker, L. (2018). The simultaneous
+       behaviour. Ibis, 153, 868­8 74.                                                      moult of female hornbills is not triggered by the darkness of their
+                                                                                            nest cavity. Ostrich, 89, 373­3 75. https://doi.org/10.2989/00306
+Portugal, S. J., Hubel, T. Y., Fritz, J., Heese, S., Trobe, D., Voelkl, B., Hailes,         525.2018.1468360
+       S., Wilson, A. M., & Usherwood, J. R. (2014). Upwash exploitation
+       and downwash avoidance by flap phasing in ibis formation flight.              Taylor, C. R., Heglund, N. C., & Maloiy, G. M. (1982). Energetics and me-
+       Nature, 505, 399­402. https://doi.org/10.1038/nature12939                            chanics of terrestrial locomotion. I. Metabolic energy consump-
+                                                                                            tion as a function of speed and body size in birds and mammals.
+Portugal, S. J., Ricketts, R., Chappell, J., White, C. R., Shepard, E. L.,                  Journal of Experimental Biology, 97, 1­21. https://doi.org/10.1242/
+       & Biro, D. (2017). Boldness traits, not dominance, predicts ex-                      jeb.97.1.1
+       ploratory flight range and homing behaviour in homing pigeons.
+       Philosophical Transactions of the Royal Society B: Biological Sciences,       Taylor, L. A., Taylor, G. K., Biro, D., Lambert, B., Walker, J. A., & Portugal,
+       372, 20160234.                                                                       S. J. (2019). Birds invest wingbeats to keep a steady head and reap
+                                                                                            the ultimate benefits of flying together. PLOS Biology, 17, e3000299.
+Portugal, S. J., Sivess, L., Butler, P. J., Martin, G. R., & White, C. R. (2017).           https://doi.org/10.1371/journal.pbio.3000299
+       Perch height predicts dominance rank in birds. Ibis, 159, 456­462.
+       https://doi.org/10.1111/ibi.12447                                             Tobalske, B. W., Hedrick, T. L., Dial, K. P., & Biewener, A. A. (2003).
+                                                                                            Comparative power curves in bird flight. Nature, 421, 364­3 66.
+Portugal, S. J., & White, C. R. (2018). Miniaturisation of biologgers is                    https://doi.org/10.1038/nature01284
+       not alleviating the 5% rule. Methods in Ecology and Evolution, 9,
+       1662­1666.                                                                    Tomotani, B. M., Bil, W., van der Jeugd, H. P., Pieters, R. P. M., & Muijres,
+                                                                                            F. T. (2019). Carrying a logger reduces escape flight speed in a pas-
+Portugal, S. J., & White, C. R. (2021). Data from: Externally attached                      serine bird, but relative logger mass may be a misleading of this
+       biologgers cause compensatory body mass loss in birds, full data                     flight performance detriment. Methods in Ecology and Evolution, 10,
+       set. Dryad Digital Repository, https://doi.org/10.5061/dryad.6q573                   70­79.
+       n606
+| 302  Methods in Ecology and Evoluon                                          PORTUGAL and WHITE                                                                2041210x, 2022, 2, Downloaded from https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.13754 by Cornell University Library, Wiley Online Library on [11/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+Usherwood, J. R., Stavrou, M., Lowe, J. C., Roskilly, K., & Wilson, A. M.      Williams, H. J., Taylor, L. A., Benhamou, S., Bijleveld, A. I., Clay, T. A.,
+       (2011). Flying in a flock comes at a cost in pigeons. Nature, 474,             Grissac, S., Demsar, U., English, H. M., Franconi, N., Gómez-Laich,
+       494­497. https://doi.org/10.1038/nature 10164                                  A., Griffiths, R. C., Kay, W. P., Morales, J. M., Potts, J. R., Rogerson,
+                                                                                      K. F., Rutz, C., Spelt, A., Trevail, A. M., Wilson, R. P., & Börger, L.
+van der Jeugd, H. P., Gurtovaya, E., Eichhorn, G., Litvin, K. Y., Minneev, O.         (2020). Optimizing the use of biologgers for movement ecol-
+       Y., & van Eerden, M. (2003). Breeding Barnacle Geese in Kolokova               ogy research. Journal of Animal Ecology, 89, 186­206. https://doi.
+       Bay: Number of breeding pairs, reproductive success and morphol-               org/10.1111/1365-2 656.13094
+       ogy. Polar Biology, 26, 700­706.
+                                                                               Wilmers, C. C., Nickel, B., Byrce, C. M., Smith, J. A., Wheat, R. E., &
+Vandenabeele, S. P., Grundy, E., Friswell, M. I., Grogan, A., Votier, S. C.,          Yovovich, V. (2015). The golden age of bio-logging: How animal-
+       & Wilson, R. P. (2014). Excess baggage for birds: Inappropriate                borne sensors are advancing the frontiers of ecology. Ecology, 96,
+       placement of tags on gannets changes flight patterns. PLoS One, 9,             1741­1753. https://doi.org/10.1890/14-1 401.1
+       e92657. https://doi.org/10.1371/journa l.pone.0092657
+                                                                               Yoda, K. (2019). Advances in bio-logging techniques and their application
+Vandenabeele, S. P., Shepard, E. L. C., Gremillet, D., Butler, P. J., Martin,         to study navigation in wild seabirds. Advanced Robotics, 33, 108­
+       G. R., & Wilson, R. P. (2015). Are bio-telemetric devices a drag?              117. https://doi.org/10.1080/01691864.2018.1553686
+       Effects of external tags on the diving behaviour of great cormo-
+       rants. Marine Ecology Progress Series, 519, 239­249.                    Yohannes, E., Biebach, H., Nikolaus, G., & Pearson, D. J. (2009). Passerine
+                                                                                      migration strategies and body mass variation along geographic sec-
+Vandenabeele, S. P., Shepard, E. L., Grogan, A., & Wilson, R. P. (2012).              tions across East Africa, the Middle East and the Arabian Peninsula.
+       When three per cent may not be three per cent; device-equipped                 Journal of Ornithology, 150, 369­381.
+       seabirds experience variable flight constraints. Marine Biology, 159,
+       1­14. https://doi.org/10.1007/s00227-011-1784-6                         SUPPORTING INFORMATION
+                                                                               Additional supporting information may be found in the online version
+Voelkl, B., Portugal, S. J., Unsold, M., Usherwood, J. R., Wilson, A. M.,      of the article at the publisher's website.
+       & Fritz, J. (2015). Matching times of leading and following suggest
+       cooperation through direct reciprocity during V-formation flight of         How to cite this article: Portugal, S. J., & White, C. R. (2022).
+       Northern bald ibis. Proceedings of the National Academy of Sciences         Externally attached biologgers cause compensatory body
+       of the United States of America, 112, 2115­2 120.                           mass loss in birds. Methods in Ecology and Evolution, 13,
+                                                                                   294­302. https://doi.org/10.1111/2041-2 10X.13754
+Watanabe, Y. Y., & Nathan, R. (2016). Flight mode affects allometry of
+       migration range in birds. Ecology Letters, 19, 907­914. https://doi.
+       org/10.1111/ele.12627
+
+Weber, T. P., & Houston, A. I. (1997). Flight costs, flight range and the
+       stopover ecology of migrating birds. Journal of Animal Ecology, 66,
+       297­306. https://doi.org/10.2307/5976
+
+White, C. R., Cassey, P., Schimpf, N., Green, J. A., Halsey, L. G., &
+       Portugal, S. J. (2013). Implantation reduces the negative effects of
+       bio-logging devices on birds. Journal of Experimental Biology, 216,
+       537­542. https://doi.org/10.1242/jeb.076554
+
