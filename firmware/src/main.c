@@ -1,0 +1,183 @@
+#include <zephyr/kernel.h>
+#include <zephyr/drivers/gpio.h>
+#include <zephyr/logging/log.h>
+
+#include "weecorder.h"
+#include "app.h"
+#include "acquisition.h"
+#include "storage.h"
+#include "leds.h"
+#include "battery.h"
+#include "ble_ctrl.h"
+#include "usb_offload.h"
+
+LOG_MODULE_REGISTER(weecorder, LOG_LEVEL_INF);
+
+static volatile enum app_state state = APP_IDLE;
+static K_SEM_DEFINE(start_sem, 0, 1);
+static uint32_t pending_epoch;
+
+static uint32_t battery_mv;
+static int64_t battery_sampled_at;
+
+enum app_state app_state_get(void)
+{
+    return state;
+}
+
+const char *app_state_str(void)
+{
+    switch (state) {
+    case APP_IDLE:      return "idle";
+    case APP_RECORDING: return "recording";
+    case APP_OFFLOAD:   return "offload";
+    }
+    return "?";
+}
+
+int app_request_start(uint32_t epoch)
+{
+    if (state != APP_IDLE) {
+        return -EBUSY;
+    }
+    pending_epoch = epoch;
+    k_sem_give(&start_sem);
+    return 0;
+}
+
+int app_request_stop(void)
+{
+    if (state != APP_RECORDING) {
+        return -EBUSY;
+    }
+    acquisition_stop();
+    storage_request_finalize_async();
+    return 0;
+}
+
+void app_enter_offload(void)
+{
+    /* Runs on the USB offload thread. */
+    if (state == APP_RECORDING) {
+        acquisition_stop();
+    }
+    state = APP_OFFLOAD;
+    storage_request_finalize(); /* no-op if no session is open */
+    leds_set_state(LEDS_OFFLOAD);
+}
+
+uint32_t app_battery_mv(uint32_t *age_seconds)
+{
+    if (age_seconds != NULL) {
+        *age_seconds = (uint32_t)((k_uptime_get() - battery_sampled_at) / 1000);
+    }
+    return battery_mv;
+}
+
+static void sample_battery(void)
+{
+    uint32_t mv = battery_sample_mv();
+
+    if (mv > 0) {
+        battery_mv = mv;
+        battery_sampled_at = k_uptime_get();
+    }
+}
+
+/* Optional hardware start button (present on the DK, maybe not the backpack). */
+#if DT_NODE_EXISTS(DT_ALIAS(sw0))
+static const struct gpio_dt_spec start_button =
+    GPIO_DT_SPEC_GET(DT_ALIAS(sw0), gpios);
+static struct gpio_callback button_cb_data;
+
+static void button_pressed(const struct device *dev, struct gpio_callback *cb,
+                           uint32_t pins)
+{
+    app_request_start(0);
+}
+
+static void button_init(void)
+{
+    if (!gpio_is_ready_dt(&start_button)) {
+        return;
+    }
+    gpio_pin_configure_dt(&start_button, GPIO_INPUT);
+    gpio_pin_interrupt_configure_dt(&start_button, GPIO_INT_EDGE_TO_ACTIVE);
+    gpio_init_callback(&button_cb_data, button_pressed, BIT(start_button.pin));
+    gpio_add_callback(start_button.port, &button_cb_data);
+}
+#else
+static void button_init(void)
+{
+}
+#endif
+
+int main(void)
+{
+    enum wee_err err;
+
+    if (leds_init() != 0) {
+        LOG_ERR("LED init failed");
+        /* Continue anyway — LEDs are diagnostics, not function. */
+    }
+
+    err = storage_mount();
+    if (err != WEE_OK) {
+        LOG_ERR("storage mount failed: %d", err);
+        leds_fatal(err);
+    }
+
+    if (usb_offload_init() != 0) {
+        LOG_ERR("USB offload init failed");
+        leds_warn();
+    }
+    if (ble_ctrl_init() != 0) {
+        LOG_ERR("BLE init failed");
+        leds_warn();
+    }
+    button_init();
+
+    while (1) {
+        state = APP_IDLE;
+        leds_set_state(LEDS_IDLE);
+        LOG_INF("idle; waiting for START");
+
+        /* Refresh the battery reading every 30 s while idle. */
+        while (k_sem_take(&start_sem, K_SECONDS(30)) != 0) {
+            if (state == APP_OFFLOAD) {
+                goto offload;
+            }
+            sample_battery();
+        }
+
+        sample_battery();
+        err = storage_session_open(pending_epoch, battery_mv);
+        if (err != WEE_OK) {
+            LOG_ERR("session open failed: %d", err);
+            leds_fatal(err);
+        }
+        err = acquisition_start();
+        if (err != WEE_OK) {
+            LOG_ERR("acquisition start failed: %d", err);
+            leds_fatal(err);
+        }
+
+        state = APP_RECORDING;
+        leds_set_state(LEDS_RECORDING);
+        LOG_INF("recording");
+
+        storage_run(); /* returns once a stop/offload request drains it */
+
+        if (state == APP_OFFLOAD) {
+            break;
+        }
+        LOG_INF("session closed");
+    }
+
+offload:
+    LOG_INF("offload mode");
+    while (1) {
+        k_sleep(K_FOREVER);
+    }
+    return 0;
+}

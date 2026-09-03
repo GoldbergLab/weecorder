@@ -1,0 +1,34 @@
+/*
+ * nRF52840-DK prototype wiring.
+ *
+ * SD card (microSD breakout now, SD-NAND on the backpack PCB later) on the
+ * Arduino SPI header — same pins as the legacy prototype:
+ *   D13 = SCK, D12 = MISO, D11 = MOSI, D10 = CS
+ *
+ * Analog inputs (configured directly via nrfx, listed here for reference):
+ *   AIN1 / P0.03 / A0 = audio (bone-conduction mic front end)
+ *   AIN2 / P0.04 / A1 = IR sync phototransistor
+ */
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+
+&arduino_spi {
+	status = "okay";
+	cs-gpios = <&arduino_header 16 GPIO_ACTIVE_LOW>; /* D10 */
+
+	sdhc0: sdhc@0 {
+		compatible = "zephyr,sdhc-spi-slot";
+		reg = <0>;
+		status = "okay";
+		spi-max-frequency = <24000000>;
+
+		mmc {
+			compatible = "zephyr,sdmmc-disk";
+			disk-name = "SD";
+		};
+	};
+};

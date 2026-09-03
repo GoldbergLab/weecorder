@@ -1,0 +1,136 @@
+/*
+ * Continuous 2-channel SAADC acquisition, hardware-timed:
+ *
+ *   TIMER1 @ 16 MHz --COMPARE0 (every SAMPLE_RATE_TICKS)--> PPI --> SAADC SAMPLE
+ *
+ * Each SAMPLE task converts both channels back-to-back (scan mode) into the
+ * current DMA buffer; the CPU is only involved when a buffer fills. This is
+ * the same architecture as the legacy nRF5 SDK firmware, ported to nrfx v4.
+ */
+#include "acquisition.h"
+#include "storage.h"
+
+#include <zephyr/kernel.h>
+#include <zephyr/irq.h>
+
+#include <nrfx_saadc.h>
+#include <nrfx_timer.h>
+#include <helpers/nrfx_gppi.h>
+#include <hal/nrf_saadc.h>
+
+#define AUDIO_INPUT  NRF_SAADC_INPUT_AIN1  /* P0.03 (A0 on the DK) */
+#define IR_INPUT     NRF_SAADC_INPUT_AIN2  /* P0.04 (A1 on the DK) */
+
+static nrfx_timer_t sample_timer = NRFX_TIMER_INSTANCE(NRF_TIMER1);
+static bool timer_running;
+
+static void saadc_handler(nrfx_saadc_evt_t const *p_event)
+{
+    switch (p_event->type) {
+    case NRFX_SAADC_EVT_BUF_REQ: {
+        int16_t *buf = storage_buffer_take_free();
+
+        if (buf != NULL) {
+            nrfx_saadc_buffer_set(buf, BUFFER_SAMPLES);
+        }
+        break;
+    }
+    case NRFX_SAADC_EVT_DONE:
+        storage_buffer_submit_full((int16_t *)p_event->data.done.p_buffer);
+        break;
+    default:
+        break;
+    }
+}
+
+/* One-time hardware setup: IRQ routing, sample timer, PPI link. */
+static enum wee_err setup_once(void)
+{
+    static bool done;
+
+    if (done) {
+        return WEE_OK;
+    }
+
+    IRQ_CONNECT(DT_IRQN(DT_NODELABEL(adc)),
+                DT_IRQ(DT_NODELABEL(adc), priority),
+                nrfx_isr, nrfx_saadc_irq_handler, 0);
+
+    nrfx_timer_config_t timer_config = NRFX_TIMER_DEFAULT_CONFIG(SAMPLE_TIMER_HZ);
+    if (nrfx_timer_init(&sample_timer, &timer_config, NULL) != 0) {
+        return WEE_TIMER_ERR;
+    }
+    nrfx_timer_extended_compare(&sample_timer, NRF_TIMER_CC_CHANNEL0,
+                                SAMPLE_RATE_TICKS,
+                                NRF_TIMER_SHORT_COMPARE0_CLEAR_MASK, false);
+
+    nrfx_gppi_handle_t ppi_handle;
+    if (nrfx_gppi_conn_alloc(
+            nrfx_timer_compare_event_address_get(&sample_timer, 0),
+            nrf_saadc_task_address_get(NRF_SAADC, NRF_SAADC_TASK_SAMPLE),
+            &ppi_handle) < 0) {
+        return WEE_PPI_ERR;
+    }
+    nrfx_gppi_conn_enable(ppi_handle);
+
+    done = true;
+    return WEE_OK;
+}
+
+enum wee_err acquisition_start(void)
+{
+    enum wee_err err = setup_once();
+
+    if (err != WEE_OK) {
+        return err;
+    }
+
+    if (nrfx_saadc_init(DT_IRQ(DT_NODELABEL(adc), priority)) != 0) {
+        return WEE_ADC_ERR;
+    }
+
+    static const nrfx_saadc_channel_t channels[NUM_CHANNELS] = {
+        NRFX_SAADC_DEFAULT_CHANNEL_SE(AUDIO_INPUT, 0),
+        NRFX_SAADC_DEFAULT_CHANNEL_SE(IR_INPUT, 1),
+    };
+    if (nrfx_saadc_channels_config(channels, NUM_CHANNELS) != 0) {
+        return WEE_ADC_ERR;
+    }
+
+    nrfx_saadc_adv_config_t adv_config = NRFX_SAADC_DEFAULT_ADV_CONFIG;
+    adv_config.start_on_end = true;
+    if (nrfx_saadc_advanced_mode_set(BIT(0) | BIT(1),
+                                     NRF_SAADC_RESOLUTION_12BIT,
+                                     &adv_config,
+                                     saadc_handler) != 0) {
+        return WEE_ADC_ERR;
+    }
+
+    /* Prime the double-buffer: current + next. */
+    for (int i = 0; i < 2; i++) {
+        int16_t *buf = storage_buffer_take_free();
+
+        if (buf == NULL ||
+            nrfx_saadc_buffer_set(buf, BUFFER_SAMPLES) != 0) {
+            return WEE_ADC_ERR;
+        }
+    }
+    if (nrfx_saadc_mode_trigger() != 0) {
+        return WEE_ADC_ERR;
+    }
+
+    nrfx_timer_enable(&sample_timer);
+    timer_running = true;
+    return WEE_OK;
+}
+
+void acquisition_stop(void)
+{
+    if (timer_running) {
+        timer_running = false;
+        nrfx_timer_disable(&sample_timer);
+        /* Releases the SAADC (and its in-flight buffers) so battery
+         * measurement and a later acquisition_start can claim it. */
+        nrfx_saadc_uninit();
+    }
+}
