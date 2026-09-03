@@ -316,18 +316,43 @@ quantity. Default 208 Hz. Cost: ~$5, ~0.01 g, 2.5 KB/s.
 
 ## 8. IR sync channel
 
-The prototype used the phototransistor half of an LTH-301-32 slot
-interrupter. For the backpack use a discrete SMD phototransistor with a
-visible-light-cut package, e.g. **Vishay VEMT2523SLX** (0805-class, 940 nm
-peak) or **Everlight PT19-21C/L41/TR8**. Match the wavelength to the cage
-IR emitters the NI DAQ drives (850 or 940 nm).
+Sensor: **Stanley VTPS1192HB-TR** (selected 2026-09-03; datasheet in
+`documentation/`). 0805 top-view flat-lens package, 2.0 × 1.25 × 0.8 mm,
+2.84 mg, **visible-ray-cut resin**, peak 900 nm, half-sensitivity angle
+120° (lateral) / 130° (longitudinal), dark current ≤ 0.1 µA, tr/tf ≈
+1.8/2.3 µs (VCE 10 V, RL 100 Ω), VCEO 12 V, Ic ≤ 20 mA. Match the cage
+emitters to 850–940 nm. The prototype used the phototransistor half of an
+LTH-301-32 slot interrupter.
 
-Circuit: AFE_3V3 → phototransistor collector; emitter → 10 kΩ to ground
-(populate 4.7–47 kΩ to set sensitivity) → 1 kΩ → AIN2 (P0.04) with 10 nF to
-ground (fc ≈ 16 kHz; the sync sequence only needs ~1 kHz). Mount the
-phototransistor on the top face, lens up, so cage-ceiling emitters see it
-in any perch orientation. Consider two in parallel (top + one side) if
-shadowing by the bird's head proves a problem.
+Photocurrent at the datasheet test condition (5 mW/cm², 2856 K tungsten,
+VCE 5 V) ships in **mixed sensitivity ranks VA–VG, 0.45–2.27 mA** — a 5×
+unit-to-unit spread. This channel is therefore not amplitude-calibrated
+across backpacks (irrelevant for sync-pulse timing), and the load resistor
+must be sized so the most sensitive rank cannot saturate.
+
+Circuit: AFE_3V3 → collector; emitter → RL to ground; emitter node →
+1 kΩ → AIN2 (P0.04) with 10 nF to ground (fc ≈ 16 kHz; the sync sequence
+only needs ~1 kHz).
+
+- **RL: 2.2 kΩ default**, 0402, population range 1–47 kΩ. Sizing rule:
+  RL × (ambient + peak IR photocurrent of a rank-VG part) < 2.5 V. Tune on
+  the bench under the real cage emitters. Detection is by correlation
+  over many pulses, so 50–100 mV pulses (60–110 LSB at 0.88 mV/LSB) are
+  ample.
+- **AC-coupling option (DNP):** break the 1 kΩ link with a 100 nF series
+  capacitor and bias the ADC node to VMID through 1 MΩ (fc ≈ 1.6 Hz); fit
+  0 Ω across the capacitor for DC coupling. Use AC coupling if ambient IR
+  (sunlight, incandescent lighting) eats headroom — the sync is a pulse
+  train, so only the changes matter.
+- Mount on the top face, lens up, so cage-ceiling emitters see it in any
+  perch orientation. Consider a second device on a side face, in
+  parallel, if shadowing by the bird's head proves a problem.
+- Assembly: 260 °C peak / 40 s max, at most two reflows; moisture-
+  sensitive — solder within 168 h of opening the bag, else bake 60 °C for
+  10–12 h.
+- DAQ-side note: sending the sync as modulated bursts (e.g. a 1 kHz
+  carrier gated into a code) rather than slow on/off makes detection
+  immune to ambient light level and to brief shadowing.
 
 ## 9. Indicators
 
@@ -450,7 +475,7 @@ the same order.
 | U8 | LSM6DSOTR (body IMU, optional) | LGA-14 2.5×3 | SA0 → GND (0x6A) |
 | J1 | Molex Pico-EZmate 4-circuit header (78171 series) + mating housing/crimps | 1.2 mm | verify part numbers; ~30 cycles |
 | M1 | Knowles BU-23173-000 | 7.9×5.6×4.1 | Digikey/Mouser |
-| Q1 | Vishay VEMT2523SLX or Everlight PT19-21C/L41 | SMD | phototransistor |
+| Q1 | Stanley VTPS1192HB-TR | 0805 | IR phototransistor, visible-cut, 900 nm, 130°; Digikey ~$0.40 |
 | D1, D2 | 0603 LED green / amber | 0603 | |
 | BT1 | LiPo 3.7 V 110–120 mAh 401230 with PCM | — | JST or solder tabs; measure mass |
 | — | 0402 passives | — | see §4, §6, §7, §8 |
