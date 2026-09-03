@@ -1,16 +1,19 @@
 # Weecorder backpack v1 — PCB requirements and pin map
 
-**Rev 0.1 · 2026-09-03 · draft for KiCad design**
+**Rev 0.2 · 2026-09-03 · draft for KiCad design**
 
 Spec for the first nRF52840-based backpack board. Everything here is
 consistent with the firmware in `firmware/` as of commit `968d555`; where
-the board forces a firmware change, the change is listed in §15.
+the board forces a firmware change, the change is listed in §16.
 
 Decisions already made (see repo memory / earlier discussion): onboard
 logging, 22.05 kHz nominal sample rate, 12 h target endurance, bone-
 conduction mic back-mounted on a plucked patch, BLE control plane, USB
 offload through a dock, Insight SiP ISP1807-LR module, hot-plate reflow in
-lab.
+lab, head-mounted IMU (rev 0.2).
+
+Rev 0.2 adds §7 (head IMU + optional body IMU) and updates the storage,
+power and mass budgets, pin map, BOM and firmware list accordingly.
 
 ---
 
@@ -22,6 +25,8 @@ flowchart LR
     IR[IR phototransistor<br/>cage sync] --> RL[load resistor]
     AFE -->|AIN1| MCU[ISP1807-LR<br/>nRF52840 SiP]
     RL -->|AIN2| MCU
+    HEAD[Head unit<br/>LSM6DSO 6-axis IMU] <-->|I²C, 4-wire cable, J1| MCU
+    BODY[Body IMU<br/>LSM6DSO, optional] <-->|I²C| MCU
     MCU <-->|SPI, 2× CS| NAND[SD-NAND ×2<br/>LGA-8]
     MCU <-->|I²C| FG[Fuel gauge<br/>MAX17048]
     MCU --> LED[2 LEDs]
@@ -34,8 +39,9 @@ flowchart LR
 ```
 
 Single rigid PCB, ~24 × 16 mm target, 4-layer 0.8 mm FR4. Mic hangs below
-the board on a resilient mount (§7.3). Battery sits on top or alongside.
-Dock contacts and SWD are one pogo-pad array on the underside (§9).
+the board on a resilient mount (§6.1). Battery sits on top or alongside.
+Dock contacts and SWD are one pogo-pad array on the underside (§10). The
+head IMU is a separate ~5 × 6 mm unit on a 4-wire cable (§7).
 
 ## 2. Budgets
 
@@ -46,13 +52,15 @@ Dock contacts and SWD are one pogo-pad array on the underside (§9).
 | ISP1807-LR module | 0.15 g | 8 × 8 × 1 mm |
 | SD-NAND ×2 | 0.3 g | 6 × 8 mm LGA-8 each |
 | LDO, charger, fuel gauge, op-amp, passives, LEDs | 0.3 g | |
+| Body IMU + head-cable header J1 | 0.1 g | |
 | PCB 24 × 16 mm, 0.8 mm FR4, 4-layer | 0.8 g | 0.6 mm saves ~0.2 g |
 | Knowles BU-23173 | ~0.5 g | steel case 7.9 × 5.6 × 4.1 mm; **verify** |
 | LiPo 110 mAh (401230 class) | 2.5 g | dominant term |
 | Mic mount, foam, wires, potting | 0.3 g | |
-| **Electronics total** | **~4.9 g** | before harness |
+| **Backpack electronics total** | **~5.0 g** | before harness |
+| Head unit (IMU board, cable, epoxy) | ~0.25 g | on the head, not in the backpack total |
 
-That is ~16 % of a 30 g budgie — far above the 3–5 % field-biologging
+That is ~17 % of a 30 g budgie — far above the 3–5 % field-biologging
 rule, acceptable only because the backpack is worn for bounded sessions
 and removed. State the number explicitly in the IACUC amendment. The one
 real lever is the battery: 6–8 h sessions permit a 60 mAh cell (~1.5 g).
@@ -67,11 +75,12 @@ is the number that sizes the battery):
 | nRF52840 running, SAADC + SPI DMA active, mostly idle-waiting | 3–5 mA |
 | SD-NAND (50–80 mA write bursts at ~5 % duty + controller idle) | 2–3 mA |
 | Analog front end (mic 30 µA + op-amp ~150 µA) | 0.2 mA |
+| IMUs, head + body, accel + gyro at 416 / 208 Hz | 0.3–0.6 mA |
 | BLE advertising / occasional connection | 0.05 mA |
 | Fuel gauge + LDO quiescent | <0.05 mA |
-| **Total** | **~6–9 mA** |
+| **Total** | **~6–10 mA** |
 
-12 h × 9 mA ≈ 110 mAh. Baseline cell: **3.7 V LiPo 110 mAh, 401230
+12 h × 10 mA ≈ 120 mAh. Baseline cell: **3.7 V LiPo 110–120 mAh, 401230
 footprint (4 × 12 × 30 mm), with built-in protection circuit (PCM)**.
 Charge at 100 mA. Usable window 4.2 → ~3.5 V; firmware low-battery action
 below 3.5 V (fuel-gauge alert or SOC < 10 %).
@@ -81,15 +90,21 @@ months on a charge, so **no power switch**.
 
 ### 2.3 Storage
 
-Data rate at 22.05 kHz × 2 channels × 16-bit = 88 KB/s = 3.8 GB / 12 h as
-the firmware stands today. Two cheap firmware changes bring this down
-without losing information:
+Data rate per stream, with the firmware changes in §16 (12-bit packing,
+IR decimation, chunked container format):
 
-| Change | Rate | 12 h needs |
-|---|---:|---:|
-| As-is (16-bit both channels) | 88.2 KB/s | 3.8 GB |
-| + IR decimated 16:1 (1.38 kHz — ample for the sync sequence) | 46.9 KB/s | 2.0 GB |
-| + 12-bit packing (the SAADC only produces 12 bits) | **35.2 KB/s** | **1.5 GB** |
+| Stream | Rate | Bytes/s |
+|---|---|---:|
+| Audio, 12-bit packed | 22 038.6 Hz | 33.1 KB/s |
+| IR sync, decimated 16:1, 12-bit packed | 1 377.4 Hz | 2.1 KB/s |
+| Head IMU, accel + gyro, 16-bit | 416 Hz (default) | 5.0 KB/s |
+| Head IMU, accel + gyro, 16-bit | 833 Hz (option) | 10.0 KB/s |
+| Body IMU, accel + gyro | 208 Hz | 2.5 KB/s |
+| **Total, defaults** | | **42.7 KB/s → 1.85 GB / 12 h** |
+| Total with head IMU at 833 Hz | | 47.7 KB/s → 2.06 GB / 12 h |
+
+For reference, the firmware as it stands today (16-bit, no IMU) writes
+88.2 KB/s = 3.8 GB / 12 h.
 
 **Finding (2026-09-03):** SD-NAND parts stocked at Western/LCSC-class
 distributors top out at 8 Gbit = **1 GB** (XTX XTSD08GLGEAG, ~$4, LCSC
@@ -98,15 +113,17 @@ MKDV032GIL-SSP 4 GB pSLC, MKDV064GIL-ZA 8 GB pSLC, both 6 × 8 mm LGA-8;
 Zetta ZDSD32G/64G) but only via Chinese channels with unknown lead time.
 
 **Decision:** lay out **two LGA-8 SD-NAND footprints** on separate chip
-selects. Populate with 1 GB XTX parts now → ~15 h at 35.2 KB/s. If a 4 GB
-MK part is sourced later it drops into the same footprint (verify pad
+selects. Populate with 1 GB XTX parts now (~2.0 GB usable) → **~13 h at
+the default rates**, ~11.7 h with the head IMU at 833 Hz. If a 4 GB MK
+part is sourced later it drops into the same footprint (verify pad
 assignment against XTX; LGA-8 SD-NAND pinouts are conventionally
-identical). Fallback if >15 h is ever needed with zero sourcing risk: a
-hinged microSD socket (~0.4 g, ~14 × 15 mm) — same firmware.
+identical) and the head IMU can run at 833 Hz with room to spare.
+Fallback if more is ever needed with zero sourcing risk: a hinged microSD
+socket (~0.4 g, ~14 × 15 mm) — same firmware.
 
 ## 3. Module: Insight SiP ISP1807-LR
 
-From the datasheet (isp_ble_DS1807 R19):
+From the datasheet (isp_ble_DS1807 R19, `documentation/`):
 
 - nRF52840 SiP, 8 × 8 × 1.0 mm LGA, **double-row pads on 0.65 mm pitch**,
   pads 1–64 signal + 65–78 NC. NC pads must land on isolated copper pads
@@ -128,7 +145,7 @@ From the datasheet (isp_ble_DS1807 R19):
 - Analog inputs exposed: AIN0–AIN7 (P0.02–P0.05, P0.28–P0.31).
 - Assembly: MSL-3 (bake 125 °C ≥ 8 h if the bag was open >168 h), JEDEC
   J-STD-020 profile, peak 260 °C. Standard hot-plate reflow is fine; inner
-  row is not inspectable — a breakout board first (§13) de-risks this.
+  row is not inspectable — a breakout board first (§14) de-risks this.
 
 ## 4. Power tree
 
@@ -140,7 +157,7 @@ LiPo 3.0–4.2 V ──┬── MCP73831T-2ACI/OT charger ◄── VBUS (dock 
                           ├── ISP1807 VCC_nRF (pin 26)
                           ├── SD-NAND VDD ×2 (2.7–3.6 V; 10 µF + 100 nF each)
                           └── AFE_3V3 via P-FET or GPIO-sourced rail
-                                 (P0.24 = AFE_EN; AFE draws <0.3 mA)
+                                 (P0.24 = AFE_EN; AFE + both IMUs <1 mA)
 ```
 
 - The nRF52840's own DC/DC is inside the module (enable REG1 DC/DC in
@@ -148,8 +165,9 @@ LiPo 3.0–4.2 V ──┬── MCP73831T-2ACI/OT charger ◄── VBUS (dock 
   except SD-NAND bursts. Place ≥22 µF at the LDO output near the SD-NAND.
 - USB detection is automatic: the module's VBUS pin drives the nRF USB
   peripheral's VBUS sense, which is what the firmware's dock logic uses.
-- AFE_EN lets firmware power the mic and op-amp only while recording; the
-  30 µA mic bias and ~150 µA op-amp are otherwise the largest idle loads.
+- AFE_EN powers the mic, op-amp and both IMUs only while recording; they
+  are otherwise the largest idle loads. The fuel gauge stays on the
+  always-on rail.
 - Use a cell with built-in PCM; no additional protection IC on the board.
 
 ## 5. Storage interface
@@ -158,7 +176,7 @@ SPI mode SD-NAND, two devices on one SPIM bus. 24 MHz SCK (keep traces
 short; series 22 Ω on SCK if needed). Both chips: 10 µF + 100 nF decoupling.
 Zephyr sees them as two `zephyr,sdhc-spi-slot` children of the SPI node
 with `cs-gpios = <CS0>, <CS1>`; the firmware's storage layer will
-concatenate them into one linear sector space (§15).
+concatenate them into one linear sector space (§16).
 
 LGA-8 pad usage in SPI mode: CS, CLK, DI (MOSI), DO (MISO), VDD, VSS; DAT1
 and DAT2 unused (leave open per datasheet). Route CS pull-ups (100 kΩ) so
@@ -228,7 +246,75 @@ The preload spring must be much softer than the tissue coupling so the
 board mass stays decoupled; foam of ~10–20 kPa modulus, 3–4 mm thick,
 compressed ~30 %, is the starting point.
 
-## 7. IR sync channel
+## 7. Head IMU and body IMU
+
+### 7.1 Why a digital IMU rather than the ADXL316
+
+The ADXL316WBCSZ used previously is an analog-output part: three
+57 mV/g outputs, ±16 g, 1.6 kHz bandwidth on X/Y but only 550 Hz on Z,
+350 µA, 4 × 4 × 1.45 mm. On this design it would cost three SAADC scan
+channels — the SAADC is a single peripheral already in continuous 2-channel
+scan, and every added channel is converted at 22 kHz whether wanted or not
+(+130 KB/s, or firmware decimation) — plus five conductors carrying
+millivolt analog signals down a bird's neck, and bandwidth-setting
+capacitors at the head. A digital IMU needs four wires, is immune to cable
+noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
+
+### 7.2 Sensor: ST LSM6DSO (6-axis)
+
+- LGA-14, 2.5 × 3.0 × 0.83 mm. Accelerometer ±2/4/8/16 g; gyroscope
+  ±125–2000 dps. ODR to 6.66 kHz. **9 KB FIFO** with 25 µs hardware
+  timestamps. 0.55 mA in high-performance combo mode, less at the ODRs
+  used here. I²C to 400 kHz or SPI to 10 MHz. ~$5, stocked everywhere.
+- **Why 6-axis:** the gyroscope measures head *rotation* — turns, tilts,
+  bobs — directly. A lone accelerometer confounds gravity orientation with
+  linear acceleration and cannot separate a head turn from a body hop. The
+  gyro costs ~0.4 mA and ~2× the IMU data, both cheap.
+- Accel-only alternatives if the gyro is not wanted: LIS2DW12 (2 × 2 ×
+  0.7 mm, 1.6 kHz ODR, 32-sample FIFO, ~100 µA) or Kionix KX132-1211 (2 ×
+  2 × 0.9 mm, 16-bit, ODR to 25.6 kHz, 512-byte buffer). Both are smaller
+  but their small FIFOs force the MCU to service them every ~20 ms; the
+  LSM6DSO's 9 KB FIFO relaxes that to every ~0.5 s.
+- Default ODR: **416 Hz** accel + gyro (2.4 ms resolution; bird head
+  saccades last tens of ms). 833 Hz when storage permits (§2.3).
+
+### 7.3 Head unit
+
+- PCB ~5 × 6 mm, 2-layer 0.4 mm FR4 (or 0.1 mm flex + stiffener):
+  LSM6DSO, 100 nF + 1 µF on VDD, 100 nF on VDDIO, SA0 → VDD (I²C address
+  0x6B; the body IMU uses 0x6A), CS → VDD (I²C mode), four cable pads.
+- Cable: **4 conductors (VDD, GND, SCL, SDA)**, 38–40 AWG silicone-
+  insulated, 8–12 cm. Series 100 Ω on SDA/SCL at the backpack end; the
+  4.7 kΩ bus pull-ups already on the backpack (shared with the fuel gauge)
+  suffice — cable capacitance is far below the 400 pF I²C limit.
+- INT1 is not run down the cable: the FIFO is drained on a timer, and a
+  fifth wire is not worth it.
+- Potting: epoxy dome; mark the axis-orientation arrow on the dome. Mass
+  target < 0.3 g including cable.
+- Mounting: Stage 1 glue-attached to head feathers/skin (cyanoacrylate;
+  the glue-attachment literature in `literature/` applies). Stage 2
+  incorporated into the skull implant alongside the mic, in dental
+  acrylic.
+
+### 7.4 Backpack-end connector (J1)
+
+Required because the backpack comes off after each session while the
+head unit stays on the bird. **Molex Pico-EZmate 4-circuit** (1.2 mm
+pitch, positive latch, ~0.06 g, rated ~30 mating cycles): header on the
+backpack, crimped plug on the head cable. JST SH 1.0 mm is smaller but
+rated ~10 cycles — too few for daily sessions. Mating cycles are the weak
+point of every micro connector: treat the backpack-side header as a
+replaceable wear item, and see §17 for the protocol question that could
+remove the connector entirely.
+
+### 7.5 Body IMU (optional populate, recommended)
+
+A second LSM6DSO on the backpack PCB (address 0x6A), same bus. Gives body
+posture, flight and hop detection, and lets head kinematics be expressed
+relative to the body (head − body), which is the socially meaningful
+quantity. Default 208 Hz. Cost: ~$5, ~0.01 g, 2.5 KB/s.
+
+## 8. IR sync channel
 
 The prototype used the phototransistor half of an LTH-301-32 slot
 interrupter. For the backpack use a discrete SMD phototransistor with a
@@ -243,7 +329,7 @@ phototransistor on the top face, lens up, so cage-ceiling emitters see it
 in any perch orientation. Consider two in parallel (top + one side) if
 shadowing by the bird's head proves a problem.
 
-## 8. Indicators
+## 9. Indicators
 
 Two 0603 LEDs, both driven low-side from GPIO through 1 kΩ (≈1 mA):
 
@@ -253,9 +339,9 @@ Two 0603 LEDs, both driven low-side from GPIO through 1 kΩ (≈1 mA):
 | led1 | amber | offload mode, sticky warning, fatal-code bit 1 |
 
 On the DK the firmware uses four LEDs; the backpack board definition gets
-two (§15). Visible from above through any potting.
+two (§16). Visible from above through any potting.
 
-## 9. Dock and programming interface
+## 10. Dock and programming interface
 
 One **8-pad pogo array** on the board underside, 1.5 mm pads on 2.0 mm
 pitch, in a 2 × 4 arrangement keyed by an asymmetric board outline so the
@@ -276,7 +362,7 @@ The same array serves the charge/offload dock and, via a small adapter to
 the nRF52840-DK "Debug out" header (P19), programming. No Tag-Connect or
 separate header needed. Keep D+/D− as a 90 Ω differential pair, short.
 
-## 10. Pin map
+## 11. Pin map
 
 ISP1807 pad → nRF52840 pin → function. Pins marked *LF* in the nRF52840
 datasheet are "standard drive, low-frequency only" (P0.02–P0.05, P0.28–
@@ -291,14 +377,15 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
 | SPI MISO | P0.17 | 27 | |
 | SD-NAND CS0 | P0.20 | 15 | `cs-gpios` entry 0 |
 | SD-NAND CS1 | P0.22 | 17 | `cs-gpios` entry 1 |
-| I²C SDA | P0.26 | 6 | fuel gauge; 4.7 kΩ pull-ups to 3.3 V |
+| I²C SDA | P0.26 | 6 | fuel gauge 0x36, body IMU 0x6A, head IMU 0x6B; 4.7 kΩ pull-ups |
 | I²C SCL | P0.27 | 39 | |
-| AFE enable | P0.24 | 19 | high = mic + op-amp powered |
+| Head IMU cable J1 | — | — | AFE_3V3, GND, SCL, SDA (Pico-EZmate 4-pos) |
+| AFE enable | P0.24 | 19 | high = mic, op-amp, IMUs powered |
 | LED0 (green) | P1.10 | 60 | active-low |
 | LED1 (amber) | P1.11 | 61 | active-low |
+| IMU INT (optional) | P1.12 | 59 | body-IMU INT1; head INT not cabled |
 | Charger STAT (opt.) | P1.13 | 53 | open-drain, 100 kΩ pull-up |
 | Fuel-gauge ALRT (opt.) | P1.14 | 52 | |
-| Spare test pad | P1.12 | 59 | future button / GPIO |
 | USB D+ / D− | — | 8 / 10 | to pogo 3 / 4 |
 | VBUS | — | 12 | to pogo 2 |
 | SWDIO / SWDCLK | — | 28 / 30 | to pogo 5 / 6 |
@@ -308,7 +395,7 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
 | VSS | — | 1,7,14,16,18,21,23,24,25,31 | ground plane |
 | NC | — | 65–78 | isolated pads, soldered |
 
-## 11. PCB, stackup, layout
+## 12. PCB, stackup, layout
 
 - **4-layer, 0.8 mm FR4** (JLCPCB/PCBWay standard 4-layer is cheap and
   gives the module a solid ground plane under it, which the antenna needs).
@@ -321,31 +408,36 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
   directly beyond the antenna edge. Put the battery at the opposite end.
 - Analog: keep the AFE and AIN traces away from SPI; star the analog ground
   at the module's VSS; no SPI trace under the op-amp.
+- Body IMU: place it near the board's center of mass with axes aligned to
+  the board edges; note the orientation on the silkscreen.
+- J1 at the head-facing (anterior) board edge, latch accessible.
 - Underside is reserved for the pogo array and the mic mount; all
   components on top so the board can be reflowed once, face up.
 - Silkscreen: **blank write-in box** for the 8-hex device ID, plus board
-  rev and a pin-1 marker for the pogo array.
-- Test pads (0.8 mm) for 3.3 V, VMID, AFE out, IR out, SCK, CS0/CS1.
-- Conformal coat or thin epoxy pot after test; leave LEDs, pogo pads and
-  phototransistor lens uncovered.
+  rev, IMU axis arrows, and a pin-1 marker for the pogo array.
+- Test pads (0.8 mm) for 3.3 V, VMID, AFE out, IR out, SCK, CS0/CS1, SDA/SCL.
+- Conformal coat or thin epoxy pot after test; leave LEDs, pogo pads, J1
+  and the phototransistor lens uncovered.
 
-## 12. Bring-up order
+## 13. Bring-up order
 
-1. DK + breadboard: mic AFE, IR sensor, SD-NAND on a breakout, charger —
-   validate each block against the firmware before the board arrives.
-2. ISP1807 breakout (§13): reflow practice, antenna range check, flash via
+1. DK + breadboard: mic AFE, IR sensor, SD-NAND on a breakout, charger,
+   an LSM6DSO breakout — validate each block against the firmware before
+   the board arrives.
+2. ISP1807 breakout (§14): reflow practice, antenna range check, flash via
    DK Debug-out.
 3. Backpack v1: power tree first (LDO, charger, gauge) with the module
    unpopulated, then module, then everything else.
 
-## 13. Breakout board (spin 0)
+## 14. Breakout board (spin 0)
 
 A 2-layer ~22 × 18 mm board: ISP1807 footprint with the datasheet
 keep-out, all 64 pads to 0.1" headers on two sides, 3.3 V input, SWD +
 USB + nRESET on a 6-pin header. Doubles as the panelized "free" second
-design on the backpack fab order.
+design on the backpack fab order. Panelize the head-unit board (§7.3) on
+the same order.
 
-## 14. BOM shortlist
+## 15. BOM shortlist
 
 | Ref | Part | Package | Notes |
 |---|---|---|---|
@@ -355,42 +447,63 @@ design on the backpack fab order.
 | U5 | MCP73831T-2ACI/OT | SOT-23-5 | LiPo charger, 100 mA (10 kΩ) |
 | U6 | MAX17048G+T10 | TDFN-8 2×2 | fuel gauge, I²C |
 | U7 | TLV9002IDDFR (or TLV9062 for lower noise) | SOT-23-8 | dual op-amp |
+| U8 | LSM6DSOTR (body IMU, optional) | LGA-14 2.5×3 | SA0 → GND (0x6A) |
+| J1 | Molex Pico-EZmate 4-circuit header (78171 series) + mating housing/crimps | 1.2 mm | verify part numbers; ~30 cycles |
 | M1 | Knowles BU-23173-000 | 7.9×5.6×4.1 | Digikey/Mouser |
 | Q1 | Vishay VEMT2523SLX or Everlight PT19-21C/L41 | SMD | phototransistor |
 | D1, D2 | 0603 LED green / amber | 0603 | |
-| BT1 | LiPo 3.7 V 110 mAh 401230 with PCM | — | JST or solder tabs; measure mass |
-| — | 0402 passives | — | see §4, §6, §7 |
-| — | Pogo pads (bare copper, ENIG) | — | §9 |
+| BT1 | LiPo 3.7 V 110–120 mAh 401230 with PCM | — | JST or solder tabs; measure mass |
+| — | 0402 passives | — | see §4, §6, §7, §8 |
+| — | Pogo pads (bare copper, ENIG) | — | §10 |
+| **Head unit** | LSM6DSOTR + 100 nF ×2 + 1 µF, 5×6 mm PCB, 4× 38–40 AWG silicone wire, Pico-EZmate plug | — | SA0 → VDD (0x6B) |
 
-## 15. Firmware changes this board triggers
+## 16. Firmware changes this board triggers
 
-- Custom board definition `firmware/boards/weecorder_v1/` (pin map §10;
-  two LEDs; no button; two SD-NAND CS; I²C fuel gauge; AFE_EN GPIO).
+- Custom board definition `firmware/boards/weecorder_v1/` (pin map §11;
+  two LEDs; no button; two SD-NAND CS; I²C fuel gauge + IMUs; AFE_EN GPIO).
+- **Chunked container format, layout v2:** the write stream becomes 32 KiB
+  chunks, each with a small header {magic, stream id, sequence, first
+  sample index / timestamp, payload length}. Streams: 0 audio (12-bit
+  packed), 1 IR (decimated 16:1, 12-bit packed), 2 head IMU, 3 body IMU.
+  The parser demultiplexes to WAV (audio, IR) + NPY/CSV (IMU) + JSON.
 - **12-bit sample packing** (2 samples / 3 bytes) and **IR decimation
-  16:1** in the storage path — session-header layout version 2; parser
-  updated. Cuts the data rate to 35.2 KB/s.
+  16:1** in the storage path.
+- **IMU FIFO driver:** thin I²C reader for the LSM6DSO FIFO (tag + 25 µs
+  hardware timestamp per record), drained every ~250 ms by a low-priority
+  thread; each drain is stamped with the current audio sample counter so
+  the parser can align IMU records to audio to better than a millisecond.
 - Storage layer spanning two SD devices as one linear sector space.
 - Fuel-gauge driver (MAX17048 is trivial I²C); STATUS reports SOC/mV live
-  during recording; low-battery finalizes the session cleanly.
+  during recording, plus per-stream sample counts so a dead head cable is
+  visible over BLE.
 - AFE_EN power gating tied to the IDLE/RECORDING state machine.
 
-## 16. Open items
+## 17. Open items
 
 - Confirm SD-NAND LGA-8 pinout equivalence XTX ↔ MK before committing the
   footprint; try sourcing MKDV032GIL-SSP in parallel.
-- Weigh the BU-23173 and a candidate 110 mAh cell; revise §2.1.
+- Weigh the BU-23173, a candidate 110 mAh cell, and the head unit; revise
+  §2.1.
 - Measure recording current on the DK; revise §2.2 and cell choice.
 - Foam/silicone durometer and preload for the mic trampoline — bench test
   on a phantom before the first bird.
 - IR emitter wavelength in the cage (drives phototransistor choice).
 - Whether the antenna keep-out survives on a 16 mm-wide board — the
   breakout range test answers this.
+- **Head-unit protocol:** if in Stage 1 the head unit is attached and
+  removed with the backpack each session, the cable can be hard-soldered
+  and J1 omitted. If it stays glued between sessions, J1's ~30 mating
+  cycles (≈ a month of daily sessions) sets a header-replacement cadence.
+- Verify Pico-EZmate part numbers and current stock; evaluate a 4-pin
+  pogo/magnetic alternative if cycle life proves inadequate.
 
-## 17. References
+## 18. References
 
-- Insight SiP ISP1807 datasheet R19 (`documentation/` — add PDF)
+- Insight SiP ISP1807 datasheet R19 (`documentation/ISP1807_datasheet_R19.pdf`)
 - Knowles TB-26 "The use of BU series accelerometers"; BU-23173-000 sheet
   (`documentation/`)
+- ST LSM6DSO datasheet (iNEMO 6-axis, 9 KB FIFO)
 - XTX XTSD01G/02G/04G/08G SD-NAND datasheet rev 2.6
 - MK Founder SD NAND product page (MKDV032/064 series)
 - nRF52840 Product Specification — GPIO low-frequency pin list
+- Analog Devices ADXL316 datasheet (previous head sensor, for comparison)
