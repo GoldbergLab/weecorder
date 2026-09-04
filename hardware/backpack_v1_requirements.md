@@ -1,6 +1,6 @@
 # Weecorder backpack v1 — PCB requirements and pin map
 
-**Rev 0.2 · 2026-09-03 · draft for KiCad design**
+**Rev 0.3 · 2026-09-04 · draft for KiCad design**
 
 Spec for the first nRF52840-based backpack board. Everything here is
 consistent with the firmware in `firmware/` as of commit `968d555`; where
@@ -12,8 +12,9 @@ conduction mic back-mounted on a plucked patch, BLE control plane, USB
 offload through a dock, Insight SiP ISP1807-LR module, hot-plate reflow in
 lab, head-mounted IMU (rev 0.2).
 
-Rev 0.2 adds §7 (head IMU + optional body IMU) and updates the storage,
-power and mass budgets, pin map, BOM and firmware list accordingly.
+Rev 0.2 added §7 (head IMU + optional body IMU). Rev 0.3 replaces the
+SD-NAND chips (unobtainable as of 2026-09-04) with a **microSD card
+soldered directly to the board**, socket as fallback — see §2.3 and §5.
 
 ---
 
@@ -27,12 +28,12 @@ flowchart LR
     RL -->|AIN2| MCU
     HEAD[Head unit<br/>LSM6DSO 6-axis IMU] <-->|I²C, 4-wire cable, J1| MCU
     BODY[Body IMU<br/>LSM6DSO, optional] <-->|I²C| MCU
-    MCU <-->|SPI, 2× CS| NAND[SD-NAND ×2<br/>LGA-8]
+    MCU <-->|SPI| SD[microSD card<br/>soldered to pads]
     MCU <-->|I²C| FG[Fuel gauge<br/>MAX17048]
     MCU --> LED[2 LEDs]
-    BAT[LiPo 110 mAh] --> CHG[Charger<br/>MCP73831]
+    BAT[LiPo 120–150 mAh] --> CHG[Charger<br/>MCP73831]
     BAT --> LDO[3.3 V LDO] --> MCU
-    LDO --> NAND
+    LDO --> SD
     LDO --> AFE
     DOCK[Dock pogo pads<br/>VBUS D+ D− GND<br/>SWDIO SWCLK nRESET] --> CHG
     DOCK <-->|USB FS| MCU
@@ -50,14 +51,14 @@ head IMU is a separate ~5 × 6 mm unit on a 4-wire cable (§7).
 | Item | Est. mass | Notes |
 |---|---:|---|
 | ISP1807-LR module | 0.15 g | 8 × 8 × 1 mm |
-| SD-NAND ×2 | 0.3 g | 6 × 8 mm LGA-8 each |
+| microSD card, soldered directly | 0.25 g | 11 × 15 × 1.0 mm; no socket |
 | LDO, charger, fuel gauge, op-amp, passives, LEDs | 0.3 g | |
 | Body IMU + head-cable header J1 | 0.1 g | |
 | PCB 24 × 16 mm, 0.8 mm FR4, 4-layer | 0.8 g | 0.6 mm saves ~0.2 g |
 | Knowles BU-23173 | ~0.5 g | steel case 7.9 × 5.6 × 4.1 mm; **verify** |
-| LiPo 110 mAh (401230 class) | 2.5 g | dominant term |
+| LiPo 120–150 mAh (401230–501230 class) | 2.5–3.2 g | dominant term |
 | Mic mount, foam, wires, potting | 0.3 g | |
-| **Backpack electronics total** | **~5.0 g** | before harness |
+| **Backpack electronics total** | **~5.0–5.7 g** | before harness |
 | Head unit (IMU board, cable, epoxy) | ~0.25 g | on the head, not in the backpack total |
 
 That is ~17 % of a 30 g budgie — far above the 3–5 % field-biologging
@@ -73,15 +74,18 @@ is the number that sizes the battery):
 | Block | Est. avg current |
 |---|---:|
 | nRF52840 running, SAADC + SPI DMA active, mostly idle-waiting | 3–5 mA |
-| SD-NAND (50–80 mA write bursts at ~5 % duty + controller idle) | 2–3 mA |
+| microSD card (50–100 mA write bursts at ~3 % duty + 0.5–1 mA card idle) | 3–4 mA |
 | Analog front end (mic 30 µA + op-amp ~150 µA) | 0.2 mA |
 | IMUs, head + body, accel + gyro at 416 / 208 Hz | 0.3–0.6 mA |
 | BLE advertising / occasional connection | 0.05 mA |
 | Fuel gauge + LDO quiescent | <0.05 mA |
-| **Total** | **~6–10 mA** |
+| **Total** | **~7–11 mA** |
 
-12 h × 10 mA ≈ 120 mAh. Baseline cell: **3.7 V LiPo 110–120 mAh, 401230
-footprint (4 × 12 × 30 mm), with built-in protection circuit (PCM)**.
+12 h × 11 mA ≈ 130 mAh. Baseline cell: **3.7 V LiPo 120–150 mAh, 401230
+or 501230 footprint (4–5 × 12 × 30 mm), with built-in protection circuit
+(PCM)**. The microSD card's idle current varies a lot by brand (0.2–2 mA);
+measure the chosen card and gate the card's supply from AFE_EN if it is
+high.
 Charge at 100 mA. Usable window 4.2 → ~3.5 V; firmware low-battery action
 below 3.5 V (fuel-gauge alert or SOC < 10 %).
 
@@ -106,20 +110,21 @@ IR decimation, chunked container format):
 For reference, the firmware as it stands today (16-bit, no IMU) writes
 88.2 KB/s = 3.8 GB / 12 h.
 
-**Finding (2026-09-03):** SD-NAND parts stocked at Western/LCSC-class
-distributors top out at 8 Gbit = **1 GB** (XTX XTSD08GLGEAG, ~$4, LCSC
-C558840; also XTSDG08GWSIGA). 4 GB / 8 GB SD-NAND exists (MK Founder
-MKDV032GIL-SSP 4 GB pSLC, MKDV064GIL-ZA 8 GB pSLC, both 6 × 8 mm LGA-8;
-Zetta ZDSD32G/64G) but only via Chinese channels with unknown lead time.
+**Finding (2026-09-04):** SD-NAND is not obtainable. The 1 GB and 512 MB
+XTX LGA-8 parts are "not available" at LCSC (and never stocked at
+Western distributors); the only XTX part in stock is a 512 MB WSON at an
+anomalous ~$34; the 4–8 GB MK/Zetta parts exist only through Chinese
+channels. Raw SPI NAND (Winbond W25N04KV, 512 MB, well stocked) would
+need a custom driver and four chips for 12 h.
 
-**Decision:** lay out **two LGA-8 SD-NAND footprints** on separate chip
-selects. Populate with 1 GB XTX parts now (~2.0 GB usable) → **~13 h at
-the default rates**, ~11.7 h with the head IMU at 833 Hz. If a 4 GB MK
-part is sourced later it drops into the same footprint (verify pad
-assignment against XTX; LGA-8 SD-NAND pinouts are conventionally
-identical) and the head IMU can run at 833 Hz with room to spare.
-Fallback if more is ever needed with zero sourcing risk: a hinged microSD
-socket (~0.4 g, ~14 × 15 mm) — same firmware.
+**Decision:** a **32 GB microSD card soldered directly to pads on the
+board** (§5) — no socket. Same SD-over-SPI driver the firmware already
+targets; 0.25 g; 11 × 15 × 1.0 mm; ~30× the required capacity, so the
+head IMU can run at 833 Hz and the 12-bit packing / IR decimation become
+optional (still worthwhile for offload time). Fallback if the direct-attach
+process disappoints on the coupon test: the Hirose DM3AT-SF-PEJM5
+push-push socket (~0.5 g, 14.6 × 14.9 × 1.9 mm) on a v1.1 respin — same
+firmware. SD-NAND stays a v2 option if supply recovers.
 
 ## 3. Module: Insight SiP ISP1807-LR
 
@@ -170,17 +175,51 @@ LiPo 3.0–4.2 V ──┬── MCP73831T-2ACI/OT charger ◄── VBUS (dock 
   always-on rail.
 - Use a cell with built-in PCM; no additional protection IC on the board.
 
-## 5. Storage interface
+## 5. Storage: directly soldered microSD card
 
-SPI mode SD-NAND, two devices on one SPIM bus. 24 MHz SCK (keep traces
-short; series 22 Ω on SCK if needed). Both chips: 10 µF + 100 nF decoupling.
-Zephyr sees them as two `zephyr,sdhc-spi-slot` children of the SPI node
-with `cs-gpios = <CS0>, <CS1>`; the firmware's storage layer will
-concatenate them into one linear sector space (§16).
+One microSD card in SPI mode, soldered to pads on the board (precedent:
+dotmana.com, 2015 — a card survived a full 3-minute IR reflow and worked;
+the author only declined to ship it on a 1,000-unit run). 24 MHz SCK,
+short traces, series 22 Ω on SCK if needed; 10 µF + 100 nF at the card's
+VDD. Zephyr sees it as one `zephyr,sdhc-spi-slot` child of the SPI node.
+The firmware's storage layer is unchanged.
 
-LGA-8 pad usage in SPI mode: CS, CLK, DI (MOSI), DO (MISO), VDD, VSS; DAT1
-and DAT2 unused (leave open per datasheet). Route CS pull-ups (100 kΩ) so
-both chips are deselected during boot.
+**Pads.** microSD contacts: 8 pads on 1.1 mm pitch along the card's front
+edge, on the underside, in a slight recess. Draw a custom footprint:
+
+- Pads generously long (extend ~1 mm past the contact zone toward the
+  card body) and full contact width; the recess is bridged by paste
+  volume, so specify a **0.15 mm stencil** for these pads.
+- SPI-mode usage: CS (card DAT3), CLK, DI (CMD), DO (DAT0), VDD, VSS;
+  DAT1/DAT2 left open. 100 kΩ pull-up on CS; the card's DO needs no
+  external pull-up beyond the SPI peripheral's.
+- Silkscreen card outline plus two mask-defined locating bumps or a
+  board-edge notch so the card indexes repeatably; keep the card's
+  chamfered corner in the outline.
+- Reserve the card outline area on the top face; nothing under it. The
+  card contains metal — keep it out of the antenna keep-out (§12).
+
+**Attach process (two-pass).** Reflow the board with SAC305 first
+(module, everything else). Then attach the card in a second hot-plate
+pass with **Sn42/Bi58 (or Sn42/Bi57/Ag1) low-temperature paste**, melting
+~138 °C, peak ~165–175 °C: gentler on the card by ~90 °C than the
+precedent, and the SAC joints do not remelt. Bismuth joints are brittle,
+so after test **edge-pot the card body to the board with epoxy** — the
+joints then carry no mechanical load. The card is always the last part
+on and can be replaced with hot air.
+
+**Card selection.** 32 GB, monolithic construction (single molded package:
+SanDisk, Kingston), industrial or high-endurance line for sustained
+sequential-write behavior. Measure idle current of the chosen card (§2.2).
+Avoid no-name cards (die-on-substrate assemblies, unknown mold compound).
+
+**Validation before the backpack build:** the spin-0 coupon (§14) carries
+the same pad pattern; attach a sacrificial card there, read it back
+through a USB reader or the socketed breakout, and run the firmware's
+storage soak on it.
+
+**Fallback:** Hirose DM3AT-SF-PEJM5 push-push socket on a v1.1 respin.
+A second SD device (SD-NAND, v2) can use the reserved CS1 (§11).
 
 ## 6. Analog front end (bone-conduction mic)
 
@@ -397,11 +436,11 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
 |---|---|---:|---|
 | Audio in | P0.03 / AIN1 | 38 | SAADC ch0 (as today) |
 | IR sync in | P0.04 / AIN2 | 35 | SAADC ch1 (as today) |
-| SPI SCK | P0.13 | 29 | SD-NAND, 24 MHz |
-| SPI MOSI | P0.15 | 37 | |
-| SPI MISO | P0.17 | 27 | |
-| SD-NAND CS0 | P0.20 | 15 | `cs-gpios` entry 0 |
-| SD-NAND CS1 | P0.22 | 17 | `cs-gpios` entry 1 |
+| SPI SCK | P0.13 | 29 | microSD, 24 MHz |
+| SPI MOSI | P0.15 | 37 | card DI (CMD) |
+| SPI MISO | P0.17 | 27 | card DO (DAT0) |
+| microSD CS | P0.20 | 15 | card DAT3; `cs-gpios` entry 0 |
+| Spare CS1 (reserved) | P0.22 | 17 | second SD device (SD-NAND, v2); test pad only |
 | I²C SDA | P0.26 | 6 | fuel gauge 0x36, body IMU 0x6A, head IMU 0x6B; 4.7 kΩ pull-ups |
 | I²C SCL | P0.27 | 39 | |
 | Head IMU cable J1 | — | — | AFE_3V3, GND, SCL, SDA (Pico-EZmate 4-pos) |
@@ -433,6 +472,9 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
   directly beyond the antenna edge. Put the battery at the opposite end.
 - Analog: keep the AFE and AIN traces away from SPI; star the analog ground
   at the module's VSS; no SPI trace under the op-amp.
+- microSD card on the top face (§5): nothing under its outline, outside
+  the antenna keep-out, oriented so its contact edge faces away from the
+  board edge you will edge-pot along.
 - Body IMU: place it near the board's center of mass with axes aligned to
   the board edges; note the orientation on the silkscreen.
 - J1 at the head-facing (anterior) board edge, latch accessible.
@@ -459,15 +501,18 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
 A 2-layer ~22 × 18 mm board: ISP1807 footprint with the datasheet
 keep-out, all 64 pads to 0.1" headers on two sides, 3.3 V input, SWD +
 USB + nRESET on a 6-pin header. Doubles as the panelized "free" second
-design on the backpack fab order. Panelize the head-unit board (§7.3) on
-the same order.
+design on the backpack fab order. Panelize the head-unit board (§7.3) and
+a **microSD direct-solder coupon** (the §5 pad pattern brought out to a
+0.1" header) on the same order, so the low-temperature card attach is
+practiced on scrap before the backpack build.
 
 ## 15. BOM shortlist
 
 | Ref | Part | Package | Notes |
 |---|---|---|---|
 | U1 | Insight SiP ISP1807-LR-RS | 8×8 LGA | Mouser/Digikey |
-| U2, U3 | XTX XTSD08GLGEAG (1 GB) | LGA-8 6×8 | LCSC C558840; MK MKDV032GIL-SSP (4 GB) drop-in candidate |
+| SD1 | microSD 32 GB, SanDisk Industrial / High Endurance (monolithic), soldered | 11×15×1.0 | plus sacrificial cards for the coupon; fallback Hirose DM3AT-SF-PEJM5 socket (v1.1) |
+| — | Sn42/Bi58 low-temperature solder paste | — | card attach, second pass (§5) |
 | U4 | TPS7A0233PDBVR or XC6220B331MR-G | SOT-23-5 | 3.3 V LDO, ≥200 mA, low IQ |
 | U5 | MCP73831T-2ACI/OT | SOT-23-5 | LiPo charger, 100 mA (10 kΩ) |
 | U6 | MAX17048G+T10 | TDFN-8 2×2 | fuel gauge, I²C |
@@ -492,12 +537,14 @@ the same order.
   packed), 1 IR (decimated 16:1, 12-bit packed), 2 head IMU, 3 body IMU.
   The parser demultiplexes to WAV (audio, IR) + NPY/CSV (IMU) + JSON.
 - **12-bit sample packing** (2 samples / 3 bytes) and **IR decimation
-  16:1** in the storage path.
+  16:1** in the storage path — no longer needed for capacity with a 32 GB
+  card, but they still halve offload time; keep them in the plan.
 - **IMU FIFO driver:** thin I²C reader for the LSM6DSO FIFO (tag + 25 µs
   hardware timestamp per record), drained every ~250 ms by a low-priority
   thread; each drain is stamped with the current audio sample counter so
   the parser can align IMU records to audio to better than a millisecond.
-- Storage layer spanning two SD devices as one linear sector space.
+- (Deferred) storage layer spanning two SD devices — only if an SD-NAND
+  v2 ever uses the reserved CS1.
 - Fuel-gauge driver (MAX17048 is trivial I²C); STATUS reports SOC/mV live
   during recording, plus per-stream sample counts so a dead head cable is
   visible over BLE.
@@ -505,8 +552,9 @@ the same order.
 
 ## 17. Open items
 
-- Confirm SD-NAND LGA-8 pinout equivalence XTX ↔ MK before committing the
-  footprint; try sourcing MKDV032GIL-SSP in parallel.
+- **Validate the soldered-microSD process on the spin-0 coupon** (low-temp
+  paste, 0.15 mm stencil, pad recess bridging, read-back, soak test)
+  before the backpack build; measure the chosen card's idle current.
 - Weigh the BU-23173, a candidate 110 mAh cell, and the head unit; revise
   §2.1.
 - Measure recording current on the DK; revise §2.2 and cell choice.
@@ -528,7 +576,9 @@ the same order.
 - Knowles TB-26 "The use of BU series accelerometers"; BU-23173-000 sheet
   (`documentation/`)
 - ST LSM6DSO datasheet (iNEMO 6-axis, 9 KB FIFO)
-- XTX XTSD01G/02G/04G/08G SD-NAND datasheet rev 2.6
-- MK Founder SD NAND product page (MKDV032/064 series)
+- dotmana.com, "microSD card reflow: quick and dirty PCB with KiCad"
+  (2015) — direct-solder precedent
+- XTX XTSD01G/02G/04G/08G SD-NAND datasheet rev 2.6; MK Founder SD NAND
+  product page (MKDV032/064 series) — v2 option only
 - nRF52840 Product Specification — GPIO low-frequency pin list
 - Analog Devices ADXL316 datasheet (previous head sensor, for comparison)
