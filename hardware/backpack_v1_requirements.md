@@ -39,6 +39,11 @@ flowchart LR
     DOCK <-->|USB FS| MCU
 ```
 
+Abbreviations: **AFE** = analog front end (the mic bias, gain and
+anti-alias circuit of §6); **AFE_3V3** = the switched 3.3 V rail feeding
+the AFE, IR sensor and IMUs; **AFE_EN** = the GPIO that enables that rail
+only while recording.
+
 Single rigid PCB, ~24 × 18 mm target, 4-layer 0.8 mm FR4. Mic hangs below
 the board on a resilient mount (§6.1). Battery sits on top or alongside.
 Dock contacts and SWD are one pogo-pad array on the underside (§10). The
