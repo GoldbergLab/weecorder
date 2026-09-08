@@ -283,9 +283,21 @@ Negative terminal → analog ground; positive → bias; output → gain stage.
 
 Circuit (one TLV9002 dual op-amp, or similar low-power RRIO ~25 nV/√Hz):
 
-1. **Bias:** AFE_3V3 → 2.2 kΩ → 10 µF to ground → positive terminal.
-   (TB-26: RF < 2 kΩ, CF > 1 µF.) Negative terminal (case) to analog
-   ground.
+1. **Supply filter / bias:** a series–shunt RC low-pass on the supply:
+   AFE_3V3 → 2.2 kΩ in series → node; 10 µF from that node to analog
+   ground; the node feeds the transducer's positive terminal. Corner
+   ≈ 7 Hz (−43 dB at 1 kHz); DC drop ≤ 110 mV at the FET's ≤ 50 µA.
+   (TB-26: RF < 2 kΩ, CF > 1 µF — the 2 kΩ limit matters only in 2-wire
+   mode; 1.8 kΩ if you prefer to match it.) Negative terminal (case) to
+   analog ground, same node as the capacitor's return.
+
+   ```
+   AFE_3V3 ──[2.2 kΩ]──┬──► BU positive (+)
+                       │
+                     10 µF
+                       │
+                      AGND ◄── BU negative (−, case)
+   ```
 2. **Gain stage:** output terminal → 1 µF AC coupling → non-inverting
    amp, gain 20 (populate for 10–30; make the feedback resistor a 0402
    you can swap). Input biased to VMID = 1.65 V via 1 MΩ. VMID from a 100 kΩ/100 kΩ
