@@ -39,7 +39,7 @@ flowchart LR
     DOCK <-->|USB FS| MCU
 ```
 
-Single rigid PCB, ~24 × 16 mm target, 4-layer 0.8 mm FR4. Mic hangs below
+Single rigid PCB, ~24 × 18 mm target, 4-layer 0.8 mm FR4. Mic hangs below
 the board on a resilient mount (§6.1). Battery sits on top or alongside.
 Dock contacts and SWD are one pogo-pad array on the underside (§10). The
 head IMU is a separate ~5 × 6 mm unit on a 4-wire cable (§7).
@@ -54,7 +54,7 @@ head IMU is a separate ~5 × 6 mm unit on a 4-wire cable (§7).
 | microSD card, soldered directly | 0.25 g | 11 × 15 × 1.0 mm; no socket |
 | LDO, charger, fuel gauge, op-amp, passives, LEDs | 0.3 g | |
 | Body IMU + head-cable header J1 | 0.1 g | |
-| PCB 24 × 16 mm, 0.8 mm FR4, 4-layer | 0.8 g | 0.6 mm saves ~0.2 g |
+| PCB 24 × 18 mm, 0.8 mm FR4, 4-layer | 0.9 g | 0.6 mm saves ~0.2 g |
 | Knowles BU-23173 | ~0.5 g | steel case 7.9 × 5.6 × 4.1 mm; **verify** |
 | LiPo 120–150 mAh (401230–501230 class) | 2.5–3.2 g | dominant term |
 | Mic mount, foam, wires, potting | 0.3 g | |
@@ -136,7 +136,7 @@ From the datasheet (isp_ble_DS1807 R19, `documentation/`):
 - Integrated antenna, matching, 32 MHz + 32 kHz crystals, DC/DC inductor.
   Antenna gain 0.6 dBi; the antenna's performance depends on the host
   ground plane — their smallest characterized ground plane is 18 × 30 mm,
-  so our ~24 × 16 mm board will be below it. Expect reduced but adequate
+  so our ~24 × 18 mm board will be below it. Expect reduced but adequate
   range for a 1–3 m cage. **Follow datasheet §4.3 keep-out figure exactly:
   no copper on any layer in the keep-out; module at a board edge with the
   antenna side outward.**
@@ -467,9 +467,27 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
 - Fab rules needed: 0.65 mm two-row LGA escape → ~0.1 mm (4 mil) trace/space
   and 0.2 mm drills between outer pads. Standard "advanced" spec at the
   usual fabs; not HDI.
-- Module at one short board edge, antenna outward, keep-out per datasheet
-  §4.3 on all layers; nothing metallic (battery!) within the keep-out or
-  directly beyond the antenna edge. Put the battery at the opposite end.
+- **Antenna keep-out (datasheet §4.3, verbatim rule):** "no metal, no
+  traces and no components on any application PCB layer except mechanical
+  LGA pads." That includes ground plane — the keep-out is copper-free on
+  every layer. Geometry from the §4.3 figure: a strip **4.0 mm deep** from
+  the module's antenna edge to the board edge, **18.0 mm wide minimum**
+  (module centered → ≥5 mm copper-free flank on each side), plus the area
+  under the module's antenna end, where only the isolated NC pads 65–78
+  are allowed (that exception is how you identify the antenna end:
+  confirm on the p.12 pad-placement figure). Air is a perfect keep-out,
+  so the antenna edge may sit flush with the board edge, but the copper-
+  free flanks along that edge still apply. Nothing metallic in 3D either:
+  battery, microSD card, mic case and harness crimps stay out of the zone.
+- **Ground plane everywhere else — required, not optional.** The module's
+  antenna works against the host PCB ground as its counterpoise; the
+  module's own internal ground (8 × 8 mm) is not a substitute. The
+  datasheet's ground-plane simulation shows performance falling with host
+  plane size (smallest characterized: 18 × 30 mm). Solid ground on layer
+  2 under the rest of the module and the whole board, stitched to top and
+  bottom fills, every VSS pad to the plane with its own via.
+- Board width at the antenna end should therefore be **≥18 mm**: target
+  ~24 × 18 mm rather than 24 × 16. Put the battery at the opposite end.
 - Analog: keep the AFE and AIN traces away from SPI; star the analog ground
   at the module's VSS; no SPI trace under the op-amp.
 - microSD card on the top face (§5): nothing under its outline, outside
@@ -561,8 +579,9 @@ practiced on scrap before the backpack build.
 - Foam/silicone durometer and preload for the mic trampoline — bench test
   on a phantom before the first bird.
 - IR emitter wavelength in the cage (drives phototransistor choice).
-- Whether the antenna keep-out survives on a 16 mm-wide board — the
-  breakout range test answers this.
+- Antenna range with the ~24 × 18 mm ground plane (below the datasheet's
+  smallest characterized 18 × 30 mm) — the breakout range test answers
+  this; 1–3 m in the cage needs only a few dB of the available margin.
 - **Head-unit protocol:** if in Stage 1 the head unit is attached and
   removed with the backpack each session, the cable can be hard-soldered
   and J1 omitted. If it stays glued between sessions, J1's ~30 mating
