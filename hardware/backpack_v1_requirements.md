@@ -41,8 +41,8 @@ flowchart LR
 
 Abbreviations: **AFE** = analog front end (the mic bias, gain and
 anti-alias circuit of §6); **AFE_3V3** = the switched 3.3 V rail feeding
-the AFE, IR sensor and IMUs; **AFE_EN** = the GPIO that enables that rail
-only while recording.
+the AFE and the IR sensor (not the IMUs — see §4); **AFE_EN** = the GPIO
+that enables that rail only while recording.
 
 Single rigid PCB, ~24 × 18 mm target, 4-layer 0.8 mm FR4. Mic hangs below
 the board on a resilient mount (§6.1). Battery sits on top or alongside.
@@ -163,21 +163,36 @@ From the datasheet (isp_ble_DS1807 R19, `documentation/`):
 LiPo 3.0–4.2 V ──┬── MCP73831T-2ACI/OT charger ◄── VBUS (dock pogo, 5 V)
                  │       Rprog 10 kΩ → 100 mA; STAT → P1.13 (optional)
                  ├── MAX17048G+T10 fuel gauge (I²C 0x36, ALRT → P1.14 optional)
-                 └── 3.3 V LDO (TPS7A0233 / XC6220B331, ≥200 mA, low IQ)
-                          ├── ISP1807 VCC_nRF (pin 26)
-                          ├── SD-NAND VDD ×2 (2.7–3.6 V; 10 µF + 100 nF each)
-                          └── AFE_3V3 via P-FET or GPIO-sourced rail
-                                 (P0.24 = AFE_EN; AFE + both IMUs <1 mA)
+                 └── 3.3 V LDO, EN tied to IN — ALWAYS ON
+                     (TPS7A0233 / XC6220B331, ≥200 mA, low IQ)
+                          ├── ISP1807 VCC_nRF (pin 26)                always on
+                          ├── microSD VDD (10 µF + 100 nF)             always on
+                          ├── IMUs (head + body) and I²C pull-ups       always on
+                          │     idle = LSM6DSO software power-down, ~3 µA each
+                          └── AFE_3V3 = 3V3 through a P-FET high-side switch
+                                 Q2 DMG3415U (SOT-23), gate 100 kΩ pull-up to 3V3,
+                                 gate driven LOW by P0.24 = AFE_EN to turn ON
+                                 → mic bias, op-amp, IR phototransistor (<1 mA)
 ```
 
+- **No bootstrap dependency:** the LDO is never gated. AFE_EN only
+  controls the downstream P-FET. nRF GPIOs reset as high-impedance
+  inputs, so the gate pull-up guarantees the analog rail is *off* until
+  firmware asserts it.
+- **IMUs stay on the always-on rail.** The I²C bus is shared with the
+  always-on fuel gauge, so its pull-ups must be on the always-on rail;
+  an IMU on a switched rail would be back-powered through its ESD diodes
+  whenever that rail was off. Idle current is handled in software instead
+  (LSM6DSO power-down mode).
+- **Warm-up:** the mic bias RC (2.2 kΩ · 10 µF) and VMID network need time
+  to settle after AFE_EN. Firmware asserts AFE_EN, waits ~500 ms, then
+  starts the SAADC (§16). Keep the VMID capacitor at 1 µF for that reason.
 - The nRF52840's own DC/DC is inside the module (enable REG1 DC/DC in
   firmware: `CONFIG_BOARD_ENABLE_DCDC=y`), so the LDO sees a light load
-  except SD-NAND bursts. Place ≥22 µF at the LDO output near the SD-NAND.
+  except microSD write bursts. Place ≥22 µF at the LDO output near the
+  card.
 - USB detection is automatic: the module's VBUS pin drives the nRF USB
   peripheral's VBUS sense, which is what the firmware's dock logic uses.
-- AFE_EN powers the mic, op-amp and both IMUs only while recording; they
-  are otherwise the largest idle loads. The fuel gauge stays on the
-  always-on rail.
 - Use a cell with built-in PCM; no additional protection IC on the board.
 
 ## 5. Storage: directly soldered microSD card
@@ -244,7 +259,8 @@ Circuit (one TLV9002 dual op-amp, or similar low-power RRIO ~25 nV/√Hz):
 2. **Gain stage:** terminal 2 → 1 µF AC coupling → non-inverting amp,
    gain 30 (populate for 20–50; make the feedback resistor a 0402 you can
    swap). Input biased to VMID = 1.65 V via 1 MΩ. VMID from a 100 kΩ/100 kΩ
-   divider + 10 µF, buffered by the second op-amp if the LPF below needs it.
+   divider + 1 µF (τ ≈ 50 ms, so the rail settles within the §4 warm-up),
+   buffered by the second op-amp if the LPF below needs it.
 3. **Anti-alias:** 2-pole Sallen-Key low-pass, fc ≈ 9 kHz (Nyquist is
    11.0 kHz at 22.04 kHz), unity gain, using the second op-amp; or fold a
    2-pole MFB filter into the gain stage and skip the second op-amp.
@@ -328,7 +344,7 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
   LSM6DSO, 100 nF + 1 µF on VDD, 100 nF on VDDIO, SA0 → VDD (I²C address
   0x6B; the body IMU uses 0x6A), CS → VDD (I²C mode), four cable pads.
 - Cable: **4 conductors (VDD, GND, SCL, SDA)**, 38–40 AWG silicone-
-  insulated, 8–12 cm. Series 100 Ω on SDA/SCL at the backpack end; the
+  insulated, 8–12 cm. VDD is the always-on 3.3 V rail (§4), not AFE_3V3. Series 100 Ω on SDA/SCL at the backpack end; the
   4.7 kΩ bus pull-ups already on the backpack (shared with the fuel gauge)
   suffice — cable capacitance is far below the 400 pF I²C limit.
 - INT1 is not run down the cable: the FIFO is drained on a timer, and a
@@ -448,8 +464,8 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
 | Spare CS1 (reserved) | P0.22 | 17 | second SD device (SD-NAND, v2); test pad only |
 | I²C SDA | P0.26 | 6 | fuel gauge 0x36, body IMU 0x6A, head IMU 0x6B; 4.7 kΩ pull-ups |
 | I²C SCL | P0.27 | 39 | |
-| Head IMU cable J1 | — | — | AFE_3V3, GND, SCL, SDA (Pico-EZmate 4-pos) |
-| AFE enable | P0.24 | 19 | high = mic, op-amp, IMUs powered |
+| Head IMU cable J1 | — | — | 3V3 (always on), GND, SCL, SDA (Pico-EZmate 4-pos) |
+| AFE enable | P0.24 | 19 | drive LOW = AFE_3V3 on (mic, op-amp, IR sensor); IMUs always powered |
 | LED0 (green) | P1.10 | 60 | active-low |
 | LED1 (amber) | P1.11 | 61 | active-low |
 | IMU INT (optional) | P1.12 | 59 | body-IMU INT1; head INT not cabled |
@@ -541,6 +557,7 @@ practiced on scrap before the backpack build.
 | U6 | MAX17048G+T10 | TDFN-8 2×2 | fuel gauge, I²C |
 | U7 | TLV9002IDDFR (or TLV9062 for lower noise) | SOT-23-8 | dual op-amp |
 | U8 | LSM6DSOTR (body IMU, optional) | LGA-14 2.5×3 | SA0 → GND (0x6A) |
+| Q2 | DMG3415U (or any SOT-23 P-FET, Vgs(th) < 1 V) | SOT-23 | AFE_3V3 high-side switch; 100 kΩ gate pull-up; 1 µF at output |
 | J1 | Molex Pico-EZmate 4-circuit header (78171 series) + mating housing/crimps | 1.2 mm | verify part numbers; ~30 cycles |
 | M1 | Knowles BU-23173-000 | 7.9×5.6×4.1 | Digikey/Mouser |
 | Q1 | Stanley VTPS1192HB-TR | 0805 | IR phototransistor, visible-cut, 900 nm, 130°; Digikey ~$0.40 |
@@ -571,7 +588,10 @@ practiced on scrap before the backpack build.
 - Fuel-gauge driver (MAX17048 is trivial I²C); STATUS reports SOC/mV live
   during recording, plus per-stream sample counts so a dead head cable is
   visible over BLE.
-- AFE_EN power gating tied to the IDLE/RECORDING state machine.
+- AFE_EN gating tied to the IDLE/RECORDING state machine: drive P0.24
+  low, wait ~500 ms for the bias network to settle, then start the SAADC;
+  release it on STOP. IMUs stay powered and are put into LSM6DSO software
+  power-down in IDLE.
 
 ## 17. Open items
 
