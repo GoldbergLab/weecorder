@@ -184,9 +184,10 @@ LiPo 3.0–4.2 V ──┬── MCP73831T-2ACI/OT charger ◄── VBUS (dock 
   an IMU on a switched rail would be back-powered through its ESD diodes
   whenever that rail was off. Idle current is handled in software instead
   (LSM6DSO power-down mode).
-- **Warm-up:** the mic bias RC (2.2 kΩ · 10 µF) and VMID network need time
-  to settle after AFE_EN. Firmware asserts AFE_EN, waits ~500 ms, then
-  starts the SAADC (§16). Keep the VMID capacitor at 1 µF for that reason.
+- **Warm-up:** the mic bias RC (2.2 kΩ · 10 µF), the VMID network (50 kΩ ·
+  1 µF) and the input bias (R6 220 kΩ · C3 1 µF, τ ≈ 0.22 s — the slowest)
+  need time to settle after AFE_EN. Firmware asserts AFE_EN, waits ~1 s,
+  then starts the SAADC (§16).
 - The nRF52840's own DC/DC is inside the module (enable REG1 DC/DC in
   firmware: `CONFIG_BOARD_ENABLE_DCDC=y`), so the LDO sees a light load
   except microSD write bursts. Place ≥22 µF at the LDO output near the
@@ -298,11 +299,15 @@ Circuit (one TLV9002 dual op-amp, or similar low-power RRIO ~25 nV/√Hz):
                        │
                       AGND ◄── BU negative (−, case)
    ```
-2. **Gain stage:** output terminal → 1 µF AC coupling → non-inverting
-   amp, gain 20 (populate for 10–30; make the feedback resistor a 0402
-   you can swap). Input biased to VMID = 1.65 V via 1 MΩ. VMID from a 100 kΩ/100 kΩ
-   divider + 1 µF (τ ≈ 50 ms, so the rail settles within the §4 warm-up),
-   buffered by the second op-amp if the LPF below needs it.
+2. **Gain stage:** output terminal → C3 1 µF AC coupling → non-inverting
+   amp, gain 1 + R8/R9 = 21 (R8 100 kΩ, R9 4.99 kΩ; make R8 a 0402 you can
+   swap for 10–30). **R9 returns to ground through a 10 µF capacitor**, so
+   DC gain is 1 (output rests at VMID) and full gain applies above ~3 Hz;
+   this keeps the feedback current off the VMID node. Input biased to
+   VMID = 1.65 V through **R6 = 220 kΩ** (high-pass 0.7 Hz with C3; input
+   settles in ~1 s after AFE_EN — 1 MΩ would take ~5 s). VMID from a
+   100 kΩ/100 kΩ divider + 1 µF, buffered by the second op-amp if the LPF
+   below needs it.
 3. **Anti-alias:** 2-pole Sallen-Key low-pass, fc ≈ 9 kHz (Nyquist is
    11.0 kHz at 22.04 kHz), unity gain, using the second op-amp; or fold a
    2-pole MFB filter into the gain stage and skip the second op-amp.
@@ -632,7 +637,8 @@ practiced on scrap before the backpack build.
   during recording, plus per-stream sample counts so a dead head cable is
   visible over BLE.
 - AFE_EN gating tied to the IDLE/RECORDING state machine: drive P0.24
-  low, wait ~500 ms for the bias network to settle, then start the SAADC;
+  low, wait ~1 s for the bias networks to settle (R6·C3 dominates), then
+  start the SAADC;
   release it on STOP. IMUs stay powered and are put into LSM6DSO software
   power-down in IDLE.
 
