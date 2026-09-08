@@ -60,10 +60,10 @@ head IMU is a separate ~5 × 6 mm unit on a 4-wire cable (§7).
 | LDO, charger, fuel gauge, op-amp, passives, LEDs | 0.3 g | |
 | Body IMU + head-cable header J1 | 0.1 g | |
 | PCB 24 × 18 mm, 0.8 mm FR4, 4-layer | 0.9 g | 0.6 mm saves ~0.2 g |
-| Knowles BU-23173 | ~0.5 g | steel case 7.9 × 5.6 × 4.1 mm; **verify** |
+| Knowles BU-23173 | 0.28 g | datasheet nominal weight; 7.9 × 5.5 × 4.1 mm |
 | LiPo 120–150 mAh (401230–501230 class) | 2.5–3.2 g | dominant term |
 | Mic mount, foam, wires, potting | 0.3 g | |
-| **Backpack electronics total** | **~5.0–5.7 g** | before harness |
+| **Backpack electronics total** | **~4.8–5.5 g** | before harness |
 | Head unit (IMU board, cable, epoxy) | ~0.25 g | on the head, not in the backpack total |
 
 That is ~17 % of a 30 g budgie — far above the 3–5 % field-biologging
@@ -244,21 +244,51 @@ A second SD device (SD-NAND, v2) can use the reserved CS1 (§11).
 ## 6. Analog front end (bone-conduction mic)
 
 Transducer: **Knowles BU-23173-000**, piezo-ceramic accelerometer with
-internal FET, single axis, 7.92 × 5.59 × 4.14 mm, solder-pad terminations
-for lead wires. From Knowles TB-26, 3-wire mode:
+internal JFET, single axis, 7.87 × 5.54 × 4.06 mm, **0.28 g**, three
+solder-pad terminals: negative (= case), output, positive.
 
-- Supply 1.1–20 V (1.5 V nominal), 20–50 µA; output impedance ~13 kΩ
-- Sensitivity −37 dB re 1 V/g ≈ 14 mV/g at 1 kHz; noise floor ≈ 0.003 g
-- Flat ±1.5 dB at 300 Hz, +2/−1 dB at 3 kHz; usable well beyond
-- Terminal 1 = case = common (via <1 kΩ); terminal 3 = +V; terminal 2 = out
+Part datasheet (sheet 2.1), measured in the **2-wire** configuration —
+5.6 kΩ from the positive terminal to +1.5 V, signal taken across the
+5.6 kΩ, output terminal unused:
+
+- Sensitivity −39 dB re 1 V/g nominal (−43.5 … −34.5) ≈ 11 mV/g at
+  1 kHz; flat ±1.5 dB at 300 Hz, +2/−1 dB at 3 kHz; rising above 3 kHz
+  toward the element resonance
+- Output impedance 5.2 kΩ (4.9–5.5); ≤ 50 µA at 1.5 V; A-weighted noise
+  ≤ −103 dB re 1 V (≈ 7 µV ≈ 0.0006 g)
+
+Internal circuit (TB-26 p.2): the piezo sits between the JFET's gate and
+source; a hi-meg resistor biases the gate to common; 22 kΩ from source
+to common; drain = positive terminal, source = output terminal. Because
+the piezo sets V_GS directly, the drain current is g_m·V_piezo whatever
+load it flows through, so:
+
+- **2-wire mode** (terminals negative + positive only): the signal is
+  developed across the external R_L in the drain → sensitivity ∝ R_L
+  (the datasheet numbers above, R_L = 5.6 kΩ). TB-26 p.4's block headed
+  "3-wire mode" is this 2-wire case mislabeled — its 5.2 kΩ output
+  impedance, "for load resistor of 5.6 kΩ" note, two-terminal diagram and
+  −45 dB (generic BU) sensitivity all belong to 2-wire mode; the real
+  3-wire numbers are on p.3.
+- **3-wire mode** (supply across negative/positive, output from the
+  output terminal): the internal 22 kΩ ∥ r_ds (≈13 kΩ) is the load, so
+  expect roughly **+8 dB → ≈ −31 dB ≈ 28 mV/g** for this part, 13 kΩ
+  source impedance, ~0.2–0.9 V DC on the output, ~10 g max before the
+  FET's operating point clips.
+
+**Mode decision: 3-wire.** The case is grounded (it touches the bird),
+supply feed-through is lowest, and sensitivity is highest; the third
+lead costs nothing. Supply 1.1–20 V — we use 3.3 V through the bias RC.
+Negative terminal → analog ground; positive → bias; output → gain stage.
 
 Circuit (one TLV9002 dual op-amp, or similar low-power RRIO ~25 nV/√Hz):
 
-1. **Bias:** AFE_3V3 → 2.2 kΩ → 10 µF to ground → terminal 3. (TB-26: RF <
-   2 kΩ, CF > 1 µF.) Terminal 1 to analog ground.
-2. **Gain stage:** terminal 2 → 1 µF AC coupling → non-inverting amp,
-   gain 30 (populate for 20–50; make the feedback resistor a 0402 you can
-   swap). Input biased to VMID = 1.65 V via 1 MΩ. VMID from a 100 kΩ/100 kΩ
+1. **Bias:** AFE_3V3 → 2.2 kΩ → 10 µF to ground → positive terminal.
+   (TB-26: RF < 2 kΩ, CF > 1 µF.) Negative terminal (case) to analog
+   ground.
+2. **Gain stage:** output terminal → 1 µF AC coupling → non-inverting
+   amp, gain 20 (populate for 10–30; make the feedback resistor a 0402
+   you can swap). Input biased to VMID = 1.65 V via 1 MΩ. VMID from a 100 kΩ/100 kΩ
    divider + 1 µF (τ ≈ 50 ms, so the rail settles within the §4 warm-up),
    buffered by the second op-amp if the LPF below needs it.
 3. **Anti-alias:** 2-pole Sallen-Key low-pass, fc ≈ 9 kHz (Nyquist is
@@ -268,19 +298,20 @@ Circuit (one TLV9002 dual op-amp, or similar low-power RRIO ~25 nV/√Hz):
    (SAADC likes low source impedance).
 
 SAADC config: single-ended, gain 1/6, internal 0.6 V ref → 0–3.6 V full
-scale, 0.88 mV/LSB. With gain 30 the input-referred LSB is 29 µV ≈ 0.002 g
-— matched to the transducer's own floor. If recordings clip, drop the
-gain; if the floor is quantization-limited, raise it or move SAADC to
-gain 1/4. Both are resistor/firmware changes, not layout changes.
+scale, 0.88 mV/LSB. With gain 20 and ≈28 mV/g (3-wire) the input-referred
+LSB is 44 µV ≈ 0.0016 g — below the transducer's ~0.003 g floor — and
+full scale is ≈ ±2.9 g. If recordings clip, drop the gain; if the floor
+is quantization-limited, raise it or move SAADC to gain 1/4. Both are
+resistor/firmware changes, not layout changes.
 
 ### 6.1 Mic mounting (mechanical requirement)
 
 The transducer measures the acceleration of its own case, coupled to the
 skin through tissue compliance. That coupling stiffness k and the moving
 mass m form a resonance f₀ = (1/2π)√(k/m): below f₀ the case follows the
-skin, above it the response rolls off. Rigidly bolting the mic to the 5 g
-board+battery instead of leaving its ~0.5 g free lowers f₀ by ~√10 ≈ 3×,
-pushing it toward the 2–8 kHz band budgies vocalize in. Knowles' guidance
+skin, above it the response rolls off. Rigidly bolting the 0.28 g mic to
+the ~5 g board+battery lowers f₀ by ~√18 ≈ 4×, pushing it toward the
+2–8 kHz band budgies vocalize in. Knowles' guidance
 (TB-26) is explicit: *"Resilient mounting is required to provide
 predictable contact force yet still allow vibration"* — a cantilever
 spring arm, or a "trampoline" with the mic centered and the perimeter
@@ -598,8 +629,10 @@ practiced on scrap before the backpack build.
 - **Validate the soldered-microSD process on the spin-0 coupon** (low-temp
   paste, 0.15 mm stencil, pad recess bridging, read-back, soak test)
   before the backpack build; measure the chosen card's idle current.
-- Weigh the BU-23173, a candidate 110 mAh cell, and the head unit; revise
-  §2.1.
+- Weigh a candidate 120–150 mAh cell and the head unit; revise §2.1.
+- Confirm the 3-wire sensitivity of the BU-23173 on the bench (the
+  ≈28 mV/g figure is derived from TB-26's mode ratio, not a datasheet
+  number) and set the gain resistor accordingly.
 - Measure recording current on the DK; revise §2.2 and cell choice.
 - Foam/silicone durometer and preload for the mic trampoline — bench test
   on a phantom before the first bird.
