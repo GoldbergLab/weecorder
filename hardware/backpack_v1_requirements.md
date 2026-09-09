@@ -513,6 +513,7 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
 | SPI MOSI | P0.15 | 37 | card DI (CMD) |
 | SPI MISO | P0.17 | 27 | card DO (DAT0) |
 | microSD CS | P0.20 | 15 | card DAT3; `cs-gpios` entry 0 |
+| microSD DAT1, DAT2 | — | — | not connected to the MCU (4-bit SD mode only, which the nRF52840 cannot drive); pull-ups only |
 | Spare CS1 (reserved) | P0.22 | 17 | second SD device (SD-NAND, v2); test pad only |
 | I²C SDA | P0.26 | 6 | fuel gauge 0x36, body IMU 0x6A, head IMU 0x6B; 4.7 kΩ pull-ups |
 | I²C SCL | P0.27 | 39 | |
