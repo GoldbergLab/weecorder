@@ -211,9 +211,13 @@ edge, on the underside, in a slight recess. Draw a custom footprint:
 - Pads generously long (extend ~1 mm past the contact zone toward the
   card body) and full contact width; the recess is bridged by paste
   volume, so specify a **0.15 mm stencil** for these pads.
-- SPI-mode usage: CS (card DAT3), CLK, DI (CMD), DO (DAT0), VDD, VSS;
-  DAT1/DAT2 left open. 100 kΩ pull-up on CS; the card's DO needs no
-  external pull-up beyond the SPI peripheral's.
+- SPI-mode usage: CS (card DAT3), CLK, DI (CMD), DO (DAT0), VDD, VSS.
+  **Pull-ups 47–100 kΩ to 3V3 on CS/DAT3, CMD/DI, DAT0/DO, DAT1 and
+  DAT2** (SD Physical Layer spec: no card input may float; CS must be high
+  except during CMD0, which is how the card enters SPI mode). **No pull-up
+  on CLK** — host-driven, and it idles low in SPI mode 0, so a pull-up
+  would waste current. A bussed resistor network is a convenient way to
+  do this; leave its CLK element unconnected.
 - Silkscreen card outline plus two mask-defined locating bumps or a
   board-edge notch so the card indexes repeatably; keep the card's
   chamfered corner in the outline.
