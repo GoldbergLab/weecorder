@@ -1,4 +1,0 @@
-(sym_lib_table
-  (version 0)
-  (lib (name "nrf52832_qfaa-altium-import")(type "KiCad")(uri "${KIPRJMOD}/nrf52832_qfaa-altium-import.kicad_sym")(options "")(descr ""))
-)
