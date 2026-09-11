@@ -499,8 +499,8 @@ backpack only seats one way in the dock:
 |---|---|---|
 | 1 | GND | ground |
 | 2 | VBUS | charger IN + ISP1807 pin 12 (5 V) |
-| 3 | USB D+ | ISP1807 pin 8 |
-| 4 | USB D− | ISP1807 pin 10 |
+| 3 | USB D− | ISP1807 pin 10 |
+| 4 | USB D+ | ISP1807 pin 8 |
 | 5 | SWDIO | ISP1807 pin 28 |
 | 6 | SWDCLK | ISP1807 pin 30 |
 | 7 | nRESET | P0.18 (pin 13), 10 kΩ pull-up |
@@ -535,7 +535,7 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
 | IMU INT (optional) | P1.12 | 59 | body-IMU INT1; head INT not cabled |
 | Charger STAT (opt.) | P1.13 | 53 | open-drain, 100 kΩ pull-up |
 | Fuel-gauge ALRT (opt.) | P1.14 | 52 | |
-| USB D+ / D− | — | 8 / 10 | to pogo 3 / 4 |
+| USB D+ / D− | — | 8 / 10 | to pogo 4 / 3 |
 | VBUS | — | 12 | to pogo 2 |
 | SWDIO / SWDCLK | — | 28 / 30 | to pogo 5 / 6 |
 | nRESET | P0.18 | 13 | to pogo 7 |
