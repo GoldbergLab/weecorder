@@ -457,8 +457,19 @@ only needs ~1 kHz).
   (sunlight, incandescent lighting) eats headroom — the sync is a pulse
   train, so only the changes matter.
 - Mount on the top face, lens up, so cage-ceiling emitters see it in any
-  perch orientation. Consider a second device on a side face, in
-  parallel, if shadowing by the bird's head proves a problem.
+  perch orientation.
+- **Second phototransistor (populate-optional) against shadowing:** lay
+  out a second VTPS1192HB on a different face (a side, or angled), wired
+  **in parallel** with the first — collectors and emitters joined, one
+  shared RL. Phototransistors are current sources, so the photocurrents
+  add: if one is shadowed the other's pulses still arrive, with identical
+  timing, which is all correlation-based sync detection needs. No extra
+  parts or firmware. Size RL for two sensors (2× the rank-VG ambient +
+  peak current in the rule above). Add a solder jumper so the second
+  device can instead be routed to its own RL and **AIN3 (P0.05, pad 36)**
+  if per-sensor recording is ever wanted for diagnostics. An op-amp/diode
+  "max" circuit is not worth it; a firmware max needs a third SAADC scan
+  channel for no timing benefit.
 - Assembly: 260 °C peak / 40 s max, at most two reflows; moisture-
   sensitive — solder within 168 h of opening the bag, else bake 60 °C for
   10–12 h.
