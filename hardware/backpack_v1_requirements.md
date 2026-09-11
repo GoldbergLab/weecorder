@@ -402,8 +402,20 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
   SDO_Aux — leave unconnected (pad soldered, no trace). INT1/INT2 — leave
   unconnected on the head unit (FIFO is polled); INT1 optional on the
   body IMU. VDD and VDDIO share the 3.3 V rail here.
-- Cable: **4 conductors (VDD, GND, SCL, SDA)**, 38–40 AWG silicone-
-  insulated, 8–12 cm. VDD is the always-on 3.3 V rail (§4), not AFE_3V3. Series 100 Ω on SDA/SCL at the backpack end; the
+- Cable: **5 conductors (3V3, GND, SCL, SDA, mic)**, 38–40 AWG silicone-
+  insulated, 8–12 cm. The fifth conductor carries the Stage-2 head mic's
+  output (§6) back to the backpack's C3; in Stage 1 it is simply unused.
+- **Why the head board is on the always-on 3V3 rail, not AFE_3V3:** an I²C
+  device must never see bus voltage while unpowered (V_IN ≤ VDDIO + 0.3 V;
+  otherwise it is back-powered through its ESD diodes and can hold the bus
+  low). The bus pull-ups live on the backpack on 3V3 so the always-on fuel
+  gauge can be read in IDLE, so every device on that bus — including the
+  head IMU — must share that rail. Consequence: the Stage-2 head mic's
+  bias network (R6/C5 on the head board) is also always on. That costs
+  ~30 µA (≈0.7 mAh/day against a 150 mAh cell) and only in Stage 2; a
+  second switched conductor for 30 µA is not worth a sixth wire and
+  connector pin. The backpack mic, op-amp and IR sensors remain on the
+  switched AFE_3V3. Series 100 Ω on SDA/SCL at the backpack end; the
   4.7 kΩ bus pull-ups already on the backpack (shared with the fuel gauge)
   suffice — cable capacitance is far below the 400 pF I²C limit.
 - INT1 is not run down the cable: the FIFO is drained on a timer, and a
@@ -418,9 +430,13 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
 ### 7.4 Backpack-end connector (J1)
 
 Required because the backpack comes off after each session while the
-head unit stays on the bird. **Molex Pico-EZmate 4-circuit** (1.2 mm
-pitch, positive latch, ~0.06 g, rated ~30 mating cycles): header on the
-backpack, crimped plug on the head cable. JST SH 1.0 mm is smaller but
+head unit stays on the bird. **Molex Pico-EZmate 5-circuit** (1.2 mm
+pitch, positive latch, ~0.07 g, rated ~30 mating cycles): header on the
+backpack, crimped plug on the head cable. Pin order (v0.3 schematic J2/J3):
+1 GND, 2 mic, 3 SCL, 4 SDA, 5 3V3. In the cable, twist the mic conductor
+with GND and keep it apart from the SCL/SDA pair — it is a 13 kΩ-source
+analog line next to 400 kHz logic edges (§6 anti-alias filter also
+helps; a head-side buffer is the Stage-2 fix if crosstalk shows). JST SH 1.0 mm is smaller but
 rated ~10 cycles — too few for daily sessions. Mating cycles are the weak
 point of every micro connector: treat the backpack-side header as a
 replaceable wear item, and see §17 for the protocol question that could
