@@ -393,8 +393,15 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
 ### 7.3 Head unit
 
 - PCB ~5 × 6 mm, 2-layer 0.4 mm FR4 (or 0.1 mm flex + stiffener):
-  LSM6DSO, 100 nF + 1 µF on VDD, 100 nF on VDDIO, SA0 → VDD (I²C address
-  0x6B; the body IMU uses 0x6A), CS → VDD (I²C mode), four cable pads.
+  LSM6DSO, 100 nF + 1 µF on VDD, 100 nF on VDDIO, four cable pads.
+- **LSM6DSO pin handling in I²C ("Mode 1", datasheet Table 1):** pin 1
+  SDO/SA0 = I²C address LSB — tie to VDDIO on the head unit (0x6B) and to
+  GND on the body IMU (0x6A); never leave floating. Pins 2 SDx and 3 SCx
+  (sensor-hub master bus, unused) — **connect to GND** (datasheet: "VDDIO
+  or GND"). Pin 12 CS → VDDIO (I²C enabled). Pins 10 OCS_Aux and 11
+  SDO_Aux — leave unconnected (pad soldered, no trace). INT1/INT2 — leave
+  unconnected on the head unit (FIFO is polled); INT1 optional on the
+  body IMU. VDD and VDDIO share the 3.3 V rail here.
 - Cable: **4 conductors (VDD, GND, SCL, SDA)**, 38–40 AWG silicone-
   insulated, 8–12 cm. VDD is the always-on 3.3 V rail (§4), not AFE_3V3. Series 100 Ω on SDA/SCL at the backpack end; the
   4.7 kΩ bus pull-ups already on the backpack (shared with the fuel gauge)
