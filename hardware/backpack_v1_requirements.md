@@ -534,6 +534,9 @@ two (§16). Visible from above through any potting.
 
 ## 10. Dock and programming interface
 
+The dock itself is specified in `dock_v1_requirements.md` (7 slots, passive
+carrier over a commercial powered hub).
+
 One **8-pad pogo array** on the board underside, 1.5 mm pads on 2.0 mm
 pitch, in a 2 × 4 arrangement keyed by an asymmetric board outline so the
 backpack only seats one way in the dock:

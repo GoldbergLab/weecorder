@@ -1,0 +1,170 @@
+# Weecorder dock v1 — requirements
+
+**Rev 0.1 · 2026-09-11 · draft for KiCad design** · companion to
+`backpack_v1_requirements.md`
+
+The dock is where backpacks live between sessions: it charges them and
+gives the computer a USB link to each for offload (`host/weecorder_offload.py`).
+One slot doubles as the programming station.
+
+**v1 principle: no active USB electronics on the dock PCB.** The board is
+a passive carrier — spring-pin slots, wiring, protection — and a
+commercial self-powered USB 2.0 hub inside the enclosure does the USB
+work. This sidesteps hub-controller layout, crystals, enumeration and
+signal-integrity bring-up entirely. An integrated-hub dock (Microchip
+USB2517 class) is a possible v2; nothing in v1 precludes it.
+
+---
+
+## 1. Architecture
+
+```mermaid
+flowchart LR
+    PC[Computer] <-->|one USB cable| HUB[Commercial powered USB 2.0 hub<br/>7 ports, ≥2 A adapter]
+    PSU[5 V adapter] --> HUB
+    HUB <-->|short USB cable ×7| DOCK[Dock PCB<br/>7 spring-pin slots]
+    DOCK <-->|pogo pins| BP1[Backpack 1]
+    DOCK <-->|pogo pins| BP7[Backpack 7]
+    DOCK -->|slot 1 SWD header| DK[nRF52840-DK<br/>Debug out]
+```
+
+**Seven slots — one per port of a standard 7-port powered hub**, the most
+common self-powered size. The lab has six birds; the seventh slot is the
+spare and the programming station. Need more? Build a second dock rather
+than cascading hubs. Each slot presents the
+backpack's 8-pad array (backpack spec §10) to a mirror-image set of spring
+pins. VBUS/D+/D−/GND of every slot go to a 4-pin connector that a short
+USB cable takes to one hub port. Slot 1's SWD pads additionally go to a
+Cortex debug header for the DK.
+
+## 2. Slot interface
+
+Backpack pad array (from backpack spec §10, 1.5 mm pads on 2.0 mm pitch,
+2 × 4, keyed by the backpack's asymmetric outline):
+
+| Pad | Signal | Dock connection |
+|---|---|---|
+| 1 | GND | hub-cable GND, dock ground pour, SWD header GND |
+| 2 | VBUS | hub-cable +5 V (via optional PTC) |
+| 3 | USB D− | hub-cable D− |
+| 4 | USB D+ | hub-cable D+ |
+| 5 | SWDIO | slot 1 only → debug header |
+| 6 | SWDCLK | slot 1 only → debug header |
+| 7 | nRESET | slot 1 only → debug header |
+| 8 | VTREF (3.3 V from backpack) | slot 1 only → debug header VTref |
+
+Slots 2–7 leave pads 5–8 unconnected (populate the pins anyway so the
+backpack seats level — or omit them and accept a 4-pin slot; both work).
+
+**Spring pins:** gold-plated, through-hole for robustness, **2.0 mm pitch**
+compatible, ~1.0 mm tip, ≥1.0 mm working travel, ~0.5–1 N per pin.
+Mill-Max 0906/0908 series or equivalent; choose the length to suit the
+cradle's board-to-backpack spacing. Verify the tip lands inside the
+backpack's 1.5 mm pad with the cradle's alignment tolerance (≤ ±0.3 mm).
+
+**Retention:** eight pins at ~0.7 N push the backpack up with ~5 N, so the
+cradle needs positive retention: a printed cantilever clip over the
+board edge (preferred — nothing added to the backpack), or a magnet in
+the cradle against a small steel washer on the backpack cover.
+
+**Keying:** the cradle pocket follows the backpack outline so it seats in
+one orientation only; the pogo pattern must never be able to land
+mirrored (pad 2 VBUS onto pad 1 GND would short the hub port).
+
+## 3. Per-slot electrical
+
+- **USB data:** D+/D− from the pins to a 4-pin connector as a matched pair,
+  ≤ 50 mm, no stubs, ground pour alongside. At these lengths impedance
+  control is unnecessary. Optional but recommended: a USBLC6-2SC6 ESD
+  array per slot on D+/D−/VBUS — the backpacks arrive from a bird cage
+  and human hands.
+- **VBUS:** straight from the hub port. Each hub port is rated 500 mA; a
+  backpack draws ~100 mA charging + ~20 mA linked. Optional 0.5 A
+  resettable fuse (PTC) footprint per slot, populate if the chosen hub
+  lacks per-port protection.
+- **Slot connector:** 4-pin JST-PH (VBUS, D−, D+, GND in USB cable-color
+  order red/white/green/black) or a 2.54 mm header. Cables: cut USB-A
+  cables with PH plugs crimped on, or ready-made "USB-A to JST-PH" leads.
+- **Slot LED (optional):** green LED + 1 kΩ from VBUS, showing the hub port
+  is live. The backpack's own amber LED indicates offload mode.
+
+## 4. Programming slot (slot 1)
+
+Pads 5–8 route to a **2 × 5, 1.27 mm Cortex debug header** (standard
+ARM 10-pin: 1 VTref, 2 SWDIO, 3 GND, 4 SWDCLK, 5 GND, 7 NC/SWO, 9 GND,
+10 nRESET). The nRF52840-DK's "Debug out" (P19) drives it over a 10-pin
+ribbon; VTref from the backpack's 3.3 V tells the DK's J-Link to level-
+shift correctly, and the DK programs the external target instead of its
+own chip. The backpack must be powered (battery or VBUS) while being
+programmed. Firmware side: P0.18 is configured as reset via
+`CONFIG_GPIO_AS_PINRESET`.
+
+## 5. Power
+
+The hub's adapter supplies everything. Budget: 7 × 120 mA ≈ 0.85 A peak
+(all charging + linked) plus the hub itself → choose a hub sold with a
+**≥ 2 A, 5 V adapter**. The dock PCB has no regulator and no active
+parts beyond optional ESD/PTC/LEDs; the computer's port sees only the
+hub's upstream data.
+
+## 6. Hub selection
+
+- USB **2.0**, not 3.x (cheaper, simpler, and the backpacks are full-speed
+  devices anyway).
+- **7 ports, self-powered**, with its own ≥ 2 A adapter (the standard
+  "7-port powered hub" product; 10-port units exist but are rarer).
+- Ports on one face, body small enough to sit under the cradle plate.
+- Avoid hubs with per-port power switches or "smart charging" logic that
+  negotiates with the device; plain ports are best.
+- Test once with 7 CDC devices: Windows assigns seven COM ports. Port-to-
+  slot mapping is not stable across reboots — the offload script keys
+  files by device ID, so this does not matter.
+
+## 7. PCB and mechanical
+
+- 2-layer, 1.6 mm FR4; size set by slot pitch. Suggested: 2 rows (4 + 3)
+  at **30 mm × 35 mm** centers so a backpack with battery and harness
+  straps has clearance; ≈ 130 × 80 mm board. Mounting holes at the corners
+  for the cradle plate and enclosure.
+- Ground pour both layers, stitched.
+- 3D-printed cradle plate over the PCB: one pocket per slot, spring pins
+  passing through clearance holes, the clip/lip retention, and a channel
+  so the harness straps and head cable hang free.
+- Silkscreen: slot numbers, pad-1 markers, "PROG" at slot 1, polarity at
+  every 4-pin connector.
+
+## 8. Host workflow
+
+Dock the backpacks; wait for the amber offload LEDs; run
+`weecorder_offload.py download --erase` per COM port (a `--all` option
+that walks every detected Weecorder in parallel is on the host to-do
+list). Charging proceeds regardless of offload state; a backpack left in
+the dock overnight is full and erased by morning.
+
+## 9. BOM
+
+| Qty | Item | Notes |
+|---:|---|---|
+| 56 (+8) | Spring pins, THT, 2.0 mm-pitch compatible, gold | Mill-Max 0906/0908 class; verify length vs cradle |
+| 7 | 4-pin JST-PH header (B4B-PH-K-S) or 2.54 mm header | slot to hub cable |
+| 7 | USB-A to JST-PH 4-wire leads, ≤ 30 cm | or cut-and-crimp |
+| 1 | 2 × 5, 1.27 mm shrouded header | Cortex debug, slot 1 |
+| 1 | 10-pin 1.27 mm ribbon | DK P19 ↔ dock |
+| 7 | USBLC6-2SC6 ESD array (optional) | SOT-23-6 |
+| 7 | 0.5 A PTC (optional) | 1206 |
+| 7 | Green LED + 1 kΩ (optional) | 0603 |
+| 1 | Powered USB 2.0 hub, 7 ports, ≥ 2 A adapter | commercial |
+| 1 | 3D-printed cradle plate + clips | PLA/PETG |
+| — | M3 standoffs, screws | |
+
+## 10. Open items
+
+- Spring-pin part number and length against the backpack's pad geometry
+  and the cradle plate thickness.
+- Cradle CAD (depends on the final backpack outline, battery height and
+  harness attachment).
+- Confirm the DK Debug-out pinout against the header (standard ARM 10-pin,
+  but check pin 1 orientation on the ribbon).
+- Pick the hub and measure its real per-port supply under a 7-backpack
+  load.
+- Host script `--all` parallel offload.
