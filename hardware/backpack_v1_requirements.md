@@ -318,11 +318,22 @@ Circuit (one TLV9002 dual op-amp, or similar low-power RRIO ~25 nV/√Hz):
    settles in ~1 s after AFE_EN — 1 MΩ would take ~5 s). VMID from a
    100 kΩ/100 kΩ divider + 1 µF, buffered by the second op-amp if the LPF
    below needs it.
-3. **Anti-alias:** 2-pole Sallen-Key low-pass, fc ≈ 9 kHz (Nyquist is
-   11.0 kHz at 22.04 kHz), unity gain, using the second op-amp; or fold a
-   2-pole MFB filter into the gain stage and skip the second op-amp.
-4. **Output** → 100 Ω → AIN1 (P0.03), with 100 nF to ground at the pin
-   (SAADC likes low source impedance).
+3. **Anti-alias:** 2-pole Sallen-Key low-pass on the second op-amp,
+   unity gain, Butterworth, **fc ≈ 8 kHz** (Nyquist is 11.0 kHz).
+   Concrete values (equal-R design, Q = √(C1/C2)/2 ≈ 0.74):
+   OUT1 → Ra 13 kΩ → node A → Rb 13 kΩ → IN2+; C1 2.2 nF from OUT2 back
+   to node A; C2 1 nF from IN2+ to GND; OUT2 → IN2− (follower). Use C0G
+   caps and 1 % resistors. fc = 1/(2π·13k·√(2.2n·1n)) ≈ 8.3 kHz.
+   Attenuation: ≈ −5 dB at 11 kHz, −13 dB at 15 kHz, −20 dB at 20 kHz,
+   −67 dB at 400 kHz (I²C edges), −95 dB at 24 MHz (SPI). The DC level
+   (VMID) passes straight through the resistors, so no re-biasing.
+   Why it matters: anything above 11 kHz folds back into 0–11 kHz
+   (f_alias = 22.04 kHz − f), indistinguishable afterwards — the mic's
+   response rises toward its element resonance, beak clicks and feather
+   rustle are broadband, and I²C/SPI edges couple in electrically.
+4. **Output** (OUT2) → 100 Ω → AIN1 (P0.03), with 10 nF to ground at the
+   pin (a 160 kHz third pole plus a charge reservoir for the SAADC's
+   sampling capacitor).
 
 SAADC config: single-ended, gain 1/6, internal 0.6 V ref → 0–3.6 V full
 scale, 0.88 mV/LSB. With gain 20 and ≈28 mV/g (3-wire) the input-referred
