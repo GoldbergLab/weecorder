@@ -248,9 +248,15 @@ A second SD device (SD-NAND, v2) can use the reserved CS1 (§11).
 
 ## 6. Analog front end (bone-conduction mic)
 
-Transducer: **Knowles BU-23173-000**, piezo-ceramic accelerometer with
-internal JFET, single axis, 7.87 × 5.54 × 4.06 mm, **0.28 g**, three
-solder-pad terminals: negative (= case), output, positive.
+Transducer: Knowles BU-series piezo-ceramic accelerometer with internal
+JFET, single axis, three solder-pad terminals (negative = case, output,
+positive) on a 1.61 mm pitch. **Part in use: BU-27135-141** (the lab's
+existing stock; same terminal pitch, slightly slimmer than the BU-23173).
+The numbers below are from the **BU-23173-000** sheet (7.87 × 5.54 ×
+4.06 mm, 0.28 g), the only BU datasheet on file — file the BU-27135-141
+sheet in `documentation/` and confirm its sensitivity and test mode; the
+generic −45 dB (2-wire) / −37 dB (3-wire) figures in TB-26 may be the
+BU-27135's.
 
 Part datasheet (sheet 2.1), measured in the **2-wire** configuration —
 5.6 kΩ from the positive terminal to +1.5 V, signal taken across the
