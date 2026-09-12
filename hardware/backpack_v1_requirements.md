@@ -438,8 +438,19 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
   switched AFE_3V3. Series 100 Ω on SDA/SCL at the backpack end; the
   4.7 kΩ bus pull-ups already on the backpack (shared with the fuel gauge)
   suffice — cable capacitance is far below the 400 pF I²C limit.
-- INT1 is not run down the cable: the FIFO is drained on a timer, and a
-  fifth wire is not worth it.
+- INT1 is not run down the cable: the FIFO is drained on a timer.
+- **Head-mic line buffer (populate-optional, Stage 2):** the head mic's
+  13 kΩ output must not drive the cable directly next to SCL/SDA — coupled
+  I²C edges reach the backpack's ×21 gain stage *before* the anti-alias
+  filter and can clip it, and clipping products are in-band and
+  unfilterable. Lay out a unity-gain follower on the head board:
+  **TLV9001IDCKR** (SC70-5, RRIO, 1 MHz GBW, 60 µA) with mic Out → +IN,
+  OUT → −IN, OUT → 100 Ω → cable "mic" conductor; 100 nF on V+ from
+  3V3_head. No VMID network is needed (the mic output sits at 0.2–0.9 V
+  DC, inside the input range; the backpack's C3 AC-couples as before).
+  Provide a 0 Ω bypass from mic Out to the cable pad for the unpopulated
+  case. Twisting the mic conductor with GND remains worthwhile but is
+  secondary to the buffer.
 - Potting: epoxy dome; mark the axis-orientation arrow on the dome. Mass
   target < 0.3 g including cable.
 - Mounting: Stage 1 glue-attached to head feathers/skin (cyanoacrylate;
