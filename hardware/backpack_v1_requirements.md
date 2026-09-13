@@ -209,8 +209,11 @@ The firmware's storage layer is unchanged.
 edge, on the underside, in a slight recess. Draw a custom footprint:
 
 - Pads generously long (extend ~1 mm past the contact zone toward the
-  card body) and full contact width; the recess is bridged by paste
-  volume, so specify a **0.15 mm stencil** for these pads.
+  card body) and full contact width. The card's contact recess is bridged
+  by paste volume: since the card goes on in its own low-temperature pass
+  (below), **hand-dispense the Sn42/Bi58 paste for these eight pads** with
+  a generous dot each rather than relying on the board's stencil, which is
+  cut thin (0.12 mm) for the ISP1807's 0.65 mm LGA.
 - SPI-mode usage: CS (card DAT3), CLK, DI (CMD), DO (DAT0), VDD, VSS.
   **Pull-ups 47–100 kΩ to 3V3 on CS/DAT3, CMD/DI, DAT0/DO, DAT1 and
   DAT2** (SD Physical Layer spec: no card input may float; CS must be high
@@ -435,8 +438,19 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
   switched AFE_3V3. Series 100 Ω on SDA/SCL at the backpack end; the
   4.7 kΩ bus pull-ups already on the backpack (shared with the fuel gauge)
   suffice — cable capacitance is far below the 400 pF I²C limit.
-- INT1 is not run down the cable: the FIFO is drained on a timer, and a
-  fifth wire is not worth it.
+- INT1 is not run down the cable: the FIFO is drained on a timer.
+- **Head-mic line buffer (populate-optional, Stage 2):** the head mic's
+  13 kΩ output must not drive the cable directly next to SCL/SDA — coupled
+  I²C edges reach the backpack's ×21 gain stage *before* the anti-alias
+  filter and can clip it, and clipping products are in-band and
+  unfilterable. Lay out a unity-gain follower on the head board:
+  **TLV9001IDCKR** (SC70-5, RRIO, 1 MHz GBW, 60 µA) with mic Out → +IN,
+  OUT → −IN, OUT → 100 Ω → cable "mic" conductor; 100 nF on V+ from
+  3V3_head. No VMID network is needed (the mic output sits at 0.2–0.9 V
+  DC, inside the input range; the backpack's C3 AC-couples as before).
+  Provide a 0 Ω bypass from mic Out to the cable pad for the unpopulated
+  case. Twisting the mic conductor with GND remains worthwhile but is
+  secondary to the buffer.
 - Potting: epoxy dome; mark the axis-orientation arrow on the dome. Mass
   target < 0.3 g including cable.
 - Mounting: Stage 1 glue-attached to head feathers/skin (cyanoacrylate;
@@ -531,6 +545,9 @@ two (§16). Visible from above through any potting.
 
 ## 10. Dock and programming interface
 
+The dock itself is specified in `dock_v1_requirements.md` (7 slots, passive
+carrier over a commercial powered hub).
+
 One **8-pad pogo array** on the board underside, 1.5 mm pads on 2.0 mm
 pitch, in a 2 × 4 arrangement keyed by an asymmetric board outline so the
 backpack only seats one way in the dock:
@@ -589,6 +606,9 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
 - **4-layer, 0.8 mm FR4** (JLCPCB/PCBWay standard 4-layer is cheap and
   gives the module a solid ground plane under it, which the antenna needs).
   Layer 2 solid ground. 0.6 mm if mass matters more than stiffness.
+- Order a **frameless top-side stencil, 0.12 mm**, with the boards; paste
+  the SAC305 pass through it. Panelize the breakout and coupon so one
+  stencil covers everything.
 - Fab rules needed: 0.65 mm two-row LGA escape → ~0.1 mm (4 mil) trace/space
   and 0.2 mm drills between outer pads. Standard "advanced" spec at the
   usual fabs; not HDI.
