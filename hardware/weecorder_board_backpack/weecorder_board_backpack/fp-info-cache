@@ -1,4 +1,4 @@
-27031036565986837
+27032826041802753
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -106112,6 +106112,13 @@ ADXL316WBCSZ
 0
 13
 13
+glab
+Conn_01x06 Mill-Max 850-10-006-40-001000
+
+
+0
+6
+6
 glab
 DIP-6_236_ELL
 

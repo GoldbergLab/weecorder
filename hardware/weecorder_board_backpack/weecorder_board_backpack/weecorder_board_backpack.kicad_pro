@@ -58,24 +58,7 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [
-        [
-          "courtyards_overlap|86950251|138565721|356bc285-6d4d-4688-936d-9cc0e8998d1f|d0a3326f-03af-45d2-a487-602187478d1e",
-          "Reference design"
-        ],
-        [
-          "courtyards_overlap|88973750|138135421|356bc285-6d4d-4688-936d-9cc0e8998d1f|699aa7f0-963b-4a39-89ef-1ea9568cb554",
-          "Reference design"
-        ],
-        [
-          "courtyards_overlap|94111550|141633520|34658635-2e3b-4433-9e07-07d16bd8763d|8b1088c1-a69c-4edb-b012-2fe5dcde8de2",
-          "Reference design"
-        ],
-        [
-          "silk_over_copper|85901928|165051365|14e26b53-f525-4439-8513-1ec33d8406fc|00000000-0000-0000-0000-000000000000",
-          ""
-        ]
-      ],
+      "drc_exclusions": [],
       "meta": {
         "version": 2
       },
@@ -507,7 +490,7 @@
     ]
   },
   "meta": {
-    "filename": "weecorder_board_backpack_v0.3.kicad_pro",
+    "filename": "weecorder_board_backpack.kicad_pro",
     "version": 3
   },
   "net_settings": {
