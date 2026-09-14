@@ -61,7 +61,7 @@ head IMU is a separate ~5 × 6 mm unit on a 4-wire cable (§7).
 | Body IMU + head-cable header J1 | 0.1 g | |
 | PCB 24 × 18 mm, 0.8 mm FR4, 4-layer | 0.9 g | 0.6 mm saves ~0.2 g |
 | Knowles BU-23173 | 0.28 g | datasheet nominal weight; 7.9 × 5.5 × 4.1 mm |
-| LiPo 120–150 mAh (401230–501230 class) | 2.5–3.2 g | dominant term |
+| LiPo 502020 150 mAh (402020 120 mAh as the lighter option) | 2.5–3.2 g | 20 × 20 mm footprint sits inside the battery band, clear of the antenna keep-out and the sensor strip |
 | Mic mount, foam, wires, potting | 0.3 g | |
 | **Backpack electronics total** | **~4.8–5.5 g** | before harness |
 | Head unit (IMU board, cable, epoxy) | ~0.25 g | on the head, not in the backpack total |
@@ -86,9 +86,11 @@ is the number that sizes the battery):
 | Fuel gauge + LDO quiescent | <0.05 mA |
 | **Total** | **~7–11 mA** |
 
-12 h × 11 mA ≈ 130 mAh. Baseline cell: **3.7 V LiPo 120–150 mAh, 401230
-or 501230 footprint (4–5 × 12 × 30 mm), with built-in protection circuit
-(PCM)**. The microSD card's idle current varies a lot by brand (0.2–2 mA);
+12 h × 11 mA ≈ 130 mAh. Baseline cell: **3.7 V LiPo 502020, 150 mAh
+(5 × 20 × 20 mm), with built-in protection circuit (PCM)**; the 402020
+(120 mAh, ~0.6 g lighter) is the fallback if the measured draw comes in
+at ≤ 9 mA. The square 20 × 20 footprint is what lets the cell sit on top
+of the board between the antenna keep-out and the sensor strip (§12). The microSD card's idle current varies a lot by brand (0.2–2 mA);
 measure the chosen card and gate the card's supply from AFE_EN if it is
 high.
 Charge at 100 mA. Usable window 4.2 → ~3.5 V; firmware low-battery action
@@ -461,7 +463,9 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
 ### 7.4 Backpack-end connector (J1)
 
 Required because the backpack comes off after each session while the
-head unit stays on the bird. **Molex Pico-EZmate 5-circuit** (1.2 mm
+head unit stays on the bird. The connector lives at the **backpack end
+only**; at the head board the cable is soldered directly to pads (no
+socket on the bird's head — saves the largest part and ~0.1 g). **Molex Pico-EZmate 5-circuit** (1.2 mm
 pitch, positive latch, ~0.07 g, rated ~30 mating cycles): header on the
 backpack, crimped plug on the head cable. Pin order (v0.3 schematic J2/J3):
 1 GND, 2 mic, 3 SCL, 4 SDA, 5 3V3. In the cable, twist the mic conductor
@@ -631,8 +635,17 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
   plane size (smallest characterized: 18 × 30 mm). Solid ground on layer
   2 under the rest of the module and the whole board, stitched to top and
   bottom fills, every VSS pad to the plane with its own via.
-- Board width at the antenna end should therefore be **≥18 mm**: target
-  ~24 × 18 mm rather than 24 × 16. Put the battery at the opposite end.
+- Board width at the antenna end should therefore be **≥18 mm**.
+- **Three bands along the board's length** (from the 2026-09-12 placement
+  review): an **anterior strip (~7 mm)** at the head-facing edge carrying
+  J2, the battery pads, both LEDs and both IR phototransistors — nothing
+  here may be covered; a **battery band (20 mm)** where the 502020 cell
+  sits on top on a foam standoff, over the analog section, gauge and
+  charger (bottom side beneath it: microSD, op-amp, pull-up network); and
+  the **module + antenna keep-out** at the posterior edge. The cell must
+  not extend over the keep-out. Pogo array on the underside in whatever
+  bottom-side gap remains (beside the mic or under the module's inner
+  half) — never under the card. Board ≈ 18–20 × 33 mm.
 - Analog: keep the AFE and AIN traces away from SPI; star the analog ground
   at the module's VSS; no SPI trace under the op-amp.
 - microSD card on the top face (§5): nothing under its outline, outside
@@ -686,7 +699,7 @@ practiced on scrap before the backpack build.
 | M1 | Knowles BU-23173-000 | 7.9×5.6×4.1 | Digikey/Mouser |
 | Q1 | Stanley VTPS1192HB-TR | 0805 | IR phototransistor, visible-cut, 900 nm, 130°; Digikey ~$0.40 |
 | D1, D2 | 0603 LED green / amber | 0603 | |
-| BT1 | LiPo 3.7 V 110–120 mAh 401230 with PCM | — | JST or solder tabs; measure mass |
+| BT1 | LiPo 3.7 V 502020 150 mAh with PCM (402020 120 mAh alternate) | 20 × 20 mm | leads soldered into JST-PH-pitch plated holes; measure mass |
 | — | 0402 passives | — | see §4, §6, §7, §8 |
 | — | Pogo pads (bare copper, ENIG) | — | §10 |
 | **Head unit** | LSM6DSOTR + 100 nF ×2 + 1 µF, 5×6 mm PCB, 4× 38–40 AWG silicone wire, Pico-EZmate plug | — | SA0 → VDD (0x6B) |
