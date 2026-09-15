@@ -12701,7 +12701,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Voltage regulator"
 			(at 22.86 90.17 0)
 			(effects
 				(font
@@ -16338,7 +16338,7 @@
 				)
 			)
 		)
-		(property "Footprint" "glab:Conn_01x06 Mill-Max 850-10-006-40-001000"
+		(property "Footprint" "glab:PinHeader_2x03_P1.27mm_Vertical_tight"
 			(at 123.19 -53.34 0)
 			(effects
 				(font
@@ -19522,7 +19522,7 @@
 				)
 			)
 		)
-		(property "Footprint" "glab:Knowles-BU-27135"
+		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x03_P1.27mm_Vertical"
 			(at 16.51 -33.02 0)
 			(effects
 				(font
