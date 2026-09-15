@@ -11958,7 +11958,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LiPo 402025 150 mAh"
+		(property "Value" "LiPo 502020 150 mAh"
 			(at 147.32 130.1749 90)
 			(effects
 				(font
@@ -11967,7 +11967,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
+		(property "Footprint" "glab:PinHeader_1x02_P2.00mm_Vertical_tight"
 			(at 139.192 130.81 0)
 			(effects
 				(font
@@ -11986,7 +11986,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Note, originally a Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 			(at 143.51 129.54 0)
 			(effects
 				(font
@@ -16338,7 +16338,7 @@
 				)
 			)
 		)
-		(property "Footprint" "glab:PinHeader_2x03_P1.27mm_Vertical_tight"
+		(property "Footprint" "glab:PinHeader_1x06_P1.27mm_Vertical_tight"
 			(at 123.19 -53.34 0)
 			(effects
 				(font
@@ -17117,7 +17117,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 374.65 102.87 0)
 			(effects
 				(font
@@ -19522,7 +19522,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x03_P1.27mm_Vertical"
+		(property "Footprint" "glab:PinHeader_1x03_P1.27mm_Vertical_tight"
 			(at 16.51 -33.02 0)
 			(effects
 				(font
