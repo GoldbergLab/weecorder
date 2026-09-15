@@ -7,7 +7,8 @@
  * during recording it is effectively read-only (STATUS/IDENT) plus STOP.
  *
  * Commands (LF-terminated; replies end with "OK" or "ERR <reason>"):
- *   STATUS          -> one "key=value ..." line
+ *   STATUS          -> one "key=value ..." line (includes head=1|0|na:
+ *                      head-cable detect, read live)
  *   START [epoch]   -> begin recording (optional host wall-clock seconds)
  *   STOP            -> finalize the running session, return to idle
  *   IDENT [seconds] -> play the identify LED pattern (default 10 s)

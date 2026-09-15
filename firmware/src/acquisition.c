@@ -18,8 +18,14 @@
 #include <helpers/nrfx_gppi.h>
 #include <hal/nrf_saadc.h>
 
-#define AUDIO_INPUT  NRF_SAADC_INPUT_AIN1  /* P0.03 (A0 on the DK) */
-#define IR_INPUT     NRF_SAADC_INPUT_AIN2  /* P0.04 (A1 on the DK) */
+/*
+ * SAADC inputs come from the board's zephyr,user node (audio-ain, ir-ain):
+ * AIN1/AIN2 on the DK (A0/A1), AIN1/AIN0 on the backpack (pin map §11).
+ * nrfx numbers AINn as NRF_SAADC_INPUT_AIN0 + n.
+ */
+#define SAADC_AIN(n) ((nrf_saadc_input_t)(NRF_SAADC_INPUT_AIN0 + (n)))
+#define AUDIO_INPUT  SAADC_AIN(DT_PROP(DT_PATH(zephyr_user), audio_ain))
+#define IR_INPUT     SAADC_AIN(DT_PROP(DT_PATH(zephyr_user), ir_ain))
 
 static nrfx_timer_t sample_timer = NRFX_TIMER_INSTANCE(NRF_TIMER1);
 static bool timer_running;

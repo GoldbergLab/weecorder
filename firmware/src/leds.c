@@ -5,12 +5,21 @@
 
 #define TICK_MS 250
 
+/*
+ * Two LEDs on the backpack (green = state, amber = offload/warning), four on
+ * the DK. Anything beyond led1 is optional.
+ */
 static const struct gpio_dt_spec leds[] = {
     GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios),
     GPIO_DT_SPEC_GET(DT_ALIAS(led1), gpios),
+#if DT_NODE_EXISTS(DT_ALIAS(led2))
     GPIO_DT_SPEC_GET(DT_ALIAS(led2), gpios),
+#endif
+#if DT_NODE_EXISTS(DT_ALIAS(led3))
     GPIO_DT_SPEC_GET(DT_ALIAS(led3), gpios),
+#endif
 };
+#define NUM_LEDS ARRAY_SIZE(leds)
 
 static enum led_state state = LEDS_IDLE;
 static bool warned;
@@ -19,7 +28,7 @@ static uint32_t tick;
 
 static void set_all(int value)
 {
-    for (size_t i = 0; i < ARRAY_SIZE(leds); i++) {
+    for (size_t i = 0; i < NUM_LEDS; i++) {
         gpio_pin_set_dt(&leds[i], value);
     }
 }
@@ -31,15 +40,22 @@ static void ticker_fn(struct k_timer *timer)
     if (atomic_get(&ident_ticks) > 0) {
         /* Identify: chase pattern, unmistakable on video. */
         atomic_dec(&ident_ticks);
-        for (size_t i = 0; i < ARRAY_SIZE(leds); i++) {
-            gpio_pin_set_dt(&leds[i], (tick % ARRAY_SIZE(leds)) == i);
+        for (size_t i = 0; i < NUM_LEDS; i++) {
+            gpio_pin_set_dt(&leds[i], (tick % NUM_LEDS) == i);
         }
         return;
     }
 
-    gpio_pin_set_dt(&leds[2], 0);
-    gpio_pin_set_dt(&leds[3], warned);
-    gpio_pin_set_dt(&leds[1], state == LEDS_OFFLOAD);
+    if (NUM_LEDS >= 4) {
+        gpio_pin_set_dt(&leds[2], 0);
+        gpio_pin_set_dt(&leds[3], warned);
+        gpio_pin_set_dt(&leds[1], state == LEDS_OFFLOAD);
+    } else {
+        /* Amber: solid in offload, otherwise a short blink every 2 s if a
+         * warning is latched (offset from the green idle blink). */
+        gpio_pin_set_dt(&leds[1], state == LEDS_OFFLOAD ||
+                                  (warned && (tick % 8) == 4));
+    }
     switch (state) {
     case LEDS_IDLE:
         gpio_pin_set_dt(&leds[0], (tick % 8) == 0);
@@ -57,7 +73,7 @@ K_TIMER_DEFINE(ticker, ticker_fn, NULL);
 
 int leds_init(void)
 {
-    for (size_t i = 0; i < ARRAY_SIZE(leds); i++) {
+    for (size_t i = 0; i < NUM_LEDS; i++) {
         if (!gpio_is_ready_dt(&leds[i])) {
             return -ENODEV;
         }
@@ -94,11 +110,23 @@ void leds_fatal(enum wee_err code)
             set_all(0);
             k_msleep(150);
         }
-        /* ...then the 4-bit error code, LED0 = LSB. */
-        for (size_t i = 0; i < ARRAY_SIZE(leds); i++) {
-            gpio_pin_set_dt(&leds[i], (code >> i) & 1);
+        if (NUM_LEDS >= 4) {
+            /* ...then the 4-bit error code, LED0 = LSB. */
+            for (size_t i = 0; i < NUM_LEDS; i++) {
+                gpio_pin_set_dt(&leds[i], (code >> i) & 1);
+            }
+            k_msleep(1200);
+        } else {
+            /* ...then amber steady while green blinks `code` times. */
+            gpio_pin_set_dt(&leds[1], 1);
+            for (int i = 0; i < (int)code; i++) {
+                gpio_pin_set_dt(&leds[0], 1);
+                k_msleep(250);
+                gpio_pin_set_dt(&leds[0], 0);
+                k_msleep(250);
+            }
+            k_msleep(700);
         }
-        k_msleep(1200);
         set_all(0);
         k_msleep(400);
     }

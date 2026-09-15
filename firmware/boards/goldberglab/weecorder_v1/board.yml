@@ -1,0 +1,6 @@
+board:
+  name: weecorder_v1
+  full_name: Weecorder backpack v1 (ISP1807-LR)
+  vendor: goldberglab
+  socs:
+  - name: nrf52840

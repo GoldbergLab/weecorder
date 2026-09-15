@@ -3,6 +3,7 @@
 #include "storage.h"
 #include "leds.h"
 #include "weecorder.h"
+#include "headboard.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -85,16 +86,20 @@ static void reply(struct bt_conn *conn, const char *s)
 static void handle_status(struct bt_conn *conn)
 {
     struct storage_status st;
-    char buf[192];
+    char buf[224];
     uint32_t batt_age;
     uint32_t batt = app_battery_mv(&batt_age);
+    int head = headboard_present();
+    /* head=1 attached, head=0 cable open/unseated/broken, head=na no
+     * detect line on this board (DK). Read live on every STATUS. */
+    const char *head_str = head == 1 ? "1" : head == 0 ? "0" : "na";
 
     storage_status_get(&st);
     snprintf(buf, sizeof(buf),
-             "state=%s id=%08x up_s=%lld batt_mv=%u batt_age_s=%u "
+             "state=%s id=%08x up_s=%lld batt_mv=%u batt_age_s=%u head=%s "
              "disk_mib=%u written_mib=%u session=%u overruns=%u\nOK\n",
              app_state_str(), storage_device_id(),
-             k_uptime_get() / 1000, batt, batt_age,
+             k_uptime_get() / 1000, batt, batt_age, head_str,
              (uint32_t)((uint64_t)st.disk_sectors * 512 / (1024 * 1024)),
              (uint32_t)((uint64_t)st.session_sectors * 512 / (1024 * 1024)),
              st.session_index, st.overruns);

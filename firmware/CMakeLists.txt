@@ -11,4 +11,6 @@ target_sources(app PRIVATE
   src/usb_offload.c
   src/battery.c
   src/ble_ctrl.c
+  src/afe.c
+  src/headboard.c
 )

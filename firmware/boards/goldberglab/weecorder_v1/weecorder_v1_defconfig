@@ -1,0 +1,19 @@
+# Weecorder backpack v1 board defaults
+
+CONFIG_ARM_MPU=y
+CONFIG_HW_STACK_PROTECTION=y
+CONFIG_GPIO=y
+
+# The backpack has no UART. SERIAL stays on because the USB CDC-ACM port
+# (dock offload) is a serial device; logging goes out over SEGGER RTT via
+# the SWD pins on the pogo array.
+CONFIG_SERIAL=y
+CONFIG_UART_CONSOLE=n
+CONFIG_USE_SEGGER_RTT=y
+CONFIG_LOG_BACKEND_RTT=y
+
+# nRESET on P0.18 (pogo 7) and NFC1/NFC2 (P0.09/P0.10) as plain GPIO
+# (AFE_EN, I2C SCL) are UICR settings taken from the &uicr node in the
+# board DTS (gpio-as-nreset, nfct-pins-as-gpios). In this SDK the matching
+# Kconfig symbols (GPIO_AS_PINRESET, NFCT_PINS_AS_GPIOS) are derived from
+# devicetree and must not be set here.

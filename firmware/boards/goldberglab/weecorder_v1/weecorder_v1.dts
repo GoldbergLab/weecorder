@@ -1,0 +1,144 @@
+/*
+ * Weecorder backpack v1 — Insight SiP ISP1807-LR module (nRF52840).
+ *
+ * Pin map is hardware/backpack_v1_requirements.md §11 (rev 0.4). Every
+ * choosable signal sits on a directly routable outer pad of the module;
+ * only USB, SWD and nRESET use the fixed inner pads.
+ *
+ *   P0.03 AIN1  audio (bone-conduction mic front end)     module pad 38
+ *   P0.02 AIN0  IR sync phototransistor                    pad 40
+ *   P0.05 AIN3  head-cable detect / future aux analog      pad 36
+ *   P0.08/06/07 SPI SCK/MOSI/MISO, P0.17 CS  microSD      pads 32/34/33/27
+ *   P0.26/10    I2C SDA/SCL (SCL on the NFC2 pad)          pads 6/4
+ *   P0.09       AFE_EN, active low (NFC1 pad)              pad 2
+ *   P0.31/30    LED green / amber, active low              pads 42/44
+ *   P0.29/28    charger STAT / fuel-gauge ALRT (inputs)    pads 46/48
+ *   P0.12       body-IMU INT1 (optional)                   pad 3
+ */
+
+/dts-v1/;
+#include <nordic/nrf52840_qiaa.dtsi>
+#include <nordic/nrf52840_partition.dtsi>
+#include <zephyr/dt-bindings/i2c/i2c.h>
+#include "weecorder_v1-pinctrl.dtsi"
+
+/ {
+	model = "Weecorder backpack v1";
+	compatible = "goldberglab,weecorder-v1";
+
+	chosen {
+		/* No UART. Logs go over RTT (SWD); USB CDC-ACM is the offload port. */
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led0: led_0 {
+			gpios = <&gpio0 31 GPIO_ACTIVE_LOW>;
+			label = "Green LED (state)";
+		};
+
+		led1: led_1 {
+			gpios = <&gpio0 30 GPIO_ACTIVE_LOW>;
+			label = "Amber LED (offload / warning)";
+		};
+	};
+
+	/* Application-specific pins and SAADC channel numbers. */
+	zephyr,user {
+		/* Drive LOW to power the mic, op-amp and IR sensor (P-FET Q1). */
+		afe-en-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
+		/* J2 pin 6: ~3.3 V when the head board is attached (10 kOhm from
+		 * 3V3_head), held at 0 V by a 1 MOhm pull-down when the cable is
+		 * open. A future head board may put a sensor on this line instead
+		 * (then read it as SAADC AIN3, head-aux-ain below). */
+		head-detect-gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
+		/* MCP73831 STAT (open drain, 100k pull-up): low = charging. */
+		charger-stat-gpios = <&gpio0 29 GPIO_ACTIVE_LOW>;
+		/* MAX17048 ALRT (open drain): low = alert. */
+		gauge-alrt-gpios = <&gpio0 28 GPIO_ACTIVE_LOW>;
+
+		audio-ain = <1>;
+		ir-ain = <0>;
+		head-aux-ain = <3>;
+	};
+
+	aliases {
+		led0 = &led0;
+		led1 = &led1;
+		watchdog0 = &wdt0;
+	};
+};
+
+/* The module integrates the DC/DC inductor; use the buck regulator. */
+&reg1 {
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};
+
+&adc {
+	status = "okay";
+};
+
+&uicr {
+	gpio-as-nreset;     /* P0.18 = nRESET, pogo pad 7 */
+	nfct-pins-as-gpios; /* P0.09 = AFE_EN, P0.10 = SCL */
+};
+
+&gpiote {
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
+	gpio-line-names = "XL1", "XL2", "IR_AIN0", "MIC_AIN1", "", "HEAD_DET_AIN3",
+			  "SD_MOSI", "SD_MISO", "SD_SCK", "AFE_EN", "SCL", "",
+			  "IMU_INT1", "", "", "", "", "SD_CS", "nRESET", "", "", "",
+			  "", "", "", "", "SDA", "", "GAUGE_ALRT", "CHG_STAT",
+			  "LED_AMBER", "LED_GREEN";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&i2c0 {
+	compatible = "nordic,nrf-twim";
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	pinctrl-0 = <&i2c0_default>;
+	pinctrl-1 = <&i2c0_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	fuel_gauge: max17048@36 {
+		compatible = "maxim,max17048";
+		reg = <0x36>;
+		status = "okay";
+	};
+
+	body_imu: lsm6dso@6a {
+		compatible = "st,lsm6dso";
+		reg = <0x6a>;
+		status = "okay";
+	};
+
+	/* On the head board, reached through the J2 cable. */
+	head_imu: lsm6dso@6b {
+		compatible = "st,lsm6dso";
+		reg = <0x6b>;
+		status = "okay";
+	};
+};
+
+&spi3 {
+	compatible = "nordic,nrf-spim";
+	status = "okay";
+	pinctrl-0 = <&spi3_default>;
+	pinctrl-1 = <&spi3_sleep>;
+	pinctrl-names = "default", "sleep";
+	cs-gpios = <&gpio0 17 GPIO_ACTIVE_LOW>;
+};
+
+zephyr_udc0: &usbd {
+	compatible = "nordic,nrf-usbd";
+	status = "okay";
+};

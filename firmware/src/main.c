@@ -10,6 +10,8 @@
 #include "battery.h"
 #include "ble_ctrl.h"
 #include "usb_offload.h"
+#include "afe.h"
+#include "headboard.h"
 
 LOG_MODULE_REGISTER(weecorder, LOG_LEVEL_INF);
 
@@ -120,6 +122,14 @@ int main(void)
         LOG_ERR("LED init failed");
         /* Continue anyway — LEDs are diagnostics, not function. */
     }
+    if (afe_init() != 0) {
+        LOG_ERR("AFE_EN init failed");
+        leds_warn();
+    }
+    if (headboard_init() != 0) {
+        LOG_ERR("head detect init failed");
+        leds_warn();
+    }
 
     err = storage_mount();
     if (err != WEE_OK) {
@@ -151,6 +161,16 @@ int main(void)
         }
 
         sample_battery();
+        LOG_INF("head board: %d (1 present, 0 absent, <0 not fitted)",
+                headboard_present());
+
+        /* Power the analog front end and let its bias networks settle
+         * before the first sample; a no-op with zero wait on the DK. */
+        afe_enable(true);
+        if (afe_warmup_ms() > 0) {
+            k_msleep(afe_warmup_ms());
+        }
+
         err = storage_session_open(pending_epoch, battery_mv);
         if (err != WEE_OK) {
             LOG_ERR("session open failed: %d", err);
@@ -167,6 +187,7 @@ int main(void)
         LOG_INF("recording");
 
         storage_run(); /* returns once a stop/offload request drains it */
+        afe_enable(false);
 
         if (state == APP_OFFLOAD) {
             break;
@@ -175,6 +196,7 @@ int main(void)
     }
 
 offload:
+    afe_enable(false);
     LOG_INF("offload mode");
     while (1) {
         k_sleep(K_FOREVER);

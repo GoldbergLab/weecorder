@@ -1,0 +1,26 @@
+/*
+ * Weecorder backpack v1: application-level devicetree additions.
+ * The board itself (pins, buses, LEDs, AFE_EN, head detect) is defined in
+ * boards/goldberglab/weecorder_v1/; this overlay adds what the app hangs on
+ * those buses.
+ */
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+
+&spi3 {
+	sdhc0: sdhc@0 {
+		compatible = "zephyr,sdhc-spi-slot";
+		reg = <0>;
+		status = "okay";
+		spi-max-frequency = <24000000>;
+
+		mmc {
+			compatible = "zephyr,sdmmc-disk";
+			disk-name = "SD";
+		};
+	};
+};

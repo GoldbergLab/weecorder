@@ -1,0 +1,17 @@
+identifier: weecorder_v1
+name: Weecorder backpack v1
+type: mcu
+arch: arm
+ram: 256
+flash: 1024
+toolchain:
+  - zephyr
+  - gnuarmemb
+supported:
+  - adc
+  - ble
+  - gpio
+  - i2c
+  - spi
+  - usbd
+vendor: goldberglab

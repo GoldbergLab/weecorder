@@ -1,14 +1,25 @@
 /*
  * nRF52840-DK prototype wiring.
  *
- * SD card (microSD breakout now, SD-NAND on the backpack PCB later) on the
- * Arduino SPI header — same pins as the legacy prototype:
+ * SD card (microSD breakout) on the Arduino SPI header — same pins as the
+ * legacy prototype:
  *   D13 = SCK, D12 = MISO, D11 = MOSI, D10 = CS
  *
- * Analog inputs (configured directly via nrfx, listed here for reference):
+ * Analog inputs (configured directly via nrfx from the zephyr,user node):
  *   AIN1 / P0.03 / A0 = audio (bone-conduction mic front end)
  *   AIN2 / P0.04 / A1 = IR sync phototransistor
+ *
+ * The DK has no AFE power switch and no head-cable detect line, so those
+ * zephyr,user properties are simply absent here and the firmware treats
+ * them as "not fitted". The backpack board (weecorder_v1) has both.
  */
+
+/ {
+	zephyr,user {
+		audio-ain = <1>;
+		ir-ain = <2>;
+	};
+};
 
 &zephyr_udc0 {
 	cdc_acm_uart0: cdc_acm_uart0 {
