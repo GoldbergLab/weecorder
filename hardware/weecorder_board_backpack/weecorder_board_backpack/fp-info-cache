@@ -1,4 +1,4 @@
-27032826041802753
+27034615978119159
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -106301,6 +106301,13 @@ Pin receptacle 0621-0-15-15-04-27-10-0
 0
 1
 1
+glab
+PinHeader_2x03_P1.27mm_Vertical_tight
+Through hole straight pin header, 2x03, 1.27mm pitch, double rows
+Through hole pin header THT 2x03 1.27mm double row
+0
+6
+6
 glab
 Pin_01x01_1mmx0.6mm
 
