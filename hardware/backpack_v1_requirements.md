@@ -653,7 +653,8 @@ planned channel each (§12).
 | VCC_nRF | — | 26 | A | 3.3 V LDO |
 | OUT_ANT ↔ OUT_MOD | — | 20 ↔ 22 | — | 0.2 mm bridge between the two adjacent pads, nothing else on it |
 | VSS | — | 1, 7, 14, 16, 18, 21, 23, 24, 25, 31 | — | ground plane; see §12 for how the interior VSS pads reach it |
-| Freed, leave unconnected | P0.04, P0.13–P0.16, P0.19–P0.25, P0.27, P1.xx | 5, 9, 11, 15, 17, 19, 29, 35, 37, 39, 41, 43, 45, 47, 49–64 | — | pads soldered, mask-opened, no trace; the reserved SD-NAND CS1 is dropped |
+| Tied to GND on the PCB | P0.20, P0.22, P0.24 | 15, 17, 19 | — | unused GPIOs between the antenna-side VSS pads; grounding them lets the top pour join pads 14–19, 21, 23 into one strip that reaches the interior vias without necks. Reserved in the board DTS (`gpio-reserved-ranges`) so firmware cannot drive them |
+| Freed, leave unconnected | P0.04, P0.13–P0.16, P0.19, P0.21, P0.23, P0.25, P0.27, P1.xx | 5, 9, 11, 29, 35, 37, 39, 41, 43, 45, 47, 49–64 | — | pads soldered, mask-opened, no trace (49–64 have no host pads, §12); the reserved SD-NAND CS1 is dropped |
 | NC | — | 65–78 | — | isolated mechanical pads, soldered |
 
 The inner block 49–64 carries no host pads at all (§12): its area is
