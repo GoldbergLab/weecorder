@@ -73,4 +73,5 @@ Thumbs.db
 data/
 
 firmware/build/
+firmware/build_v1/
 __pycache__/
