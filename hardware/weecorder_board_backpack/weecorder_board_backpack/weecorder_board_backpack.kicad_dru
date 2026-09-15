@@ -1,0 +1,17 @@
+(version 1)
+
+# Weecorder backpack custom design rules.
+# Global constraints follow PCBWay standard 4-layer capability (0.10 mm
+# trace/space, 0.20 mm drill, 0.15 mm annular ring, 0.25 mm copper-to-edge).
+#
+# The ISP1807 module (U1) has 0.4 mm pads on a 0.65 mm pitch, so the gap
+# between neighbouring pads is 0.25 mm (0.30 mm if the host pads are shrunk
+# to 0.35 mm). A 0.10 mm trace cannot pass between them at 0.10 mm clearance,
+# and the USB D+/D-, VBUS and nRESET pads sit behind another row, so a few
+# escapes must thread between pads. This rule relaxes clearance to 0.08 mm
+# inside U1's courtyard only. Order the board with PCBWay's 3/3 mil option
+# so the fab accepts these features.
+
+(rule "ISP1807 escape clearance"
+	(condition "A.intersectsCourtyard('U1') || B.intersectsCourtyard('U1')")
+	(constraint clearance (min 0.08mm)))

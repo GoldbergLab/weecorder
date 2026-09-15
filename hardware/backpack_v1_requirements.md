@@ -1,6 +1,6 @@
 # Weecorder backpack v1 — PCB requirements and pin map
 
-**Rev 0.3 · 2026-09-04 · draft for KiCad design**
+**Rev 0.4 · 2026-09-15 · draft for KiCad design (routing)**
 
 Spec for the first nRF52840-based backpack board. Everything here is
 consistent with the firmware in `firmware/` as of commit `968d555`; where
@@ -15,6 +15,10 @@ lab, head-mounted IMU (rev 0.2).
 Rev 0.2 added §7 (head IMU + optional body IMU). Rev 0.3 replaces the
 SD-NAND chips (unobtainable as of 2026-09-04) with a **microSD card
 soldered directly to the board**, socket as fallback — see §2.3 and §5.
+Rev 0.4 (2026-09-15) re-assigns the module pins so that every choosable
+signal sits on a directly routable outer pad (§11), adds the sixth
+head-cable conductor (head detect / aux analog, §7.3) and the fab rules
+actually used for routing (§12).
 
 ---
 
@@ -163,8 +167,8 @@ From the datasheet (isp_ble_DS1807 R19, `documentation/`):
 
 ```
 LiPo 3.0–4.2 V ──┬── MCP73831T-2ACI/OT charger ◄── VBUS (dock pogo, 5 V)
-                 │       Rprog 10 kΩ → 100 mA; STAT → P1.13 (optional)
-                 ├── MAX17048G+T10 fuel gauge (I²C 0x36, ALRT → P1.14 optional)
+                 │       Rprog 10 kΩ → 100 mA; STAT → P0.29 (optional)
+                 ├── MAX17048G+T10 fuel gauge (I²C 0x36, ALRT → P0.28 optional)
                  └── 3.3 V LDO, EN tied to IN — ALWAYS ON
                      (TPS7A0233 / XC6220B331, ≥200 mA, low IQ)
                           ├── ISP1807 VCC_nRF (pin 26)                always on
@@ -173,7 +177,7 @@ LiPo 3.0–4.2 V ──┬── MCP73831T-2ACI/OT charger ◄── VBUS (dock 
                           │     idle = LSM6DSO software power-down, ~3 µA each
                           └── AFE_3V3 = 3V3 through a P-FET high-side switch
                                  Q2 DMG3415U (SOT-23), gate 100 kΩ pull-up to 3V3,
-                                 gate driven LOW by P0.24 = AFE_EN to turn ON
+                                 gate driven LOW by P0.09 = AFE_EN to turn ON
                                  → mic bias, op-amp, IR phototransistor (<1 mA)
 ```
 
@@ -424,9 +428,30 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
   SDO_Aux — leave unconnected (pad soldered, no trace). INT1/INT2 — leave
   unconnected on the head unit (FIFO is polled); INT1 optional on the
   body IMU. VDD and VDDIO share the 3.3 V rail here.
-- Cable: **5 conductors (3V3, GND, SCL, SDA, mic)**, 38–40 AWG silicone-
-  insulated, 8–12 cm. The fifth conductor carries the Stage-2 head mic's
-  output (§6) back to the backpack's C3; in Stage 1 it is simply unused.
+- Cable: **6 conductors (3V3, GND, SCL, SDA, mic, aux/detect)**, 38–40 AWG
+  silicone-insulated, 8–12 cm. The fifth conductor carries the Stage-2
+  head mic's output (§6) back to the backpack's C3; in Stage 1 it is
+  simply unused.
+- **Sixth conductor — head detect / aux analog (rev 0.4).** On the
+  backpack it lands on **P0.05 / AIN3** (module pad 36) through a
+  **1 MΩ pull-down to GND** (R_det, 0402). On the current head board the
+  conductor is tied to 3V3_head **through a 10 kΩ series resistor** (not
+  a direct tie), so the backpack reads ≈3.27 V with the head board
+  connected and ≈0 V with the cable open, unseated or broken. A future
+  head board can drive the same conductor with an extra sensor
+  (0–3.3 V, ≥ a few kΩ source impedance is fine; the 1 MΩ load is
+  negligible) and firmware reads it as an SAADC channel instead.
+  Why the two resistors: the 1 MΩ makes the open-cable state
+  deterministic (GPIO input leakage is < 0.1 µA, so the open pin sits
+  below 0.1 V rather than floating into the switching threshold and
+  drawing shoot-through current) at a cost of 3.3 µA when connected; the
+  10 kΩ at the head end means a cable conductor chafed to GND costs
+  0.33 mA instead of shorting the always-on 3V3 rail and browning out
+  the board. Firmware: read the pin as a plain digital input (no
+  internal pull) at START and with every STATUS; report "head present"
+  over BLE and record it in the session header. The head IMU answering
+  on I²C is a second, independent presence check — the detect line is
+  what tells a broken cable from a dead IMU.
 - **Why the head board is on the always-on 3V3 rail, not AFE_3V3:** an I²C
   device must never see bus voltage while unpowered (V_IN ≤ VDDIO + 0.3 V;
   otherwise it is back-powered through its ESD diodes and can hold the bus
@@ -435,8 +460,8 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
   head IMU — must share that rail. Consequence: the Stage-2 head mic's
   bias network (R6/C5 on the head board) is also always on. That costs
   ~30 µA (≈0.7 mAh/day against a 150 mAh cell) and only in Stage 2; a
-  second switched conductor for 30 µA is not worth a sixth wire and
-  connector pin. The backpack mic, op-amp and IR sensors remain on the
+  second switched conductor for 30 µA is not worth a wire and a socket
+  pin (the sixth conductor went to head detect / aux instead). The backpack mic, op-amp and IR sensors remain on the
   switched AFE_3V3. Series 100 Ω on SDA/SCL at the backpack end; the
   4.7 kΩ bus pull-ups already on the backpack (shared with the fuel gauge)
   suffice — cable capacitance is far below the 400 pF I²C limit.
@@ -464,11 +489,12 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
 
 Required because the backpack comes off after each session while the
 head unit stays on the bird. The connector lives at the **backpack end
-only**; at the head board the cable is soldered directly to pads (no
-socket on the bird's head — saves the largest part and ~0.1 g). **Molex Pico-EZmate 5-circuit** (1.2 mm
-pitch, positive latch, ~0.07 g, rated ~30 mating cycles): header on the
-backpack, crimped plug on the head cable. Pin order (v0.3 schematic J2/J3):
-1 GND, 2 mic, 3 SCL, 4 SDA, 5 3V3. In the cable, twist the mic conductor
+only**; at the head board the cable is soldered into a single row of six
+1.27 mm plated holes (J3, stubs filed flush under the mic; no socket on
+the bird's head — saves the largest part and ~0.1 g). Backpack side:
+**Mill-Max 850-10-006 six-position socket (J2)**, 1.27 mm pitch, the
+cable's pins soldered to its mating end. Pin order (v0.4 schematic
+J2/J3): 1 GND, 2 mic, 3 SCL, 4 SDA, 5 3V3, 6 aux/detect (§7.3). In the cable, twist the mic conductor
 with GND and keep it apart from the SCL/SDA pair — it is a 13 kΩ-source
 analog line next to 400 kHz logic edges (§6 anti-alias filter also
 helps; a head-side buffer is the Stage-2 fix if crosstalk shows). JST SH 1.0 mm is smaller but
@@ -575,35 +601,63 @@ separate header needed. Keep D+/D− as a 90 Ω differential pair, short.
 
 ISP1807 pad → nRF52840 pin → function. Pins marked *LF* in the nRF52840
 datasheet are "standard drive, low-frequency only" (P0.02–P0.05, P0.28–
-P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
+P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI and I²C off them; LEDs,
+status lines and analog inputs are fine there.
 
-| Function | nRF pin | ISP1807 pad | Notes / firmware |
-|---|---|---:|---|
-| Audio in | P0.03 / AIN1 | 38 | SAADC ch0 (as today) |
-| IR sync in | P0.04 / AIN2 | 35 | SAADC ch1 (as today) |
-| SPI SCK | P0.13 | 29 | microSD, 24 MHz |
-| SPI MOSI | P0.15 | 37 | card DI (CMD) |
-| SPI MISO | P0.17 | 27 | card DO (DAT0) |
-| microSD CS | P0.20 | 15 | card DAT3; `cs-gpios` entry 0 |
-| microSD DAT1, DAT2 | — | — | not connected to the MCU (4-bit SD mode only, which the nRF52840 cannot drive); pull-ups only |
-| Spare CS1 (reserved) | P0.22 | 17 | second SD device (SD-NAND, v2); test pad only |
-| I²C SDA | P0.26 | 6 | fuel gauge 0x36, body IMU 0x6A, head IMU 0x6B; 4.7 kΩ pull-ups |
-| I²C SCL | P0.27 | 39 | |
-| Head IMU cable J1 | — | — | 3V3 (always on), GND, SCL, SDA (Pico-EZmate 4-pos) |
-| AFE enable | P0.24 | 19 | drive LOW = AFE_3V3 on (mic, op-amp, IR sensor); IMUs always powered |
-| LED0 (green) | P1.10 | 60 | active-low |
-| LED1 (amber) | P1.11 | 61 | active-low |
-| IMU INT (optional) | P1.12 | 59 | body-IMU INT1; head INT not cabled |
-| Charger STAT (opt.) | P1.13 | 53 | open-drain, 100 kΩ pull-up |
-| Fuel-gauge ALRT (opt.) | P1.14 | 52 | |
-| USB D+ / D− | — | 8 / 10 | to pogo 4 / 3 |
-| VBUS | — | 12 | to pogo 2 |
-| SWDIO / SWDCLK | — | 28 / 30 | to pogo 5 / 6 |
-| nRESET | P0.18 | 13 | to pogo 7 |
-| VCC_nRF | — | 26 | 3.3 V LDO |
-| OUT_ANT ↔ OUT_MOD | — | 20 ↔ 22 | bridge on PCB |
-| VSS | — | 1,7,14,16,18,21,23,24,25,31 | ground plane |
-| NC | — | 65–78 | isolated pads, soldered |
+**Rev 0.4 re-assignment — why.** The module's pads are 0.4 mm on a 0.65 mm
+pitch, so neighbouring pads are 0.25 mm apart and no trace can pass
+between them at the fab's standard 0.1 mm clearance. Each pad therefore
+falls into one of three escape classes:
+
+- **A — direct:** the outermost row on each side (pads 2, 4, 6 on the
+  left; 26, 28, 30 on the right; 32–48 even along the top). A trace leaves
+  straight off the module with no threading. Twelve pads; five of them
+  (2, 4, 6, 32, 34) are full-speed GPIO, the other seven (36–48 even) are
+  the LF analog-capable pins.
+- **B — one thread:** the second row (3, 5; 27, 29; 33–47 odd). The trace
+  passes once between two class-A pads, using the 0.08 mm local
+  clearance rule inside U1's courtyard (§12).
+- **C — through the grid:** the inner 4 × 4 block (49–64) and the two
+  rows nearest the antenna (8–24). These thread through several
+  constrictions and jog around the top rows. Only the fixed USB and reset
+  pads live here now.
+
+Every choosable signal is on class A, the two least critical SPI lines
+are on class B, and the inner block is unused. The class-C traces that
+remain (D+, D−, VBUS, nRESET) are fixed by the module and have a
+planned channel each (§12).
+
+| Function | nRF pin | ISP1807 pad | Class | Notes / firmware |
+|---|---|---:|:---:|---|
+| Audio in | P0.03 / AIN1 | 38 | A | SAADC ch0 (as today) |
+| IR sync in | P0.02 / AIN0 | 40 | A | SAADC ch1 (was P0.04, pad 35) |
+| Head detect / aux in | P0.05 / AIN3 | 36 | A | J2 pin 6; 1 MΩ pull-down; digital read for detect, SAADC ch2 for a future sensor (§7.3) |
+| SPI SCK | P0.08 | 32 | A | microSD; the timing-critical line gets a direct pad |
+| SPI MOSI | P0.06 | 34 | A | card DI (CMD) |
+| SPI MISO | P0.07 | 33 | B | card DO (DAT0); threads between 32 and 34 |
+| microSD CS | P0.17 | 27 | B | card DAT3; threads between 26 (VCC) and 28 (SWDIO); `cs-gpios` entry 0 — unchanged from rev 0.3 |
+| microSD DAT1, DAT2 | — | — | — | not connected to the MCU; pull-ups only |
+| I²C SDA | P0.26 | 6 | A | fuel gauge 0x36, body IMU 0x6A, head IMU 0x6B; 4.7 kΩ pull-ups |
+| I²C SCL | P0.10 | 4 | A | NFC2 pad, used as GPIO: `CONFIG_NFCT_PINS_AS_GPIOS=y` (sets UICR.NFCPINS) — was P0.27, pad 39 |
+| AFE enable | P0.09 | 2 | A | NFC1 pad as GPIO (same Kconfig); drive LOW = AFE_3V3 on — was P0.24, pad 19 |
+| LED0 (green) | P0.31 | 42 | A (LF) | active-low — was P1.10, pad 60 |
+| LED1 (amber) | P0.30 | 44 | A (LF) | active-low — was P1.11, pad 61 |
+| Charger STAT (optional) | P0.29 | 46 | A (LF) | open-drain, 100 kΩ pull-up — was P1.13, pad 53 |
+| Fuel-gauge ALRT (optional) | P0.28 | 48 | A (LF) | was P1.14, pad 52 |
+| Body-IMU INT1 (optional) | P0.12 | 3 | B | threads between 2 and 4; FIFO is polled, so drop the trace if it gets in the way |
+| Head IMU cable J2 | — | — | — | 1 GND, 2 mic, 3 SCL, 4 SDA, 5 3V3 (always on), 6 aux/detect |
+| USB D+ / D− | — | 8 / 10 | C | to pogo 4 / 3; fixed pads |
+| VBUS | — | 12 | C | to pogo 2; fixed pad |
+| nRESET | P0.18 | 13 | C | to pogo 7; fixed pad |
+| SWDIO / SWDCLK | — | 28 / 30 | A | to pogo 5 / 6 |
+| VCC_nRF | — | 26 | A | 3.3 V LDO |
+| OUT_ANT ↔ OUT_MOD | — | 20 ↔ 22 | — | 0.2 mm bridge between the two adjacent pads, nothing else on it |
+| VSS | — | 1, 7, 14, 16, 18, 21, 23, 24, 25, 31 | — | ground plane; see §12 for how the interior VSS pads reach it |
+| Freed, leave unconnected | P0.04, P0.13–P0.16, P0.19–P0.25, P0.27, P1.xx | 5, 9, 11, 15, 17, 19, 29, 35, 37, 39, 41, 43, 45, 47, 49–64 | — | pads soldered, mask-opened, no trace; the reserved SD-NAND CS1 is dropped |
+| NC | — | 65–78 | — | isolated mechanical pads, soldered |
+
+Keep the top inner row 41–47 unused: the D−, VBUS and nRESET escapes
+jog through the gaps beside those pads on their way out of the module.
 
 ## 12. PCB, stackup, layout
 
@@ -613,9 +667,40 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
 - Order a **frameless top-side stencil, 0.12 mm**, with the boards; paste
   the SAC305 pass through it. Panelize the breakout and coupon so one
   stencil covers everything.
-- Fab rules needed: 0.65 mm two-row LGA escape → ~0.1 mm (4 mil) trace/space
-  and 0.2 mm drills between outer pads. Standard "advanced" spec at the
-  usual fabs; not HDI.
+- **Fab rules (verified against PCBWay's capability page 2026-09-15):**
+  standard 4-layer is 0.10 mm trace/space, 0.20 mm drill (0.15 at a
+  surcharge), 0.15 mm annular ring, 0.28 mm via-to-via, 0.25 mm copper to
+  a milled edge, 0.10 mm green-mask dam, 0.15 mm silk lines / 0.8 mm text.
+  KiCad constraints are set to those numbers with 0.3 mm copper-to-edge
+  and a 0.5/0.2 mm default via. ENIG finish (LGA, 0.4 mm pitch QFN and the
+  pogo pads all want it). **No blind, buried or via-in-pad** — at PCBWay
+  each of those is an "advanced" quote, a different process pathway whose
+  first via costs most of the premium.
+- **Module escape strategy.** 0.4 mm module pads on 0.65 mm pitch leave
+  0.25 mm between neighbours, which a 0.1 mm trace at 0.1 mm clearance
+  cannot pass (0.30 mm needed). So: (1) host pads drawn at **0.35 mm**
+  (module pads stay 0.4; a slightly smaller host pad is normal LGA
+  practice and Insight SiP's own HDI note uses 0.25 mm catch pads), giving
+  0.30 mm gaps; (2) a custom rule (`weecorder_board_backpack.kicad_dru`)
+  relaxes clearance to **0.08 mm inside U1's courtyard only**, and the
+  board is ordered with PCBWay's **3/3 mil** option; (3) the pin map (§11)
+  puts every choosable signal on a directly routable outer pad, so the
+  only traces that thread the grid are the fixed USB and reset lines.
+  Planned channels for those four, all on the top layer under the module:
+  D+ (pad 8) up the gap between the left column and the inner block,
+  out between corner pad 1 and pad 48; D− (10) straight up the column gap
+  at x = pad 10, out between 47/45 then 46/44; VBUS (12) one column gap to
+  the right, out between 45/43 then 44/42; nRESET (13) the next gap, out
+  between 43/41 then 42/40. Vias to J1 sit just anterior of the module
+  (inside the battery band — vias are allowed there, only parts are not).
+- **Interior VSS pads (14, 16, 18, 21, 23, 24):** they sit next to the
+  antenna feed and must be grounded, but every path out is a thread.
+  Connect them with the top-layer GND fill: set U1's zone connection to
+  *solid* (no thermal spokes), zone minimum width 0.1 mm, and let the
+  0.08 mm local clearance carry the fill through the 0.30 mm gaps to the
+  corner pads and the plane vias beside the module. Check the fill
+  actually reaches each of the six before ordering (highlight the GND
+  net); if one is orphaned, a short 0.1 mm trace to its neighbour fixes it.
 - **Antenna keep-out (datasheet §4.3, verbatim rule):** "no metal, no
   traces and no components on any application PCB layer except mechanical
   LGA pads." That includes ground plane — the keep-out is copper-free on
@@ -648,9 +733,11 @@ P0.31, P1.01–P1.07, P1.10–P1.15): keep SPI off them.
   half) — never under the card. Board ≈ 18–20 × 33 mm.
 - Analog: keep the AFE and AIN traces away from SPI; star the analog ground
   at the module's VSS; no SPI trace under the op-amp.
-- microSD card on the top face (§5): nothing under its outline, outside
-  the antenna keep-out, oriented so its contact edge faces away from the
-  board edge you will edge-pot along.
+- microSD card on the **bottom** face (§5, placement rev of 2026-09-15):
+  nothing else under its outline, at least 1 mm from the pogo pads (a
+  spring-pin plunger is ~1 mm across and must not ride the card edge),
+  outside the antenna keep-out, contact edge toward the board's right
+  edge.
 - Body IMU: place it near the board's center of mass with axes aligned to
   the board edges; note the orientation on the silkscreen.
 - J1 at the head-facing (anterior) board edge, latch accessible.
@@ -695,19 +782,30 @@ practiced on scrap before the backpack build.
 | U7 | TLV9002IDDFR (or TLV9062 for lower noise) | SOT-23-8 | dual op-amp |
 | U8 | LSM6DSOTR (body IMU, optional) | LGA-14 2.5×3 | SA0 → GND (0x6A) |
 | Q2 | DMG3415U (or any SOT-23 P-FET, Vgs(th) < 1 V) | SOT-23 | AFE_3V3 high-side switch; 100 kΩ gate pull-up; 1 µF at output |
-| J1 | Molex Pico-EZmate 4-circuit header (78171 series) + mating housing/crimps | 1.2 mm | verify part numbers; ~30 cycles |
+| J2 | Mill-Max 850-10-006-40-001000 6-position socket (backpack end; cable pins soldered) | 1.27 mm | hundreds of cycles |
+| R_det | 1 MΩ 0402 pull-down on the head aux/detect line (P0.05) | 0402 | §7.3 |
 | M1 | Knowles BU-23173-000 | 7.9×5.6×4.1 | Digikey/Mouser |
 | Q1 | Stanley VTPS1192HB-TR | 0805 | IR phototransistor, visible-cut, 900 nm, 130°; Digikey ~$0.40 |
 | D1, D2 | 0603 LED green / amber | 0603 | |
 | BT1 | LiPo 3.7 V 502020 150 mAh with PCM (402020 120 mAh alternate) | 20 × 20 mm | leads soldered into JST-PH-pitch plated holes; measure mass |
 | — | 0402 passives | — | see §4, §6, §7, §8 |
 | — | Pogo pads (bare copper, ENIG) | — | §10 |
-| **Head unit** | LSM6DSOTR + 100 nF ×2 + 1 µF, 5×6 mm PCB, 4× 38–40 AWG silicone wire, Pico-EZmate plug | — | SA0 → VDD (0x6B) |
+| **Head unit** | LSM6DSOTR + 100 nF ×2 + 1 µF, 9×7 mm PCB, TLV9001 buffer (opt.), 10 kΩ detect series R, 6× 38–40 AWG silicone wire, pins for the Mill-Max socket | — | SA0 → VDD (0x6B) |
 
 ## 16. Firmware changes this board triggers
 
-- Custom board definition `firmware/boards/weecorder_v1/` (pin map §11;
-  two LEDs; no button; two SD-NAND CS; I²C fuel gauge + IMUs; AFE_EN GPIO).
+- Custom board definition `firmware/boards/weecorder_v1/` (pin map §11,
+  rev 0.4 pins: SPI on P0.08/P0.06/P0.07 with CS P0.17, I²C on
+  P0.26/P0.10, SAADC AIN1 mic / AIN0 IR / AIN3 head aux, LEDs P0.31/P0.30,
+  STAT P0.29, ALRT P0.28, AFE_EN P0.09; two LEDs; no button; one SD CS;
+  I²C fuel gauge + IMUs). `CONFIG_NFCT_PINS_AS_GPIOS=y` is mandatory —
+  P0.09/P0.10 are the NFC antenna pads until UICR.NFCPINS is written, and
+  SCL and AFE_EN live on them.
+- **Head detect:** read P0.05 as a digital input at START and on every
+  STATUS; "head present" goes into the STATUS reply and the session
+  header. When a future head board carries a sensor on that conductor,
+  the same pin becomes SAADC ch2 and the detect logic moves to the head
+  IMU's I²C acknowledge.
 - **Chunked container format, layout v2:** the write stream becomes 32 KiB
   chunks, each with a small header {magic, stream id, sequence, first
   sample index / timestamp, payload length}. Streams: 0 audio (12-bit
@@ -725,7 +823,7 @@ practiced on scrap before the backpack build.
 - Fuel-gauge driver (MAX17048 is trivial I²C); STATUS reports SOC/mV live
   during recording, plus per-stream sample counts so a dead head cable is
   visible over BLE.
-- AFE_EN gating tied to the IDLE/RECORDING state machine: drive P0.24
+- AFE_EN gating tied to the IDLE/RECORDING state machine: drive P0.09
   low, wait ~1 s for the bias networks to settle (R6·C3 dominates), then
   start the SAADC;
   release it on STOP. IMUs stay powered and are put into LSM6DSO software
@@ -751,8 +849,12 @@ practiced on scrap before the backpack build.
   removed with the backpack each session, the cable can be hard-soldered
   and J1 omitted. If it stays glued between sessions, J1's ~30 mating
   cycles (≈ a month of daily sessions) sets a header-replacement cadence.
-- Verify Pico-EZmate part numbers and current stock; evaluate a 4-pin
-  pogo/magnetic alternative if cycle life proves inadequate.
+- Mating-cycle life of the Mill-Max 850 socket with soldered cable pins
+  (rated for many hundreds of cycles; confirm on the bench that the
+  38–40 AWG solder joints survive the insertion force).
+- After routing: confirm the top-layer GND fill reaches all six interior
+  VSS pads of U1, and that no trace other than the planned four crosses
+  the module's inner block.
 
 ## 18. References
 
