@@ -2339,7 +2339,7 @@
 				)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "VTPS1192HB-TR"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "2ac2fb12-195e-4631-b540-7d865290a1b3")
@@ -3748,7 +3748,7 @@
 				)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "VTPS1192HB-TR"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "7a10e0f5-fd02-4e5c-afab-eed6c0e3facc")
@@ -11391,7 +11391,7 @@
 		(path "/fb003411-e902-4353-a80c-909e47263339")
 		(sheetname "/")
 		(sheetfile "weecorder_board_backpack.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(fp_line
 			(start 0.2 -3.085)
 			(end 0.76 -3.085)
@@ -12283,7 +12283,7 @@
 		(path "/792a8d76-0a4e-496f-8cd1-52dc7a1ddbce")
 		(sheetname "/")
 		(sheetfile "weecorder_board_backpack.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(fp_line
 			(start -0.107836 0.36)
 			(end 0.107836 0.36)
@@ -13070,7 +13070,7 @@
 		(path "/20c04dfa-bd05-44a2-af36-fd32757d44d3")
 		(sheetname "/")
 		(sheetfile "weecorder_board_backpack.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(fp_line
 			(start -0.153641 -0.38)
 			(end 0.153641 -0.38)
@@ -14380,7 +14380,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "MCP73831-2-OT"
+		(property "Value" "MCP73832-2ACI/OT"
 			(at 0 -2.4 0)
 			(layer "B.Fab")
 			(uuid "0110f656-7ffb-4c4d-833e-9e22d5c6bc5a")
