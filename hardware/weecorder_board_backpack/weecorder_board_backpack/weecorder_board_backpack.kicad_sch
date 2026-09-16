@@ -976,6 +976,113 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 5.08 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_02x04_Counter_Clockwise"
 			(pin_names
 				(offset 1.016)
@@ -6731,6 +6838,12 @@
 		(uuid "01b4689a-8780-46fd-8931-0b9d9506798e")
 	)
 	(junction
+		(at 128.27 -101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "01c30de1-ae36-46e8-8c44-5e9281e344d1")
+	)
+	(junction
 		(at 74.93 -90.17)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6759,6 +6872,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0cdadfc0-e181-4a06-9884-2ae15eab7b57")
+	)
+	(junction
+		(at 134.62 -101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "10196044-d64e-4c63-9af2-6511cf8d5bb2")
 	)
 	(junction
 		(at 365.76 97.79)
@@ -7017,6 +7136,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "97c5ff30-ae66-4601-b452-3902f6132e10")
+	)
+	(junction
+		(at 120.65 -101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "99c8a1e0-e2b9-453b-8815-3794ff32e628")
 	)
 	(junction
 		(at 114.3 -48.26)
@@ -7816,6 +7941,16 @@
 	)
 	(wire
 		(pts
+			(xy 120.65 -101.6) (xy 128.27 -101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c1bdf90-d3aa-4860-acd5-9c38fc0b35a1")
+	)
+	(wire
+		(pts
 			(xy 130.81 41.91) (xy 127 41.91)
 		)
 		(stroke
@@ -8196,6 +8331,16 @@
 	)
 	(wire
 		(pts
+			(xy 128.27 -101.6) (xy 134.62 -101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c2c92ad-2adc-41bd-bb31-11c854b896fa")
+	)
+	(wire
+		(pts
 			(xy 68.58 138.43) (xy 68.58 137.16)
 		)
 		(stroke
@@ -8273,6 +8418,16 @@
 			(type default)
 		)
 		(uuid "53ec9791-853f-472e-9827-ca1bbc7ac61d")
+	)
+	(wire
+		(pts
+			(xy 120.65 -104.14) (xy 120.65 -101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5438fe21-d6a5-473e-b086-8f95dc39025e")
 	)
 	(wire
 		(pts
@@ -8986,6 +9141,16 @@
 	)
 	(wire
 		(pts
+			(xy 134.62 -101.6) (xy 148.59 -101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8841abc7-8e2b-413c-9fa4-9063cded3e82")
+	)
+	(wire
+		(pts
 			(xy 129.54 165.1) (xy 130.81 165.1)
 		)
 		(stroke
@@ -9033,6 +9198,16 @@
 			(type default)
 		)
 		(uuid "8995c75b-2eee-4555-a776-eac6936d8dd0")
+	)
+	(wire
+		(pts
+			(xy 134.62 -104.14) (xy 134.62 -101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a5a9118-afb6-456b-bf36-e25b0892a69e")
 	)
 	(wire
 		(pts
@@ -9106,6 +9281,16 @@
 	)
 	(wire
 		(pts
+			(xy 128.27 -101.6) (xy 128.27 -97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e47c210-bd9b-4712-99d4-f6cae062aebe")
+	)
+	(wire
+		(pts
 			(xy 64.77 26.67) (xy 64.77 34.29)
 		)
 		(stroke
@@ -9133,6 +9318,16 @@
 			(type default)
 		)
 		(uuid "9391e79c-b2ad-4dcb-91be-fd73bf00bb8e")
+	)
+	(wire
+		(pts
+			(xy 148.59 -104.14) (xy 148.59 -101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94df4679-e80c-4379-83d6-ab134f890c5c")
 	)
 	(wire
 		(pts
@@ -9876,6 +10071,16 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 -104.14) (xy 106.68 -101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf53b6b6-000a-41f1-bc38-4c883f822bee")
+	)
+	(wire
+		(pts
 			(xy 24.13 -66.04) (xy 33.02 -66.04)
 		)
 		(stroke
@@ -10073,6 +10278,16 @@
 			(type default)
 		)
 		(uuid "dc1b2463-1b23-4b76-abb6-4db302db68bc")
+	)
+	(wire
+		(pts
+			(xy 106.68 -101.6) (xy 120.65 -101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc32e32a-5131-4848-b039-88124a6cdf43")
 	)
 	(wire
 		(pts
@@ -15335,6 +15550,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 128.27 -97.79 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "79567538-b540-43c8-ac7a-6c67642850ca")
+		(property "Reference" "#PWR056"
+			(at 128.27 -91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 128.27 -92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 128.27 -97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 128.27 -97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 128.27 -97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cef4e547-91e3-4234-b823-2cecfc993cc3")
+		)
+		(instances
+			(project "weecorder_board_backpack"
+				(path "/636a0293-9f8e-4e3f-a110-b0200d797988"
+					(reference "#PWR056")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 121.92 41.91 90)
 		(mirror x)
@@ -16845,6 +17127,138 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 134.62 -104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a3e69707-87ec-4727-bbff-f4aafbddbe87")
+		(property "Reference" "TP3"
+			(at 134.62 -112.522 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "HarnessLoop"
+			(at 134.62 -109.982 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm"
+			(at 139.7 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 139.7 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 134.62 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "21240ee7-a2fc-433d-9855-83f1ad861ee2")
+		)
+		(instances
+			(project "weecorder_board_backpack"
+				(path "/636a0293-9f8e-4e3f-a110-b0200d797988"
+					(reference "TP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 148.59 -104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a54500db-1ca4-4adb-acce-1fbc9a4b3bb7")
+		(property "Reference" "TP4"
+			(at 148.59 -112.522 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "HarnessLoop"
+			(at 148.59 -109.982 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm"
+			(at 153.67 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 153.67 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 148.59 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d5915f3c-c3df-414c-a5d1-07294b5b2497")
+		)
+		(instances
+			(project "weecorder_board_backpack"
+				(path "/636a0293-9f8e-4e3f-a110-b0200d797988"
+					(reference "TP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 100.33 93.98 180)
 		(unit 1)
@@ -17244,6 +17658,72 @@
 			(project "weecorder_board_backpack"
 				(path "/636a0293-9f8e-4e3f-a110-b0200d797988"
 					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 106.68 -104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "abfb784a-951f-465e-af33-eb705e3b8113")
+		(property "Reference" "TP1"
+			(at 106.426 -112.522 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "HarnessLoop"
+			(at 106.426 -109.982 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm"
+			(at 111.76 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 111.76 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 106.68 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d616389b-c408-4edd-84a8-729a8b5f7aba")
+		)
+		(instances
+			(project "weecorder_board_backpack"
+				(path "/636a0293-9f8e-4e3f-a110-b0200d797988"
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -18889,6 +19369,72 @@
 			(project "weecorder_board_backpack"
 				(path "/636a0293-9f8e-4e3f-a110-b0200d797988"
 					(reference "#FLG07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 120.65 -104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e4a5ad03-45cd-4436-be31-ddf66c24eb60")
+		(property "Reference" "TP2"
+			(at 120.396 -112.522 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "HarnessLoop"
+			(at 120.396 -109.982 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm"
+			(at 125.73 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 125.73 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 120.65 -104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bdd236c3-b636-4c98-aa41-534291cfab93")
+		)
+		(instances
+			(project "weecorder_board_backpack"
+				(path "/636a0293-9f8e-4e3f-a110-b0200d797988"
+					(reference "TP2")
 					(unit 1)
 				)
 			)
