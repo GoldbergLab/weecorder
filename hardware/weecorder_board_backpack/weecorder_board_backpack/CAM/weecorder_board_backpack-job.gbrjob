@@ -1,0 +1,170 @@
+{
+  "Header": {
+    "GenerationSoftware": {
+      "Vendor": "KiCad",
+      "Application": "Pcbnew",
+      "Version": "9.0.9"
+    },
+    "CreationDate": "2026-09-16T10:17:39-04:00"
+  },
+  "GeneralSpecs": {
+    "ProjectId": {
+      "Name": "weecorder_board_backpack",
+      "GUID": "77656563-6f72-4646-9572-5f626f617264",
+      "Revision": "rev?"
+    },
+    "Size": {
+      "X": 45.2,
+      "Y": 69.2
+    },
+    "LayerNumber": 4,
+    "BoardThickness": 0.8,
+    "Finish": "None"
+  },
+  "DesignRules": [
+    {
+      "Layers": "Outer",
+      "PadToPad": 0.08,
+      "PadToTrack": 0.08,
+      "TrackToTrack": 0.1,
+      "MinLineWidth": 0.1,
+      "TrackToRegion": 0.08,
+      "RegionToRegion": 0.08
+    },
+    {
+      "Layers": "Inner",
+      "PadToPad": 0.08,
+      "PadToTrack": 0.08,
+      "TrackToTrack": 0.1,
+      "MinLineWidth": 0.15,
+      "TrackToRegion": 0.08,
+      "RegionToRegion": 0.08
+    }
+  ],
+  "FilesAttributes": [
+    {
+      "Path": "weecorder_board_backpack-Top Layer.gbr",
+      "FileFunction": "Copper,L1,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "weecorder_board_backpack-Mid-Layer 1.gbr",
+      "FileFunction": "Copper,L2,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "weecorder_board_backpack-Mid-Layer 2.gbr",
+      "FileFunction": "Copper,L3,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "weecorder_board_backpack-Bottom Layer.gbr",
+      "FileFunction": "Copper,L4,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "weecorder_board_backpack-Top Paste.gbr",
+      "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "weecorder_board_backpack-Bottom Paste.gbr",
+      "FileFunction": "SolderPaste,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "weecorder_board_backpack-Top Overlay.gbr",
+      "FileFunction": "Legend,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "weecorder_board_backpack-Bottom Overlay.gbr",
+      "FileFunction": "Legend,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "weecorder_board_backpack-Top Solder.gbr",
+      "FileFunction": "SolderMask,Top",
+      "FilePolarity": "Negative"
+    },
+    {
+      "Path": "weecorder_board_backpack-Bottom Solder.gbr",
+      "FileFunction": "SolderMask,Bot",
+      "FilePolarity": "Negative"
+    },
+    {
+      "Path": "weecorder_board_backpack-Edge_Cuts.gbr",
+      "FileFunction": "Profile",
+      "FilePolarity": "Positive"
+    }
+  ],
+  "MaterialStackup": [
+    {
+      "Type": "Legend",
+      "Name": "Top Silk Screen"
+    },
+    {
+      "Type": "SolderPaste",
+      "Name": "Top Solder Paste"
+    },
+    {
+      "Type": "SolderMask",
+      "Thickness": 0.01,
+      "Name": "Top Solder Mask"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "Top Layer"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.1725,
+      "Material": "FR4",
+      "Name": "Top Layer/Mid-Layer 1",
+      "Notes": "Type: dielectric layer 1 (from Top Layer to Mid-Layer 1)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.175,
+      "Name": "Mid-Layer 1"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.1725,
+      "Material": "FR4",
+      "Name": "Mid-Layer 1/Mid-Layer 2",
+      "Notes": "Type: dielectric layer 2 (from Mid-Layer 1 to Mid-Layer 2)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0175,
+      "Name": "Mid-Layer 2"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.1725,
+      "Material": "FR4",
+      "Name": "Mid-Layer 2/Bottom Layer",
+      "Notes": "Type: dielectric layer 3 (from Mid-Layer 2 to Bottom Layer)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "Bottom Layer"
+    },
+    {
+      "Type": "SolderMask",
+      "Thickness": 0.01,
+      "Name": "Bottom Solder Mask"
+    },
+    {
+      "Type": "SolderPaste",
+      "Name": "Bottom Solder Paste"
+    },
+    {
+      "Type": "Legend",
+      "Name": "Bottom Silk Screen"
+    }
+  ]
+}
