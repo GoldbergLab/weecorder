@@ -1,6 +1,6 @@
 # Weecorder dock v1 — requirements
 
-**Rev 0.1 · 2026-09-11 · draft for KiCad design** · companion to
+**Rev 0.2 · 2026-09-16 · draft for KiCad design** (0.2: as-built backpack geometry in §2.1, VTREF sense-only) · companion to
 `backpack_v1_requirements.md`
 
 The dock is where backpacks live between sessions: it charges them and
@@ -39,8 +39,8 @@ Cortex debug header for the DK.
 
 ## 2. Slot interface
 
-Backpack pad array (from backpack spec §10, 1.5 mm pads on 2.0 mm pitch,
-2 × 4, keyed by the backpack's asymmetric outline):
+Backpack pad array (from backpack spec §10, **1.25 mm pads on 2.0 mm
+pitch**, 2 × 4, keyed by the backpack's asymmetric outline):
 
 | Pad | Signal | Dock connection |
 |---|---|---|
@@ -51,7 +51,7 @@ Backpack pad array (from backpack spec §10, 1.5 mm pads on 2.0 mm pitch,
 | 5 | SWDIO | slot 1 only → debug header |
 | 6 | SWDCLK | slot 1 only → debug header |
 | 7 | nRESET | slot 1 only → debug header |
-| 8 | VTREF (3.3 V from backpack) | slot 1 only → debug header VTref |
+| 8 | VTREF (3.3 V from backpack) | slot 1 only → debug header VTref. **Sense only: the dock must never drive this pin.** It is the LDO output; back-driving it pushes reverse current through the TPS7A02 |
 
 Slots 2–7 leave pads 5–8 unconnected (populate the pins anyway so the
 backpack seats level — or omit them and accept a 4-pin slot; both work).
@@ -59,8 +59,34 @@ backpack seats level — or omit them and accept a 4-pin slot; both work).
 **Spring pins:** gold-plated, through-hole for robustness, **2.0 mm pitch**
 compatible, ~1.0 mm tip, ≥1.0 mm working travel, ~0.5–1 N per pin.
 Mill-Max 0906/0908 series or equivalent; choose the length to suit the
-cradle's board-to-backpack spacing. Verify the tip lands inside the
-backpack's 1.5 mm pad with the cradle's alignment tolerance (≤ ±0.3 mm).
+cradle's board-to-backpack spacing. The backpack pads are 1.25 mm ENIG
+(3U" gold); with the wing-hole locating pins the tip lands well inside
+them.
+
+### 2.1 Backpack geometry as built (rev 0.4 board, 2026-09-16)
+
+All coordinates are in the backpack's **top view**, origin at the centre of
+the pogo array, x toward the bird's right, y toward the tail. The dock
+sees the backpack face down, so **mirror x** when laying out the slot.
+
+| Item | Position (x, y) mm | Notes |
+|---|---|---|
+| Pogo pin 1 GND | (−3.0, +1.0) | posterior row, pins 1–4 left→right |
+| Pin 2 VBUS / 3 D− / 4 D+ | (−1.0, +1.0) / (+1.0, +1.0) / (+3.0, +1.0) | |
+| Pin 5 SWDIO / 6 SWDCLK / 7 nRESET / 8 VTREF | (+3.0, −1.0) / (+1.0, −1.0) / (−1.0, −1.0) / (−3.0, −1.0) | anterior row, pins 5–8 right→left |
+| Board body | 20.0 mm wide (x ±10.0), anterior edge y = −30.9, antenna tip y = +6.15 (chamfers from (±10.0, +0.7) to (±4.35, +6.15)) | 0.8 mm FR4 |
+| Wings (ears) | out to x = ±14.55, centred on y ≈ −26.8 (anterior pair) and y ≈ −1.4 (posterior pair), rounded | leg-loop attachment |
+| **Wing holes (four)** | (±12.27, −1.4) and (±12.26, −26.86) | 1.5 mm plated holes, 3.0 mm rings — **use two of these as cradle locating pins** (1.4 mm pins, diagonal pair). They fix the pogo array to well within the ±0.3 mm the pins need, and no other keying is then required |
+| Mic body (bottom face) | box x −3.8…+4.1, y −20.75…−15.25 | Knowles BU-27135, **4.1 mm tall** plus foam: the cradle needs a pocket here, and the mic must not take any docking load |
+| microSD card (bottom face) | x −5.5…+9.5, y −12.85…−1.85 | 1.0 mm tall, flush-soldered |
+| Other bottom-side parts | y −29…−23 (regulators, op-amp, gauge) and around the pogo array (pull-up network at (+6.7, −0.4)) | ≤ 1.2 mm tall |
+| Battery (top face) | 20 × 20 mm band, y −22.4…−2.4, ~5 mm tall | the retention clip may bear on the cell only through a soft pad; prefer the board edges |
+| Antenna keep-out | y > +0.9, all of the tip | keep the cradle free of metal there: no steel clips, magnets or screws within the last 6 mm of the board |
+
+The pogo pads sit directly under the module, between the card and the
+antenna tip, so the slot's spring pins press on the stiffest part of the
+board. Retention should act on the board edges beside the pins, not on
+the battery.
 
 **Retention:** eight pins at ~0.7 N push the backpack up with ~5 N, so the
 cradle needs positive retention: a printed cantilever clip over the
