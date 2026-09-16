@@ -9,11 +9,11 @@
  *   P0.02 AIN0  IR sync phototransistor                    pad 40
  *   P0.05 AIN3  head-cable detect / future aux analog      pad 36
  *   P0.08/06/07 SPI SCK/MOSI/MISO, P0.17 CS  microSD      pads 32/34/33/27
- *   P0.26/10    I2C SDA/SCL (SCL on the NFC2 pad)          pads 6/4
+ *   P0.26/12    I2C SDA/SCL                                pads 6/3
  *   P0.09       AFE_EN, active low (NFC1 pad)              pad 2
  *   P0.31/30    LED green / amber, active low              pads 42/44
  *   P0.29/28    charger STAT / fuel-gauge ALRT (inputs)    pads 46/48
- *   P0.12       body-IMU INT1 (optional)                   pad 3
+ *   P0.14       body-IMU INT1 (optional)                   pad 5
  *   P0.20/22/24 tied to GND on the PCB (reserved)          pads 15/17/19
  */
 
@@ -54,8 +54,9 @@
 		 * open. A future head board may put a sensor on this line instead
 		 * (then read it as SAADC AIN3, head-aux-ain below). */
 		head-detect-gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
-		/* MCP73831 STAT (open drain, 100k pull-up): low = charging. */
-		charger-stat-gpios = <&gpio0 29 GPIO_ACTIVE_LOW>;
+		/* MCP73832 STAT (open drain, no external pull-up: use the pin's
+		 * internal pull-up): low = charging, high = complete or no input. */
+		charger-stat-gpios = <&gpio0 29 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
 		/* MAX17048 ALRT (open drain): low = alert. */
 		gauge-alrt-gpios = <&gpio0 28 GPIO_ACTIVE_LOW>;
 
@@ -97,8 +98,8 @@
 	 * refuse to configure them, so no firmware can ever drive them. */
 	gpio-reserved-ranges = <20 1>, <22 1>, <24 1>;
 	gpio-line-names = "XL1", "XL2", "IR_AIN0", "MIC_AIN1", "", "HEAD_DET_AIN3",
-			  "SD_MOSI", "SD_MISO", "SD_SCK", "AFE_EN", "SCL", "",
-			  "IMU_INT1", "", "", "", "", "SD_CS", "nRESET", "", "GND_TIED", "",
+			  "SD_MOSI", "SD_MISO", "SD_SCK", "AFE_EN", "", "",
+			  "SCL", "", "IMU_INT1", "", "", "SD_CS", "nRESET", "", "GND_TIED", "",
 			  "GND_TIED", "", "GND_TIED", "", "SDA", "", "GAUGE_ALRT", "CHG_STAT",
 			  "LED_AMBER", "LED_GREEN";
 };

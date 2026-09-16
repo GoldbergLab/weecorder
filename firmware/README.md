@@ -21,13 +21,14 @@ Backpack v1 pin map (spec `hardware/backpack_v1_requirements.md` §11, rev 0.4):
 | IR sync in | P0.02 / AIN0 | `zephyr,user` `ir-ain` |
 | Head-cable detect / future aux | P0.05 / AIN3 | `zephyr,user` `head-detect-gpios`, `head-aux-ain` |
 | microSD SPI SCK / MOSI / MISO / CS | P0.08 / P0.06 / P0.07 / P0.17 | `spi3` pinctrl + `cs-gpios` |
-| I²C SDA / SCL | P0.26 / P0.10 | `i2c0` pinctrl (SCL is the NFC2 pad) |
-| AFE_EN (active low) | P0.09 | `zephyr,user` `afe-en-gpios` (NFC1 pad) |
+| I²C SDA / SCL | P0.26 / P0.12 | `i2c0` pinctrl |
+| AFE_EN (active low) | P0.09 | `zephyr,user` `afe-en-gpios` (NFC1 pad; static, so its low-frequency-only rating is fine) |
+| Body-IMU INT1 | P0.14 | not used by firmware yet (FIFO is polled) |
 | LED green / amber | P0.31 / P0.30 | `led0` / `led1` |
 | Charger STAT / gauge ALRT | P0.29 / P0.28 | `zephyr,user` (not used by firmware yet) |
 | nRESET | P0.18 | `&uicr gpio-as-nreset` |
 
-The NFC pads are plain GPIO because the board DTS sets
+The NFC1 pad is plain GPIO because the board DTS sets
 `nfct-pins-as-gpios` on `&uicr`; the SDK turns that into the UICR write at
 flash time. The backpack has no UART: logs go over SEGGER RTT through the
 SWD pins on the pogo array, and the USB CDC-ACM port is the dock's offload

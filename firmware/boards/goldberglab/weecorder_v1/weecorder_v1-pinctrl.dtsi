@@ -5,18 +5,19 @@
 
 &pinctrl {
 	/* I2C: fuel gauge 0x36, body IMU 0x6A, head IMU 0x6B (via J2).
-	 * SCL is on the NFC2 pad, usable as GPIO once UICR.NFCPINS is set. */
+	 * SCL is P0.12 (module pad 3; TRACEDATA1 alternate unused). Not an
+	 * NFC pad: Nordic marks P0.09/P0.10 low-frequency I/O only. */
 	i2c0_default: i2c0_default {
 		group1 {
 			psels = <NRF_PSEL(TWIM_SDA, 0, 26)>,
-				<NRF_PSEL(TWIM_SCL, 0, 10)>;
+				<NRF_PSEL(TWIM_SCL, 0, 12)>;
 		};
 	};
 
 	i2c0_sleep: i2c0_sleep {
 		group1 {
 			psels = <NRF_PSEL(TWIM_SDA, 0, 26)>,
-				<NRF_PSEL(TWIM_SCL, 0, 10)>;
+				<NRF_PSEL(TWIM_SCL, 0, 12)>;
 			low-power-enable;
 		};
 	};

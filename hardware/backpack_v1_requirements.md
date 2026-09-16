@@ -35,7 +35,7 @@ flowchart LR
     MCU <-->|SPI| SD[microSD card<br/>soldered to pads]
     MCU <-->|I²C| FG[Fuel gauge<br/>MAX17048]
     MCU --> LED[2 LEDs]
-    BAT[LiPo 120–150 mAh] --> CHG[Charger<br/>MCP73831]
+    BAT[LiPo 120–150 mAh] --> CHG[Charger<br/>MCP73832]
     BAT --> LDO[3.3 V LDO] --> MCU
     LDO --> SD
     LDO --> AFE
@@ -166,7 +166,7 @@ From the datasheet (isp_ble_DS1807 R19, `documentation/`):
 ## 4. Power tree
 
 ```
-LiPo 3.0–4.2 V ──┬── MCP73831T-2ACI/OT charger ◄── VBUS (dock pogo, 5 V)
+LiPo 3.0–4.2 V ──┬── MCP73832T-2ACI/OT charger ◄── VBUS (dock pogo, 5 V)
                  │       Rprog 10 kΩ → 100 mA; STAT → P0.29 (optional)
                  ├── MAX17048G+T10 fuel gauge (I²C 0x36, ALRT → P0.28 optional)
                  └── 3.3 V LDO, EN tied to IN — ALWAYS ON
@@ -638,13 +638,13 @@ planned channel each (§12).
 | microSD CS | P0.17 | 27 | B | card DAT3; threads between 26 (VCC) and 28 (SWDIO); `cs-gpios` entry 0 — unchanged from rev 0.3 |
 | microSD DAT1, DAT2 | — | — | — | not connected to the MCU; pull-ups only |
 | I²C SDA | P0.26 | 6 | A | fuel gauge 0x36, body IMU 0x6A, head IMU 0x6B; 4.7 kΩ pull-ups |
-| I²C SCL | P0.10 | 4 | A | NFC2 pad, used as GPIO: `CONFIG_NFCT_PINS_AS_GPIOS=y` (sets UICR.NFCPINS) — was P0.27, pad 39 |
-| AFE enable | P0.09 | 2 | A | NFC1 pad as GPIO (same Kconfig); drive LOW = AFE_3V3 on — was P0.24, pad 19 |
+| I²C SCL | P0.12 | 3 | B | threads once between pads 2 and 4, straight to the left beside SDA. Not P0.10: Nordic marks the NFC pads "low frequency I/O only" (≤ ~10 kHz), so 400 kHz SCL does not belong there. TRACEDATA1 is an unused alternate function — was P0.27, pad 39 |
+| AFE enable | P0.09 | 2 | A | NFC1 pad as GPIO (`CONFIG_NFCT_PINS_AS_GPIOS=y`, sets UICR.NFCPINS); a static line, so the low-frequency-only note on the NFC pads does not matter here; drive LOW = AFE_3V3 on — was P0.24, pad 19 |
 | LED0 (green) | P0.31 | 42 | A (LF) | active-low — was P1.10, pad 60 |
 | LED1 (amber) | P0.30 | 44 | A (LF) | active-low — was P1.11, pad 61 |
 | Charger STAT (optional) | P0.29 | 46 | A (LF) | open-drain, 100 kΩ pull-up — was P1.13, pad 53 |
 | Fuel-gauge ALRT (optional) | P0.28 | 48 | A (LF) | was P1.14, pad 52 |
-| Body-IMU INT1 (optional) | P0.12 | 3 | B | threads between 2 and 4; FIFO is polled, so drop the trace if it gets in the way |
+| Body-IMU INT1 (optional) | P0.14 | 5 | B | threads between 4 and 6; FIFO is polled, so drop the trace if it gets in the way |
 | Head IMU cable J2 | — | — | — | 1 GND, 2 mic, 3 SCL, 4 SDA, 5 3V3 (always on), 6 aux/detect |
 | USB D+ / D− | — | 8 / 10 | C | to pogo 4 / 3; fixed pads |
 | VBUS | — | 12 | C | to pogo 2; fixed pad |
@@ -654,7 +654,7 @@ planned channel each (§12).
 | OUT_ANT ↔ OUT_MOD | — | 20 ↔ 22 | — | 0.2 mm bridge between the two adjacent pads, nothing else on it |
 | VSS | — | 1, 7, 14, 16, 18, 21, 23, 24, 25, 31 | — | ground plane; see §12 for how the interior VSS pads reach it |
 | Tied to GND on the PCB | P0.20, P0.22, P0.24 | 15, 17, 19 | — | unused GPIOs between the antenna-side VSS pads; grounding them lets the top pour join pads 14–19, 21, 23 into one strip that reaches the interior vias without necks. Reserved in the board DTS (`gpio-reserved-ranges`) so firmware cannot drive them |
-| Freed, leave unconnected | P0.04, P0.13–P0.16, P0.19, P0.21, P0.23, P0.25, P0.27, P1.xx | 5, 9, 11, 29, 35, 37, 39, 41, 43, 45, 47, 49–64 | — | pads soldered, mask-opened, no trace (49–64 have no host pads, §12); the reserved SD-NAND CS1 is dropped |
+| Freed, leave unconnected | P0.04, P0.10, P0.13, P0.15, P0.16, P0.19, P0.21, P0.23, P0.25, P0.27, P1.xx | 4, 9, 11, 29, 35, 37, 39, 41, 43, 45, 47, 49–64 | — | pads soldered, mask-opened, no trace (49–64 have no host pads, §12); the reserved SD-NAND CS1 is dropped |
 | NC | — | 65–78 | — | isolated mechanical pads, soldered |
 
 The inner block 49–64 carries no host pads at all (§12): its area is
@@ -784,7 +784,7 @@ practiced on scrap before the backpack build.
 | SD1 | microSD 32 GB, SanDisk Industrial / High Endurance (monolithic), soldered | 11×15×1.0 | plus sacrificial cards for the coupon; fallback Hirose DM3AT-SF-PEJM5 socket (v1.1) |
 | — | Sn42/Bi58 low-temperature solder paste | — | card attach, second pass (§5) |
 | U4 | TPS7A0233PDBVR or XC6220B331MR-G | SOT-23-5 | 3.3 V LDO, ≥200 mA, low IQ |
-| U5 | MCP73831T-2ACI/OT | SOT-23-5 | LiPo charger, 100 mA (10 kΩ) |
+| U5 | MCP73832T-2ACI/OT | SOT-23-5 | LiPo charger, 100 mA (10 kΩ) |
 | U6 | MAX17048G+T10 | TDFN-8 2×2 | fuel gauge, I²C |
 | U7 | TLV9002IDDFR (or TLV9062 for lower noise) | SOT-23-8 | dual op-amp |
 | U8 | LSM6DSOTR (body IMU, optional) | LGA-14 2.5×3 | SA0 → GND (0x6A) |
@@ -803,11 +803,12 @@ practiced on scrap before the backpack build.
 
 - Custom board definition `firmware/boards/weecorder_v1/` (pin map §11,
   rev 0.4 pins: SPI on P0.08/P0.06/P0.07 with CS P0.17, I²C on
-  P0.26/P0.10, SAADC AIN1 mic / AIN0 IR / AIN3 head aux, LEDs P0.31/P0.30,
-  STAT P0.29, ALRT P0.28, AFE_EN P0.09; two LEDs; no button; one SD CS;
-  I²C fuel gauge + IMUs). `CONFIG_NFCT_PINS_AS_GPIOS=y` is mandatory —
-  P0.09/P0.10 are the NFC antenna pads until UICR.NFCPINS is written, and
-  SCL and AFE_EN live on them.
+  P0.26/P0.12, SAADC AIN1 mic / AIN0 IR / AIN3 head aux, LEDs P0.31/P0.30,
+  STAT P0.29, ALRT P0.28, AFE_EN P0.09, body-IMU INT1 P0.14; two LEDs; no
+  button; one SD CS; I²C fuel gauge + IMUs). `CONFIG_NFCT_PINS_AS_GPIOS=y`
+  is mandatory — P0.09 is an NFC antenna pad until UICR.NFCPINS is
+  written, and AFE_EN lives on it. Charger STAT is open-drain (MCP73832):
+  enable the internal pull-up on P0.29.
 - **Head detect:** read P0.05 as a digital input at START and on every
   STATUS; "head present" goes into the STATUS reply and the session
   header. When a future head board carries a sensor on that conductor,
