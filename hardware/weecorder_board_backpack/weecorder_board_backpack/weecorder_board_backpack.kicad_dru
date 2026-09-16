@@ -23,3 +23,12 @@
 (rule "ISP1807 escape width"
 	(condition "A.intersectsCourtyard('U1')")
 	(constraint track_width (min 0.10mm) (opt 0.10mm)))
+
+# Battery band: no top-side parts under the pouch cell, except the
+# non-plated mouse-bite hole footprints (references H*) that sit on the
+# board edge where the panel tabs meet the battery band. The rule area
+# "Battery keep-out - no components" itself has no restrictions ticked;
+# this rule does the checking so the exemption can be expressed.
+(rule "no components under the battery"
+	(condition "A.Type == 'Footprint' && A.Layer == 'F.Cu' && A.intersectsArea('Battery keep-out - no components') && !(A.Reference == 'H*')")
+	(constraint disallow footprint))
