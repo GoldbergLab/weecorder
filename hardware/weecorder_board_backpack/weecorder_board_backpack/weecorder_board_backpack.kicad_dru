@@ -15,3 +15,11 @@
 (rule "ISP1807 escape clearance"
 	(condition "A.intersectsCourtyard('U1') || B.intersectsCourtyard('U1')")
 	(constraint clearance (min 0.08mm)))
+
+# Escape traces neck down to 0.10 mm only inside U1's courtyard. The router
+# uses the opt value here when its width mode is "use netclass values", so
+# traces entering the pad array drop to 0.10 mm automatically; the netclass
+# width (0.15 / 0.30 mm) still applies everywhere else.
+(rule "ISP1807 escape width"
+	(condition "A.intersectsCourtyard('U1')")
+	(constraint track_width (min 0.10mm) (opt 0.10mm)))

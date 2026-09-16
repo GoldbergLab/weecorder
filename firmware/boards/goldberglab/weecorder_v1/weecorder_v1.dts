@@ -14,6 +14,7 @@
  *   P0.31/30    LED green / amber, active low              pads 42/44
  *   P0.29/28    charger STAT / fuel-gauge ALRT (inputs)    pads 46/48
  *   P0.12       body-IMU INT1 (optional)                   pad 3
+ *   P0.20/22/24 tied to GND on the PCB (reserved)          pads 15/17/19
  */
 
 /dts-v1/;
@@ -90,10 +91,15 @@
 
 &gpio0 {
 	status = "okay";
+	/* P0.20, P0.22, P0.24 (module pads 15, 17, 19) are tied to GND on the
+	 * PCB so the top-layer ground pour can join the VSS pads on the
+	 * antenna side of the module. Reserving them makes the GPIO driver
+	 * refuse to configure them, so no firmware can ever drive them. */
+	gpio-reserved-ranges = <20 1>, <22 1>, <24 1>;
 	gpio-line-names = "XL1", "XL2", "IR_AIN0", "MIC_AIN1", "", "HEAD_DET_AIN3",
 			  "SD_MOSI", "SD_MISO", "SD_SCK", "AFE_EN", "SCL", "",
-			  "IMU_INT1", "", "", "", "", "SD_CS", "nRESET", "", "", "",
-			  "", "", "", "", "SDA", "", "GAUGE_ALRT", "CHG_STAT",
+			  "IMU_INT1", "", "", "", "", "SD_CS", "nRESET", "", "GND_TIED", "",
+			  "GND_TIED", "", "GND_TIED", "", "SDA", "", "GAUGE_ALRT", "CHG_STAT",
 			  "LED_AMBER", "LED_GREEN";
 };
 

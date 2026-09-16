@@ -653,11 +653,13 @@ planned channel each (§12).
 | VCC_nRF | — | 26 | A | 3.3 V LDO |
 | OUT_ANT ↔ OUT_MOD | — | 20 ↔ 22 | — | 0.2 mm bridge between the two adjacent pads, nothing else on it |
 | VSS | — | 1, 7, 14, 16, 18, 21, 23, 24, 25, 31 | — | ground plane; see §12 for how the interior VSS pads reach it |
-| Freed, leave unconnected | P0.04, P0.13–P0.16, P0.19–P0.25, P0.27, P1.xx | 5, 9, 11, 15, 17, 19, 29, 35, 37, 39, 41, 43, 45, 47, 49–64 | — | pads soldered, mask-opened, no trace; the reserved SD-NAND CS1 is dropped |
+| Tied to GND on the PCB | P0.20, P0.22, P0.24 | 15, 17, 19 | — | unused GPIOs between the antenna-side VSS pads; grounding them lets the top pour join pads 14–19, 21, 23 into one strip that reaches the interior vias without necks. Reserved in the board DTS (`gpio-reserved-ranges`) so firmware cannot drive them |
+| Freed, leave unconnected | P0.04, P0.13–P0.16, P0.19, P0.21, P0.23, P0.25, P0.27, P1.xx | 5, 9, 11, 29, 35, 37, 39, 41, 43, 45, 47, 49–64 | — | pads soldered, mask-opened, no trace (49–64 have no host pads, §12); the reserved SD-NAND CS1 is dropped |
 | NC | — | 65–78 | — | isolated mechanical pads, soldered |
 
-Keep the top inner row 41–47 unused: the D−, VBUS and nRESET escapes
-jog through the gaps beside those pads on their way out of the module.
+The inner block 49–64 carries no host pads at all (§12): its area is
+used for the tented vias that take the fixed USB/reset escapes off the
+top layer.
 
 ## 12. PCB, stackup, layout
 
@@ -686,13 +688,18 @@ jog through the gaps beside those pads on their way out of the module.
   board is ordered with PCBWay's **3/3 mil** option; (3) the pin map (§11)
   puts every choosable signal on a directly routable outer pad, so the
   only traces that thread the grid are the fixed USB and reset lines.
-  Planned channels for those four, all on the top layer under the module:
-  D+ (pad 8) up the gap between the left column and the inner block,
-  out between corner pad 1 and pad 48; D− (10) straight up the column gap
-  at x = pad 10, out between 47/45 then 46/44; VBUS (12) one column gap to
-  the right, out between 45/43 then 44/42; nRESET (13) the next gap, out
-  between 43/41 then 42/40. Vias to J1 sit just anterior of the module
-  (inside the battery band — vias are allowed there, only parts are not).
+  **Interior vias (datasheet §4.2, reduced-pinout case):** the inner
+  block 49–64 is unused, so its 16 host pads are deleted (or left with no
+  mask opening and no paste) and the ~5.1 × 1.1 mm area they occupied
+  takes tented 0.5/0.2 mm vias. Each fixed escape then threads once —
+  between the pads of the row directly anterior of it — into that
+  interior and drops to In2/bottom, where J1 sits right underneath. That
+  is Insight SiP's own recommendation ("placing normal vias in the centre
+  of the device"), it leaves pads 41–47 free, and it needs no via-in-pad.
+  SD CS on pad 27 can enter the interior the same way; pads 3 and 33
+  thread outward once. Do not put vias between pads anywhere else under
+  the module: a 0.5 mm via needs 0.7 mm with clearance and the gaps are
+  0.30 mm.
 - **Interior VSS pads (14, 16, 18, 21, 23, 24):** they sit next to the
   antenna feed and must be grounded, but every path out is a thread.
   Connect them with the top-layer GND fill: set U1's zone connection to
