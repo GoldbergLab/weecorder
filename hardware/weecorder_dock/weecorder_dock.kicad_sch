@@ -2413,36 +2413,6 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 63.5) (xy 252.73 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "00e282c5-6826-44bc-9773-8cefebacbf4d")
-	)
-	(wire
-		(pts
-			(xy 127 55.88) (xy 128.27 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "00f4bd1f-6895-498d-851f-aabc0046c5ae")
-	)
-	(wire
-		(pts
-			(xy 43.18 55.88) (xy 44.45 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0285b8d4-e689-48cc-9e1f-095dfeb976bc")
-	)
-	(wire
-		(pts
 			(xy 81.28 81.28) (xy 81.28 69.85)
 		)
 		(stroke
@@ -2483,16 +2453,6 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 55.88) (xy 128.27 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "066b78a0-c035-4dbe-8d51-d02bdef5bb54")
-	)
-	(wire
-		(pts
 			(xy 140.97 67.31) (xy 140.97 69.85)
 		)
 		(stroke
@@ -2523,26 +2483,6 @@
 	)
 	(wire
 		(pts
-			(xy 254 46.99) (xy 254 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11181bb4-b7f1-4f99-94a3-9d873daf242a")
-	)
-	(wire
-		(pts
-			(xy 168.91 50.8) (xy 168.91 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1c06ca68-55e3-4907-9085-88f627602154")
-	)
-	(wire
-		(pts
 			(xy 219.71 54.61) (xy 219.71 62.23)
 		)
 		(stroke
@@ -2553,13 +2493,13 @@
 	)
 	(wire
 		(pts
-			(xy 254 60.96) (xy 256.54 60.96)
+			(xy 129.54 118.11) (xy 139.7 118.11)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1e5a064d-ba4a-4c8c-98b8-dfbe90447588")
+		(uuid "23255b1b-090f-4b4b-9821-ca4ea538f07a")
 	)
 	(wire
 		(pts
@@ -2643,16 +2583,6 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 46.99) (xy 130.81 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e33af07-3af3-477a-92bb-fce6ad8a05a1")
-	)
-	(wire
-		(pts
 			(xy 99.06 67.31) (xy 99.06 69.85)
 		)
 		(stroke
@@ -2660,16 +2590,6 @@
 			(type default)
 		)
 		(uuid "2fc4230f-13d6-4a69-8ab6-e3e34deb54c7")
-	)
-	(wire
-		(pts
-			(xy 86.36 55.88) (xy 86.36 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2fcc17af-c440-4f6f-810e-7bf2fc80532e")
 	)
 	(wire
 		(pts
@@ -2693,7 +2613,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 53.34) (xy 130.81 62.23)
+			(xy 130.81 46.99) (xy 130.81 62.23)
 		)
 		(stroke
 			(width 0)
@@ -2710,16 +2630,6 @@
 			(type default)
 		)
 		(uuid "337641b5-ba89-433b-8453-8008b07aa63c")
-	)
-	(wire
-		(pts
-			(xy 210.82 55.88) (xy 212.09 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "346932c9-01aa-4f85-bd9d-685b14dc2e29")
 	)
 	(wire
 		(pts
@@ -2763,16 +2673,6 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 46.99) (xy 128.27 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3bf1907b-ef4a-47d7-9f78-0fc6efa022ae")
-	)
-	(wire
-		(pts
 			(xy 107.95 54.61) (xy 135.89 54.61)
 		)
 		(stroke
@@ -2790,26 +2690,6 @@
 			(type default)
 		)
 		(uuid "3f75dd75-4893-4a89-b3a3-c17e6f4b84f8")
-	)
-	(wire
-		(pts
-			(xy 85.09 50.8) (xy 85.09 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fac5f97-1383-42f3-a4dc-cba0b34910c9")
-	)
-	(wire
-		(pts
-			(xy 44.45 55.88) (xy 44.45 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "41c95a8c-f2a1-4241-9f0e-df7c81266dc3")
 	)
 	(wire
 		(pts
@@ -2833,6 +2713,16 @@
 	)
 	(wire
 		(pts
+			(xy 44.45 46.99) (xy 44.45 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45e4aeb5-4f8c-44b1-b19c-05a4abecb0fe")
+	)
+	(wire
+		(pts
 			(xy 39.37 81.28) (xy 39.37 69.85)
 		)
 		(stroke
@@ -2843,7 +2733,7 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 46.99) (xy 86.36 53.34)
+			(xy 86.36 46.99) (xy 86.36 62.23)
 		)
 		(stroke
 			(width 0)
@@ -2883,16 +2773,6 @@
 	)
 	(wire
 		(pts
-			(xy 44.45 46.99) (xy 44.45 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4d3601a8-b83c-4846-8bd2-eaccab4c3453")
-	)
-	(wire
-		(pts
 			(xy 177.8 53.34) (xy 180.34 53.34)
 		)
 		(stroke
@@ -2903,7 +2783,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 46.99) (xy 256.54 60.96)
+			(xy 256.54 46.99) (xy 256.54 74.93)
 		)
 		(stroke
 			(width 0)
@@ -2963,6 +2843,16 @@
 	)
 	(wire
 		(pts
+			(xy 128.27 46.99) (xy 128.27 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5cd03299-f223-4954-be97-f6deff3628ad")
+	)
+	(wire
+		(pts
 			(xy 107.95 31.75) (xy 107.95 29.21)
 		)
 		(stroke
@@ -2973,7 +2863,7 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 53.34) (xy 46.99 62.23)
+			(xy 46.99 46.99) (xy 46.99 62.23)
 		)
 		(stroke
 			(width 0)
@@ -3003,6 +2893,16 @@
 	)
 	(wire
 		(pts
+			(xy 129.54 123.19) (xy 139.7 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a35f7bf-7519-4d58-8dc2-2b69e22105d2")
+	)
+	(wire
+		(pts
 			(xy 325.12 80.01) (xy 325.12 82.55)
 		)
 		(stroke
@@ -3013,7 +2913,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 55.88) (xy 170.18 62.23)
+			(xy 170.18 46.99) (xy 170.18 62.23)
 		)
 		(stroke
 			(width 0)
@@ -3023,23 +2923,23 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 53.34) (xy 214.63 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6ca26a2e-3881-4df3-b23c-1c2bb9822f70")
-	)
-	(wire
-		(pts
-			(xy 172.72 53.34) (xy 172.72 62.23)
+			(xy 172.72 46.99) (xy 172.72 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "6dbad1bf-25f0-45e5-8de2-c17d12f0becc")
+	)
+	(wire
+		(pts
+			(xy 129.54 107.95) (xy 139.7 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f457401-b6d3-4aab-b2ae-2e6deec88aeb")
 	)
 	(wire
 		(pts
@@ -3123,23 +3023,13 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 46.99) (xy 172.72 50.8)
+			(xy 129.54 128.27) (xy 139.7 128.27)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "77c14c58-a717-4ad1-9ebc-b978cef914c6")
-	)
-	(wire
-		(pts
-			(xy 85.09 55.88) (xy 86.36 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "77f826a1-b299-43b1-8f60-e82d6077024c")
+		(uuid "781e6a23-6acd-4b7d-bc26-3a73c4acb40d")
 	)
 	(wire
 		(pts
@@ -3160,16 +3050,6 @@
 			(type default)
 		)
 		(uuid "7aa66eef-e2e8-4212-a6a2-7c69adbd7196")
-	)
-	(wire
-		(pts
-			(xy 214.63 46.99) (xy 214.63 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7d1376e9-6ffc-4b34-acf6-971f4dd2035b")
 	)
 	(wire
 		(pts
@@ -3293,16 +3173,6 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 53.34) (xy 130.81 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9ca0386c-099f-474a-9591-ce9a2455f16b")
-	)
-	(wire
-		(pts
 			(xy 191.77 54.61) (xy 219.71 54.61)
 		)
 		(stroke
@@ -3320,16 +3190,6 @@
 			(type default)
 		)
 		(uuid "9eb6f850-6a40-4d00-a9ee-708a686461ca")
-	)
-	(wire
-		(pts
-			(xy 139.7 127) (xy 139.7 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f16a57a-7f6c-45ca-b86c-479cc9085611")
 	)
 	(wire
 		(pts
@@ -3360,56 +3220,6 @@
 			(type default)
 		)
 		(uuid "a530ada0-753b-443a-b130-087c8d645517")
-	)
-	(wire
-		(pts
-			(xy 214.63 50.8) (xy 210.82 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a625de6d-5fce-4f7f-8d59-7694e5fca262")
-	)
-	(wire
-		(pts
-			(xy 252.73 58.42) (xy 254 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a646619d-4a06-4078-9afc-40910a21d018")
-	)
-	(wire
-		(pts
-			(xy 168.91 55.88) (xy 170.18 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a6c9b626-f720-4de1-ab1e-6b6824bd4817")
-	)
-	(wire
-		(pts
-			(xy 129.54 132.08) (xy 139.7 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a6e8fa27-763d-4d9e-8ad9-6fd793c38a3a")
-	)
-	(wire
-		(pts
-			(xy 130.81 50.8) (xy 127 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a7b2f36d-3151-4928-92ab-d0fa705dbdd4")
 	)
 	(wire
 		(pts
@@ -3453,17 +3263,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 74.93) (xy 256.54 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b091c070-10c3-455a-84c6-6e754b5ffdf4")
-	)
-	(wire
-		(pts
-			(xy 212.09 55.88) (xy 212.09 62.23)
+			(xy 212.09 46.99) (xy 212.09 62.23)
 		)
 		(stroke
 			(width 0)
@@ -3493,6 +3293,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 46.99) (xy 254 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7af4e9c-569c-4883-ad79-87fba9628653")
+	)
+	(wire
+		(pts
 			(xy 175.26 53.34) (xy 175.26 62.23)
 		)
 		(stroke
@@ -3503,16 +3313,6 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 132.08) (xy 129.54 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bb0182e5-9fd6-4b89-a9dc-d015ff20db80")
-	)
-	(wire
-		(pts
 			(xy 81.28 69.85) (xy 81.28 67.31)
 		)
 		(stroke
@@ -3520,16 +3320,6 @@
 			(type default)
 		)
 		(uuid "bce59844-fdc0-4468-8084-4464bcf4e386")
-	)
-	(wire
-		(pts
-			(xy 44.45 53.34) (xy 46.99 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be8c1467-46b0-4d3c-94a1-8017062e5329")
 	)
 	(wire
 		(pts
@@ -3570,16 +3360,6 @@
 			(type default)
 		)
 		(uuid "c31c0114-19d1-443d-91b0-c356f60e174c")
-	)
-	(wire
-		(pts
-			(xy 86.36 53.34) (xy 88.9 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c38d6e58-dd4f-4168-b670-264e3167169c")
 	)
 	(wire
 		(pts
@@ -3653,7 +3433,7 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 46.99) (xy 88.9 50.8)
+			(xy 88.9 46.99) (xy 88.9 62.23)
 		)
 		(stroke
 			(width 0)
@@ -3663,13 +3443,13 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 53.34) (xy 88.9 62.23)
+			(xy 129.54 113.03) (xy 139.7 113.03)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c9f4d80a-589d-423a-b4fe-cb28ac0e6385")
+		(uuid "c8e17b14-1c4b-410e-8953-971d8f1e2d11")
 	)
 	(wire
 		(pts
@@ -3680,26 +3460,6 @@
 			(type default)
 		)
 		(uuid "d1be5d10-8a66-4f4d-84db-37915329951b")
-	)
-	(wire
-		(pts
-			(xy 252.73 63.5) (xy 252.73 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d20805a1-e0c3-48ee-88e2-3c1dbd20daff")
-	)
-	(wire
-		(pts
-			(xy 170.18 53.34) (xy 172.72 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2a14b53-4a14-449a-8e23-d90939adcd87")
 	)
 	(wire
 		(pts
@@ -3723,17 +3483,7 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 50.8) (xy 168.91 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d5977c5c-4181-4d9a-af29-86a3d5e10df0")
-	)
-	(wire
-		(pts
-			(xy 214.63 53.34) (xy 214.63 62.23)
+			(xy 214.63 46.99) (xy 214.63 62.23)
 		)
 		(stroke
 			(width 0)
@@ -3743,13 +3493,13 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 46.99) (xy 212.09 53.34)
+			(xy 129.54 133.35) (xy 139.7 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "dae9aec2-ff27-4848-be55-38ba5e003455")
+		(uuid "d75748aa-9e68-471d-b0b6-7a5423ae95f8")
 	)
 	(wire
 		(pts
@@ -3790,16 +3540,6 @@
 			(type default)
 		)
 		(uuid "df3c2828-ae10-4e27-956b-c092c645cc77")
-	)
-	(wire
-		(pts
-			(xy 210.82 50.8) (xy 210.82 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e2f344e1-595f-4e5e-a869-182e188192cb")
 	)
 	(wire
 		(pts
@@ -3853,26 +3593,6 @@
 	)
 	(wire
 		(pts
-			(xy 127 50.8) (xy 127 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e738ff41-c5ef-45fd-8420-14edc2c648c2")
-	)
-	(wire
-		(pts
-			(xy 88.9 50.8) (xy 85.09 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e937a0b5-ecda-4d02-a9c9-0d4aac495f5d")
-	)
-	(wire
-		(pts
 			(xy 191.77 54.61) (xy 191.77 34.29)
 		)
 		(stroke
@@ -3880,46 +3600,6 @@
 			(type default)
 		)
 		(uuid "e9b8f5f0-2ea8-4398-aee4-2ca8eb6453bd")
-	)
-	(wire
-		(pts
-			(xy 254 74.93) (xy 254 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ebd059b7-759c-4c26-9295-d5f28853c114")
-	)
-	(wire
-		(pts
-			(xy 170.18 46.99) (xy 170.18 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ebfbf83f-6407-4372-993b-12f4fb7cc7ee")
-	)
-	(wire
-		(pts
-			(xy 43.18 50.8) (xy 43.18 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ee807c68-4c39-4bc4-b694-138093701d55")
-	)
-	(wire
-		(pts
-			(xy 46.99 46.99) (xy 46.99 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef72c63c-71bb-4d96-9ca2-542e83cf285c")
 	)
 	(wire
 		(pts
@@ -3950,16 +3630,6 @@
 			(type default)
 		)
 		(uuid "f7350057-d127-42c7-8aaf-ba4faf1961b9")
-	)
-	(wire
-		(pts
-			(xy 46.99 50.8) (xy 43.18 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f7baaf6f-86a8-4617-a243-96c66a9358f4")
 	)
 	(wire
 		(pts
@@ -4011,7 +3681,7 @@
 		)
 		(uuid "ff20a069-5c2c-45a3-a80b-7fe2688b9038")
 	)
-	(label "J1-D-"
+	(label "DOCK1_D-"
 		(at 256.54 50.8 270)
 		(effects
 			(font
@@ -4021,7 +3691,7 @@
 		)
 		(uuid "0bb5f134-da1a-4940-8045-22291f507c8e")
 	)
-	(label "J5-D-"
+	(label "DOCK3_D-"
 		(at 172.72 48.26 270)
 		(effects
 			(font
@@ -4041,7 +3711,7 @@
 		)
 		(uuid "301e8069-7693-4f24-af7d-2bfbf5014a49")
 	)
-	(label "J11-D+"
+	(label "DOCK6_D+"
 		(at 44.45 48.26 270)
 		(effects
 			(font
@@ -4051,7 +3721,7 @@
 		)
 		(uuid "45d79518-5632-4f31-868e-bf66b4fbaba0")
 	)
-	(label "J1-D+"
+	(label "DOCK1_D+"
 		(at 254 50.8 270)
 		(effects
 			(font
@@ -4061,7 +3731,7 @@
 		)
 		(uuid "50ae1b07-7778-4766-b69a-4b9844628aef")
 	)
-	(label "J3-D+"
+	(label "DOCK2_D+"
 		(at 212.09 48.26 270)
 		(effects
 			(font
@@ -4081,7 +3751,7 @@
 		)
 		(uuid "6b4d7634-b0c9-4e27-a733-2e09525bc7e5")
 	)
-	(label "J7-D+"
+	(label "DOCK4_D+"
 		(at 128.27 48.26 270)
 		(effects
 			(font
@@ -4091,7 +3761,7 @@
 		)
 		(uuid "6fb0b76e-beeb-4b7b-86bd-5b7427480a49")
 	)
-	(label "J7-D-"
+	(label "DOCK4_D-"
 		(at 130.81 48.26 270)
 		(effects
 			(font
@@ -4111,7 +3781,7 @@
 		)
 		(uuid "9a6ce9a1-d97e-4aa8-8b52-f6c94ecb16b2")
 	)
-	(label "J9-D+"
+	(label "DOCK5_D+"
 		(at 86.36 49.53 270)
 		(effects
 			(font
@@ -4121,7 +3791,7 @@
 		)
 		(uuid "a282e200-6a6f-44e6-9ef0-e0df64210359")
 	)
-	(label "J11-D-"
+	(label "DOCK6_D-"
 		(at 46.99 48.26 270)
 		(effects
 			(font
@@ -4131,7 +3801,7 @@
 		)
 		(uuid "b69a5199-f25a-40c0-ba1f-ddb189df7647")
 	)
-	(label "J3-D-"
+	(label "DOCK2_D-"
 		(at 214.63 48.26 270)
 		(effects
 			(font
@@ -4141,7 +3811,7 @@
 		)
 		(uuid "d6d4ae9d-7ac5-4387-83fb-4fa2e20e046f")
 	)
-	(label "J5-D+"
+	(label "DOCK3_D+"
 		(at 170.18 48.26 270)
 		(effects
 			(font
@@ -4151,7 +3821,7 @@
 		)
 		(uuid "d955304e-e1a0-45e9-8202-6ba41cbdb811")
 	)
-	(label "J9-D-"
+	(label "DOCK5_D-"
 		(at 88.9 49.53 270)
 		(effects
 			(font
@@ -4190,7 +3860,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "VBUS"
+		(property "Value" "DOCK2_VBUS"
 			(at 222.25 48.26 0)
 			(effects
 				(font
@@ -4239,7 +3909,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 139.7 127 0)
+		(at 139.7 107.95 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4248,7 +3918,7 @@
 		(fields_autoplaced yes)
 		(uuid "0ced2d1a-fbdf-4d13-927e-b798c11f9679")
 		(property "Reference" "#PWR02"
-			(at 139.7 130.81 0)
+			(at 135.89 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4256,16 +3926,17 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "VBUS"
-			(at 139.7 121.92 0)
+		(property "Value" "DOCK1_VBUS"
+			(at 143.51 107.9499 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 139.7 127 0)
+			(at 139.7 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4274,7 +3945,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 139.7 127 0)
+			(at 139.7 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4283,7 +3954,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 139.7 127 0)
+			(at 139.7 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4298,6 +3969,140 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 139.7 118.11 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0fe9b4d7-c3a6-4d1d-8fe0-beae6e078fd5")
+		(property "Reference" "#PWR024"
+			(at 135.89 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "DOCK3_VBUS"
+			(at 143.51 118.1099 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 139.7 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bdddda04-ccb8-4634-ba2e-7d59dac562a3")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 129.54 123.19 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1f86ac03-c3da-4b36-a64b-f384c47a0cc1")
+		(property "Reference" "#FLG05"
+			(at 127.635 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 125.73 123.1899 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 129.54 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 129.54 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "db36c649-0dfa-4b3a-9e5a-09d54bbedc5e")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#FLG05")
 					(unit 1)
 				)
 			)
@@ -4414,7 +4219,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "VBUS"
+		(property "Value" "DOCK3_VBUS"
 			(at 180.34 48.26 0)
 			(effects
 				(font
@@ -4898,7 +4703,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "VBUS"
+		(property "Value" "DOCK6_VBUS"
 			(at 54.61 48.26 0)
 			(effects
 				(font
@@ -4947,6 +4752,73 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
+		(at 139.7 123.19 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "438fde2c-3fbd-4319-b470-cc828677645d")
+		(property "Reference" "#PWR025"
+			(at 135.89 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "DOCK4_VBUS"
+			(at 143.51 123.1899 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 139.7 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b4862469-858b-40ab-b06b-67a54d3b590f")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
 		(at 264.16 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4964,7 +4836,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "VBUS"
+		(property "Value" "DOCK1_VBUS"
 			(at 264.16 48.26 0)
 			(effects
 				(font
@@ -5030,7 +4902,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "VBUS"
+		(property "Value" "DOCK5_VBUS"
 			(at 96.52 48.26 0)
 			(effects
 				(font
@@ -5096,7 +4968,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "VBUS"
+		(property "Value" "DOCK4_VBUS"
 			(at 138.43 48.26 0)
 			(effects
 				(font
@@ -5138,6 +5010,140 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "#PWR012")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 129.54 128.27 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "57ec72d7-a810-44a9-8344-c13019c0df1e")
+		(property "Reference" "#FLG06"
+			(at 127.635 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 125.73 128.2699 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 129.54 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 129.54 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b6332bc3-b03d-4414-baf7-3132169457d5")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#FLG06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 139.7 128.27 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5962f89e-05ca-4b88-8a5e-efe732a31c99")
+		(property "Reference" "#PWR026"
+			(at 135.89 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "DOCK5_VBUS"
+			(at 143.51 128.2699 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 139.7 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3fe993bb-05b8-4b2c-894e-0ce29e2da316")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -5229,6 +5235,73 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 139.7 133.35 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "606ea8ac-b3f3-4b45-9ca8-3fa42f86d490")
+		(property "Reference" "#PWR027"
+			(at 135.89 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "DOCK6_VBUS"
+			(at 143.51 133.3499 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 139.7 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7b785f4b-eaff-40a0-984b-dcdbe3673713")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -5897,6 +5970,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 129.54 113.03 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8e32d8ec-c2e0-4fc1-9355-23c71623356d")
+		(property "Reference" "#FLG03"
+			(at 127.635 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 125.73 113.0299 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 129.54 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 129.54 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c7ca4b45-123c-4926-b52e-5359ccbbf9c9")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "glab:Weecorder_backpack_port")
 		(at 217.17 67.31 270)
 		(unit 1)
@@ -6226,7 +6366,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9d212cdd-96d2-4ad4-b90f-6fce63383da0")
 		(property "Reference" "J2"
 			(at 279.4 73.5898 90)
@@ -6481,6 +6620,140 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VBUS")
+		(at 139.7 113.03 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b444ccb2-b1b0-46a3-b184-de4e2f0158d3")
+		(property "Reference" "#PWR023"
+			(at 135.89 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "DOCK2_VBUS"
+			(at 143.51 113.0299 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 139.7 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0c512f34-0ea2-48fd-8333-f23ef8dfe70d")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 129.54 118.11 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b7203733-88a9-49e4-bbbf-3665308fcece")
+		(property "Reference" "#FLG04"
+			(at 127.635 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 125.73 118.1099 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 129.54 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 129.54 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1780a453-e1a5-4a9b-ae08-2c68b098b397")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:USB3_A")
 		(at 83.82 34.29 270)
 		(unit 1)
@@ -6704,7 +6977,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 129.54 127 0)
+		(at 129.54 107.95 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6713,7 +6986,7 @@
 		(fields_autoplaced yes)
 		(uuid "c5608141-ab56-448c-a9e5-7f6ec3e6e056")
 		(property "Reference" "#FLG01"
-			(at 129.54 125.095 0)
+			(at 127.635 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6722,15 +6995,16 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 129.54 121.92 0)
+			(at 125.73 107.9499 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 129.54 127 0)
+			(at 129.54 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6739,7 +7013,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 129.54 127 0)
+			(at 129.54 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6748,7 +7022,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 129.54 127 0)
+			(at 129.54 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7153,6 +7427,73 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 129.54 133.35 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fee365c9-d3ec-44d8-aac9-612eab22b766")
+		(property "Reference" "#FLG07"
+			(at 127.635 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 125.73 133.3499 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 129.54 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 129.54 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3c066b16-c31b-4b4a-999f-3280b69a11f5")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#FLG07")
 					(unit 1)
 				)
 			)

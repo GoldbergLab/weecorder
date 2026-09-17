@@ -476,9 +476,17 @@
       },
       {
         "clearance": 0.2,
-        "name": "Power",
+        "name": "Data",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.15
+      },
+      {
+        "clearance": 0.2,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.5,
         "via_diameter": 0.8,
@@ -494,6 +502,14 @@
       {
         "netclass": "Power",
         "pattern": "GND|VBUS"
+      },
+      {
+        "netclass": "Data",
+        "pattern": "*D-"
+      },
+      {
+        "netclass": "Data",
+        "pattern": "*D+"
       }
     ]
   },
