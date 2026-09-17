@@ -471,7 +471,7 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_drill": 0.4,
         "wire_width": 6
       },
       {
@@ -490,7 +490,7 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.5,
         "via_diameter": 0.8,
-        "via_drill": 0.5
+        "via_drill": 0.4
       }
     ],
     "meta": {
@@ -501,7 +501,7 @@
     "netclass_patterns": [
       {
         "netclass": "Power",
-        "pattern": "GND|VBUS"
+        "pattern": "GND"
       },
       {
         "netclass": "Data",
@@ -510,6 +510,14 @@
       {
         "netclass": "Data",
         "pattern": "*D+"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*VBUS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*VBUSF"
       }
     ]
   },
