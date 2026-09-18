@@ -314,7 +314,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "5a6aa56d-3833-469a-b816-cc8f0f26d2e1")
+			(uuid "f8cdb12b-90e1-41b1-808e-bbf783e88b55")
 		)
 		(fp_line
 			(start -4 1.6)
@@ -324,7 +324,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "b828424a-b05a-4452-9604-c472231ec685")
+			(uuid "6db3cf09-1e37-49e8-87c6-73efc6c8dd79")
 		)
 		(fp_line
 			(start -3.6 -5.39)
@@ -334,7 +334,17 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "6c9c36d2-4d0c-4e47-b0ce-10371146687d")
+			(uuid "5134ff7b-a11f-4b72-91bb-8c35af8ef01f")
+		)
+		(fp_line
+			(start -3.175 -8.3)
+			(end -3.175 -5.39)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "fa8ba0e3-a3b3-4a6d-90a4-57bbbab3fdd1")
 		)
 		(fp_line
 			(start -3.175 -3.18)
@@ -344,7 +354,17 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "6e0127ce-c255-4193-9cac-8948fdb7dfd9")
+			(uuid "2322acaf-65d3-4ea6-a62b-f09a50c96cc5")
+		)
+		(fp_line
+			(start -1.905 -8.3)
+			(end -1.905 -5.39)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "6d8fad92-f78f-4e72-bd2d-d5ea13eb2eba")
 		)
 		(fp_line
 			(start -1.905 -3.18)
@@ -354,7 +374,17 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "80f380c7-4b46-44a5-bee2-5268ed27fcd8")
+			(uuid "92f0149e-901c-4c6a-b527-5d1d06e4598b")
+		)
+		(fp_line
+			(start -0.635 -8.3)
+			(end -0.635 -5.4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "92802d0c-6a9f-4249-9277-f7b296204ab9")
 		)
 		(fp_line
 			(start -0.635 -3.18)
@@ -364,7 +394,17 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "77b7e078-8f91-4089-8335-9659925e2196")
+			(uuid "772b9d1e-182c-4baa-88e1-df7155ee91bb")
+		)
+		(fp_line
+			(start 0.635 -8.3)
+			(end 0.635 -5.4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "0aa23fdd-0692-4d8f-882f-27f4b5e11fc8")
 		)
 		(fp_line
 			(start 0.635 -3.18)
@@ -374,7 +414,17 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "859cbd32-6404-40b3-b133-2f05c9abdaa4")
+			(uuid "1b5bb0f1-06f6-44e1-91de-16ed04d7ff81")
+		)
+		(fp_line
+			(start 1.905 -8.3)
+			(end 1.905 -5.4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "09e90129-3ac9-40f2-b738-98146d5d7cea")
 		)
 		(fp_line
 			(start 1.905 -3.18)
@@ -384,7 +434,17 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "a9d883a1-0e66-4457-b28e-2fdaf977f649")
+			(uuid "2f5bfd98-bee0-41a8-97e4-070da584c6bf")
+		)
+		(fp_line
+			(start 3.175 -8.3)
+			(end 3.175 -5.4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "400fd563-ee4a-49c9-a3f6-ed629e27e003")
 		)
 		(fp_line
 			(start 3.175 -3.18)
@@ -394,7 +454,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "2ec13dfa-92f9-4ac1-88a4-ddd03b3affd0")
+			(uuid "ca826092-12e7-43d7-b0f1-3abf4a9547b1")
 		)
 		(fp_line
 			(start 4 -5.39)
@@ -404,7 +464,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "ce6c3992-ba1a-4345-b5be-3d23474b69e1")
+			(uuid "48fda380-2c14-4485-9c73-77e317542499")
 		)
 		(fp_line
 			(start 4 1.6)
@@ -414,7 +474,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "e6107317-5080-4a73-ade4-1765808d1815")
+			(uuid "b92b0371-9aa8-4f1d-9db3-f95126d3e9cd")
 		)
 		(fp_rect
 			(start -3.6 -5.39)
@@ -425,7 +485,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "569093a3-15d1-4c71-a155-4839a5d99c1f")
+			(uuid "b16e8d8e-c9f3-4ea3-ae09-0553691f6eb9")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 2.5 0)
@@ -500,6 +560,17 @@
 			(uuid "7cb87d85-af9b-44dc-9219-12f97b94243f")
 		)
 		(embedded_fonts no)
+		(model "D:/Dropbox/Documents/Work/Cornell Lab Tech/Resource Collections/KiCAD/glab library/glab.3D/Mill-Max_850-10-006-40-001000.step"
+			(offset
+				(xyz 4 3.2 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -90)
+			)
+		)
 	)
 	(footprint ""
 		(layer "F.Cu")
@@ -4667,14 +4738,14 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "glab:PinHeader_1x02_P2.00mm_Vertical_tight"
+	(footprint "glab:502020_LiPo_Battery"
 		(layer "F.Cu")
 		(uuid "92bfc592-9dd6-4c58-8249-3535e17127c9")
 		(at 123.9 91.9)
 		(descr "Through hole straight pin header, 1x02, 2.00mm pitch, single row")
 		(tags "Through hole pin header THT 1x02 2.00mm single row")
 		(property "Reference" "BT1"
-			(at -2.5 2.4 0)
+			(at -2.6 2.4 0)
 			(layer "F.SilkS")
 			(uuid "01de831b-0227-419e-b13d-22937c63abbf")
 			(effects
@@ -4796,7 +4867,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "23b9ee12-09d0-422b-8e7b-05365a5dd933")
+			(uuid "1e79e919-81b2-40f2-9f72-eefabe73f79d")
 		)
 		(fp_line
 			(start -1.11 0)
@@ -4806,7 +4877,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "634969e1-98fc-4bc4-b165-20735ba44a0e")
+			(uuid "a06b7b5a-4be5-4adc-a7dc-b83299f8dd14")
 		)
 		(fp_line
 			(start -1.11 1)
@@ -4816,7 +4887,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d470a3d0-6937-43cb-8688-7342f04a9165")
+			(uuid "61c4f7b6-a46d-4b88-a146-b8ce205e2761")
 		)
 		(fp_line
 			(start -1.11 1)
@@ -4826,7 +4897,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "fadfceab-8b55-402b-a793-fb201ee91219")
+			(uuid "70ec0cdc-9490-4175-b1e3-8a534744b7a1")
 		)
 		(fp_line
 			(start -1.11 3.11)
@@ -4836,7 +4907,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5e82e7b8-b1ae-4856-bfb9-727d5ef50be7")
+			(uuid "c27dd70a-fd8c-47ba-903d-83f08670f1b3")
 		)
 		(fp_line
 			(start 1.11 1)
@@ -4846,7 +4917,18 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e82ffbb8-7ede-4f70-8046-6491a6dc032b")
+			(uuid "10e1479b-df5e-4504-b5a2-c97c23df3370")
+		)
+		(fp_rect
+			(start -18.25 3.249999)
+			(end 1.75 23.249999)
+			(stroke
+				(width 0.2)
+				(type default)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "b52e94b8-e123-4e48-adc9-2891a79bea43")
 		)
 		(fp_rect
 			(start -1.2 -1.2)
@@ -4857,7 +4939,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "586adf25-5753-46b8-a403-355aaafe4caa")
+			(uuid "76196aa2-862f-4a41-b156-79d92f81212c")
 		)
 		(fp_line
 			(start -1 -0.5)
@@ -4867,7 +4949,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "16d34336-6743-4f2c-9972-c9155fcbd5d2")
+			(uuid "b7747a74-cc8c-4049-922f-cae6e90e25a7")
 		)
 		(fp_line
 			(start -1 3)
@@ -4877,7 +4959,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "9bf9f8c6-a768-4ed6-8eb4-342bfa43d8f7")
+			(uuid "de5cdd3f-080b-4093-a3eb-1befa9606cd2")
 		)
 		(fp_line
 			(start -0.5 -1)
@@ -4887,7 +4969,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "7c844829-a992-46e0-9536-2899a7b5364c")
+			(uuid "e1eecd93-71b3-4ce8-ba8f-0539375adc43")
 		)
 		(fp_line
 			(start 1 -1)
@@ -4897,7 +4979,7 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "ae8f2d2c-81ca-412e-9bc3-ec99e3fcab9c")
+			(uuid "d5cdd27c-5de0-4925-bf26-89a688d65879")
 		)
 		(fp_line
 			(start 1 3)
@@ -4907,7 +4989,21 @@
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "d1ca94ba-6338-4ad4-bb3e-9b71dee0cb4c")
+			(uuid "ad230dda-9388-4f7e-8aa1-c27460a7d84f")
+		)
+		(fp_text user "Battery\n20mm x 20mm"
+			(at -8.25 16.45 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(uuid "2c89a695-22b6-4a99-bb41-c8b0b3d51091")
+			(effects
+				(font
+					(size 1.5 1.5)
+					(thickness 0.3)
+					(bold yes)
+				)
+				(justify bottom)
+			)
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 1 90)
@@ -4941,15 +5037,15 @@
 			(uuid "4859b0be-d5d8-4d19-94af-6223a013bd4c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_PinHeader_2.00mm.3dshapes/PinHeader_1x02_P2.00mm_Vertical.step"
+		(model "D:/Dropbox/Documents/Work/Cornell Lab Tech/Resource Collections/KiCAD/glab library/glab.3D/502020_LiPo.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -18.25 -23.25 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -0 -0 -0)
 			)
 		)
 	)
@@ -6939,7 +7035,6 @@
 		(path "/36cb2824-d689-46d2-afcb-0f7d7e83be49")
 		(sheetname "/")
 		(sheetfile "weecorder_board_backpack.kicad_sch")
-		(zone_connect 2)
 		(attr smd)
 		(fp_line
 			(start -0.018155 0)
@@ -6949,7 +7044,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "5722354a-a04a-4a2f-a69e-39aa5b43f087")
+			(uuid "3b3c4505-1d4c-451f-9279-510e6be580c3")
 		)
 		(fp_line
 			(start -0.018155 8.24)
@@ -6959,7 +7054,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "f8fb8d6d-566d-4b9c-80c8-325beed4a407")
+			(uuid "22794ecf-e332-4ef1-afba-b98fd2053613")
 		)
 		(fp_line
 			(start 1.981845 0)
@@ -6969,7 +7064,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "75f3bd13-d09c-42d7-9ea5-ae82716f9d38")
+			(uuid "f9248d17-bdc3-43bf-9e1d-6bfe001a43a4")
 		)
 		(fp_line
 			(start 1.981845 8.24)
@@ -6979,7 +7074,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "3859c027-a7da-4eeb-afb7-ab43c4be00fa")
+			(uuid "219bee3e-7037-4b93-b566-295a56c32963")
 		)
 		(fp_line
 			(start 6.221845 0)
@@ -6989,7 +7084,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "1c0dd011-9796-4ed6-86c3-676e233cfc80")
+			(uuid "bc9597b2-c57a-4600-a455-c2408b1d7ca3")
 		)
 		(fp_line
 			(start 6.221845 8.24)
@@ -6999,7 +7094,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "35a25cc9-add7-4232-bf8c-124e32e11051")
+			(uuid "33d2e6c4-2043-439c-909e-7ed223e19860")
 		)
 		(fp_line
 			(start 8.221845 0)
@@ -7009,7 +7104,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "9a2bee0b-1669-45f4-9ad1-0a4920243c3a")
+			(uuid "ec16932c-a34a-4cf8-a80c-befd12df0710")
 		)
 		(fp_line
 			(start 8.221845 8.24)
@@ -7019,7 +7114,7 @@
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "435b1a20-e043-487b-9b0e-c9a7c8bb39b1")
+			(uuid "08b1db7e-c758-4fb5-a899-eb4dfe0c32d6")
 		)
 		(fp_circle
 			(center -0.428155 0.09)
@@ -7030,7 +7125,7 @@
 			)
 			(fill no)
 			(layer "F.SilkS")
-			(uuid "39d02e34-d20c-4e35-b308-a5c5593f5c2b")
+			(uuid "badaf022-fd8e-4ae6-a8f8-444714a392cf")
 		)
 		(fp_line
 			(start -0.098155 -0.08)
@@ -7040,7 +7135,7 @@
 				(type default)
 			)
 			(layer "F.CrtYd")
-			(uuid "b6a50874-4da8-4f47-9ce0-359f7ff8673a")
+			(uuid "e79cc111-69de-483e-b468-02dfbf304894")
 		)
 		(fp_line
 			(start -0.098155 8.32)
@@ -7050,7 +7145,7 @@
 				(type default)
 			)
 			(layer "F.CrtYd")
-			(uuid "4b2be774-0a48-4c2e-97d6-23526cd80321")
+			(uuid "0c0a4c9f-c974-4b00-8d8e-7a57552834b0")
 		)
 		(fp_line
 			(start 8.301845 -0.08)
@@ -7060,7 +7155,7 @@
 				(type default)
 			)
 			(layer "F.CrtYd")
-			(uuid "317fa4b5-69de-473d-9196-abc225139661")
+			(uuid "e998c015-186e-4d07-8d53-78507c328d84")
 		)
 		(fp_line
 			(start 8.301845 8.32)
@@ -7070,7 +7165,7 @@
 				(type default)
 			)
 			(layer "F.CrtYd")
-			(uuid "6e71cc89-924f-4e71-b145-4b98279aa482")
+			(uuid "d5007668-02d0-4057-8ecf-5ca447fa7620")
 		)
 		(fp_line
 			(start 0.101845 1.12)
@@ -7080,7 +7175,7 @@
 				(type default)
 			)
 			(layer "F.Fab")
-			(uuid "55c6684d-538f-4a8a-b67c-f763436906b9")
+			(uuid "acadc6d9-5a7e-4012-8828-88c4c13a4d17")
 		)
 		(fp_line
 			(start 0.101845 8.12)
@@ -7090,7 +7185,7 @@
 				(type default)
 			)
 			(layer "F.Fab")
-			(uuid "bf3925b5-5574-4335-b022-ae2b6bc717f2")
+			(uuid "b0210729-cceb-4b46-814e-c9a78d88772b")
 		)
 		(fp_line
 			(start 8.101845 0.12)
@@ -7100,7 +7195,7 @@
 				(type default)
 			)
 			(layer "F.Fab")
-			(uuid "a9d9e785-c5be-4390-91c8-69abea6e7765")
+			(uuid "ea30601e-e822-42e2-830c-1f0b6c3e469d")
 		)
 		(fp_line
 			(start 8.101845 8.12)
@@ -7110,7 +7205,7 @@
 				(type default)
 			)
 			(layer "F.Fab")
-			(uuid "c0a60411-e586-4682-ba4b-66b9e50aa75a")
+			(uuid "e927b266-2700-41d5-8497-abeda8f8f0f4")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 4 -4.6 0)
@@ -7747,7 +7842,7 @@
 			(net 0)
 			(net_name "")
 			(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-			(uuid "25005290-5827-44fe-816f-970a2032e452")
+			(uuid "3ecccdf0-580e-4dc3-88aa-41a62c30961f")
 			(name "Antenna keep-out - no metal")
 			(hatch edge 0.5)
 			(connect_pads
@@ -7777,6 +7872,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "D:/Dropbox/Documents/Work/Cornell Lab Tech/Resource Collections/KiCAD/glab library/glab.3D/ISP1807-LR.step"
+			(offset
+				(xyz 0.1 -8.1 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint ""
 		(layer "F.Cu")
@@ -11332,19 +11438,19 @@
 			)
 		)
 	)
-	(footprint "glab:PinHeader_1x03_P1.27mm_Vertical_tight"
+	(footprint "glab:Knowles_BU-27135-141_cabled"
 		(layer "B.Cu")
 		(uuid "3d2ecdec-707c-4ce9-af53-652fefb661dd")
 		(at 109.15 94.35 90)
 		(descr "Through hole straight pin header, 1x03, 1.27mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 1.27mm single row")
 		(property "Reference" "MK1"
-			(at -1.4 -0.3 0)
+			(at 0 1.745 270)
 			(layer "B.SilkS")
 			(uuid "a1258742-6c35-4aaf-bbd7-16b80213f750")
 			(effects
 				(font
-					(size 0.6 0.6)
+					(size 1 1)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -11400,7 +11506,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "4a6c27a1-2b68-4dc0-953a-8add816f5564")
+			(uuid "39cf3488-c983-4f78-a84e-92af8187a644")
 		)
 		(fp_line
 			(start -0.76 -3.085)
@@ -11410,7 +11516,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "5577033e-e0a3-4c43-9462-4c6d9059a494")
+			(uuid "f3380c52-6243-4364-a9d9-cce8f0184def")
 		)
 		(fp_line
 			(start 0.76 -0.61)
@@ -11420,7 +11526,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "25e475b0-14cc-4084-9207-602058868fb0")
+			(uuid "696aa138-998d-45cc-9f9d-5d88f049d451")
 		)
 		(fp_line
 			(start -0.76 -0.61)
@@ -11430,7 +11536,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "a90db328-2141-4d92-84ba-5539d89df6c5")
+			(uuid "af208247-9947-4fe9-b3dc-ec646c62b633")
 		)
 		(fp_line
 			(start -0.78 -0.21)
@@ -11440,7 +11546,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "062fa24f-937c-4eea-9244-f36d197c8ed4")
+			(uuid "f6a59312-8481-443f-807e-88c32419497c")
 		)
 		(fp_line
 			(start -0.78 0.6)
@@ -11450,7 +11556,19 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "5683da16-935b-4852-a6cd-8077fe0cc014")
+			(uuid "f636d31b-e01d-424e-a5cd-f94de8dd96df")
+		)
+		(fp_poly
+			(pts
+				(xy -7.848474 2.699308) (xy -7.848473 10.599309) (xy -2.348476 10.599306) (xy -2.348473 2.699308)
+			)
+			(stroke
+				(width 0.2)
+				(type default)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "9d196464-d857-4a82-9195-c867d54829e1")
 		)
 		(fp_rect
 			(start -0.75 0.74)
@@ -11461,7 +11579,7 @@
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "856916b9-1e07-46f0-9653-5fc6237e467c")
+			(uuid "32ab9215-85ad-41be-a59c-0a4bcccd676f")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -1.27 180)
@@ -11509,15 +11627,15 @@
 			(uuid "d908ea36-f903-4dde-8558-34dc465487ee")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_PinHeader_1.27mm.3dshapes/PinHeader_1x03_P1.27mm_Vertical.step"
+		(model "D:/Dropbox/Documents/Work/Cornell Lab Tech/Resource Collections/KiCAD/glab library/glab.3D/Knowles_BU-27135-141.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -5.1 2.7 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -0 -0 -0)
 			)
 		)
 	)
@@ -13445,7 +13563,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "389ab371-eb3f-4e5b-87a1-7c52292339fc")
+			(uuid "2e9194a1-aa81-4f0c-951a-cd57f938e5bd")
 		)
 		(fp_line
 			(start 7.5 -4.9)
@@ -13455,7 +13573,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "8c0083aa-6ae0-40c0-bef5-58ff7222bbba")
+			(uuid "23f2538f-29da-4b6b-baf5-05bb0a467072")
 		)
 		(fp_line
 			(start 1.9 6.1)
@@ -13465,7 +13583,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "f5a39f04-22a9-4a13-a846-856406402d3c")
+			(uuid "fe7f4aa9-a423-48e6-b215-4c4964808112")
 		)
 		(fp_line
 			(start 1.1 5.3)
@@ -13475,7 +13593,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "9cefcbfd-da32-412a-999c-0598c6a2ae3c")
+			(uuid "aeb7db4d-f0db-4ea4-9a98-e784ab70c279")
 		)
 		(fp_line
 			(start 1.1 5.3)
@@ -13485,7 +13603,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "d075d075-8dee-4cff-8ab4-34010aafae2d")
+			(uuid "f08e4b3a-d61d-4e32-bef9-e500fec0e719")
 		)
 		(fp_line
 			(start -0.1 5.9)
@@ -13495,7 +13613,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "d60c64c8-f73f-4cd1-aa11-9c6cab28f7b4")
+			(uuid "31432c0d-7f96-4050-b7b2-57dfb370784f")
 		)
 		(fp_line
 			(start -0.1 5.9)
@@ -13505,7 +13623,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "9725257b-3262-4132-abf2-6c948604f8bf")
+			(uuid "97b8964d-8fed-4436-bb6b-b18332ad88c1")
 		)
 		(fp_line
 			(start -2.7 4.8)
@@ -13515,7 +13633,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "0f62a0fb-ea89-4de6-9818-96bccd923277")
+			(uuid "31a722d2-8b1f-42a9-aeab-e285a7329bc0")
 		)
 		(fp_line
 			(start -2.7 4.8)
@@ -13525,7 +13643,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "ee98f03f-0020-49f1-af53-03a236ea1000")
+			(uuid "7865215c-22c3-4a35-ad32-bd6fb5aa8f66")
 		)
 		(fp_line
 			(start -7.5 4.8)
@@ -13535,7 +13653,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "75686b3c-ae61-459e-980a-b1b277af3542")
+			(uuid "08e705c7-00fb-464d-8f6e-059fbc24f40b")
 		)
 		(fp_text user "${REFERENCE}"
 			(at -7.350001 5 0)
@@ -13623,6 +13741,17 @@
 			(uuid "aa1fc16c-9ff9-41cd-a0b3-de57f90f56bc")
 		)
 		(embedded_fonts no)
+		(model "D:/Dropbox/Documents/Work/Cornell Lab Tech/Resource Collections/KiCAD/glab library/glab.3D/microSD.step"
+			(offset
+				(xyz 7.5 -5 1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -180 -90)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
@@ -15092,17 +15221,6 @@
 		(layer "F.SilkS")
 		(uuid "bb32af18-3a2a-4c86-a686-1bfea94034d1")
 	)
-	(gr_rect
-		(start 105.65 95.149999)
-		(end 125.65 115.149999)
-		(stroke
-			(width 0.2)
-			(type default)
-		)
-		(fill no)
-		(layer "F.SilkS")
-		(uuid "45d74f96-424d-4586-a160-c5e6f80c6ff7")
-	)
 	(gr_circle
 		(center 106.187889 71.13)
 		(end 106.227889 71.19)
@@ -15443,17 +15561,6 @@
 		)
 		(layer "B.SilkS")
 		(uuid "a9a480e6-9aa3-4734-8c7f-521680373c6d")
-	)
-	(gr_rect
-		(start 111.85 96.7)
-		(end 119.75 102.2)
-		(stroke
-			(width 0.2)
-			(type default)
-		)
-		(fill no)
-		(layer "B.SilkS")
-		(uuid "dba6bb45-99cb-478d-91a9-aeb5606430c1")
 	)
 	(gr_poly
 		(pts
