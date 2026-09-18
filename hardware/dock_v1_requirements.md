@@ -65,9 +65,13 @@ them.
 
 ### 2.1 Backpack geometry as built (rev 0.4 board, 2026-09-16)
 
-All coordinates are in the backpack's **top view**, origin at the centre of
-the pogo array, x toward the bird's right, y toward the tail. The dock
-sees the backpack face down, so **mirror x** when laying out the slot.
+All coordinates are in the backpack's **top view** (x-ray through to the
+bottom-side pads), origin at the centre of the pogo array, x toward the
+bird's right, y toward the tail. The backpack sits on the dock the same
+way up as in its own PCB file — components up, pads down onto the pins —
+so the slot pattern is this same top-view pattern, **rotated (not
+mirrored)** to however the slot is oriented on the dock. A mirror would
+only apply if the mating surface were the top face.
 
 | Item | Position (x, y) mm | Notes |
 |---|---|---|
