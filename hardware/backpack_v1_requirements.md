@@ -766,6 +766,58 @@ top layer.
 3. Backpack v1: power tree first (LDO, charger, gauge) with the module
    unpopulated, then module, then everything else.
 
+### 13.1 Post-reflow manual inspection list (rev 0.4 board as fabricated)
+
+Work down this list under the microscope after each reflow pass, before
+power-up. It covers every joint that has a via inside or touching its pad
+(PCBWay EQ Q3, 2026-09-21: the vias were moved out of pads where the
+layout allowed; these are the ones that could not move) plus the joints
+that are always worth a look. Symptom of a via in a pad: a concave,
+starved fillet, or solder visible on the far side of the board at the via.
+Fix: add flux and a little wire solder, or hot-air reflow the joint.
+
+**Backpack, top side**
+
+| # | Item | What to check |
+|---|---|---|
+| 1 | J2 pad 4 (SCL) | via fully inside the pad — fillet may be starved; reflow with flux, then continuity J2.4 ↔ U1 pad 3 |
+| 2 | C16 pad 2 | via 0.14 mm into the pad; fillet shape |
+| 3 | R4 pad 1 | via 0.18 mm into the pad; fillet shape |
+| 4 | Q2 pads 1 and 2 (IR phototransistor) | vias 0.10 / 0.12 mm into the pads; also confirm the body's polarity mark is at the silk bar (pad 1 = collector) |
+| 5 | Q3 pad 1 | via 0.07 mm into the pad; polarity mark at the silk bar |
+| 6 | U1 corner ground pads 25 and 31 | via ring tangent to the mask opening; look for solder on the bottom-side via caps opposite these corners, and check the module sits flat (all four corners at the same height) |
+| 7 | U4 pad 4 (INT1) | via ring tangent to the mask opening; unused signal, no action unless the whole side looks starved |
+| 8 | U1 in general | pin-1 dot at the pad-1 corner, shaded band toward the antenna end; no solder balls between the 0.35 mm pads; corner pads wetted on all four corners |
+| 9 | U2 (0.4 mm pitch op-amp) | no bridges between pads; mask dams intact |
+| 10 | D1, D2 | cathode bar orientation; via near D1 pad 2 / D2 pad 2 |
+
+**Backpack, bottom side**
+
+| # | Item | What to check |
+|---|---|---|
+| 11 | U5 pads 2, 3, 5 (LDO) | vias within 0.02–0.08 mm of the mask opening; fillets on all five leads |
+| 12 | C11, C15, C1, C9, C4 | vias tangent to the pad mask openings (0.00–0.08 mm); fillet shape |
+| 13 | R2 pads 1 and 2 | vias tangent (0.06–0.07 mm) |
+| 14 | U7 pads 4, 5 (fuel gauge) | vias 0.07–0.13 mm from the mask openings |
+| 15 | J4 pads 4, 5, 7 (microSD) | vias 0.00–0.13 mm from the pad mask openings on the low-temperature pass; check the SnBi fillets run the full pad length and no solder has wicked to the top side |
+| 16 | J1 pogo pads | flat, bare gold, no solder (paste was removed from these pads) |
+| 17 | RN1 pad 5 | via 0.09–0.10 mm from the mask opening |
+
+**Head board**
+
+| # | Item | What to check |
+|---|---|---|
+| 18 | U3 pads 2 and 3 (SDx/SCx, tied to GND_head) | one via between the two pads, inside both; starved joints here are electrically harmless but the part must still sit flat |
+| 19 | U3 pad 1 (SA0 → VDDIO, sets 0x6B) | via tangent; a starved joint here changes the I²C address — verify the head IMU answers at 0x6B |
+| 20 | C19 pad 1 | via fully inside the pad; reflow with flux |
+| 21 | C5, C7, C6, R20, JP1 | vias 0.01–0.13 mm from the mask openings; fillet shape. JP1 must be open when U8 is fitted |
+| 22 | MK2 pad 3 (V+) | via fully inside the pad; hand-soldered anyway, add flux and confirm |
+| 23 | U8 pads 1, 4, 5 | vias 0.09–0.15 mm from the mask openings; SC-70 fillets |
+| 24 | J3 | wire stubs filed flush under the mic footprint before MK2 is fitted |
+
+After the visual pass: 3V3 to GND resistance before power (expect > 1 kΩ),
+then the power tree with the module unpopulated as in §13.
+
 ## 14. Breakout board (spin 0)
 
 A 2-layer ~22 × 18 mm board: ISP1807 footprint with the datasheet
