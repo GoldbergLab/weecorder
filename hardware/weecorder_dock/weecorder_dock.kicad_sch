@@ -3209,6 +3209,12 @@
 		(uuid "ea42e864-6ee0-4498-91e5-27a91ca40c25")
 	)
 	(junction
+		(at 264.16 138.43)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f4742dc0-b46a-4834-a034-4c7890e7620b")
+	)
+	(junction
 		(at 219.71 77.47)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3233,10 +3239,6 @@
 	(no_connect
 		(at 133.35 111.76)
 		(uuid "0711006a-3564-4aa1-bbe1-3636c602e7ab")
-	)
-	(no_connect
-		(at 93.98 111.76)
-		(uuid "10385b9b-ac04-4058-9136-742163a29b8e")
 	)
 	(no_connect
 		(at 199.39 46.99)
@@ -3303,20 +3305,12 @@
 		(uuid "50a0139e-4025-43e8-b77d-89a2c37b84dd")
 	)
 	(no_connect
-		(at 177.8 111.76)
-		(uuid "50c7a4be-ac61-45e2-8b28-177797f5ac93")
-	)
-	(no_connect
 		(at 29.21 46.99)
 		(uuid "59deeb16-8390-4fae-adf6-d713cde7f311")
 	)
 	(no_connect
 		(at 212.09 111.76)
 		(uuid "5efd6f25-7fbf-4fef-b0a0-faf39aee0799")
-	)
-	(no_connect
-		(at 135.89 111.76)
-		(uuid "6501b25a-c2a8-457b-9ba7-97596fb6455d")
 	)
 	(no_connect
 		(at 36.83 46.99)
@@ -3347,10 +3341,6 @@
 		(uuid "8bedb5ed-7a26-42d0-8244-98a9634af17d")
 	)
 	(no_connect
-		(at 52.07 111.76)
-		(uuid "8c5d4cee-830a-45be-8bfe-ba3a75943a0a")
-	)
-	(no_connect
 		(at 113.03 46.99)
 		(uuid "909041f3-8fd3-4c20-8639-3422b481749b")
 	)
@@ -3365,10 +3355,6 @@
 	(no_connect
 		(at 128.27 111.76)
 		(uuid "a296b872-477f-4491-8552-128abd88ed4f")
-	)
-	(no_connect
-		(at 219.71 111.76)
-		(uuid "b07963cc-986f-4eee-aff9-3900bdad010c")
 	)
 	(no_connect
 		(at 259.08 165.1)
@@ -3525,6 +3511,16 @@
 			(type default)
 		)
 		(uuid "07be8e9f-b0e8-4c3d-949e-ce0eac623121")
+	)
+	(wire
+		(pts
+			(xy 93.98 124.46) (xy 93.98 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08795efd-2dda-4782-95d8-6d4bb8d7aa07")
 	)
 	(wire
 		(pts
@@ -4058,6 +4054,16 @@
 	)
 	(wire
 		(pts
+			(xy 52.07 124.46) (xy 52.07 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47500959-586b-43ab-ba10-735ad2a3c6c3")
+	)
+	(wire
+		(pts
 			(xy 254 134.62) (xy 254 135.89)
 		)
 		(stroke
@@ -4075,6 +4081,26 @@
 			(type default)
 		)
 		(uuid "498f90c8-38fc-4291-8b2d-5022a65f4bdb")
+	)
+	(wire
+		(pts
+			(xy 280.67 144.78) (xy 280.67 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4abe0031-569f-4a06-b429-be7f0714d1c5")
+	)
+	(wire
+		(pts
+			(xy 177.8 124.46) (xy 177.8 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "527a750a-876c-437f-a97b-8d438b435631")
 	)
 	(wire
 		(pts
@@ -4205,6 +4231,16 @@
 			(type default)
 		)
 		(uuid "5ee81fe0-fd8f-423b-ace5-16464d09a795")
+	)
+	(wire
+		(pts
+			(xy 264.16 138.43) (xy 264.16 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "602008d0-5650-48ba-b24a-a59a26f20fb5")
 	)
 	(wire
 		(pts
@@ -4818,6 +4854,16 @@
 	)
 	(wire
 		(pts
+			(xy 280.67 138.43) (xy 264.16 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0590ed7-ccd6-4017-8085-d1171c82cf04")
+	)
+	(wire
+		(pts
 			(xy 212.09 46.99) (xy 212.09 72.39)
 		)
 		(stroke
@@ -4918,7 +4964,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 135.89) (xy 264.16 146.05)
+			(xy 264.16 135.89) (xy 264.16 138.43)
 		)
 		(stroke
 			(width 0)
@@ -5038,6 +5084,16 @@
 	)
 	(wire
 		(pts
+			(xy 219.71 124.46) (xy 219.71 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c81be2d4-aeb7-48ec-9cce-b7759406ca5a")
+	)
+	(wire
+		(pts
 			(xy 135.89 46.99) (xy 135.89 53.34)
 		)
 		(stroke
@@ -5095,6 +5151,16 @@
 			(type default)
 		)
 		(uuid "cac97adc-c091-4db0-bab2-113dd3ab323c")
+	)
+	(wire
+		(pts
+			(xy 135.89 124.46) (xy 135.89 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb5ea68e-9845-4437-80c0-eb94634dab85")
 	)
 	(wire
 		(pts
@@ -5930,6 +5996,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 52.07 137.16 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "056ca214-d50f-4941-9ce9-3ccaa9fc196f")
+		(property "Reference" "#PWR053"
+			(at 52.07 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 52.07 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 52.07 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 52.07 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 52.07 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d16b142c-909a-4620-80b0-81ebc0b35f56")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VBUS")
 		(at 222.25 53.34 0)
 		(unit 1)
@@ -6276,6 +6409,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:LED_Small")
+		(at 177.8 134.62 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "14256774-8269-4e71-9090-33ba82a13527")
+		(property "Reference" "D9"
+			(at 175.26 133.2864 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED_Small"
+			(at 175.26 135.8264 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 177.8 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 177.8 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode, small symbol"
+			(at 177.8 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 177.8 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "818ed891-17d9-45aa-bdec-48910d6d5881")
+		)
+		(pin "2"
+			(uuid "3c8bf57c-01a1-4748-b417-94c5d35cb76b")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "D9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 246.38 153.67 0)
 		(unit 1)
@@ -6568,6 +6781,77 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 219.71 128.27 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2201bc3c-5a84-4f00-ba1e-b3e013198c74")
+		(property "Reference" "R8"
+			(at 217.17 126.9999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 217.17 129.5399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 221.488 128.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 219.71 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 219.71 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3c80aef3-c7c9-4576-93d5-f3f5f068cc6e")
+		)
+		(pin "2"
+			(uuid "5ee20ee1-7990-439d-8bcd-026138d2840d")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VBUS")
 		(at 180.34 53.34 0)
 		(unit 1)
@@ -6700,6 +6984,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:LED_Small")
+		(at 219.71 134.62 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "25fd3029-11cf-4f60-a5d4-943eb9b2bd7d")
+		(property "Reference" "D8"
+			(at 217.17 133.2864 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED_Small"
+			(at 217.17 135.8264 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 219.71 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 219.71 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode, small symbol"
+			(at 219.71 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 219.71 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2efb8e0f-cabd-4dad-991c-3f2e6352dfe1")
+		)
+		(pin "2"
+			(uuid "1f276d35-5c17-49e3-b0bd-9c55f25abe1a")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "D8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Power_Protection:USBLC6-2SC6")
 		(at 254 140.97 270)
 		(unit 1)
@@ -6776,6 +7140,86 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "U7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED_Small")
+		(at 135.89 134.62 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "29fbed42-ab2f-4825-89f6-3931c469059a")
+		(property "Reference" "D10"
+			(at 133.35 133.2864 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED_Small"
+			(at 133.35 135.8264 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 135.89 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 135.89 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode, small symbol"
+			(at 135.89 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 135.89 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "01ae337d-5be9-4374-bef1-287cbf607cb2")
+		)
+		(pin "2"
+			(uuid "e6c93176-ac5f-4021-aa19-8e799a5beff9")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "D10")
 					(unit 1)
 				)
 			)
@@ -7467,6 +7911,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 93.98 137.16 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3f6fbc53-1227-45a0-8dcc-d556db6f2178")
+		(property "Reference" "#PWR052"
+			(at 93.98 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 93.98 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 93.98 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 93.98 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e50f5306-5fde-41ed-b8c0-c3a6e9e2426f")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED_Small")
 		(at 138.43 92.71 90)
 		(unit 1)
@@ -7827,6 +8338,77 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 280.67 148.59 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4c0a5dc1-5967-4586-b7fc-3b9dde4804c4")
+		(property "Reference" "R7"
+			(at 278.13 147.3199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 278.13 149.8599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 282.448 148.59 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 280.67 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 280.67 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a126c157-18c3-4f56-b849-26e453d81011")
+		)
+		(pin "2"
+			(uuid "b0e7df9b-37cc-436e-bd6b-75e9f3e47f6d")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VBUS")
 		(at 96.52 53.34 0)
 		(unit 1)
@@ -7960,6 +8542,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 280.67 157.48 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "51977d6e-ddac-451f-a9fa-0b81a63d847e")
+		(property "Reference" "#PWR046"
+			(at 280.67 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 280.67 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 280.67 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 280.67 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 280.67 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7c513294-f391-4fb7-a7c7-298e1b4112ac")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR046")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:Polyfuse")
 		(at 133.35 62.23 0)
 		(unit 1)
@@ -8025,6 +8674,86 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "F4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED_Small")
+		(at 93.98 134.62 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "554d8408-68c7-4429-b196-dd6e1ed4c52f")
+		(property "Reference" "D11"
+			(at 91.44 133.2864 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED_Small"
+			(at 91.44 135.8264 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 93.98 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 93.98 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode, small symbol"
+			(at 93.98 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 93.98 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b14aec49-36f3-4ba3-a531-83c5363ba964")
+		)
+		(pin "2"
+			(uuid "7543967c-9450-41c9-8730-684554b170b5")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "D11")
 					(unit 1)
 				)
 			)
@@ -10081,6 +10810,144 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 219.71 137.16 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8d01509f-ffd4-4a15-9e9b-98bc429fd836")
+		(property "Reference" "#PWR048"
+			(at 219.71 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 219.71 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 219.71 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 219.71 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 219.71 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "16c2e32d-00ed-4a87-b11c-649869c54511")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR048")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 52.07 128.27 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8d721918-aab3-4e2a-a605-c5dc2658120e")
+		(property "Reference" "R12"
+			(at 49.53 126.9999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 49.53 129.5399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 53.848 128.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 52.07 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 52.07 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "85692045-7669-4b32-9675-75efc6194282")
+		)
+		(pin "2"
+			(uuid "689a93eb-deda-4eb0-933e-634c4fbe2c39")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 129.54 149.86 90)
 		(unit 1)
@@ -10855,6 +11722,73 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 135.89 137.16 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "aaf61d5a-7437-4900-96b5-9959ee78d3a2")
+		(property "Reference" "#PWR051"
+			(at 135.89 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 135.89 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 135.89 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 135.89 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 135.89 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "238589ea-80fe-4a89-886d-7f68acf299ec")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 180.34 95.25 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11155,6 +12089,77 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 177.8 128.27 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b0ab1fa9-9f5b-4e6e-85d3-0b4a26640c3e")
+		(property "Reference" "R9"
+			(at 175.26 126.9999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 175.26 129.5399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 179.578 128.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 177.8 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 177.8 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2f730b40-8de5-48a4-b0b1-e1eee33675d5")
+		)
+		(pin "2"
+			(uuid "bb568c38-edba-4a8d-aa02-a2e2bb814843")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VBUS")
 		(at 139.7 149.86 270)
 		(unit 1)
@@ -11372,6 +12377,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:LED_Small")
+		(at 280.67 154.94 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b9504078-0e03-48fd-b1ad-1b562c9a844c")
+		(property "Reference" "D7"
+			(at 278.13 153.6064 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED_Small"
+			(at 278.13 156.1464 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 280.67 154.94 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 280.67 154.94 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode, small symbol"
+			(at 280.67 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 280.67 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1044daaa-3b65-456f-8730-8c55a136d1e5")
+		)
+		(pin "2"
+			(uuid "ac9120bb-6763-461e-b8c6-586996faeb83")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 222.25 95.25 0)
 		(unit 1)
@@ -11432,6 +12517,73 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "#PWR041")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 177.8 137.16 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bba8dbe8-a8a1-45e5-9fc1-315b4b477034")
+		(property "Reference" "#PWR050"
+			(at 177.8 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 177.8 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 177.8 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "35035ca0-47de-4237-8c22-9f292bdda50f")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -11590,6 +12742,77 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "#PWR039")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 135.89 128.27 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bf835e65-7111-4089-bf8a-092dc16128a1")
+		(property "Reference" "R10"
+			(at 133.35 126.9999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 133.35 129.5399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 137.668 128.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 135.89 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 135.89 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c62bc853-0998-41b5-8ff6-dc28f9a6ebde")
+		)
+		(pin "2"
+			(uuid "e4345247-dfbe-403a-a86d-63f6233398ea")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -12646,6 +13869,157 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED_Small")
+		(at 52.07 134.62 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f0d51a00-b23d-4e7a-9804-62ded0a33a75")
+		(property "Reference" "D12"
+			(at 49.53 133.2864 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED_Small"
+			(at 49.53 135.8264 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 52.07 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 52.07 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode, small symbol"
+			(at 52.07 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 52.07 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "97ea601a-1a8e-4793-a3a3-31f661d51203")
+		)
+		(pin "2"
+			(uuid "ce506f14-59a8-4526-a579-118f659e869d")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "D12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 93.98 128.27 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f271e22e-df84-49ee-bd19-85d9d3becf94")
+		(property "Reference" "R11"
+			(at 91.44 126.9999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 91.44 129.5399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 95.758 128.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 93.98 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 93.98 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "865e2747-4cfe-4469-b0a7-4289d052e2f0")
+		)
+		(pin "2"
+			(uuid "1774265a-94d3-406a-85c9-ac1774aabfd9")
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "R11")
 					(unit 1)
 				)
 			)

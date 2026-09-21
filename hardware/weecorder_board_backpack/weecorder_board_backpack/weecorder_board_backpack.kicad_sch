@@ -11991,7 +11991,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "glab:PinHeader_1x02_P2.00mm_Vertical_tight"
+		(property "Footprint" "glab:502020_LiPo_Battery"
 			(at 139.192 130.81 0)
 			(effects
 				(font
@@ -20230,7 +20230,7 @@
 				)
 			)
 		)
-		(property "Footprint" "glab:PinHeader_1x03_P1.27mm_Vertical_tight"
+		(property "Footprint" "glab:Knowles_BU-27135-141_cabled"
 			(at 16.51 -33.02 0)
 			(effects
 				(font

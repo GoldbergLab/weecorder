@@ -1,4 +1,4 @@
-27043564278250710
+27056092675776207
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -105945,6 +105945,13 @@ glab
 50
 50
 glab
+502020_LiPo_Battery
+Through hole straight pin header, 1x02, 2.00mm pitch, single row
+Through hole pin header THT 1x02 2.00mm single row
+0
+2
+2
+glab
 1541411NEA210
 
 
@@ -106071,6 +106078,13 @@ DF3-5S-2DSA25
 5
 5
 glab
+CONN_48404-0003_MOL
+
+484040003 
+0
+13
+10
+glab
 CONN_455860000-SD_MOL
 
 455860005 
@@ -106176,6 +106190,13 @@ HARWIN_M80-8871205
 12
 12
 glab
+J-Link edu
+
+
+0
+0
+0
+glab
 Jedec 8x8x1mm 62-Pad LGA Package
 
 
@@ -106200,6 +106221,13 @@ glab
 Knowles-BU-27135
 
 
+0
+3
+3
+glab
+Knowles_BU-27135-141_cabled
+Through hole straight pin header, 1x03, 1.27mm pitch, single row
+Through hole pin header THT 1x03 1.27mm single row
 0
 3
 3
@@ -106309,6 +106337,13 @@ diode
 2
 2
 glab
+Phidgets_7-Port_USB_Hub_HUB0003_0
+
+
+0
+4
+4
+glab
 Pin receptacle 0621-0-15-15-04-27-10-0
 
 
@@ -106364,6 +106399,13 @@ Relay DPDT Schrack-RT2 RM5mm 16A 250V AC Relay
 0
 8
 8
+glab
+SAMTEC-TST-110-01-X-D
+translated Allegro footprint
+
+0
+20
+20
 glab
 SC20S-9PF20PPM_EPS
 
@@ -106567,6 +106609,13 @@ Untitled
 0
 0
 0
+glab
+Weecorder_backpack_port
+Through hole straight pin header, 2x04, 2.00mm pitch, double rows
+Through hole pin header THT 2x04 2.00mm double row
+0
+12
+12
 glab
 WireConnectorSMD
 LED SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator
