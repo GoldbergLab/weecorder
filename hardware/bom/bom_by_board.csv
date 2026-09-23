@@ -1,7 +1,7 @@
 Board,Reference(s),Qty per board,Qty for build,Description / value,Package,Manufacturer,MPN,Supplier,Supplier P/N,Status,On hand / ordered,Suggested buy,Notes
 Backpack,U1,1,8,ISP1807-LR-JT nRF52840 module,LGA 8x8,Insight SiP,ISP1807-LR-JT,Mouser,359-ISP1807-LR-JT,HAVE,10,0,
 Backpack,U2,1,8,TLV9062S dual op-amp,X2QFN-10,TI,TLV9062SIRUGR,Digikey,296-TLV9062SIRUGRCT-ND,HAVE,10,0,
-Backpack,U4,1,8,LSM6DSO 6-axis IMU (body),LGA-14 3x2.5,ST,LSM6DSOTR,Digikey,497-18181-1-ND,HAVE-SHORT,14,0,"14 on hand covers 7 backpacks + 7 head boards; +2 for 8+8, +4 for spares"
+Backpack,U4,1,8,LSM6DSO 6-axis IMU (body),LGA-14 3x2.5,ST,LSM6DSOTR,Digikey,497-18181-1-ND,HAVE,14,0,14 on hand; shortage is carried on the head-board U3 line
 Backpack,U5,1,8,TPS7A0233 3.3 V LDO,SOT-23-5,TI,TPS7A0233PDBVR,Digikey,296-TPS7A0233PDBVRCT-ND,HAVE,10,0,
 Backpack,U6,1,8,"MCP73832 LiPo charger, open-drain STAT",SOT-23-5,Microchip,MCP73832T-2ACI/OT,Digikey,MCP73832T-2ACI/OTCT-ND,NEW,0,10,replaces the MCP73831 (push-pull STAT would drive 4.6 V into P0.29). Same footprint.
 Backpack,U7,1,8,MAX17048 fuel gauge,TDFN-8 2x2,Analog Devices,MAX17048G+T10,Digikey,MAX17048G+T10CT-ND,HAVE,10,0,
@@ -35,12 +35,12 @@ Backpack,"R12, R13, R14, R20(head)",3,32,10k 0402 1%,0402,Yageo,RC0402FR-7W10KL,
 Backpack,"R15, R16",2,16,13k 0402 1% (Sallen-Key),0402,Yageo,RC0402FR-0713KL,Digikey,13-RC0402FR-0713KLCT-ND,NEW,0,100,
 Backpack,"R17, R18(head)",1,16,100 ohm 0402,0402,Yageo,AC0402JR-7W100RL,Digikey,13-AC0402JR-7W100RLCT,HAVE,100,0,1 per backpack + 1 per head board
 Backpack,R19,1,8,1M 0402 1% (head-detect pull-down),0402,Yageo,AC0402FR-7W1ML,Digikey,13-AC0402FR-7W1MLCT,HAVE,150,0,
-Head board,U3,1,8,LSM6DSO 6-axis IMU (head),LGA-14 3x2.5,ST,LSM6DSOTR,Digikey,497-18181-1-ND,HAVE-SHORT,0,8,counted with U4 above (14 on hand for 16 needed)
+Head board,U3,1,8,LSM6DSO 6-axis IMU (head),LGA-14 3x2.5,ST,LSM6DSOTR,Digikey,497-18181-1-ND,HAVE-SHORT,6,4,"14 on hand cover 8 backpacks (U4) + 6 head boards; +2 needed for 8+8, +4 gives spares"
 Head board,U8,1,8,TLV9001 buffer for the head mic,SC-70-5,TI,TLV9001IDCKR,Digikey,296-TLV9001IDCKRCT-ND,ORDERED*,25,0,
 Head board,MK2,1,8,Knowles BU-27135-141 bone-conduction transducer (head position),SMD,Knowles,BU-27135-141,Digikey,423-BU-27135-141-ND,HAVE-SHORT,3,5,"3 on hand; the head-mic build needs one per head board. +5 for 8 (about $275), or build 3 head boards with mics first and decide."
 Head board,JP1,0,0,0 ohm 0201 jumper (only if U8 is omitted),0201,Yageo,RC0201JR-070RL,Digikey,311-0.0NCT-ND,ORDERED*,100,0,leave OPEN when U8 is fitted
 Head board,"C5, C6, C7, C19, R6, R18, R20",0,0,(counted in the backpack passive lines above),,,,,,NONE,0,0,
-Head board,head cable,1,8,"6-conductor 38-40 AWG silicone or PTFE stranded wire, ~15 cm per board",wire,Cooner Wire / generic,"AS155-40 (40 AWG PTFE, verify) or 36-40 AWG silicone",,,NEW,0,10,any ultra-flexible fine wire; 6 colours helps
+Head board,head cable,1,8,"6-conductor 38-40 AWG silicone or PTFE stranded wire, ~15 cm per board",wire,Cooner Wire / generic,"AS155-40 (40 AWG PTFE, verify) or 36-40 AWG silicone",,,NEW,0,1,any ultra-flexible fine wire; 6 colours helps
 Dock,"J2, J4, J6, J8, J10, J12",6,6,"Mill-Max 838-22-008 2x4 spring-pin connector, through-hole",2.0 mm pitch THT,Mill-Max,838-22-008-10-001101,Digikey,ED10884-ND,ORDERED*,10,0,"the dock footprint is through-hole (0.8 mm holes, 1.35 mm pads): confirm against the 838-22-008-10 drawing tail diameter. Row 47 (838-22-008-30-002101, SMT) is the wrong mounting style for this footprint: un-star it."
 Dock,"J1, J3, J5, J7, J9, J11",6,6,"USB 3.0 A receptacle, THT",Molex 48404,Molex,0484040003,Digikey,WM10418-ND,ORDERED*,10,0,
 Dock,J13,1,1,20-pin 0.1 in shrouded header (J-Link),2x10,Samtec,TST-110-01-G-D,Digikey,SAM8994-ND,ORDERED*,5,0,
@@ -51,13 +51,13 @@ Dock,D1-D6 (port power),6,6,LED green 0603,0603,Wurth,150060GS75000,Digikey,732-
 Dock,D7-D12 (docked),6,6,LED amber 0603,0603,Wurth,150060AS75000,Digikey,732-150060AS75000CT-ND,HAVE,100,0,from the backpack stock
 Dock,R1-R12,12,12,1k 0603 1%,0603,Yageo,RC0603FR-071KL,Digikey,13-RC0603FR-071KLCT-ND,NEW,0,100,0603 on the dock; the backpack uses 0402
 Dock,X2,1,1,Phidgets 7-port USB 2.0 hub (FE2.1),board,Phidgets,HUB0003_0,Phidgets,HUB0003_0,ORDERED*,1,0,
-Dock,X2 power,1,1,"12 V 2 A barrel supply, 5.5x2.1 mm centre positive",PSU,,,Phidgets or Digikey (CUI SWI10-12-N-P5 class),,NEW,0,2,any 12 V >= 2 A 5.5x2.1 centre-positive adapter
-Dock,X2 upstream cable,1,1,"USB mini-B to A cable, 1-2 m",cable,,,,,NEW,0,2,check whether the hub ships with one
-Dock,hub-to-dock cables,6,6,"USB 3.0 A male to A male, 30 cm",cable,,,Monoprice/Amazon,,NEW,0,8,six short A-A cables between the hub ports and J1..J11
-Dock,X2 standoffs,4,4,"M3 standoffs tall enough to clear the J-Link EDU case underneath, + M3 screws",M3,,,McMaster,,NEW,0,5,length = J-Link case height + 3 mm; hub holes are 3.2 mm
+Dock,X2 power,1,1,"12 V 2 A barrel supply, 5.5x2.1 mm centre positive",PSU,,,Phidgets or Digikey (CUI SWI10-12-N-P5 class),,NEW,0,1,any 12 V >= 2 A 5.5x2.1 centre-positive adapter
+Dock,X2 upstream cable,1,1,"USB mini-B to A cable, 1-2 m",cable,,,,,NEW,0,1,check whether the hub ships with one
+Dock,hub-to-dock cables,6,6,"USB 3.0 A male to A male, 30 cm",cable,,,Monoprice/Amazon,,NEW,0,6,six short A-A cables between the hub ports and J1..J11
+Dock,X2 standoffs,4,4,"M3 standoffs tall enough to clear the J-Link EDU case underneath, + M3 screws",M3,,,McMaster,,NEW,0,4,length = J-Link case height + 3 mm; hub holes are 3.2 mm
 Dock,X1,1,1,J-Link EDU (on hand),,SEGGER,,,,HAVE,1,0,
-Dock,cradle hardware,1,1,"M1.4 screws (row 62), nuts (row 63), springs (row 64) already starred; countersunk ring magnets TBD from the cradle CAD",,,,McMaster / K&J,,NEW,0,2,magnets: add a row once the size is fixed; keep them > 5 mm from the antenna end
-Consumables,assembly,1,1,SAC305 Type 4 solder paste (top/bottom stencil pass),paste,Chip Quik,e.g. Chip Quik SMD291SNL-T4 (verify),Digikey/Amazon,,NEW,0,2,
-Consumables,assembly,1,1,Sn42/Bi58 low-temperature paste (microSD second pass),paste,Chip Quik,e.g. Chip Quik SMDLTLFP (verify),Digikey/Amazon,,NEW,0,2,
-Consumables,assembly,1,1,"Kapton tape (under the battery), flux pen, IPA",,,,,,NEW,0,2,
-Consumables,mic mount,1,1,"closed-cell foam 3-4 mm (10-20 kPa), CA glue, epoxy (row 7)",,,,,,NEW,0,2,
+Dock,cradle hardware,1,1,"M1.4 screws (row 62), nuts (row 63), springs (row 64) already starred; countersunk ring magnets TBD from the cradle CAD",,,,McMaster / K&J,,NEW,0,1,magnets: add a row once the size is fixed; keep them > 5 mm from the antenna end
+Consumables,assembly,1,1,SAC305 Type 4 solder paste (top/bottom stencil pass),paste,Chip Quik,e.g. Chip Quik SMD291SNL-T4 (verify),Digikey/Amazon,,NEW,0,1,
+Consumables,assembly,1,1,Sn42/Bi58 low-temperature paste (microSD second pass),paste,Chip Quik,e.g. Chip Quik SMDLTLFP (verify),Digikey/Amazon,,NEW,0,1,
+Consumables,assembly,1,1,"Kapton tape (under the battery), flux pen, IPA",,,,,,NEW,0,1,
+Consumables,mic mount,1,1,"closed-cell foam 3-4 mm (10-20 kPa), CA glue, epoxy (row 7)",,,,,,NEW,0,1,
