@@ -1,4 +1,4 @@
-27052512412973846
+27056092675776207
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -105945,6 +105945,13 @@ glab
 50
 50
 glab
+502020_LiPo_Battery
+Through hole straight pin header, 1x02, 2.00mm pitch, single row
+Through hole pin header THT 1x02 2.00mm single row
+0
+2
+2
+glab
 1541411NEA210
 
 
@@ -106214,6 +106221,13 @@ glab
 Knowles-BU-27135
 
 
+0
+3
+3
+glab
+Knowles_BU-27135-141_cabled
+Through hole straight pin header, 1x03, 1.27mm pitch, single row
+Through hole pin header THT 1x03 1.27mm single row
 0
 3
 3

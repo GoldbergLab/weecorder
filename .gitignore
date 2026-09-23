@@ -75,3 +75,8 @@ data/
 firmware/build/
 firmware/build_v1/
 __pycache__/
+
+# Ignore KiCAD lock files
+*.lck
+# Ignore FreeCAD backup files
+*.FCBak
