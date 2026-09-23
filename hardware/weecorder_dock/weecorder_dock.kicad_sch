@@ -978,6 +978,89 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Power_Protection:USBLC6-2SC6"
 			(pin_names
 				(hide yes)
@@ -2819,12 +2902,6 @@
 		(uuid "01c5b22b-6944-4bbd-92f6-b66e631a17dc")
 	)
 	(junction
-		(at 135.89 121.92)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "03fa6713-14ad-45f2-bf9b-3700a21d90c9")
-	)
-	(junction
 		(at 345.44 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2835,12 +2912,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0b85c2b2-d9d2-49f7-91a8-7dbd5226f852")
-	)
-	(junction
-		(at 52.07 121.92)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0e979e62-3010-47ad-983c-7048b0f59ca7")
 	)
 	(junction
 		(at 123.19 77.47)
@@ -2871,12 +2942,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1b6af9f8-2074-42c0-b170-faad7841a3cf")
-	)
-	(junction
-		(at 219.71 121.92)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1d57cb03-6427-4bc1-ac1e-494aeb7d5bd9")
 	)
 	(junction
 		(at 232.41 54.61)
@@ -3021,12 +3086,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6a35479d-4ede-458a-9e39-09b1dc532357")
-	)
-	(junction
-		(at 177.8 121.92)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7055c7a9-d978-4535-9e6f-4a9a4a77049e")
 	)
 	(junction
 		(at 149.86 34.29)
@@ -3243,12 +3302,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f4742dc0-b46a-4834-a034-4c7890e7620b")
-	)
-	(junction
-		(at 93.98 121.92)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f57af930-0e30-4743-aed7-a2d940b06da9")
 	)
 	(junction
 		(at 165.1 106.68)
@@ -3570,17 +3623,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 124.46) (xy 93.98 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "08795efd-2dda-4782-95d8-6d4bb8d7aa07")
-	)
-	(wire
-		(pts
-			(xy 93.98 121.92) (xy 93.98 111.76)
+			(xy 93.98 111.76) (xy 93.98 124.46)
 		)
 		(stroke
 			(width 0)
@@ -3710,23 +3753,13 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 121.92) (xy 177.8 111.76)
+			(xy 177.8 111.76) (xy 177.8 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "1bbea5f7-7928-4d1a-b09a-95d9eae0a6e0")
-	)
-	(wire
-		(pts
-			(xy 135.89 121.92) (xy 135.89 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1cf0ddc3-5e2a-4484-8e2c-5fb2179a6232")
 	)
 	(wire
 		(pts
@@ -4090,16 +4123,6 @@
 	)
 	(wire
 		(pts
-			(xy 52.07 124.46) (xy 52.07 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47500959-586b-43ab-ba10-735ad2a3c6c3")
-	)
-	(wire
-		(pts
 			(xy 254 134.62) (xy 254 135.89)
 		)
 		(stroke
@@ -4137,16 +4160,6 @@
 			(type default)
 		)
 		(uuid "50e32557-2b66-4357-a1db-55368f1557d6")
-	)
-	(wire
-		(pts
-			(xy 177.8 124.46) (xy 177.8 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "527a750a-876c-437f-a97b-8d438b435631")
 	)
 	(wire
 		(pts
@@ -5100,16 +5113,6 @@
 	)
 	(wire
 		(pts
-			(xy 219.71 124.46) (xy 219.71 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c81be2d4-aeb7-48ec-9cce-b7759406ca5a")
-	)
-	(wire
-		(pts
 			(xy 135.89 46.99) (xy 135.89 53.34)
 		)
 		(stroke
@@ -5180,7 +5183,7 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 124.46) (xy 135.89 121.92)
+			(xy 135.89 111.76) (xy 135.89 124.46)
 		)
 		(stroke
 			(width 0)
@@ -5200,7 +5203,7 @@
 	)
 	(wire
 		(pts
-			(xy 219.71 121.92) (xy 219.71 111.76)
+			(xy 219.71 111.76) (xy 219.71 124.46)
 		)
 		(stroke
 			(width 0)
@@ -5270,7 +5273,7 @@
 	)
 	(wire
 		(pts
-			(xy 52.07 121.92) (xy 52.07 111.76)
+			(xy 52.07 111.76) (xy 52.07 124.46)
 		)
 		(stroke
 			(width 0)
@@ -5758,6 +5761,16 @@
 		)
 		(uuid "301e8069-7693-4f24-af7d-2bfbf5014a49")
 	)
+	(label "DOCK4_VTREF"
+		(at 135.89 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ab0ebec-2f48-4ce7-9925-fdb9e33dfd59")
+	)
 	(label "DOCK6_D+"
 		(at 44.45 48.26 270)
 		(effects
@@ -5767,6 +5780,16 @@
 			(justify right bottom)
 		)
 		(uuid "45d79518-5632-4f31-868e-bf66b4fbaba0")
+	)
+	(label "DOCK2_VTREF"
+		(at 219.71 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "49df28b1-527f-46e3-b6d6-55bcc6204f6a")
 	)
 	(label "DOCK1_D+"
 		(at 254 50.8 270)
@@ -5798,6 +5821,16 @@
 		)
 		(uuid "5215a3ea-0878-42b7-a3f7-28ae32081256")
 	)
+	(label "DOCK1_VTREF"
+		(at 270.51 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6b1c4c3f-d0f3-4238-b37e-87889b9f2189")
+	)
 	(label "SWDIO"
 		(at 254 127 270)
 		(effects
@@ -5827,6 +5860,16 @@
 			(justify right bottom)
 		)
 		(uuid "8288cce3-90e1-4696-a835-25b37f37d977")
+	)
+	(label "DOCK3_VTREF"
+		(at 177.8 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8938a462-df2b-4145-b488-9b7ccb7cbe89")
 	)
 	(label "DOCK4_D-"
 		(at 130.81 48.26 270)
@@ -5897,6 +5940,16 @@
 			(justify right bottom)
 		)
 		(uuid "b9c0194f-e6a3-4950-afa9-eae5d934f127")
+	)
+	(label "DOCK6_VTREF"
+		(at 52.07 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf304c16-2b1c-4ef5-9991-715c79c88831")
 	)
 	(label "DOCK2_ESD_D-"
 		(at 214.63 85.09 270)
@@ -5977,6 +6030,16 @@
 			(justify right bottom)
 		)
 		(uuid "f753e56d-011f-4ea3-8a98-04ae828983c6")
+	)
+	(label "DOCK5_VTREF"
+		(at 93.98 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f93c1a96-2e7c-4428-97f8-b49d7cd21193")
 	)
 	(symbol
 		(lib_id "power:VBUS")
@@ -6239,6 +6302,70 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 17.78 181.61 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "087e9f5b-8263-427c-bd0c-da4e99789172")
+		(property "Reference" "H2"
+			(at 20.32 180.3399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 20.32 182.8799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_6.4mm_M6"
+			(at 17.78 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 17.78 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 17.78 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "H2")
 					(unit 1)
 				)
 			)
@@ -10203,73 +10330,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VBUS")
-		(at 177.8 121.92 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7d035520-1493-4571-ab08-6cb3fd8df65c")
-		(property "Reference" "#PWR057"
-			(at 173.99 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "DOCK3_VTREF"
-			(at 181.61 121.9199 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 177.8 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e5721268-c225-448b-8b9f-18ee0d695a46")
-		)
-		(instances
-			(project "weecorder_dock"
-				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
-					(reference "#PWR057")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 222.25 86.36 0)
 		(unit 1)
@@ -10466,73 +10526,6 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "#PWR09")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VBUS")
-		(at 219.71 121.92 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "8265ef86-e3ff-41c9-880b-a7fecb9b4816")
-		(property "Reference" "#PWR058"
-			(at 215.9 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "DOCK2_VTREF"
-			(at 223.52 121.9199 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 219.71 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 219.71 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 219.71 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "90083bda-588c-4263-997e-7e1077198e6f")
-		)
-		(instances
-			(project "weecorder_dock"
-				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
-					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -10988,73 +10981,6 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "F6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VBUS")
-		(at 93.98 121.92 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "8a53571c-a1fe-4bae-80e6-2a4f50874eba")
-		(property "Reference" "#PWR055"
-			(at 90.17 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "DOCK5_VTREF"
-			(at 97.79 121.9199 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 93.98 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 93.98 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7c975373-2911-40f2-b87b-fd8244111e23")
-		)
-		(instances
-			(project "weecorder_dock"
-				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
-					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -12171,72 +12097,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VBUS")
-		(at 270.51 137.16 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ac00c95a-d148-4061-bed9-cfd811f12003")
-		(property "Reference" "#PWR047"
-			(at 270.51 140.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "DOCK1_VTREF"
-			(at 270.51 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 270.51 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 270.51 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 270.51 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f24034b9-6fbe-466e-89e4-0e87daeb0389")
-		)
-		(instances
-			(project "weecorder_dock"
-				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
-					(reference "#PWR047")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "glab:Weecorder_backpack_port")
 		(at 91.44 104.14 270)
 		(unit 1)
@@ -13064,6 +12924,70 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 17.78 186.69 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bd50101f-304d-4815-944b-79e0ee1aa8e1")
+		(property "Reference" "H3"
+			(at 20.32 185.4199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 20.32 187.9599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_6.4mm_M6"
+			(at 17.78 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 17.78 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 17.78 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 135.89 128.27 0)
 		(mirror y)
@@ -13683,6 +13607,70 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 17.78 191.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d1ca3128-2a86-4b48-9035-807a39afb2d8")
+		(property "Reference" "H4"
+			(at 20.32 190.4999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 20.32 193.0399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_6.4mm_M6"
+			(at 17.78 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 17.78 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 17.78 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "weecorder_dock"
+				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VBUS")
 		(at 264.16 77.47 270)
 		(unit 1)
@@ -13750,26 +13738,17 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VBUS")
-		(at 52.07 121.92 270)
+		(lib_id "Mechanical:MountingHole")
+		(at 17.78 176.53 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "da36aa17-470b-4989-aaba-5f6eb9b90b99")
-		(property "Reference" "#PWR054"
-			(at 48.26 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "DOCK6_VTREF"
-			(at 55.88 121.9199 90)
+		(uuid "d6ef4ef0-87ca-41ca-8eb1-6df7b370edd5")
+		(property "Reference" "H1"
+			(at 20.32 175.2599 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13777,8 +13756,17 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 52.07 121.92 0)
+		(property "Value" "MountingHole"
+			(at 20.32 177.7999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_6.4mm_M6"
+			(at 17.78 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13786,8 +13774,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
-			(at 52.07 121.92 0)
+		(property "Datasheet" "~"
+			(at 17.78 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13795,22 +13783,19 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 52.07 121.92 0)
+		(property "Description" "Mounting Hole without connection"
+			(at 17.78 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(pin "1"
-			(uuid "dd211649-bc83-4254-b6ad-8b55e350d17e")
 		)
 		(instances
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
-					(reference "#PWR054")
+					(reference "H1")
 					(unit 1)
 				)
 			)
@@ -14470,73 +14455,6 @@
 			(project "weecorder_dock"
 				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
 					(reference "R11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VBUS")
-		(at 135.89 121.92 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f2d78ab8-00cd-452f-867d-ef6995f5ab63")
-		(property "Reference" "#PWR056"
-			(at 132.08 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "DOCK4_VTREF"
-			(at 139.7 121.9199 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 135.89 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 135.89 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 135.89 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b5f01a88-f8dc-444c-aa4d-1e6cf56b85f6")
-		)
-		(instances
-			(project "weecorder_dock"
-				(path "/0fdbe4bc-0774-46c1-8f9c-9bb1a9072a2b"
-					(reference "#PWR056")
 					(unit 1)
 				)
 			)
