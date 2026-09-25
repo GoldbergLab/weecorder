@@ -32,3 +32,18 @@ Exact sample rate: WAV headers carry the rounded integer rate (22 039 Hz); for
 cross-device alignment use the exact rational rate in the JSON
 (`sample_rate_num / sample_rate_den` = 16 MHz / 726) together with the IR sync
 channel.
+
+## weecorder_sync.py — IR sync code decoder and alignment
+
+Defines the cage IR sync code (backpack spec §8.1: 100 bit/s Manchester,
+320 ms frames = marker + 24-bit counter + CRC-4) and provides:
+
+- `decode(signal, fs)` — frames (marker sample index, counter) from a sampled
+  IR channel: the backpack's decimated IR stream or the DAQ loopback.
+- `align(frames_backpack, frames_daq, fs_bp, fs_daq)` — robust straight-line
+  map from backpack samples to DAQ samples (handles counter wrap and an
+  emitter reset), with residual RMS and the backpack clock error in ppm.
+- `python weecorder_sync.py selftest` — synthetic end-to-end check.
+
+The emitter is `../firmware/sync_emitter/sync_emitter.ino` (any Arduino,
+always on).

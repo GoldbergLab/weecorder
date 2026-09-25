@@ -561,6 +561,66 @@ only needs ~1 kHz).
   carrier gated into a code) rather than slow on/off makes detection
   immune to ambient light level and to brief shadowing.
 
+### 8.1 Sync code (decided 2026-09-25)
+
+**Why a code, not a pulse train.** Fine timing comes from edges: every
+transition the backpack sees is a timestamp good to one IR sample
+(~0.7 ms at the decimated rate, better with interpolation), and a straight
+line fitted through hundreds of them removes the clocks' ppm-level drift.
+Identity is the hard part: after the bird shadows the sensor for an
+unknown time, each edge must be recognisable without counting through the
+gap. So the emitter sends absolute frame numbers, and any single clean
+frame re-establishes alignment.
+
+**Code.** 100 bit/s Manchester (bit 10 ms; `1` = LOW→HIGH, `0` =
+HIGH→LOW). Frames of 32 bit-periods (320 ms, 3.125 frames/s) sent back to
+back forever:
+
+| Field | Length | Content |
+|---|---|---|
+| marker | 4 bit-periods | 20 ms HIGH then 20 ms LOW — a Manchester violation (data never holds a level > 10 ms), so it is unique |
+| counter | 24 bits, MSB first | free-running frame number; wraps every 2^24 frames = 62 days |
+| CRC | 4 bits | CRC-4-ITU (x⁴+x+1, init 0) over the counter |
+
+Manchester keeps the light DC-free with a transition at least every
+10 ms, so the receiver's threshold can track ambient IR (sun, room lights,
+video illuminators) with a 40 ms moving average. At the decimated IR rate
+(22 038.57/16 ≈ 1377 Hz) a half-bit is ~7 samples.
+
+**Generation: an always-on emitter, not the DAQ.** Because the emitted
+signal is looped back into the hardware-timed acquisition, the DAQ records
+what actually happened on the same clock as the cage microphones and
+cameras; the generator's own timing is irrelevant. An Arduino on permanent
+power (`firmware/sync_emitter/sync_emitter.ino`) drives the cage's IR LED
+strings through a logic-level MOSFET, and the same output pin feeds a DAQ
+input (AI through 1 kΩ, or DI direct) in the session's PyVAQ task. There
+is no daily "start the sync" step; the only session-time requirement is
+that the loopback channel is in the rig's saved acquisition config, and
+the decoder fails loudly if it finds no frames there. The sketch also
+emits the same counter at 2 bit/s on a second pin for a camera-visible
+LED (optional).
+
+**Decoding and alignment** (`host/weecorder_sync.py`): binarise with the
+moving-average midpoint; find markers as a falling edge with ≥ 20 ms of
+level on both sides; read the 28 data bits coherently at fixed offsets
+from the marker (clock error < 100 ppm is < 0.03 ms over a frame); keep
+frames whose CRC checks. Do this for the backpack IR stream and for the
+DAQ loopback, pair frames by counter value, and fit
+`DAQ_sample = offset + slope × backpack_sample` with sigma clipping.
+Repeated counter values — a 62-day wrap or an emitter reset mid-session —
+are resolved by taking the offset most candidate pairs agree on (1 s
+histogram) before the fit. The BLE START epoch gives the coarse ±1 s
+alignment that makes this unambiguous. Self-test
+(`python host/weecorder_sync.py selftest`): 37 ppm clock error, 7.5 s
+shadow, ambient offset and slow illumination drift, a wrap and a reset
+→ residual RMS ≈ 0.2 ms, mapping error < 0.02 ms, drift recovered to
+< 1 ppm.
+
+**Emitter power.** Manchester is 50 % duty, so LED strings run at half
+their rated average current. Aim for enough 850–950 nm irradiance at
+perch height to put the phototransistor mid-scale, not saturated: a
+saturated level hides the edge shape the decoder interpolates on.
+
 ## 9. Indicators
 
 Two 0603 LEDs, both driven low-side from GPIO through 1 kΩ (≈1 mA):
