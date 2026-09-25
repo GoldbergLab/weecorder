@@ -49,11 +49,41 @@ Defines the cage IR sync code (backpack spec §8.1: 100 bit/s Manchester,
 320 ms frames = marker + 24-bit counter + CRC-4) and provides:
 
 - `decode(signal, fs)` — frames (marker sample index, counter) from a sampled
-  IR channel: the backpack's decimated IR stream or the DAQ loopback.
+  IR channel: the backpack's IR stream or the DAQ loopback. Block-wise and
+  vectorised (about 1 min per 12 h of backpack IR); full yield down to a
+  3:1 signal-to-noise ratio.
 - `align(frames_backpack, frames_daq, fs_bp, fs_daq)` — robust straight-line
   map from backpack samples to DAQ samples (handles counter wrap and an
   emitter reset), with residual RMS and the backpack clock error in ppm.
+- `coverage_report(frames, fs, n_samples)` — per-session sync quality from
+  one stream alone: frames decoded vs expected, per-minute frame counts,
+  longest gap, the five largest gaps, and warnings.
+- `alignment_report(...)` — the same plus fit quality: pairs used, matched
+  fraction, residual RMS, clock error, and warnings.
 - `python weecorder_sync.py selftest` — synthetic end-to-end check.
+- `python weecorder_sync.py align <stem>_ir.wav <daq_loopback.wav|.npy|.txt>
+  [--fs-daq HZ]` — decode both, fit, and write `<stem>_sync.json` (the
+  alignment report). Warnings go to stderr; exit code 2 on SEVERE.
+
+### Sync quality warnings
+
+`weecorder_parse.py` runs the coverage analysis on every extracted session
+(skip with `--no-sync`) and stores it as the `sync` block of
+`<stem>_meta.json`; `align` stores the fuller record in `<stem>_sync.json`.
+Both print warnings to stderr:
+
+| condition | level | meaning |
+|---|---|---|
+| < 10 frames decoded | SEVERE | no alignment possible (emitter off, sensor dead, wrong channel) |
+| gap > 10 min without a frame | SEVERE | the fit bridges the gap on clock stability alone; a few ms of error possible inside it |
+| gap > 2 min | WARN | shadowed stretch; sub-ms alignment still expected (crystal drifts a few ppm) |
+| < 50 % of minutes contain a frame | WARN | mostly shadowed session |
+| residual RMS > 1 ms (align) | WARN | check sample rates and edge quality |
+| < 90 % of backpack frames found in DAQ record (align) | WARN | loopback channel incomplete |
+| clock error > 200 ppm (align) | WARN | wrong `fs` somewhere |
+
+The per-minute `frames_per_window` list (nominal 18.75 frames per minute)
+shows where in the session the shadowing happened.
 
 The emitter is `../firmware/sync_emitter/sync_emitter.ino` (any Arduino,
 always on).

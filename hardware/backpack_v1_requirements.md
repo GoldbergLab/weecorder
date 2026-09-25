@@ -600,9 +600,10 @@ the decoder fails loudly if it finds no frames there. The sketch also
 emits the same counter at 2 bit/s on a second pin for a camera-visible
 LED (optional).
 
-**Decoding and alignment** (`host/weecorder_sync.py`): binarise with the
-moving-average midpoint; find markers as a falling edge with ≥ 20 ms of
-level on both sides; read the 28 data bits coherently at fixed offsets
+**Decoding and alignment** (`host/weecorder_sync.py`): box-smooth over
+0.5 ms and binarise against the 40 ms moving-average midpoint, discarding
+level runs shorter than a third of a half-bit (glitches); find markers as
+a falling edge with ≥ 20 ms of level on both sides; read the 28 data bits coherently at fixed offsets
 from the marker (clock error < 100 ppm is < 0.03 ms over a frame); keep
 frames whose CRC checks. Do this for the backpack IR stream and for the
 DAQ loopback, pair frames by counter value, and fit
@@ -614,7 +615,23 @@ alignment that makes this unambiguous. Self-test
 (`python host/weecorder_sync.py selftest`): 37 ppm clock error, 7.5 s
 shadow, ambient offset and slow illumination drift, a wrap and a reset
 → residual RMS ≈ 0.2 ms, mapping error < 0.02 ms, drift recovered to
-< 1 ppm.
+< 1 ppm. Frame yield is complete down to a 3:1 signal-to-noise ratio on
+the IR channel and about 80 % at 2:1.
+
+**Quality record.** Shadowing (bird under a perch, sensor turned away)
+shows up as stretches with no decodable frames, and the fit simply
+interpolates across them on the backpack crystal's stability (a few ppm
+→ about 1 ms per 5 min). So the parser scores every session
+automatically: `weecorder_parse.py` decodes the IR stream of each
+extracted session and stores a `sync` block in `<stem>_meta.json` with
+frames decoded vs expected, per-minute frame counts, the longest gap and
+the five largest gaps; `weecorder_sync.py align` adds fit quality (pairs,
+matched fraction, residual RMS, clock error) to `<stem>_sync.json`. Both
+print warnings to stderr: SEVERE for fewer than 10 frames or a gap over
+10 min (alignment inside the gap may be off by milliseconds), WARN for a
+gap over 2 min, less than half the minutes covered, residual over 1 ms,
+under 90 % of frames matched, or an implausible clock error. Thresholds
+are constants at the top of the quality section of `weecorder_sync.py`.
 
 **Emitter power.** Manchester is 50 % duty, so LED strings run at half
 their rated average current. Aim for enough 850–950 nm irradiance at

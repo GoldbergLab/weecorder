@@ -22,7 +22,10 @@ For each session this writes:
   <stem>_imu_head.npz  head IMU: frame (audio frame index, float), ts_raw,
   <stem>_imu_body.npz  accel (g) and gyro (dps) arrays  [v2, if present]
   <stem>_meta.json     exact rational sample rate, device id, overruns, flags,
-                       state of charge, IMU config, chunk statistics
+                       state of charge, IMU config, chunk statistics, and a
+                       "sync" block: IR sync frames decoded, per-minute
+                       coverage, longest gap, and warnings (shadowing, weak
+                       signal). Warnings are also printed to stderr.
 
 The WAV header sample rate is rounded to an integer (22039 Hz); use the exact
 rational rate from the JSON (sample_rate_num / sample_rate_den) for cross-
@@ -135,13 +138,9 @@ def decode_imu_words(payload):
     tags = w[:, 0] >> 3
     vals = w[:, 1:7].copy().view("<i2").reshape(n, 3)
     ts_words = w[:, 1:5].copy().view("<u4").reshape(n)
-    ts_cur = np.zeros(n, dtype=np.float64)
-    cur = np.nan
-    out = []
-    for i in range(n):
-        if tags[i] == TAG_TIMESTAMP:
-            cur = float(ts_words[i])
-        ts_cur[i] = cur
+    is_ts = tags == TAG_TIMESTAMP
+    last = np.maximum.accumulate(np.where(is_ts, np.arange(n), -1))
+    ts_cur = np.where(last >= 0, ts_words[np.clip(last, 0, n - 1)].astype(np.float64), np.nan)
     is_a = tags == TAG_ACCEL
     is_g = tags == TAG_GYRO
     return ts_cur, is_a, is_g, vals
@@ -235,7 +234,7 @@ def write_wav(path, samples, rate_hz):
         w.writeframes(samples.astype("<i2").tobytes())
 
 
-def extract(path, out_dir, csv=False):
+def extract(path, out_dir, csv=False, sync=True):
     for name, hdr, data in iter_sessions(path):
         n_ch = hdr["num_channels"]
         imu_out, stats = {}, None
@@ -254,6 +253,15 @@ def extract(path, out_dir, csv=False):
             hdr["chunks"] = stats
         write_wav(out_dir / f"{name}_audio.wav", audio, hdr["sample_rate_hz"])
         write_wav(out_dir / f"{name}_ir.wav", ir, hdr["sample_rate_hz"])
+        if sync and len(ir):
+            try:
+                import weecorder_sync as ws
+                frames_sync = ws.decode(ir, hdr["sample_rate_hz"])
+                hdr["sync"] = ws.coverage_report(frames_sync, hdr["sample_rate_hz"], len(ir))
+                for wmsg in hdr["sync"]["warnings"]:
+                    print(f"  {name}: {wmsg}", file=sys.stderr)
+            except Exception as e:  # never let the quality check block extraction
+                hdr["sync"] = {"error": str(e), "warnings": [f"WARN: sync analysis failed: {e}"]}
         for imu_name, arrays in imu_out.items():
             np.savez(out_dir / f"{name}_imu_{imu_name}.npz",
                      **{k: v for k, v in arrays.items() if isinstance(v, np.ndarray)})
@@ -272,6 +280,9 @@ def extract(path, out_dir, csv=False):
                            delimiter=",", header="audio_frame,gx_dps,gy_dps,gz_dps", comments="")
         (out_dir / f"{name}_meta.json").write_text(json.dumps(hdr, indent=2, default=float))
         msg = f"{name}: {hdr['duration_s']:.1f} s, device {hdr['device_id']}, {hdr['overruns']} overruns"
+        if "sync" in hdr and "frames_decoded" in hdr["sync"]:
+            s = hdr["sync"]
+            msg += f", sync {s['frames_decoded']} frames ({s['windows_with_sync_pct']:.0f} % of minutes, longest gap {s['longest_gap_s']:.0f} s)"
         if imu_out:
             msg += ", IMU: " + ", ".join(f"{k} {len(v['accel_frame'])} samples" for k, v in imu_out.items())
         print(msg)
@@ -283,11 +294,12 @@ def main():
     ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("."),
                     help="output directory")
     ap.add_argument("--csv", action="store_true", help="also write IMU streams as CSV")
+    ap.add_argument("--no-sync", action="store_true", help="skip the IR sync coverage analysis")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     for f in args.files:
         try:
-            extract(f, args.out, csv=args.csv)
+            extract(f, args.out, csv=args.csv, sync=not args.no_sync)
         except ValueError as e:
             sys.exit(str(e))
 
