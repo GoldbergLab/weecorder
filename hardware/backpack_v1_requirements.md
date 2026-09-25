@@ -958,6 +958,17 @@ practiced on scrap before the backpack build.
   each drain is stamped with the audio frame index and the IMU timestamp so
   the parser fits IMU time to audio time. Bench item: confirm the FIFO burst
   read (`BURST_WORDS`) on real parts.
+- **Sensor check and running statistics — done 2026-09-25.** BLE `CHECK`
+  from IDLE enters a CHECK state: front end powered exactly as for START,
+  three SAADC buffers (1.1 s) and both IMU FIFOs captured into the idle
+  storage pools (no card writes, no new RAM), front end off again, capture
+  streamed over NUS with a CRC, back to IDLE. The host plots it and gives
+  PASS/WARN/FAIL verdicts (`host/weecorder_check.py`). During RECORDING the
+  storage writer summarises each buffer after committing it (min, max, DC,
+  RMS per channel, ~1 ms per buffer) and the IMU drain keeps the last
+  accel/gyro words; STATUS reports them, so a docked or in-cage bird can be
+  health-checked mid-session with no effect on the data path. State
+  transition table: `firmware/README.md` "State machine".
 - (Deferred) storage layer spanning two SD devices — only if an SD-NAND
   v2 ever uses the reserved CS1.
 - Fuel-gauge driver — done (`firmware/src/gauge.c`): STATUS reports soc=;

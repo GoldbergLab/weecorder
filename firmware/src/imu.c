@@ -1,6 +1,7 @@
 #include "imu.h"
 #include "storage.h"
 #include "acquisition.h"
+#include "stats.h"
 
 #include <string.h>
 #include <zephyr/kernel.h>
@@ -146,6 +147,7 @@ static void drain(struct imu_dev *d)
             }
             got += k;
         }
+        stats_imu_update(d->stream == STREAM_IMU_BODY ? 0 : 1, chunk, got * FIFO_WORD);
         storage_imu_chunk_submit(chunk, d->stream, got * FIFO_WORD, d->seq++, frame_index, imu_ts);
         words -= got;
         if (got == 0) {

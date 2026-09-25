@@ -43,6 +43,30 @@ gaps with their positions in the JSON. `test_parse_v2.py` builds a synthetic
 card image (dropped buffers, wrapped IMU timestamps, a v1 session) and checks
 the parser end to end.
 
+## weecorder_check.py — pre-flight sensor check
+
+`weecorder_ble.py check <device>` sends the BLE `CHECK` command: the
+backpack captures 1.1 s of audio, IR and both IMUs (nothing is written to
+the card), streams it back, and this module decodes it, judges it and
+draws it: audio waveform and spectrum, IR waveform with the decoded sync
+frames marked, accelerometer and gyroscope of both IMUs on the audio
+timeline, and a PASS/WARN/FAIL panel. Everything is saved as
+`check_<device>_<time>.npz` (arrays), `.json` (header, verdicts, sync
+frames) and `.png`. `--no-show` for unattended use, `--all` for every
+backpack in range. The verdicts:
+
+| check | FAIL | WARN |
+|---|---|---|
+| audio | DC within 5 % of a rail (front end unpowered, mic open, bias fault) | clipping; or flat (RMS < 1.5 LSB) |
+| IR sync | no modulation (emitter off, sensor shadowed or dead) | modulation but no valid frames; only 1 frame; saturating |
+| body IMU | no WHO_AM_I answer, or no FIFO samples | sample count off by > 30 %, or |accel| outside 0.8 to 1.2 g |
+| head | | detect line and head IMU disagree |
+| battery | | gauge < 20 % or < 3.5 V |
+
+The expected transfer time is 2 to 10 s depending on the central; Windows
+usually settles at the slow end. `python test_check.py` exercises the
+receiver, decoder and verdicts on a synthetic stream.
+
 ## weecorder_sync.py — IR sync code decoder and alignment
 
 Defines the cage IR sync code (backpack spec §8.1: 100 bit/s Manchester,

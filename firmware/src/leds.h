@@ -7,6 +7,7 @@
 enum led_state {
     LEDS_IDLE,       /* LED0 short blink every 2 s */
     LEDS_RECORDING,  /* LED0 1 Hz heartbeat */
+    LEDS_CHECK,      /* LED0 2 Hz blink (sensor check running) */
     LEDS_OFFLOAD,    /* LED1 solid */
 };
 

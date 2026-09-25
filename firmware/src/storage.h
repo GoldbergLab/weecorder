@@ -159,6 +159,28 @@ void storage_imu_chunk_submit(uint8_t *buf, enum wee_stream stream, uint32_t byt
                               uint32_t seq, uint32_t frame_index, uint32_t imu_timestamp);
 
 /*
+ * Capture mode (CHECK state): no session on the card. SAADC buffers are kept
+ * in the pool as they complete (up to n_saadc, at most NUM_BUFFERS - 1;
+ * take_free then returns NULL and the SAADC simply stops), IMU chunks are
+ * copied into the last pool buffer as capture records and released at once.
+ * Results stay valid until the next storage_session_open / capture_begin.
+ */
+struct capture_imu_record {
+    uint8_t  stream;            /* enum wee_stream */
+    uint8_t  flags;
+    uint16_t bytes;             /* raw FIFO word bytes following this record */
+    uint32_t frame_index;       /* audio frame index at the drain */
+    uint32_t imu_timestamp;     /* IMU TIMESTAMP0..3 at the drain */
+} __packed;
+
+void storage_capture_begin(uint32_t n_saadc);
+int storage_capture_wait(k_timeout_t timeout);      /* 0 once n_saadc buffers are in */
+uint32_t storage_capture_saadc_count(void);
+const int16_t *storage_capture_saadc(uint32_t i);   /* BUFFER_SAMPLES interleaved */
+const uint8_t *storage_capture_imu(uint32_t *bytes);
+void storage_capture_end(void);
+
+/*
  * Consume filled buffers/chunks and write them to disk. Returns after a
  * finalize request, once the queue is drained and the directory is up to date.
  */

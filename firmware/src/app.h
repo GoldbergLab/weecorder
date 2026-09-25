@@ -4,9 +4,12 @@
 #include <stdint.h>
 
 /*
- * Top-level device state machine (owned by main.c):
+ * Top-level device state machine (owned by main.c). Full transition table
+ * in firmware/README.md "State machine".
  *
  *   IDLE ---START (BLE cmd or button)---> RECORDING
+ *   IDLE ---CHECK (BLE cmd)-------------> CHECK      (capture ~1.1 s, stream
+ *                                                     it over BLE, back to IDLE)
  *   RECORDING ---STOP (BLE cmd)---------> IDLE       (session finalized)
  *   any state ---first USB command------> OFFLOAD    (terminal; a reboot on
  *                                                     USB unplug returns to IDLE)
@@ -14,6 +17,7 @@
 enum app_state {
     APP_IDLE,
     APP_RECORDING,
+    APP_CHECK,
     APP_OFFLOAD,
 };
 
@@ -23,6 +27,9 @@ const char *app_state_str(void);
 /* Begin a session. epoch = host wall-clock seconds, or 0 if unknown.
  * Returns 0, or -EBUSY if not in IDLE. */
 int app_request_start(uint32_t epoch);
+
+/* Run the sensor check (check.h). Returns 0, or -EBUSY if not in IDLE. */
+int app_request_check(void);
 
 /* End the session (asynchronous drain+finalize). 0 or -EBUSY if not recording. */
 int app_request_stop(void);

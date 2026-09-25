@@ -67,12 +67,53 @@ the dock's slot-1 Cortex connector (needs the SEGGER J-Link driver):
 - Boot → IDLE: green blinks briefly every 2 s; the AFE is unpowered.
 - START (BLE) → AFE_EN driven low, 1 s settle, session opened, SAADC runs;
   green 1 Hz heartbeat. STOP → session finalized, AFE off, back to IDLE.
+- CHECK (BLE) → same power-up, 1.1 s of every sensor captured in RAM and
+  streamed back over BLE (green 2 Hz), then back to IDLE with the front end
+  off. `host/weecorder_ble.py check` plots it and prints PASS/WARN/FAIL.
 - Amber: solid in USB offload; a short blink every 2 s if a warning is
   latched. Fatal errors: amber steady while green blinks the error code
   (`enum wee_err`) N times, repeated. (The DK shows the 4-bit code on its
   four LEDs instead.)
 - `STATUS` over BLE reports `head=1|0|na`: the head-cable detect line read
-  live (1 attached, 0 open/unseated/broken, `na` on boards without it).
+  live (1 attached, 0 open/unseated/broken, `na` on boards without it),
+  and the running sensor statistics (`src/stats.h`): `audio_dc/rms/min/max`
+  and `ir_dc/rms/min/max` in ADC LSB over the last buffer written,
+  `body_imu`/`head_imu` = last accel x,y,z / gyro x,y,z raw words, `buf` =
+  buffers summarised, `stats_age_s`. The writer computes them after
+  committing each buffer (about 1 ms per 372 ms buffer, no extra RAM), so
+  polling STATUS during a session costs the data path nothing.
+
+
+## State machine
+
+`main.c` owns one top-level state (`enum app_state`, `src/app.h`). BLE
+commands and the USB service only *request* transitions; the main thread
+performs them, so every entry and exit sequence runs in one place.
+
+| State | What is running | Green LED | Accepted commands |
+|---|---|---|---|
+| IDLE | nothing: AFE unpowered, IMUs in power-down, SAADC off; battery sampled every 30 s; advertising | short blink every 2 s | STATUS, START, CHECK, IDENT |
+| RECORDING | AFE on; SAADC → storage writer → card; IMU drain thread; per-buffer statistics | 1 Hz heartbeat | STATUS, STOP, IDENT |
+| CHECK | AFE on; SAADC and IMUs into the idle pools for 1.1 s, then AFE off and the capture streamed over BLE | 2 Hz blink | STATUS and IDENT until the stream starts, then nothing (replies would corrupt the stream) |
+| OFFLOAD | USB CDC service serving the card read-only; acquisition stopped, session finalized | off, amber solid | STATUS, IDENT (START/CHECK/STOP refused) |
+| FATAL | halted in `leds_fatal()` | blinks the error code, amber steady | none |
+
+| From | Event | Actions | To |
+|---|---|---|---|
+| power on / reset | | mount card, init LEDs/AFE/head detect, probe IMUs, init USB and BLE, advertise | IDLE |
+| IDLE | `START [epoch]` (BLE) or DK button | sample battery; AFE on and 1 s warm-up; read gauge and head detect; probe IMUs; open session (header + superblock); reset statistics; SAADC start; IMU start | RECORDING |
+| IDLE | `CHECK` (BLE) | AFE on and 1 s warm-up; reset statistics; capture 3 SAADC buffers and both IMU FIFOs into the pools; IMU stop, SAADC stop, AFE off; summarise; stream SNAP over BLE (2 to 10 s) | CHECK, then IDLE |
+| RECORDING | `STOP` (BLE) | IMU stop; SAADC stop; writer drains its queue; directory and session header finalized; AFE off | IDLE |
+| RECORDING | first USB command (docked) | IMU stop; SAADC stop; finalize as for STOP; serve the disk | OFFLOAD |
+| IDLE or CHECK | first USB command | a running check finishes (and returns to the caller) first; serve the disk | OFFLOAD |
+| OFFLOAD | USB VBUS removed | cold reboot | IDLE (via reset) |
+| RECORDING | writer stalls (card busy) | oldest unwritten buffer is reused, overrun counter incremented, amber warning latched; recording continues | RECORDING |
+| any | card write failure, disk full, SAADC/timer init failure | halt, blink the `enum wee_err` code | FATAL |
+
+Rejected requests answer `ERR not idle` (START or CHECK outside IDLE) or
+`ERR not recording` (STOP outside RECORDING). A CHECK leaves the device in
+exactly its pre-START condition, so `check` followed by `start` behaves as
+`start` alone.
 
 ## Status / roadmap
 
@@ -84,7 +125,7 @@ the dock's slot-1 Cortex connector (needs the SEGGER J-Link driver):
 - [x] IDLE/RECORDING state machine; recording starts on BLE START (or DK
       button 1), not at boot
 - [x] BLE control plane (`src/ble_ctrl.c`): NUS commands STATUS / START
-      [epoch] / STOP / IDENT — works mid-recording too; + `../host/weecorder_ble.py`
+      [epoch] / STOP / CHECK / IDENT — works mid-recording too; + `../host/weecorder_ble.py`
 - [x] Battery voltage via SAADC VDD input (sampled while idle & at START,
       logged in session header, reported over BLE)
 - [x] Custom board `weecorder_v1` with the rev 0.4 pin map; AFE_EN gating
@@ -97,6 +138,12 @@ the dock's slot-1 Cortex connector (needs the SEGGER J-Link driver):
       detect / IMU-present flags in the session header; STATUS reports
       soc= and imu_chunks=. IR stays at the full 22 kHz rate (decimation
       dropped: capacity is not a constraint with a 32 GB card).
+- [x] Sensor check (2026-09-25): BLE `CHECK` runs the CHECK state
+      (`src/check.c`): 3 SAADC buffers + both IMU FIFOs captured into the
+      idle pools, streamed over NUS with a CRC, assessed and plotted by
+      `../host/weecorder_check.py`. Running per-buffer statistics
+      (`src/stats.c`) in STATUS for mid-session health checks. BLE link
+      tuned for the transfer (DLE 251, 2M PHY, 7.5 to 15 ms interval).
 - [ ] Bench-verify the LSM6DSO FIFO burst read (imu.c BURST_WORDS) and the
       timestamp-batching configuration on real parts
 - [ ] WEE_LOW_BAT threshold behavior (needs real battery discharge curve)

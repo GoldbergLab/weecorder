@@ -15,4 +15,6 @@ target_sources(app PRIVATE
   src/headboard.c
   src/imu.c
   src/gauge.c
+  src/stats.c
+  src/check.c
 )

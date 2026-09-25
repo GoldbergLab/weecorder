@@ -63,6 +63,9 @@ static void ticker_fn(struct k_timer *timer)
     case LEDS_RECORDING:
         gpio_pin_set_dt(&leds[0], (tick % 4) < 2);
         break;
+    case LEDS_CHECK:
+        gpio_pin_set_dt(&leds[0], (tick % 2) == 0);
+        break;
     case LEDS_OFFLOAD:
         gpio_pin_set_dt(&leds[0], 0);
         break;

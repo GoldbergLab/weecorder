@@ -14,12 +14,17 @@
 #include "headboard.h"
 #include "imu.h"
 #include "gauge.h"
+#include "check.h"
+#include "stats.h"
 
 LOG_MODULE_REGISTER(weecorder, LOG_LEVEL_INF);
 
 static volatile enum app_state state = APP_IDLE;
 static K_SEM_DEFINE(start_sem, 0, 1);
 static uint32_t pending_epoch;
+
+enum app_request { REQ_START, REQ_CHECK };
+static volatile enum app_request pending_request;
 
 static uint32_t battery_mv;
 static int64_t battery_sampled_at;
@@ -34,6 +39,7 @@ const char *app_state_str(void)
     switch (state) {
     case APP_IDLE:      return "idle";
     case APP_RECORDING: return "recording";
+    case APP_CHECK:     return "check";
     case APP_OFFLOAD:   return "offload";
     }
     return "?";
@@ -45,6 +51,17 @@ int app_request_start(uint32_t epoch)
         return -EBUSY;
     }
     pending_epoch = epoch;
+    pending_request = REQ_START;
+    k_sem_give(&start_sem);
+    return 0;
+}
+
+int app_request_check(void)
+{
+    if (state != APP_IDLE) {
+        return -EBUSY;
+    }
+    pending_request = REQ_CHECK;
     k_sem_give(&start_sem);
     return 0;
 }
@@ -169,6 +186,19 @@ int main(void)
         LOG_INF("head board: %d (1 present, 0 absent, <0 not fitted)",
                 headboard_present());
 
+        if (pending_request == REQ_CHECK) {
+            state = APP_CHECK;
+            leds_set_state(LEDS_CHECK);
+            LOG_INF("sensor check");
+            int rc = check_run();
+
+            LOG_INF("check finished: %d", rc);
+            if (state == APP_OFFLOAD) {
+                goto offload;
+            }
+            continue;   /* back to IDLE, front end off, ready for START */
+        }
+
         /* Power the analog front end and let its bias networks settle
          * before the first sample; a no-op with zero wait on the DK. */
         afe_enable(true);
@@ -207,6 +237,7 @@ int main(void)
             info.flags |= SESSION_FLAG_HEAD_IMU;
         }
 
+        stats_reset();
         err = storage_session_open(&info);
         if (err != WEE_OK) {
             LOG_ERR("session open failed: %d", err);

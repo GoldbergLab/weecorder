@@ -12,6 +12,7 @@
  */
 #include "storage.h"
 #include "leds.h"
+#include "stats.h"
 
 #include <string.h>
 #include <zephyr/kernel.h>
@@ -58,6 +59,16 @@ static uint32_t next_data_sector;
 static uint32_t disk_sector_count;
 static uint32_t overruns;
 static uint32_t saadc_chunks, imu_chunks;
+
+/* Capture mode (CHECK state), see storage.h. The IMU capture area is the
+ * pool buffer the SAADC never gets in capture mode. */
+static bool capture_mode;
+static int16_t *capture_bufs[NUM_BUFFERS];
+static volatile uint32_t capture_count, capture_target;
+static uint32_t capture_imu_bytes;
+static K_SEM_DEFINE(capture_sem, 0, 1);
+#define CAPTURE_IMU_AREA  ((uint8_t *)saadc_pool[NUM_BUFFERS - 1])
+#define CAPTURE_IMU_CAP   (BUFFER_SAMPLES * sizeof(int16_t))
 
 static enum wee_err write_superblock(void)
 {
@@ -191,6 +202,9 @@ int16_t *storage_buffer_take_free(void)
     if (k_msgq_get(&saadc_free_q, &buf, K_NO_WAIT) == 0) {
         return buf;
     }
+    if (capture_mode) {
+        return NULL; /* capture complete; the SAADC stops after this buffer */
+    }
     /* Pool exhausted: sacrifice the oldest unwritten SAADC item. IMU items
      * ahead of it in the queue are left alone (they are small). */
     struct write_item it;
@@ -217,6 +231,16 @@ int16_t *storage_buffer_take_free(void)
 
 void storage_buffer_submit_full(int16_t *buf, uint32_t seq)
 {
+    if (capture_mode) {
+        if (capture_count < capture_target) {
+            capture_bufs[capture_count] = buf;
+            capture_count++;
+            if (capture_count == capture_target) {
+                k_sem_give(&capture_sem);
+            }
+        }
+        return;
+    }
     struct write_item it = {
         .stream = STREAM_SAADC,
         .data = (uint8_t *)buf,
@@ -242,6 +266,22 @@ uint8_t *storage_imu_chunk_take_free(k_timeout_t timeout)
 void storage_imu_chunk_submit(uint8_t *buf, enum wee_stream stream, uint32_t bytes,
                               uint32_t seq, uint32_t frame_index, uint32_t imu_timestamp)
 {
+    if (capture_mode) {
+        struct capture_imu_record rec = {
+            .stream = stream,
+            .bytes = (uint16_t)MIN(bytes, IMU_CHUNK_BYTES),
+            .frame_index = frame_index,
+            .imu_timestamp = imu_timestamp,
+        };
+
+        if (capture_imu_bytes + sizeof(rec) + rec.bytes <= CAPTURE_IMU_CAP) {
+            memcpy(CAPTURE_IMU_AREA + capture_imu_bytes, &rec, sizeof(rec));
+            memcpy(CAPTURE_IMU_AREA + capture_imu_bytes + sizeof(rec), buf, rec.bytes);
+            capture_imu_bytes += sizeof(rec) + rec.bytes;
+        }
+        k_msgq_put(&imu_free_q, &buf, K_NO_WAIT);
+        return;
+    }
     struct write_item it = {
         .stream = stream,
         .data = buf,
@@ -254,6 +294,52 @@ void storage_imu_chunk_submit(uint8_t *buf, enum wee_stream stream, uint32_t byt
     if (k_msgq_put(&write_q, &it, K_NO_WAIT) != 0) {
         k_msgq_put(&imu_free_q, &buf, K_NO_WAIT); /* dropped; IMU records are best-effort */
     }
+}
+
+void storage_capture_begin(uint32_t n_saadc)
+{
+    k_msgq_purge(&saadc_free_q);
+    k_msgq_purge(&imu_free_q);
+    k_msgq_purge(&write_q);
+    for (int i = 0; i < NUM_BUFFERS - 1; i++) {
+        int16_t *p = saadc_pool[i];
+        k_msgq_put(&saadc_free_q, &p, K_NO_WAIT);
+    }
+    for (int i = 0; i < NUM_IMU_CHUNKS; i++) {
+        uint8_t *p = imu_pool[i];
+        k_msgq_put(&imu_free_q, &p, K_NO_WAIT);
+    }
+    capture_count = 0;
+    capture_target = MIN(n_saadc, NUM_BUFFERS - 1);
+    capture_imu_bytes = 0;
+    k_sem_reset(&capture_sem);
+    capture_mode = true;
+}
+
+int storage_capture_wait(k_timeout_t timeout)
+{
+    return k_sem_take(&capture_sem, timeout);
+}
+
+uint32_t storage_capture_saadc_count(void)
+{
+    return capture_count;
+}
+
+const int16_t *storage_capture_saadc(uint32_t i)
+{
+    return i < capture_count ? capture_bufs[i] : NULL;
+}
+
+const uint8_t *storage_capture_imu(uint32_t *bytes)
+{
+    *bytes = capture_imu_bytes;
+    return CAPTURE_IMU_AREA;
+}
+
+void storage_capture_end(void)
+{
+    capture_mode = false;
 }
 
 static void update_directory(void)
@@ -313,6 +399,8 @@ void storage_run(void)
         write_chunk(&it);
         if (it.stream == STREAM_SAADC) {
             int16_t *p = (int16_t *)it.data;
+
+            stats_saadc_update(p); /* ~1 ms; STATUS reads the result */
             k_msgq_put(&saadc_free_q, &p, K_NO_WAIT);
             saadc_chunks++;
         } else {
