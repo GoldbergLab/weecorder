@@ -13,4 +13,6 @@ target_sources(app PRIVATE
   src/ble_ctrl.c
   src/afe.c
   src/headboard.c
+  src/imu.c
+  src/gauge.c
 )

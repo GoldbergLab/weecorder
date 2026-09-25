@@ -4,6 +4,7 @@
 #include "leds.h"
 #include "weecorder.h"
 #include "headboard.h"
+#include "gauge.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -86,7 +87,14 @@ static void reply(struct bt_conn *conn, const char *s)
 static void handle_status(struct bt_conn *conn)
 {
     struct storage_status st;
-    char buf[224];
+    char buf[256];
+    uint32_t vcell_mv = 0;
+    uint16_t soc = 0xFFFF;
+    char soc_str[12] = "na";
+
+    if (gauge_read(&vcell_mv, &soc) == 0) {
+        snprintf(soc_str, sizeof(soc_str), "%u.%02u", soc / 100, soc % 100);
+    }
     uint32_t batt_age;
     uint32_t batt = app_battery_mv(&batt_age);
     int head = headboard_present();
@@ -96,13 +104,13 @@ static void handle_status(struct bt_conn *conn)
 
     storage_status_get(&st);
     snprintf(buf, sizeof(buf),
-             "state=%s id=%08x up_s=%lld batt_mv=%u batt_age_s=%u head=%s "
-             "disk_mib=%u written_mib=%u session=%u overruns=%u\nOK\n",
+             "state=%s id=%08x up_s=%lld batt_mv=%u batt_age_s=%u head=%s soc=%s "
+             "disk_mib=%u written_mib=%u session=%u overruns=%u imu_chunks=%u\nOK\n",
              app_state_str(), storage_device_id(),
-             k_uptime_get() / 1000, batt, batt_age, head_str,
+             k_uptime_get() / 1000, batt, batt_age, head_str, soc_str,
              (uint32_t)((uint64_t)st.disk_sectors * 512 / (1024 * 1024)),
              (uint32_t)((uint64_t)st.session_sectors * 512 / (1024 * 1024)),
-             st.session_index, st.overruns);
+             st.session_index, st.overruns, st.imu_chunks);
     reply(conn, buf);
 }
 

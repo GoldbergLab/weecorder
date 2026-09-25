@@ -33,6 +33,16 @@ cross-device alignment use the exact rational rate in the JSON
 (`sample_rate_num / sample_rate_den` = 16 MHz / 726) together with the IR sync
 channel.
 
+## Layout v2 (2026-09-25)
+
+`weecorder_parse.py` reads both layouts. v2 sessions add `<stem>_imu_head.npz`
+and `<stem>_imu_body.npz` (accelerometer in g, gyroscope in dps, each sample
+placed on the audio frame axis by a per-session fit of the IMU's own 25 µs
+clock to the audio counter) and report dropped SAADC buffers as zero-filled
+gaps with their positions in the JSON. `test_parse_v2.py` builds a synthetic
+card image (dropped buffers, wrapped IMU timestamps, a v1 session) and checks
+the parser end to end.
+
 ## weecorder_sync.py — IR sync code decoder and alignment
 
 Defines the cage IR sync code (backpack spec §8.1: 100 bit/s Manchester,

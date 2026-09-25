@@ -926,23 +926,25 @@ practiced on scrap before the backpack build.
   header. When a future head board carries a sensor on that conductor,
   the same pin becomes SAADC ch2 and the detect logic moves to the head
   IMU's I²C acknowledge.
-- **Chunked container format, layout v2:** the write stream becomes 32 KiB
-  chunks, each with a small header {magic, stream id, sequence, first
-  sample index / timestamp, payload length}. Streams: 0 audio (12-bit
-  packed), 1 IR (decimated 16:1, 12-bit packed), 2 head IMU, 3 body IMU.
-  The parser demultiplexes to WAV (audio, IR) + NPY/CSV (IMU) + JSON.
-- **12-bit sample packing** (2 samples / 3 bytes) and **IR decimation
-  16:1** in the storage path — no longer needed for capacity with a 32 GB
-  card, but they still halve offload time; keep them in the plan.
-- **IMU FIFO driver:** thin I²C reader for the LSM6DSO FIFO (tag + 25 µs
-  hardware timestamp per record), drained every ~250 ms by a low-priority
-  thread; each drain is stamped with the current audio sample counter so
-  the parser can align IMU records to audio to better than a millisecond.
+- **Chunked container format, layout v2 — done 2026-09-25.** Every SAADC
+  DMA buffer is written unchanged (interleaved audio + IR at full rate)
+  behind a one-sector chunk header {magic, stream, sequence, audio frame
+  index, payload length}; IMU FIFO drains are their own chunks with the
+  audio frame index and the IMU's timestamp counter at the drain. Streams:
+  0 SAADC, 2 head IMU, 3 body IMU. Dropped buffers are visible as sequence
+  gaps rather than silently shifting time. 12-bit packing and IR
+  decimation were dropped: capacity is not a constraint with a 32 GB card
+  and full-rate IR gives the sync decoder the best edges.
+- **IMU FIFO driver — done 2026-09-25** (`firmware/src/imu.c`): register-level
+  I²C reader for both LSM6DSOs (208 Hz, ±8 g, ±2000 dps, FIFO continuous,
+  timestamp every sample), drained every 250 ms by a low-priority thread;
+  each drain is stamped with the audio frame index and the IMU timestamp so
+  the parser fits IMU time to audio time. Bench item: confirm the FIFO burst
+  read (`BURST_WORDS`) on real parts.
 - (Deferred) storage layer spanning two SD devices — only if an SD-NAND
   v2 ever uses the reserved CS1.
-- Fuel-gauge driver (MAX17048 is trivial I²C); STATUS reports SOC/mV live
-  during recording, plus per-stream sample counts so a dead head cable is
-  visible over BLE.
+- Fuel-gauge driver — done (`firmware/src/gauge.c`): STATUS reports soc=;
+  the session header records state of charge and which IMUs answered.
 - AFE_EN gating tied to the IDLE/RECORDING state machine: drive P0.09
   low, wait ~1 s for the bias networks to settle (R6·C3 dominates), then
   start the SAADC;

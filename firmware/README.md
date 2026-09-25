@@ -3,8 +3,8 @@
 Rewrite of the legacy nRF5 SDK firmware (see `../legacy/`) targeting the
 nRF52840. Records 2 interleaved SAADC channels — bone-conduction audio and
 the cage-wide IR sync signal — at 16 MHz/726 ≈ 22 038.57 Hz per channel to
-a microSD card over SPI as raw sequential blocks (no filesystem; layout
-documented in `src/storage.c`).
+a microSD card over SPI as raw sequential blocks (no filesystem; layout v2
+documented in `src/storage.h`: chunked audio+IR, head/body IMU streams).
 
 ## Targets
 
@@ -89,7 +89,15 @@ the dock's slot-1 Cortex connector (needs the SEGGER J-Link driver):
       logged in session header, reported over BLE)
 - [x] Custom board `weecorder_v1` with the rev 0.4 pin map; AFE_EN gating
       with 1 s warm-up; head-cable detect in STATUS
-- [ ] Head detect flag in the session header (arrives with container v2)
-- [ ] Fuel-gauge (MAX17048) and IMU (LSM6DSO FIFO) drivers on `i2c0`
+- [x] Storage layout v2 (2026-09-25): every SAADC buffer written as a chunk
+      with a header (stream, sequence number, audio frame index), so dropped
+      buffers show as gaps instead of silently shifting time; LSM6DSO body and
+      head IMU FIFO streams (208 Hz, per-sample timestamps) drained every
+      250 ms into their own chunks; MAX17048 state of charge and the head-
+      detect / IMU-present flags in the session header; STATUS reports
+      soc= and imu_chunks=. IR stays at the full 22 kHz rate (decimation
+      dropped: capacity is not a constraint with a 32 GB card).
+- [ ] Bench-verify the LSM6DSO FIFO burst read (imu.c BURST_WORDS) and the
+      timestamp-batching configuration on real parts
 - [ ] WEE_LOW_BAT threshold behavior (needs real battery discharge curve)
 - [ ] Analog front-end gain/reference tuning against the real Knowles BU-27135

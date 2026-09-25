@@ -1,22 +1,35 @@
 #!/usr/bin/env python3
-"""Parse Weecorder recordings into WAV + metadata JSON.
+"""Parse Weecorder recordings into WAV + IMU arrays + metadata JSON.
 
 Successor to legacy/readWeecorderData.m. Accepts either:
   - a .wee session file from weecorder_offload.py (session header + data), or
   - a full raw disk image (superblock at sector 0), e.g. dd'd from a card —
     every session it lists is extracted.
 
+Layouts:
+  v1  interleaved int16 [audio, ir] frames straight after the header.
+  v2  a sequence of chunks, each a 512-byte header + payload sectors:
+        stream 0  SAADC   one DMA buffer of interleaved frames (seq = buffer
+                          number; a gap in seq = dropped buffers, filled with
+                          zeros here and reported)
+        stream 2  head IMU  raw LSM6DSO FIFO words (tag + 6 bytes), with the
+        stream 3  body IMU  audio frame index and the IMU's own timestamp at
+                          the moment of the drain
+
 For each session this writes:
-  <stem>_audio.wav   channel 0 (bone-conduction mic), 16-bit mono
-  <stem>_ir.wav      channel 1 (IR sync), 16-bit mono
-  <stem>_meta.json   exact rational sample rate, device id, overruns, etc.
+  <stem>_audio.wav     channel 0 (bone-conduction mic), 16-bit mono
+  <stem>_ir.wav        channel 1 (IR sync), 16-bit mono
+  <stem>_imu_head.npz  head IMU: frame (audio frame index, float), ts_raw,
+  <stem>_imu_body.npz  accel (g) and gyro (dps) arrays  [v2, if present]
+  <stem>_meta.json     exact rational sample rate, device id, overruns, flags,
+                       state of charge, IMU config, chunk statistics
 
 The WAV header sample rate is rounded to an integer (22039 Hz); use the exact
 rational rate from the JSON (sample_rate_num / sample_rate_den) for cross-
-device alignment against the IR sync sequence.
+device alignment against the IR sync code (weecorder_sync.py).
 
 Usage:
-    python weecorder_parse.py FILE [FILE ...] [--out DIR]
+    python weecorder_parse.py FILE [FILE ...] [--out DIR] [--csv]
 
 Requires numpy.
 """
@@ -33,20 +46,29 @@ import numpy as np
 SECTOR = 512
 SB_MAGIC = 0x43454557      # "WEEC"
 SESSION_MAGIC = 0x53455357  # "WSES"
+CHUNK_MAGIC = 0x4B484357   # "WCHK"
 
-# storage.h struct session_header (little-endian)
-SESSION_HDR = struct.Struct("<IHHIIHHIIIHH")
+# storage.h struct session_header: v1 part (36 bytes) + v2 additions (20 bytes)
+SESSION_HDR_V1 = struct.Struct("<IHHIIHHIIIHH")
+SESSION_HDR_V2 = struct.Struct("<HHHHIII")
+CHUNK_HDR = struct.Struct("<IHBBIIHHIIII")
+
+STREAM_SAADC, STREAM_IMU_HEAD, STREAM_IMU_BODY = 0, 2, 3
+FLAG_NAMES = {0: "head_present", 1: "body_imu", 2: "head_imu", 3: "gauge"}
+
+# LSM6DSO FIFO tags
+TAG_GYRO, TAG_ACCEL, TAG_TIMESTAMP = 0x01, 0x02, 0x04
 
 
 def parse_session_header(raw):
     (magic, version, num_channels, rate_num, rate_den,
-     bits, _pad, overruns, device_id,
-     start_epoch, start_battery_mv, _pad2) = SESSION_HDR.unpack_from(raw)
+     bits, chunk_sectors, overruns, device_id,
+     start_epoch, start_battery_mv, flags) = SESSION_HDR_V1.unpack_from(raw)
     if magic != SESSION_MAGIC:
         raise ValueError("not a session header (bad magic)")
     if bits != 16:
         raise ValueError(f"unsupported sample width: {bits}")
-    return {
+    hdr = {
         "layout_version": version,
         "num_channels": num_channels,
         "sample_rate_num": rate_num,
@@ -58,6 +80,17 @@ def parse_session_header(raw):
         "start_epoch": start_epoch,     # host wall-clock at START, 0 if unknown
         "start_battery_mv": start_battery_mv,
     }
+    if version >= 2:
+        (soc, odr, afs, gfs, ts_ns, n_saadc, n_imu) = SESSION_HDR_V2.unpack_from(raw, SESSION_HDR_V1.size)
+        hdr.update({
+            "chunk_data_sectors": chunk_sectors,
+            "flags": {name: bool(flags & (1 << bit)) for bit, name in FLAG_NAMES.items()},
+            "start_soc_pct": None if soc == 0xFFFF else soc / 100.0,
+            "imu": {"odr_hz": odr, "accel_fs_g": afs, "gyro_fs_dps": gfs, "timestamp_lsb_ns": ts_ns},
+            "saadc_chunks_at_finalize": n_saadc,
+            "imu_chunks_at_finalize": n_imu,
+        })
+    return hdr
 
 
 def iter_sessions(path):
@@ -80,6 +113,120 @@ def iter_sessions(path):
         raise ValueError(f"{path}: unrecognized file (magic {magic:#010x})")
 
 
+def iter_chunks(data):
+    """Yield (header_dict, payload_bytes) for a v2 chunk sequence."""
+    off = 0
+    while off + SECTOR <= len(data):
+        (magic, version, stream, flags, seq, payload_bytes, payload_sectors,
+         record_size, frame_index, uptime_ms, imu_ts, _res) = CHUNK_HDR.unpack_from(data, off)
+        if magic != CHUNK_MAGIC:
+            break  # end of written data (or corruption): stop here
+        start = off + SECTOR
+        yield {"stream": stream, "seq": seq, "payload_bytes": payload_bytes,
+               "record_size": record_size, "frame_index": frame_index,
+               "uptime_ms": uptime_ms, "imu_timestamp": imu_ts}, data[start:start + payload_bytes]
+        off = start + payload_sectors * SECTOR
+
+
+def decode_imu_words(payload):
+    """Raw FIFO words -> (ts_raw, kind, x, y, z) per sensor record. kind: 'a' or 'g'."""
+    n = len(payload) // 7
+    w = np.frombuffer(payload[:n * 7], dtype=np.uint8).reshape(n, 7)
+    tags = w[:, 0] >> 3
+    vals = w[:, 1:7].copy().view("<i2").reshape(n, 3)
+    ts_words = w[:, 1:5].copy().view("<u4").reshape(n)
+    ts_cur = np.zeros(n, dtype=np.float64)
+    cur = np.nan
+    out = []
+    for i in range(n):
+        if tags[i] == TAG_TIMESTAMP:
+            cur = float(ts_words[i])
+        ts_cur[i] = cur
+    is_a = tags == TAG_ACCEL
+    is_g = tags == TAG_GYRO
+    return ts_cur, is_a, is_g, vals
+
+
+def assemble_v2(hdr, data):
+    """Return (audio, ir, imu dict, stats) for a v2 session."""
+    n_ch = hdr["num_channels"]
+    frames_per_buffer = None
+    audio_chunks = []
+    imu = {STREAM_IMU_HEAD: [], STREAM_IMU_BODY: []}
+    stats = {"saadc_chunks": 0, "imu_chunks": {"head": 0, "body": 0}, "dropped_buffers": 0,
+             "seq_gaps": []}
+    expected_seq = 0
+    for ch, payload in iter_chunks(data):
+        if ch["stream"] == STREAM_SAADC:
+            frames = np.frombuffer(payload, dtype="<i2")
+            frames = frames[:len(frames) - len(frames) % n_ch].reshape(-1, n_ch)
+            if frames_per_buffer is None:
+                frames_per_buffer = len(frames)
+            if ch["seq"] > expected_seq:
+                gap = ch["seq"] - expected_seq
+                stats["dropped_buffers"] += gap
+                stats["seq_gaps"].append({"after_seq": expected_seq - 1, "missing": gap,
+                                          "frame_index": expected_seq * frames_per_buffer})
+                audio_chunks.append(np.zeros((gap * frames_per_buffer, n_ch), dtype="<i2"))
+            expected_seq = ch["seq"] + 1
+            audio_chunks.append(frames)
+            stats["saadc_chunks"] += 1
+        elif ch["stream"] in imu:
+            imu[ch["stream"]].append((ch, payload))
+            stats["imu_chunks"]["head" if ch["stream"] == STREAM_IMU_HEAD else "body"] += 1
+    frames = np.concatenate(audio_chunks) if audio_chunks else np.zeros((0, n_ch), dtype="<i2")
+
+    imu_out = {}
+    accel_fs = hdr["imu"]["accel_fs_g"]
+    gyro_fs = hdr["imu"]["gyro_fs_dps"]
+    ts_lsb_s = hdr["imu"]["timestamp_lsb_ns"] * 1e-9
+    fs = hdr["sample_rate_hz"]
+    for stream, name in ((STREAM_IMU_HEAD, "head"), (STREAM_IMU_BODY, "body")):
+        chunks = imu[stream]
+        if not chunks:
+            continue
+        # anchors: (IMU timestamp at drain, audio frame index at drain) -> linear fit ts -> frame
+        anchors = np.array([(c["imu_timestamp"], c["frame_index"]) for c, _ in chunks], dtype=np.float64)
+        anchors = anchors[np.argsort(anchors[:, 1], kind="stable")]   # time order = write order
+        # unwrap the 32-bit IMU timestamp (25 us LSB wraps after ~30 h)
+        ts_unwrapped = anchors[:, 0].copy()
+        wraps = np.cumsum(np.diff(ts_unwrapped, prepend=ts_unwrapped[0]) < -2**31)
+        ts_unwrapped += wraps * 2**32
+        if len(anchors) >= 2 and np.ptp(ts_unwrapped) > 0:
+            slope, intercept = np.polyfit(ts_unwrapped, anchors[:, 1], 1)   # frames per tick
+        else:
+            slope, intercept = fs * ts_lsb_s, anchors[0, 1] - fs * ts_lsb_s * ts_unwrapped[0]
+        recs_ts, recs_a, recs_g, recs_v = [], [], [], []
+        wrap_base = 0.0
+        last_ts = None
+        for c, payload in chunks:
+            ts_cur, is_a, is_g, vals = decode_imu_words(payload)
+            # unwrap record timestamps consistently with the anchors
+            if last_ts is not None and len(ts_cur) and np.nanmin(ts_cur) + wrap_base < last_ts - 2**31:
+                wrap_base += 2**32
+            ts_u = ts_cur + wrap_base
+            if len(ts_u):
+                last_ts = np.nanmax(ts_u)
+            recs_ts.append(ts_u)
+            recs_a.append(is_a)
+            recs_g.append(is_g)
+            recs_v.append(vals)
+        ts_all = np.concatenate(recs_ts)
+        a_all = np.concatenate(recs_a)
+        g_all = np.concatenate(recs_g)
+        v_all = np.concatenate(recs_v).astype(np.float64)
+        frame_all = intercept + slope * ts_all
+        acc = v_all[a_all] * (accel_fs / 32768.0)
+        gyr = v_all[g_all] * (gyro_fs / 32768.0)
+        imu_out[name] = {
+            "accel_frame": frame_all[a_all], "accel_ts_raw": ts_all[a_all], "accel_g": acc,
+            "gyro_frame": frame_all[g_all], "gyro_ts_raw": ts_all[g_all], "gyro_dps": gyr,
+            "fit_frames_per_tick": slope, "fit_intercept": intercept,
+            "n_anchors": int(len(anchors)),
+        }
+    return frames, imu_out, stats
+
+
 def write_wav(path, samples, rate_hz):
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1)
@@ -88,23 +235,46 @@ def write_wav(path, samples, rate_hz):
         w.writeframes(samples.astype("<i2").tobytes())
 
 
-def extract(path, out_dir):
+def extract(path, out_dir, csv=False):
     for name, hdr, data in iter_sessions(path):
-        samples = np.frombuffer(data, dtype="<i2")
         n_ch = hdr["num_channels"]
-        samples = samples[:len(samples) - len(samples) % n_ch]
-        frames = samples.reshape(-1, n_ch)
+        imu_out, stats = {}, None
+        if hdr["layout_version"] >= 2:
+            frames, imu_out, stats = assemble_v2(hdr, data)
+        else:
+            samples = np.frombuffer(data, dtype="<i2")
+            samples = samples[:len(samples) - len(samples) % n_ch]
+            frames = samples.reshape(-1, n_ch)
         audio, ir = frames[:, 0], frames[:, 1]
 
-        hdr["num_frames"] = len(frames)
+        hdr["num_frames"] = int(len(frames))
         hdr["duration_s"] = len(frames) / hdr["sample_rate_hz"]
         hdr["source_file"] = path.name
-
+        if stats:
+            hdr["chunks"] = stats
         write_wav(out_dir / f"{name}_audio.wav", audio, hdr["sample_rate_hz"])
         write_wav(out_dir / f"{name}_ir.wav", ir, hdr["sample_rate_hz"])
-        (out_dir / f"{name}_meta.json").write_text(json.dumps(hdr, indent=2))
-        print(f"{name}: {hdr['duration_s']:.1f} s, device {hdr['device_id']}, "
-              f"{hdr['overruns']} overruns")
+        for imu_name, arrays in imu_out.items():
+            np.savez(out_dir / f"{name}_imu_{imu_name}.npz",
+                     **{k: v for k, v in arrays.items() if isinstance(v, np.ndarray)})
+            hdr.setdefault("imu_streams", {})[imu_name] = {
+                "accel_samples": int(len(arrays["accel_frame"])),
+                "gyro_samples": int(len(arrays["gyro_frame"])),
+                "anchors": arrays["n_anchors"],
+                "frames_per_imu_tick": arrays["fit_frames_per_tick"],
+            }
+            if csv:
+                np.savetxt(out_dir / f"{name}_imu_{imu_name}_accel.csv",
+                           np.column_stack([arrays["accel_frame"], arrays["accel_g"]]),
+                           delimiter=",", header="audio_frame,ax_g,ay_g,az_g", comments="")
+                np.savetxt(out_dir / f"{name}_imu_{imu_name}_gyro.csv",
+                           np.column_stack([arrays["gyro_frame"], arrays["gyro_dps"]]),
+                           delimiter=",", header="audio_frame,gx_dps,gy_dps,gz_dps", comments="")
+        (out_dir / f"{name}_meta.json").write_text(json.dumps(hdr, indent=2, default=float))
+        msg = f"{name}: {hdr['duration_s']:.1f} s, device {hdr['device_id']}, {hdr['overruns']} overruns"
+        if imu_out:
+            msg += ", IMU: " + ", ".join(f"{k} {len(v['accel_frame'])} samples" for k, v in imu_out.items())
+        print(msg)
 
 
 def main():
@@ -112,11 +282,12 @@ def main():
     ap.add_argument("files", nargs="+", type=pathlib.Path)
     ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("."),
                     help="output directory")
+    ap.add_argument("--csv", action="store_true", help="also write IMU streams as CSV")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     for f in args.files:
         try:
-            extract(f, args.out)
+            extract(f, args.out, csv=args.csv)
         except ValueError as e:
             sys.exit(str(e))
 

@@ -1,8 +1,13 @@
 /*
  * Raw sequential block logging — no filesystem. Layout in storage.h.
  *
+ * Single writer thread (storage_run) consumes a queue of write items:
+ * SAADC DMA buffers (from the acquisition ISR) and IMU FIFO chunks (from the
+ * IMU drain thread). Every item is written as a one-sector chunk header
+ * followed by its payload sectors.
+ *
  * The session length in the superblock is refreshed every
- * SB_UPDATE_PERIOD_BUFFERS so a power loss costs at most ~48 s of data
+ * SB_UPDATE_PERIOD_ITEMS so a power loss costs at most ~48 s of data
  * (successor to the legacy firmware's f_sync period).
  */
 #include "storage.h"
@@ -16,19 +21,30 @@
 
 LOG_MODULE_REGISTER(storage, LOG_LEVEL_INF);
 
-#define DISK_NAME           "SD"
-#define SECTOR_SIZE         512
-#define SECTORS_PER_BUFFER  (BUFFER_SAMPLES * (int)sizeof(int16_t) / SECTOR_SIZE)
-
-#define SB_UPDATE_PERIOD_BUFFERS 128   /* ~48 s */
+#define DISK_NAME               "SD"
+#define SB_UPDATE_PERIOD_ITEMS  128   /* ~48 s of audio buffers */
 
 BUILD_ASSERT(sizeof(struct superblock) <= SECTOR_SIZE);
 BUILD_ASSERT(sizeof(struct session_header) <= SECTOR_SIZE);
+BUILD_ASSERT(sizeof(struct chunk_header) <= SECTOR_SIZE);
+BUILD_ASSERT(BUFFER_SAMPLES * sizeof(int16_t) % SECTOR_SIZE == 0);
+BUILD_ASSERT(IMU_CHUNK_BYTES % SECTOR_SIZE == 0);
 
-static int16_t buffer_pool[NUM_BUFFERS][BUFFER_SAMPLES];
+struct write_item {
+    uint8_t  stream;
+    uint8_t *data;
+    uint32_t bytes;
+    uint32_t seq;
+    uint32_t frame_index;
+    uint32_t imu_timestamp;
+};
 
-K_MSGQ_DEFINE(free_q, sizeof(int16_t *), NUM_BUFFERS, 4);
-K_MSGQ_DEFINE(write_q, sizeof(int16_t *), NUM_BUFFERS, 4);
+static int16_t saadc_pool[NUM_BUFFERS][BUFFER_SAMPLES];
+static uint8_t imu_pool[NUM_IMU_CHUNKS][IMU_CHUNK_BYTES] __aligned(4);
+
+K_MSGQ_DEFINE(saadc_free_q, sizeof(int16_t *), NUM_BUFFERS, 4);
+K_MSGQ_DEFINE(imu_free_q, sizeof(uint8_t *), NUM_IMU_CHUNKS, 4);
+K_MSGQ_DEFINE(write_q, sizeof(struct write_item), NUM_BUFFERS + NUM_IMU_CHUNKS, 4);
 
 static K_SEM_DEFINE(finalize_done_sem, 0, 1);
 static volatile bool finalize_requested;
@@ -41,6 +57,7 @@ static uint32_t session_index;
 static uint32_t next_data_sector;
 static uint32_t disk_sector_count;
 static uint32_t overruns;
+static uint32_t saadc_chunks, imu_chunks;
 
 static enum wee_err write_superblock(void)
 {
@@ -55,6 +72,8 @@ static enum wee_err write_superblock(void)
 static enum wee_err write_session_header(void)
 {
     session_hdr.overruns = overruns;
+    session_hdr.saadc_chunks = saadc_chunks;
+    session_hdr.imu_chunks = imu_chunks;
     memset(sector_buf, 0, SECTOR_SIZE);
     memcpy(sector_buf, &session_hdr, sizeof(session_hdr));
     if (disk_access_write(DISK_NAME, sector_buf,
@@ -78,32 +97,39 @@ enum wee_err storage_mount(void)
         return WEE_BAD_DISK;
     }
     memcpy(&sb, sector_buf, sizeof(sb));
-    if (sb.magic != SB_MAGIC || sb.version != LAYOUT_VERSION) {
+    if (sb.magic != SB_MAGIC || sb.version != SB_VERSION) {
         LOG_INF("no superblock found, formatting");
         memset(&sb, 0, sizeof(sb));
         sb.magic = SB_MAGIC;
-        sb.version = LAYOUT_VERSION;
+        sb.version = SB_VERSION;
         return write_superblock();
     }
     return WEE_OK;
 }
 
-enum wee_err storage_session_open(uint32_t start_epoch, uint32_t battery_mv)
+enum wee_err storage_session_open(const struct session_info *info)
 {
     if (sb.session_count >= MAX_SESSIONS) {
         return WEE_FILE_ERR;
     }
 
-    /* Reclaim the whole pool (a previous session leaves buffers scattered). */
-    k_msgq_purge(&free_q);
+    /* Reclaim both pools (a previous session leaves buffers scattered). */
+    k_msgq_purge(&saadc_free_q);
+    k_msgq_purge(&imu_free_q);
     k_msgq_purge(&write_q);
     for (int i = 0; i < NUM_BUFFERS; i++) {
-        int16_t *p = buffer_pool[i];
-        k_msgq_put(&free_q, &p, K_NO_WAIT);
+        int16_t *p = saadc_pool[i];
+        k_msgq_put(&saadc_free_q, &p, K_NO_WAIT);
+    }
+    for (int i = 0; i < NUM_IMU_CHUNKS; i++) {
+        uint8_t *p = imu_pool[i];
+        k_msgq_put(&imu_free_q, &p, K_NO_WAIT);
     }
     finalize_requested = false;
     k_sem_reset(&finalize_done_sem);
     overruns = 0;
+    saadc_chunks = 0;
+    imu_chunks = 0;
 
     /* New session begins after the last existing one. */
     uint32_t start = 1;
@@ -114,7 +140,7 @@ enum wee_err storage_session_open(uint32_t start_epoch, uint32_t battery_mv)
             start = end;
         }
     }
-    if (start + 1 + SECTORS_PER_BUFFER > disk_sector_count) {
+    if (start + 2 + SECTORS_PER_BUFFER > disk_sector_count) {
         return WEE_FILE_ERR; /* disk full */
     }
 
@@ -125,14 +151,21 @@ enum wee_err storage_session_open(uint32_t start_epoch, uint32_t battery_mv)
 
     session_hdr = (struct session_header){
         .magic = SESSION_MAGIC,
-        .version = LAYOUT_VERSION,
+        .version = SESSION_VERSION,
         .num_channels = NUM_CHANNELS,
         .sample_rate_num = SAMPLE_TIMER_HZ,
         .sample_rate_den = SAMPLE_RATE_TICKS,
         .bits_per_sample = 16,
+        .chunk_data_sectors = SECTORS_PER_BUFFER,
         .device_id = storage_device_id(),
-        .start_epoch = start_epoch,
-        .start_battery_mv = (uint16_t)MIN(battery_mv, UINT16_MAX),
+        .start_epoch = info->start_epoch,
+        .start_battery_mv = (uint16_t)MIN(info->battery_mv, UINT16_MAX),
+        .flags = info->flags,
+        .start_soc_centi = info->soc_centi,
+        .imu_odr_hz = info->imu_odr_hz,
+        .imu_accel_fs_g = info->imu_accel_fs_g,
+        .imu_gyro_fs_dps = info->imu_gyro_fs_dps,
+        .imu_ts_lsb_ns = 25000,
     };
 
     enum wee_err err = write_session_header();
@@ -155,23 +188,71 @@ int16_t *storage_buffer_take_free(void)
 {
     int16_t *buf;
 
-    if (k_msgq_get(&free_q, &buf, K_NO_WAIT) == 0) {
+    if (k_msgq_get(&saadc_free_q, &buf, K_NO_WAIT) == 0) {
         return buf;
     }
-    /* Pool exhausted: sacrifice the oldest unwritten buffer. */
-    if (k_msgq_get(&write_q, &buf, K_NO_WAIT) == 0) {
-        overruns++;
-        return buf;
+    /* Pool exhausted: sacrifice the oldest unwritten SAADC item. IMU items
+     * ahead of it in the queue are left alone (they are small). */
+    struct write_item it;
+    struct write_item requeue[NUM_IMU_CHUNKS];
+    int n_requeue = 0;
+
+    while (k_msgq_get(&write_q, &it, K_NO_WAIT) == 0) {
+        if (it.stream == STREAM_SAADC) {
+            for (int i = 0; i < n_requeue; i++) {
+                k_msgq_put(&write_q, &requeue[i], K_NO_WAIT);
+            }
+            overruns++;
+            return (int16_t *)it.data;
+        }
+        if (n_requeue < NUM_IMU_CHUNKS) {
+            requeue[n_requeue++] = it;
+        }
+    }
+    for (int i = 0; i < n_requeue; i++) {
+        k_msgq_put(&write_q, &requeue[i], K_NO_WAIT);
     }
     return NULL; /* unreachable under the pool-size invariant */
 }
 
-void storage_buffer_submit_full(int16_t *buf)
+void storage_buffer_submit_full(int16_t *buf, uint32_t seq)
 {
-    if (k_msgq_put(&write_q, &buf, K_NO_WAIT) != 0) {
+    struct write_item it = {
+        .stream = STREAM_SAADC,
+        .data = (uint8_t *)buf,
+        .bytes = BUFFER_SAMPLES * sizeof(int16_t),
+        .seq = seq,
+        .frame_index = seq * FRAMES_PER_BUFFER,
+    };
+
+    if (k_msgq_put(&write_q, &it, K_NO_WAIT) != 0) {
         /* Writer is stalled; drop this buffer back into the free pool. */
         overruns++;
-        k_msgq_put(&free_q, &buf, K_NO_WAIT);
+        k_msgq_put(&saadc_free_q, &buf, K_NO_WAIT);
+    }
+}
+
+uint8_t *storage_imu_chunk_take_free(k_timeout_t timeout)
+{
+    uint8_t *buf;
+
+    return k_msgq_get(&imu_free_q, &buf, timeout) == 0 ? buf : NULL;
+}
+
+void storage_imu_chunk_submit(uint8_t *buf, enum wee_stream stream, uint32_t bytes,
+                              uint32_t seq, uint32_t frame_index, uint32_t imu_timestamp)
+{
+    struct write_item it = {
+        .stream = stream,
+        .data = buf,
+        .bytes = MIN(bytes, IMU_CHUNK_BYTES),
+        .seq = seq,
+        .frame_index = frame_index,
+        .imu_timestamp = imu_timestamp,
+    };
+
+    if (k_msgq_put(&write_q, &it, K_NO_WAIT) != 0) {
+        k_msgq_put(&imu_free_q, &buf, K_NO_WAIT); /* dropped; IMU records are best-effort */
     }
 }
 
@@ -185,33 +266,62 @@ static void update_directory(void)
     write_session_header();
 }
 
+static void write_chunk(const struct write_item *it)
+{
+    uint32_t payload_sectors = (it->stream == STREAM_SAADC) ? SECTORS_PER_BUFFER
+                                                            : IMU_CHUNK_SECTORS;
+    struct chunk_header hdr = {
+        .magic = CHUNK_MAGIC,
+        .version = CHUNK_VERSION,
+        .stream = it->stream,
+        .seq = it->seq,
+        .payload_bytes = it->bytes,
+        .payload_sectors = (uint16_t)payload_sectors,
+        .record_size = (it->stream == STREAM_SAADC) ? NUM_CHANNELS * sizeof(int16_t) : 7,
+        .frame_index = it->frame_index,
+        .uptime_ms = (uint32_t)k_uptime_get(),
+        .imu_timestamp = it->imu_timestamp,
+    };
+
+    if (next_data_sector + 1 + payload_sectors > disk_sector_count) {
+        leds_fatal(WEE_FILE_ERR); /* disk full */
+    }
+    memset(sector_buf, 0, SECTOR_SIZE);
+    memcpy(sector_buf, &hdr, sizeof(hdr));
+    if (disk_access_write(DISK_NAME, sector_buf, next_data_sector, 1) != 0 ||
+        disk_access_write(DISK_NAME, it->data, next_data_sector + 1, payload_sectors) != 0) {
+        leds_fatal(WEE_WRITE_ERR);
+    }
+    next_data_sector += 1 + payload_sectors;
+}
+
 void storage_run(void)
 {
-    uint32_t buffers_written = 0;
+    uint32_t items_written = 0;
     uint32_t warned_overruns = 0;
 
     while (1) {
-        int16_t *buf;
+        struct write_item it;
 
-        if (k_msgq_get(&write_q, &buf, K_MSEC(100)) != 0) {
+        if (k_msgq_get(&write_q, &it, K_MSEC(100)) != 0) {
             if (finalize_requested) {
                 break;
             }
             continue;
         }
 
-        if (next_data_sector + SECTORS_PER_BUFFER > disk_sector_count) {
-            leds_fatal(WEE_FILE_ERR); /* disk full */
+        write_chunk(&it);
+        if (it.stream == STREAM_SAADC) {
+            int16_t *p = (int16_t *)it.data;
+            k_msgq_put(&saadc_free_q, &p, K_NO_WAIT);
+            saadc_chunks++;
+        } else {
+            k_msgq_put(&imu_free_q, &it.data, K_NO_WAIT);
+            imu_chunks++;
         }
-        if (disk_access_write(DISK_NAME, (uint8_t *)buf, next_data_sector,
-                              SECTORS_PER_BUFFER) != 0) {
-            leds_fatal(WEE_WRITE_ERR);
-        }
-        next_data_sector += SECTORS_PER_BUFFER;
-        k_msgq_put(&free_q, &buf, K_NO_WAIT);
 
-        buffers_written++;
-        if (buffers_written % SB_UPDATE_PERIOD_BUFFERS == 0) {
+        items_written++;
+        if (items_written % SB_UPDATE_PERIOD_ITEMS == 0) {
             update_directory();
         }
         if (overruns != warned_overruns) {
@@ -223,8 +333,9 @@ void storage_run(void)
 
     update_directory();
     session_open = false;
-    LOG_INF("session %u finalized: %u sectors, %u overruns",
-            session_index, sb.sessions[session_index].length_sectors, overruns);
+    LOG_INF("session %u finalized: %u sectors, %u audio chunks, %u IMU chunks, %u overruns",
+            session_index, sb.sessions[session_index].length_sectors,
+            saadc_chunks, imu_chunks, overruns);
     k_sem_give(&finalize_done_sem);
 }
 
@@ -249,6 +360,7 @@ void storage_status_get(struct storage_status *out)
     out->session_sectors = session_open ?
         next_data_sector - (sb.sessions[session_index].start_sector + 1) : 0;
     out->overruns = overruns;
+    out->imu_chunks = imu_chunks;
     out->session_open = session_open;
 }
 
@@ -276,6 +388,6 @@ int storage_erase_all(void)
 {
     memset(&sb, 0, sizeof(sb));
     sb.magic = SB_MAGIC;
-    sb.version = LAYOUT_VERSION;
+    sb.version = SB_VERSION;
     return (write_superblock() == WEE_OK) ? 0 : -1;
 }

@@ -12,6 +12,8 @@
 #include "usb_offload.h"
 #include "afe.h"
 #include "headboard.h"
+#include "imu.h"
+#include "gauge.h"
 
 LOG_MODULE_REGISTER(weecorder, LOG_LEVEL_INF);
 
@@ -52,6 +54,7 @@ int app_request_stop(void)
     if (state != APP_RECORDING) {
         return -EBUSY;
     }
+    imu_stop();
     acquisition_stop();
     storage_request_finalize_async();
     return 0;
@@ -61,6 +64,7 @@ void app_enter_offload(void)
 {
     /* Runs on the USB offload thread. */
     if (state == APP_RECORDING) {
+        imu_stop();
         acquisition_stop();
     }
     state = APP_OFFLOAD;
@@ -130,6 +134,7 @@ int main(void)
         LOG_ERR("head detect init failed");
         leds_warn();
     }
+    imu_init();
 
     err = storage_mount();
     if (err != WEE_OK) {
@@ -171,7 +176,38 @@ int main(void)
             k_msleep(afe_warmup_ms());
         }
 
-        err = storage_session_open(pending_epoch, battery_mv);
+        struct session_info info = {
+            .start_epoch = pending_epoch,
+            .battery_mv = battery_mv,
+            .soc_centi = 0xFFFF,
+            .imu_odr_hz = IMU_ODR_HZ,
+            .imu_accel_fs_g = IMU_ACCEL_FS_G,
+            .imu_gyro_fs_dps = IMU_GYRO_FS_DPS,
+        };
+        uint32_t vcell_mv;
+        uint16_t soc;
+        if (gauge_read(&vcell_mv, &soc) == 0) {
+            info.soc_centi = soc;
+            info.flags |= SESSION_FLAG_GAUGE;
+            if (battery_mv == 0) {
+                info.battery_mv = vcell_mv;
+            }
+        }
+        if (headboard_present() == 1) {
+            info.flags |= SESSION_FLAG_HEAD_PRESENT;
+        }
+        /* Probe the IMUs now so the header records what was on the bus. */
+        bool body_imu, head_imu;
+        imu_start(&body_imu, &head_imu);
+        imu_stop();
+        if (body_imu) {
+            info.flags |= SESSION_FLAG_BODY_IMU;
+        }
+        if (head_imu) {
+            info.flags |= SESSION_FLAG_HEAD_IMU;
+        }
+
+        err = storage_session_open(&info);
         if (err != WEE_OK) {
             LOG_ERR("session open failed: %d", err);
             leds_fatal(err);
@@ -181,6 +217,7 @@ int main(void)
             LOG_ERR("acquisition start failed: %d", err);
             leds_fatal(err);
         }
+        imu_start(&body_imu, &head_imu);
 
         state = APP_RECORDING;
         leds_set_state(LEDS_RECORDING);

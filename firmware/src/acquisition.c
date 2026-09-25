@@ -29,6 +29,8 @@
 
 static nrfx_timer_t sample_timer = NRFX_TIMER_INSTANCE(NRF_TIMER1);
 static bool timer_running;
+static volatile uint32_t buffers_done;      /* DMA buffers completed since START */
+static volatile int64_t last_done_ms;       /* k_uptime at the last DONE */
 
 static void saadc_handler(nrfx_saadc_evt_t const *p_event)
 {
@@ -42,7 +44,9 @@ static void saadc_handler(nrfx_saadc_evt_t const *p_event)
         break;
     }
     case NRFX_SAADC_EVT_DONE:
-        storage_buffer_submit_full((int16_t *)p_event->data.done.p_buffer);
+        storage_buffer_submit_full((int16_t *)p_event->data.done.p_buffer, buffers_done);
+        buffers_done++;
+        last_done_ms = k_uptime_get();
         break;
     default:
         break;
@@ -125,9 +129,23 @@ enum wee_err acquisition_start(void)
         return WEE_ADC_ERR;
     }
 
+    buffers_done = 0;
+    last_done_ms = k_uptime_get();
     nrfx_timer_enable(&sample_timer);
     timer_running = true;
     return WEE_OK;
+}
+
+uint32_t acquisition_frame_index(void)
+{
+    uint32_t done = buffers_done;
+    int64_t elapsed_ms = k_uptime_get() - last_done_ms;
+    /* frames per ms = SAMPLE_TIMER_HZ / (SAMPLE_RATE_TICKS * 1000) ≈ 22.04 */
+    uint32_t partial = (uint32_t)(elapsed_ms * SAMPLE_TIMER_HZ / ((int64_t)SAMPLE_RATE_TICKS * 1000));
+    if (partial > FRAMES_PER_BUFFER) {
+        partial = FRAMES_PER_BUFFER;
+    }
+    return done * FRAMES_PER_BUFFER + partial;
 }
 
 void acquisition_stop(void)
