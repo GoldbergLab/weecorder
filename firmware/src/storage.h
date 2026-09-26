@@ -54,6 +54,10 @@ enum wee_stream {
     STREAM_IMU_BODY = 3,
 };
 
+/* chunk_header.flags / capture_imu_record.flags for IMU streams */
+#define CHUNK_FLAG_IMU_OVERRUN  BIT(0) /* the IMU reported its FIFO overran before this drain */
+#define CHUNK_FLAG_IMU_PARTIAL  BIT(1) /* the previous drain left words behind (no free chunk) */
+
 /* session_header.flags */
 #define SESSION_FLAG_HEAD_PRESENT   BIT(0) /* head-cable detect line high at START */
 #define SESSION_FLAG_BODY_IMU       BIT(1) /* body IMU answered WHO_AM_I */
@@ -156,7 +160,8 @@ void storage_buffer_submit_full(int16_t *buf, uint32_t seq);
  */
 uint8_t *storage_imu_chunk_take_free(k_timeout_t timeout);
 void storage_imu_chunk_submit(uint8_t *buf, enum wee_stream stream, uint32_t bytes,
-                              uint32_t seq, uint32_t frame_index, uint32_t imu_timestamp);
+                              uint32_t seq, uint32_t frame_index, uint32_t imu_timestamp,
+                              uint8_t flags);
 
 /*
  * Capture mode (CHECK state): no session on the card. SAADC buffers are kept

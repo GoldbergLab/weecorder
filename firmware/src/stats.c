@@ -101,6 +101,16 @@ void stats_imu_update(int which, const uint8_t *words, uint32_t bytes)
     k_spin_unlock(&lock, key);
 }
 
+void stats_imu_overrun(int which)
+{
+    if (which < 0 || which > 1) {
+        return;
+    }
+    k_spinlock_key_t key = k_spin_lock(&lock);
+    st.imu[which].overruns++;
+    k_spin_unlock(&lock, key);
+}
+
 void stats_get(struct wee_stats *out)
 {
     k_spinlock_key_t key = k_spin_lock(&lock);

@@ -129,8 +129,10 @@ def decode_snapshot(hdr: dict, body: bytes) -> dict:
     end = p + hdr["imu_bytes"]
     recs = {}
     while p + REC.size <= end:
-        stream, _flags, nbytes, frame_index, imu_ts = REC.unpack_from(body, p)
+        stream, flags, nbytes, frame_index, imu_ts = REC.unpack_from(body, p)
         p += REC.size
+        if flags & 0x01:
+            snap.setdefault("imu_overrun", set()).add(STREAM_NAMES.get(stream, str(stream)))
         payload = body[p:p + nbytes]
         p += nbytes
         ts_cur, is_a, is_g, vals = wp.decode_imu_words(payload)
@@ -212,6 +214,8 @@ def assess(snap: dict) -> list[tuple[str, str]]:
             notes.append(f"|accel| {mag.mean():.2f} g (expect ~1.0 g at rest: bird moving, or scale wrong)")
         out.append((lvl, f"{name} IMU: {n} samples, |accel| {mag.mean():.2f} g (spread {mag.std():.2f}), |gyro| {gmag:.0f} dps"
                     + ("; " + "; ".join(notes) if notes else "")))
+    for name in sorted(snap.get("imu_overrun", ())):
+        out.append(("WARN", f"{name} IMU reported a FIFO overrun during the capture"))
     head_imu = bool(hdr.get("head_imu", 0))
     if head_flag == 1 and not head_imu:
         out.append(("WARN", "head cable detected but the head IMU does not answer: cable or head board fault"))

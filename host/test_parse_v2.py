@@ -42,13 +42,13 @@ def session_header(version, flags=0, soc=0xFFFF, n_saadc=0, n_imu=0, overruns=0)
     return sector_pad(v1)
 
 
-def chunk(stream, seq, payload, frame_index, imu_ts=0, record_size=4):
+def chunk(stream, seq, payload, frame_index, imu_ts=0, record_size=4, flags=0):
     payload_sectors = (len(payload) + SECTOR - 1) // SECTOR
     if stream == wp.STREAM_SAADC:
         payload_sectors = 64
     else:
         payload_sectors = 4
-    hdr = wp.CHUNK_HDR.pack(wp.CHUNK_MAGIC, 1, stream, 0, seq, len(payload), payload_sectors,
+    hdr = wp.CHUNK_HDR.pack(wp.CHUNK_MAGIC, 1, stream, flags, seq, len(payload), payload_sectors,
                             record_size, frame_index, 0, imu_ts, 0)
     return sector_pad(hdr) + payload + b"\0" * (payload_sectors * SECTOR - len(payload))
 
@@ -76,7 +76,9 @@ def build_image():
     # IMU: drain every 250 ms => every ~0.674 buffers; simulate drains at fixed frame indices
     body_ts0 = 2**32 - 60_000            # wraps ~1.5 s into the session (25 us ticks)
     head_ts0 = 12345
-    t_frames = 0
+    ticks_per_sample = 1 / ODR / IMU_TS_S
+    next_ts = {wp.STREAM_IMU_BODY: float(body_ts0), wp.STREAM_IMU_HEAD: float(head_ts0)}  # unwrapped
+    gap_t = None
     n_imu = 0
     for s in seq_present:
         frames = np.zeros((FPB, NUM_CH), dtype="<i2")
@@ -88,12 +90,27 @@ def build_image():
         for k in range(2):
             frame_index = s * FPB + k * FPB // 2
             t_s = frame_index / FS
-            n_samples = 52 // 2  # ~0.125 s at 208 Hz... keep small
             for stream, ts0, off in ((wp.STREAM_IMU_BODY, body_ts0, 0), (wp.STREAM_IMU_HEAD, head_ts0, 0)):
-                ts_at_drain = int(ts0 + t_s / IMU_TS_S) & 0xFFFFFFFF
-                words = imu_words(ts_at_drain - n_samples / ODR / IMU_TS_S, n_samples, off)
-                data += chunk(stream, n_imu, words, frame_index, ts_at_drain, 7)
-                n_imu += 1
+                ts_at_drain_u = ts0 + t_s / IMU_TS_S
+                ts_at_drain = int(ts_at_drain_u) & 0xFFFFFFFF
+                # the samples produced since the previous drain (continuous 208 Hz sequence)
+                n_samples = int((ts_at_drain_u - next_ts[stream]) / ticks_per_sample)
+                flags = 0
+                if stream == wp.STREAM_IMU_HEAD and s == 20 and k == 1:
+                    flags = wp.CHUNK_FLAG_IMU_PARTIAL
+                while n_samples > 0:          # the firmware splits a long drain into 97-sample chunks
+                    n = min(n_samples, 97)
+                    words = imu_words(next_ts[stream], n, off)
+                    if stream == wp.STREAM_IMU_BODY and s == 9 and k == 0:
+                        # simulate a FIFO overrun: the chip overwrote 7 samples (3 words each)
+                        words = words[:10 * 21] + words[17 * 21:]
+                        flags = wp.CHUNK_FLAG_IMU_OVERRUN
+                        gap_t = (next_ts[stream] - ts0) * IMU_TS_S + 9 / ODR   # last sample before the gap
+                    next_ts[stream] += n * ticks_per_sample
+                    n_samples -= n
+                    data += chunk(stream, n_imu, words, frame_index, ts_at_drain, 7, flags)
+                    flags = 0
+                    n_imu += 1
     v2 = session_header(2, flags=0b1111, soc=8765, n_saadc=len(seq_present), n_imu=n_imu, overruns=2) + bytes(data)
     # --- v1 session
     v1_frames = np.zeros((3 * FPB, NUM_CH), dtype="<i2"); v1_frames[:, 0] = 7; v1_frames[:, 1] = -7
@@ -104,11 +121,11 @@ def build_image():
     for start, length in sessions:
         sb += struct.pack("<II", start, length)
     image = sector_pad(sb) + v2 + v1
-    return image, frames_written, seq_present
+    return image, frames_written, seq_present, gap_t
 
 
 def main():
-    image, frames_written, seq_present = build_image()
+    image, frames_written, seq_present, gap_t = build_image()
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
         img = d / "card.img"
@@ -140,6 +157,14 @@ def main():
             # accel scaling: az raw 4096 at +-8 g = 1.0 g
             ok &= abs(npz["accel_g"][0, 2] - 1.0) < 1e-6
             print(f"{name}: {len(fr)} accel samples, frames {fr[0]:.0f}..{fr[-1]:.0f}, slope err {(slope/(FS*IMU_TS_S)-1)*1e6:+.1f} ppm")
+        # IMU sample-loss detection: body lost 7 samples in one gap, one overrun-flagged chunk;
+        # head has one partial-flagged chunk and no loss
+        b = meta2["imu_streams"]["body"]; h = meta2["imu_streams"]["head"]
+        ok &= b["dropped_samples"] == 7 and len(b["gaps"]) == 1 and b["chunks_flagged_overrun"] == 1
+        ok &= abs(b["gaps"][0]["t_s"] - gap_t) < 0.005
+        ok &= h["dropped_samples"] == 0 and h["chunks_flagged_partial"] == 1 and len(h["warnings"]) == 1
+        ok &= len(b["warnings"]) == 2
+        print("body IMU:", b["dropped_samples"], "lost,", b["warnings"])
         # v1 session
         ok &= meta1["layout_version"] == 1 and meta1["num_frames"] == 3 * FPB
         print("audio frames:", len(audio), "dropped:", meta2["chunks"]["dropped_buffers"], "gaps:", meta2["chunks"]["seq_gaps"])

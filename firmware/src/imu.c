@@ -55,6 +55,7 @@ struct imu_dev {
     enum wee_stream stream;
     bool present;
     uint32_t seq;
+    bool partial;           /* the previous drain left words in the FIFO */
 };
 
 static struct imu_dev imus[2] = {
@@ -122,13 +123,21 @@ static void drain(struct imu_dev *d)
         return;
     }
     uint32_t words = st[0] | ((st[1] & 0x03) << 8);
-    if (st[1] & 0x40) {
+    uint8_t flags = d->partial ? CHUNK_FLAG_IMU_PARTIAL : 0;
+
+    /* FIFO_STATUS2: bit 6 = overrun now, bit 3 = overrun since the last read
+     * of this register (latched). Either means samples were overwritten. */
+    if (st[1] & 0x48) {
+        flags |= CHUNK_FLAG_IMU_OVERRUN;
+        stats_imu_overrun(d->stream == STREAM_IMU_BODY ? 0 : 1);
         LOG_WRN("imu %02x FIFO overrun", d->addr);
     }
+    d->partial = false;
 
     while (words > 0) {
         uint8_t *chunk = storage_imu_chunk_take_free(K_MSEC(50));
         if (chunk == NULL) {
+            d->partial = true;
             return; /* writer is behind; leave the rest in the FIFO for next time */
         }
         uint8_t ts[4];
@@ -148,9 +157,11 @@ static void drain(struct imu_dev *d)
             got += k;
         }
         stats_imu_update(d->stream == STREAM_IMU_BODY ? 0 : 1, chunk, got * FIFO_WORD);
-        storage_imu_chunk_submit(chunk, d->stream, got * FIFO_WORD, d->seq++, frame_index, imu_ts);
+        storage_imu_chunk_submit(chunk, d->stream, got * FIFO_WORD, d->seq++, frame_index, imu_ts, flags);
+        flags = 0;
         words -= got;
         if (got == 0) {
+            d->partial = true;
             break;
         }
     }
@@ -202,6 +213,7 @@ int imu_start(bool *body_present, bool *head_present)
     for (int i = 0; i < 2; i++) {
         imus[i].present = probe(&imus[i]);   /* the head one may have been (un)plugged */
         imus[i].seq = 0;
+        imus[i].partial = false;
         if (imus[i].present && configure(&imus[i]) != 0) {
             LOG_WRN("imu %02x: configure failed", imus[i].addr);
             imus[i].present = false;

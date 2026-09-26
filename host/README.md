@@ -28,6 +28,13 @@ finalizes the session. Only talk to docked devices, never one on a bird.
 `weecorder_parse.py` also accepts a full raw disk image (e.g. `dd` of a card)
 and extracts every session listed in its superblock.
 
+IMU sample loss: the parser checks the per-sample IMU timestamps for jumps
+(the LSM6DSO FIFO overwrites its oldest words when full) and reports lost
+samples, the gaps with their session times, and how many drains the firmware
+flagged as FIFO-overrun or left behind, in `imu_streams` of the meta JSON;
+warnings go to stderr. The firmware also counts overruns live (`imu_ovr=` in
+STATUS).
+
 Exact sample rate: WAV headers carry the rounded integer rate (22 039 Hz); for
 cross-device alignment use the exact rational rate in the JSON
 (`sample_rate_num / sample_rate_den` = 16 MHz / 726) together with the IR sync

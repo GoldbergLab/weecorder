@@ -25,6 +25,7 @@ struct imu_stats {
     int16_t  accel[3];      /* raw LSB of the last accel word (±8 g: 0.244 mg/LSB) */
     int16_t  gyro[3];       /* raw LSB of the last gyro word (±2000 dps: 70 mdps/LSB) */
     uint32_t words;         /* FIFO words seen since the last reset */
+    uint32_t overruns;      /* drains that found the FIFO overrun flag set */
 };
 
 struct wee_stats {
@@ -37,6 +38,7 @@ struct wee_stats {
 void stats_reset(void);
 void stats_saadc_update(const int16_t *buf);   /* BUFFER_SAMPLES interleaved samples */
 void stats_imu_update(int which, const uint8_t *words, uint32_t bytes);
+void stats_imu_overrun(int which);
 void stats_get(struct wee_stats *out);
 
 #endif

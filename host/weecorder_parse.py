@@ -61,6 +61,7 @@ FLAG_NAMES = {0: "head_present", 1: "body_imu", 2: "head_imu", 3: "gauge"}
 
 # LSM6DSO FIFO tags
 TAG_GYRO, TAG_ACCEL, TAG_TIMESTAMP = 0x01, 0x02, 0x04
+CHUNK_FLAG_IMU_OVERRUN, CHUNK_FLAG_IMU_PARTIAL = 0x01, 0x02
 
 
 def parse_session_header(raw):
@@ -125,7 +126,7 @@ def iter_chunks(data):
         if magic != CHUNK_MAGIC:
             break  # end of written data (or corruption): stop here
         start = off + SECTOR
-        yield {"stream": stream, "seq": seq, "payload_bytes": payload_bytes,
+        yield {"stream": stream, "seq": seq, "flags": flags, "payload_bytes": payload_bytes,
                "record_size": record_size, "frame_index": frame_index,
                "uptime_ms": uptime_ms, "imu_timestamp": imu_ts}, data[start:start + payload_bytes]
         off = start + payload_sectors * SECTOR
@@ -196,32 +197,48 @@ def assemble_v2(hdr, data):
         else:
             slope, intercept = fs * ts_lsb_s, anchors[0, 1] - fs * ts_lsb_s * ts_unwrapped[0]
         recs_ts, recs_a, recs_g, recs_v = [], [], [], []
-        wrap_base = 0.0
-        last_ts = None
         for c, payload in chunks:
             ts_cur, is_a, is_g, vals = decode_imu_words(payload)
-            # unwrap record timestamps consistently with the anchors
-            if last_ts is not None and len(ts_cur) and np.nanmin(ts_cur) + wrap_base < last_ts - 2**31:
-                wrap_base += 2**32
-            ts_u = ts_cur + wrap_base
-            if len(ts_u):
-                last_ts = np.nanmax(ts_u)
-            recs_ts.append(ts_u)
+            recs_ts.append(ts_cur)
             recs_a.append(is_a)
             recs_g.append(is_g)
             recs_v.append(vals)
         ts_all = np.concatenate(recs_ts)
+        # unwrap the per-sample timestamps (a wrap can fall inside a chunk);
+        # consistent with the anchors, which unwrap from the same zero base
+        fin = np.isfinite(ts_all)
+        if fin.any():
+            v = ts_all[fin]
+            v = v + 2**32 * np.cumsum(np.diff(v, prepend=v[0]) < -2**31)
+            ts_all = ts_all.copy()
+            ts_all[fin] = v
         a_all = np.concatenate(recs_a)
         g_all = np.concatenate(recs_g)
         v_all = np.concatenate(recs_v).astype(np.float64)
         frame_all = intercept + slope * ts_all
         acc = v_all[a_all] * (accel_fs / 32768.0)
         gyr = v_all[g_all] * (gyro_fs / 32768.0)
+        # Sample loss shows as jumps in the per-sample timestamps: the FIFO
+        # overwrites its oldest words when full, and a drain that had to leave
+        # words behind can lead to the same. Nominal spacing = 1/ODR in ticks.
+        nominal = 1.0 / (hdr["imu"]["odr_hz"] * ts_lsb_s)
+        ts_a = ts_all[a_all]
+        d = np.diff(ts_a)
+        gap_idx = np.nonzero((d > 1.5 * nominal) | (d < 0))[0]
+        missing = np.where(d[gap_idx] < 0, 0, np.rint(d[gap_idx] / nominal) - 1).astype(int)
+        gaps = [{"after_frame": float(frame_all[a_all][i]), "missing_samples": int(m),
+                 "t_s": float(frame_all[a_all][i] / fs)}
+                for i, m in zip(gap_idx[:50], missing[:50])]
+        flagged_ovr = sum(1 for c, _ in chunks if c["flags"] & CHUNK_FLAG_IMU_OVERRUN)
+        flagged_part = sum(1 for c, _ in chunks if c["flags"] & CHUNK_FLAG_IMU_PARTIAL)
         imu_out[name] = {
             "accel_frame": frame_all[a_all], "accel_ts_raw": ts_all[a_all], "accel_g": acc,
             "gyro_frame": frame_all[g_all], "gyro_ts_raw": ts_all[g_all], "gyro_dps": gyr,
             "fit_frames_per_tick": slope, "fit_intercept": intercept,
             "n_anchors": int(len(anchors)),
+            "dropped_samples": int(missing.sum()), "n_gaps": int(len(gap_idx)),
+            "out_of_order": int(np.sum(d < 0)), "gaps": gaps,
+            "chunks_flagged_overrun": flagged_ovr, "chunks_flagged_partial": flagged_part,
         }
     return frames, imu_out, stats
 
@@ -265,11 +282,27 @@ def extract(path, out_dir, csv=False, sync=True):
         for imu_name, arrays in imu_out.items():
             np.savez(out_dir / f"{name}_imu_{imu_name}.npz",
                      **{k: v for k, v in arrays.items() if isinstance(v, np.ndarray)})
+            warnings = []
+            if arrays["dropped_samples"] or arrays["out_of_order"]:
+                warnings.append(f"WARN: {imu_name} IMU lost {arrays['dropped_samples']} samples in "
+                                f"{arrays['n_gaps']} gaps (first at {arrays['gaps'][0]['t_s']:.1f} s)"
+                                + (f", {arrays['out_of_order']} out of order" if arrays["out_of_order"] else ""))
+            if arrays["chunks_flagged_overrun"]:
+                warnings.append(f"WARN: {imu_name} IMU reported FIFO overrun on {arrays['chunks_flagged_overrun']} drains")
+            if arrays["chunks_flagged_partial"]:
+                warnings.append(f"WARN: {imu_name} IMU: {arrays['chunks_flagged_partial']} drains found no free chunk (writer behind)")
+            for wmsg in warnings:
+                print(f"  {name}: {wmsg}", file=sys.stderr)
             hdr.setdefault("imu_streams", {})[imu_name] = {
                 "accel_samples": int(len(arrays["accel_frame"])),
                 "gyro_samples": int(len(arrays["gyro_frame"])),
                 "anchors": arrays["n_anchors"],
                 "frames_per_imu_tick": arrays["fit_frames_per_tick"],
+                "dropped_samples": arrays["dropped_samples"],
+                "gaps": arrays["gaps"],
+                "chunks_flagged_overrun": arrays["chunks_flagged_overrun"],
+                "chunks_flagged_partial": arrays["chunks_flagged_partial"],
+                "warnings": warnings,
             }
             if csv:
                 np.savetxt(out_dir / f"{name}_imu_{imu_name}_accel.csv",
@@ -284,7 +317,9 @@ def extract(path, out_dir, csv=False, sync=True):
             s = hdr["sync"]
             msg += f", sync {s['frames_decoded']} frames ({s['windows_with_sync_pct']:.0f} % of minutes, longest gap {s['longest_gap_s']:.0f} s)"
         if imu_out:
-            msg += ", IMU: " + ", ".join(f"{k} {len(v['accel_frame'])} samples" for k, v in imu_out.items())
+            msg += ", IMU: " + ", ".join(
+                f"{k} {len(v['accel_frame'])} samples" + (f" ({v['dropped_samples']} lost)" if v["dropped_samples"] else "")
+                for k, v in imu_out.items())
         print(msg)
 
 

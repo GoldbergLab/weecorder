@@ -33,6 +33,7 @@ BUILD_ASSERT(IMU_CHUNK_BYTES % SECTOR_SIZE == 0);
 
 struct write_item {
     uint8_t  stream;
+    uint8_t  flags;
     uint8_t *data;
     uint32_t bytes;
     uint32_t seq;
@@ -264,11 +265,13 @@ uint8_t *storage_imu_chunk_take_free(k_timeout_t timeout)
 }
 
 void storage_imu_chunk_submit(uint8_t *buf, enum wee_stream stream, uint32_t bytes,
-                              uint32_t seq, uint32_t frame_index, uint32_t imu_timestamp)
+                              uint32_t seq, uint32_t frame_index, uint32_t imu_timestamp,
+                              uint8_t flags)
 {
     if (capture_mode) {
         struct capture_imu_record rec = {
             .stream = stream,
+            .flags = flags,
             .bytes = (uint16_t)MIN(bytes, IMU_CHUNK_BYTES),
             .frame_index = frame_index,
             .imu_timestamp = imu_timestamp,
@@ -284,6 +287,7 @@ void storage_imu_chunk_submit(uint8_t *buf, enum wee_stream stream, uint32_t byt
     }
     struct write_item it = {
         .stream = stream,
+        .flags = flags,
         .data = buf,
         .bytes = MIN(bytes, IMU_CHUNK_BYTES),
         .seq = seq,
@@ -360,6 +364,7 @@ static void write_chunk(const struct write_item *it)
         .magic = CHUNK_MAGIC,
         .version = CHUNK_VERSION,
         .stream = it->stream,
+        .flags = it->flags,
         .seq = it->seq,
         .payload_bytes = it->bytes,
         .payload_sectors = (uint16_t)payload_sectors,
