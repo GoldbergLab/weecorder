@@ -85,7 +85,7 @@ is the number that sizes the battery):
 | nRF52840 running, SAADC + SPI DMA active, mostly idle-waiting | 3–5 mA |
 | microSD card (50–100 mA write bursts at ~3 % duty + 0.5–1 mA card idle) | 3–4 mA |
 | Analog front end (mic 30 µA + op-amp ~150 µA) | 0.2 mA |
-| IMUs, head + body, accel + gyro at 416 / 208 Hz | 0.3–0.6 mA |
+| IMUs, head + body, accel + gyro at 208 Hz | 0.3–0.6 mA |
 | BLE advertising / occasional connection | 0.05 mA |
 | Fuel gauge + LDO quiescent | <0.05 mA |
 | **Total** | **~7–11 mA** |
@@ -105,21 +105,21 @@ months on a charge, so **no power switch**.
 
 ### 2.3 Storage
 
-Data rate per stream, with the firmware changes in §16 (12-bit packing,
-IR decimation, chunked container format):
+Data rate per stream as built (layout v2, §16: 16-bit samples, IR at
+full rate, chunked container; the 12-bit packing and IR decimation once
+planned here were dropped once the 32 GB card made capacity a non-issue):
 
 | Stream | Rate | Bytes/s |
 |---|---|---:|
-| Audio, 12-bit packed | 22 038.6 Hz | 33.1 KB/s |
-| IR sync, decimated 16:1, 12-bit packed | 1 377.4 Hz | 2.1 KB/s |
-| Head IMU, accel + gyro, 16-bit | 416 Hz (default) | 5.0 KB/s |
-| Head IMU, accel + gyro, 16-bit | 833 Hz (option) | 10.0 KB/s |
-| Body IMU, accel + gyro | 208 Hz | 2.5 KB/s |
-| **Total, defaults** | | **42.7 KB/s → 1.85 GB / 12 h** |
-| Total with head IMU at 833 Hz | | 47.7 KB/s → 2.06 GB / 12 h |
+| Audio, 16-bit | 22 038.6 Hz | 44.1 KB/s |
+| IR sync, 16-bit, full rate | 22 038.6 Hz | 44.1 KB/s |
+| Head IMU, accel + gyro + timestamp, raw FIFO words (3 × 7 B per sample) | 208 Hz | 4.4 KB/s |
+| Body IMU, same | 208 Hz | 4.4 KB/s |
+| Chunk headers (1 sector per 32 KB audio buffer, 1 per IMU drain) | | ~2.5 KB/s |
+| **Total** | | **~99.5 KB/s → 4.3 GB / 12 h** (13 % of the card) |
 
-For reference, the firmware as it stands today (16-bit, no IMU) writes
-88.2 KB/s = 3.8 GB / 12 h.
+Raising both IMUs to 416 Hz would add 8.8 KB/s; the header records the
+rate, so the parser needs no change.
 
 **Finding (2026-09-04):** SD-NAND is not obtainable. The 1 GB and 512 MB
 XTX LGA-8 parts are "not available" at LCSC (and never stocked at
@@ -131,8 +131,8 @@ need a custom driver and four chips for 12 h.
 **Decision:** a **32 GB microSD card soldered directly to pads on the
 board** (§5) — no socket. Same SD-over-SPI driver the firmware already
 targets; 0.25 g; 11 × 15 × 1.0 mm; ~30× the required capacity, so the
-head IMU can run at 833 Hz and the 12-bit packing / IR decimation become
-optional (still worthwhile for offload time). Fallback if the direct-attach
+IMU rate can be raised if ever wanted and the 12-bit packing / IR
+decimation were dropped (§16). Fallback if the direct-attach
 process disappoints on the coupon test: the Hirose DM3AT-SF-PEJM5
 push-push socket (~0.5 g, 14.6 × 14.9 × 1.9 mm) on a v1.1 respin — same
 firmware. SD-NAND stays a v2 option if supply recovers.
@@ -413,8 +413,15 @@ noise, gives 16-bit data, and its FIFO decouples it from the audio timing.
   2 × 0.9 mm, 16-bit, ODR to 25.6 kHz, 512-byte buffer). Both are smaller
   but their small FIFOs force the MCU to service them every ~20 ms; the
   LSM6DSO's 9 KB FIFO relaxes that to every ~0.5 s.
-- Default ODR: **416 Hz** accel + gyro (2.4 ms resolution; bird head
-  saccades last tens of ms). 833 Hz when storage permits (§2.3).
+- ODR: **208 Hz** accel + gyro on both IMUs (`IMU_ODR_HZ`, firmware
+  `imu.h`; 4.8 ms resolution). Bird head saccades last tens of
+  milliseconds, so 208 Hz resolves them with several samples each, and
+  the LSM6DSO's gyro noise is lowest in its 104–208 Hz low-noise modes.
+  The rate is written to the session header, so 416 or 833 Hz is a
+  one-constant change (plus the CTRL1_XL/CTRL2_G ODR code and FIFO
+  batching rate in `imu.c`) with no parser change; storage is not the
+  constraint (§2.3). Earlier drafts specified 416 Hz default / 833 Hz
+  option; 208 Hz was chosen at firmware bring-up.
 
 ### 7.3 Head unit
 
