@@ -3,6 +3,52 @@
 Requires Python 3.9+ with `pyserial` and `numpy`
 (`pip install pyserial numpy`).
 
+## Lab GUI (weecorder_gui)
+
+One window for everything a grad student does with the backpacks, built on
+the command-line tools below (which keep working on their own):
+
+```
+pip install PySide6 pyqtgraph pyserial bleak matplotlib scipy
+python -m weecorder_gui        # from this directory, or double-click run_gui.cmd
+```
+
+- **Device list** (left): one row per backpack, merged across transports.
+  BLE rows come from "Scan BLE"; docked rows appear within 5 s of docking,
+  detected from the COM port's USB serial number without sending the
+  backpack anything (the first USB command finalizes a running session, so
+  that is left to the Data tab). Double-click the nickname column to name a
+  backpack after its bird; names are stored in `~/.weecorder/config.json`.
+- **Devices tab**: STATUS (with the running sensor statistics explained
+  field by field), CHECK with the six-panel figure and PASS/WARN/FAIL
+  verdicts, START (one wall-clock epoch for every selected backpack), STOP,
+  IDENT. Commands go to all selected rows, one at a time.
+- **Data tab**: query the sessions on a docked backpack (this finalizes a
+  recording session and puts the backpack in offload mode until undocked),
+  offload selected or all sessions to
+  `<data root>/<device id>/<start time>_sNNN/raw/*.wee`, optionally parse
+  right away (default on, settable) and optionally erase the card. Below,
+  a browser of the data root: summary of the meta JSON (sync coverage, IMU
+  loss, overruns), decimated audio and IR waveforms of any length,
+  spectrogram of the visible window, IMU traces, sync frames per minute,
+  "Parse now" for raw-only sessions, and alignment against a DAQ loopback
+  file (writes `<stem>_sync.json`).
+- **Maintenance & log tab**: flash a release hex from `firmware/releases`
+  to the backpack in dock slot 1 (needs `nrfutil` with its `device`
+  command: `nrfutil install device`), erase a card, settings, and the
+  session log: `<data root>/session_log.jsonl`, one line per start, stop,
+  check, offload, parse, flash, with device, nickname, time and result.
+
+All BLE and USB work runs on one background thread with a lock per
+transport, so the window never blocks and two operations never share a
+radio or port. `python test_gui_smoke.py [screenshot_dir]` exercises the
+tabs offscreen on synthetic data.
+
+Note on docked identification: Zephyr derives the USB serial number from
+the chip's hardware id, which may not equal the 8-hex device id in the
+backpack's name. Until the first INFO binds the two (remembered in the
+config), a docked backpack is listed by its COM port only.
+
 ## Typical post-session workflow
 
 Dock the backpack(s), then:

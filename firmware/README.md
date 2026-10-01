@@ -74,6 +74,9 @@ the dock's slot-1 Cortex connector (needs the SEGGER J-Link driver):
   latched. Fatal errors: amber steady while green blinks the error code
   (`enum wee_err`) N times, repeated. (The DK shows the 4-bit code on its
   four LEDs instead.)
+- `STATUS` and USB `INFO` report `fw=<git describe>-<build date>`, set by
+  CMake at configure time (a pristine build refreshes it). Release hex files
+  live in `releases/` under that name.
 - `STATUS` over BLE reports `head=1|0|na`: the head-cable detect line read
   live (1 attached, 0 open/unseated/broken, `na` on boards without it),
   and the running sensor statistics (`src/stats.h`): `audio_dc/rms/min/max`

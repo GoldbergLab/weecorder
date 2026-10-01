@@ -31,6 +31,10 @@ enum wee_err {
  * nominal 22.05 kHz. The exact rational rate is recorded in every session
  * header; absolute alignment across devices comes from the IR sync channel.
  */
+#ifndef WEE_FW_VERSION
+#define WEE_FW_VERSION "dev"   /* set by CMakeLists.txt from git describe + date */
+#endif
+
 #define SAMPLE_TIMER_HZ    16000000
 #define SAMPLE_RATE_TICKS  726
 #define NUM_CHANNELS       2       /* ch0 = audio (AIN1), ch1 = IR (AIN2) */

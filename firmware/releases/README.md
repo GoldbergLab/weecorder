@@ -1,0 +1,23 @@
+# Firmware releases
+
+Versioned Intel HEX images for the backpack (`weecorder_v1` board), the
+files the GUI's Maintenance tab offers for flashing over the dock's slot-1
+J-Link. The name carries the version string the firmware itself reports
+(`fw=` in BLE STATUS and USB INFO): `git describe` of the source plus the
+build date.
+
+To publish a build:
+
+```powershell
+# after a pristine build (see ../README.md "Build")
+Copy-Item build_v1\firmware\zephyr\zephyr.hex "releases\weecorder_v1_<version>.hex"
+```
+
+where `<version>` is the line `Weecorder firmware version: ...` printed at
+configure time. Commit the hex with the source it was built from. The hex
+includes the UICR words (nRESET pin, NFC pads as GPIO); flashing with chip
+erase restores them.
+
+| file | notes |
+|---|---|
+| `weecorder_v1_v0.1-103-gc56611f-20261001.hex` | first release with CHECK state, sensor statistics, IMU overrun flags, fw= version string |

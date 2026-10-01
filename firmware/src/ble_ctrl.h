@@ -10,7 +10,7 @@
  * during recording it is effectively read-only (STATUS/IDENT) plus STOP.
  *
  * Commands (LF-terminated; replies end with "OK" or "ERR <reason>"):
- *   STATUS          -> one "key=value ..." line (includes head=1|0|na:
+ *   STATUS          -> one "key=value ..." line (includes fw=<git>-<date>, head=1|0|na:
  *                      head-cable detect, read live; and the running sensor
  *                      statistics from stats.h, see README)
  *   CHECK           -> run the sensor check (check.h): replies "OK check",

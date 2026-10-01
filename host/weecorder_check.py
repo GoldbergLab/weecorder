@@ -257,10 +257,12 @@ def save(snap: dict, findings, out_dir, name: str) -> pathlib.Path:
     return stem
 
 
-def plot(snap: dict, findings, png_path=None, show=True, title=""):
+def plot(snap: dict, findings, png_path=None, show=True, title="", fig=None):
+    """Draw the six-panel check figure. With fig given (e.g. an embedded GUI
+    canvas) draw into it and return; otherwise create one, save/show it."""
     try:
         import matplotlib
-        if not show:
+        if fig is None and not show:
             matplotlib.use("Agg")
         import matplotlib.pyplot as plt
     except ImportError:
@@ -270,7 +272,12 @@ def plot(snap: dict, findings, png_path=None, show=True, title=""):
     audio = snap["audio"].astype(np.float64)
     ir = snap["ir"].astype(np.float64)
     t = np.arange(len(audio)) / fs
-    fig, ax = plt.subplots(2, 3, figsize=(15, 8))
+    own_fig = fig is None
+    if own_fig:
+        fig, ax = plt.subplots(2, 3, figsize=(15, 8))
+    else:
+        fig.clear()
+        ax = fig.subplots(2, 3)
     fig.suptitle(title or "Weecorder sensor check")
 
     ax[0, 0].plot(t, audio, lw=0.4)
@@ -315,6 +322,8 @@ def plot(snap: dict, findings, png_path=None, show=True, title=""):
     fig.tight_layout()
     if png_path:
         fig.savefig(png_path, dpi=110)
+    if not own_fig:
+        return
     if show:
         plt.show()
     plt.close(fig)

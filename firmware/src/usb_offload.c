@@ -136,8 +136,8 @@ static void handle_info(void)
     size_t pos = 0;
 
     pos += snprintf(info_buf + pos, sizeof(info_buf) - pos,
-                    "WEEC ver=%u device=%08x sectors=%u sessions=%u\n",
-                    SESSION_VERSION, storage_device_id(),
+                    "WEEC ver=%u device=%08x fw=%s sectors=%u sessions=%u\n",
+                    SESSION_VERSION, storage_device_id(), WEE_FW_VERSION,
                     storage_disk_sectors(), sb->session_count);
     for (uint32_t i = 0; i < sb->session_count && pos < sizeof(info_buf); i++) {
         pos += snprintf(info_buf + pos, sizeof(info_buf) - pos,

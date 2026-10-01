@@ -1,0 +1,200 @@
+"""Devices tab: BLE commands to the selected backpacks, STATUS detail, and
+the sensor check with its figure.
+"""
+from __future__ import annotations
+
+import time
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (QGroupBox, QHBoxLayout, QHeaderView, QLabel, QListWidget, QListWidgetItem,
+                               QMessageBox, QPlainTextEdit, QPushButton, QSpinBox, QSplitter, QTableWidget,
+                               QTableWidgetItem, QVBoxLayout, QWidget)
+
+from . import transport
+from .devices import parse_status
+
+STATUS_HELP = {
+    "state": "idle / recording / check / offload",
+    "fw": "firmware version (git describe + build date)",
+    "up_s": "seconds since boot",
+    "batt_mv": "battery voltage sampled while idle / at START",
+    "soc": "fuel-gauge state of charge, %",
+    "head": "head cable detect: 1 attached, 0 open, na = no detect line",
+    "overruns": "SAADC buffers lost this session (should stay 0)",
+    "imu_chunks": "IMU drains written this session",
+    "imu_ovr": "IMU FIFO overruns seen this session",
+    "buf": "SAADC buffers summarised in the statistics below",
+    "stats_age_s": "age of the statistics",
+    "audio_dc": "audio DC level, ADC LSB (0..4095 = 0..3.6 V)",
+    "audio_rms": "audio RMS about DC, LSB (flat < 2: dead mic)",
+    "audio_min": "audio minimum, LSB (near 0 = clipping)",
+    "audio_max": "audio maximum, LSB (near 4095 = clipping)",
+    "ir_dc": "IR DC level, LSB",
+    "ir_rms": "IR RMS, LSB (modulation present if tens+)",
+    "ir_min": "IR minimum, LSB",
+    "ir_max": "IR maximum, LSB (near 4095 = saturated)",
+    "body_imu": "last body accel x,y,z / gyro x,y,z (raw LSB)",
+    "head_imu": "last head accel x,y,z / gyro x,y,z (raw LSB)",
+}
+
+
+class DevicesTab(QWidget):
+    def __init__(self, ctx):
+        super().__init__()
+        self.ctx = ctx
+        lay = QVBoxLayout(self)
+
+        row = QHBoxLayout()
+        self.b_status = QPushButton("STATUS")
+        self.b_check = QPushButton("CHECK (sensor test)")
+        self.b_start = QPushButton("START recording")
+        self.b_stop = QPushButton("STOP")
+        self.b_ident = QPushButton("IDENT")
+        self.ident_s = QSpinBox()
+        self.ident_s.setRange(1, 120)
+        self.ident_s.setValue(10)
+        self.ident_s.setSuffix(" s")
+        for b in (self.b_status, self.b_check, self.b_start, self.b_stop, self.b_ident):
+            row.addWidget(b)
+        row.addWidget(self.ident_s)
+        row.addStretch()
+        lay.addLayout(row)
+        self.hint = QLabel("Commands go to the devices selected in the list on the left (BLE only). "
+                           "STATUS and IDENT work in any state; CHECK and START need an idle backpack; STOP a recording one.")
+        self.hint.setWordWrap(True)
+        lay.addWidget(self.hint)
+
+        split = QSplitter(Qt.Horizontal)
+        lay.addWidget(split, 1)
+
+        # left: status detail
+        box = QGroupBox("Last STATUS of the current device")
+        bl = QVBoxLayout(box)
+        self.status_table = QTableWidget(0, 3)
+        self.status_table.setHorizontalHeaderLabels(["field", "value", "meaning"])
+        self.status_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.Stretch)
+        self.status_table.verticalHeader().setVisible(False)
+        bl.addWidget(self.status_table)
+        self.replies = QPlainTextEdit()
+        self.replies.setReadOnly(True)
+        self.replies.setMaximumBlockCount(500)
+        bl.addWidget(QLabel("Command replies"))
+        bl.addWidget(self.replies)
+        split.addWidget(box)
+
+        # right: check result
+        box2 = QGroupBox("Sensor check")
+        rl = QVBoxLayout(box2)
+        self.findings = QListWidget()
+        self.findings.setMaximumHeight(140)
+        rl.addWidget(self.findings)
+        from .plots import MplCanvas
+        self.canvas = MplCanvas()
+        rl.addWidget(self.canvas, 1)
+        split.addWidget(box2)
+        split.setSizes([450, 800])
+
+        self.b_status.clicked.connect(lambda: self.run_command("STATUS"))
+        self.b_stop.clicked.connect(lambda: self.run_command("STOP"))
+        self.b_ident.clicked.connect(lambda: self.run_command(f"IDENT {self.ident_s.value()}"))
+        self.b_start.clicked.connect(self.start_recording)
+        self.b_check.clicked.connect(self.run_check)
+        self.ctx.selection_changed.connect(self.refresh_status_table)
+
+    # ------------------------------------------------------------------
+    def _targets(self):
+        devs = [d for d in self.ctx.selected_devices() if d.ble_address]
+        if not devs:
+            QMessageBox.information(self, "No BLE device selected",
+                                    "Select one or more backpacks that were seen on BLE (scan first).")
+        return devs
+
+    def log_reply(self, dev, cmd, text):
+        self.replies.appendPlainText(f"[{time.strftime('%H:%M:%S')}] {self.ctx.label(dev)} {cmd}: {text.replace(chr(10), ' | ')}")
+
+    def run_command(self, cmd: str, devs=None, log_action=None):
+        devs = devs or self._targets()
+        for dev in devs:
+            def done(text, dev=dev, cmd=cmd):
+                self.log_reply(dev, cmd, text)
+                if cmd == "STATUS":
+                    self.ctx.registry.set_status(dev.id, parse_status(text))
+                    self.refresh_status_table()
+                ok = "ERR" not in text
+                if log_action or not ok:
+                    self.ctx.log.append(dev.id, log_action or cmd.split()[0].lower(), text.strip(), ok=ok)
+                if cmd.split()[0] in ("START", "STOP") and ok:
+                    # refresh state right after
+                    self.run_command("STATUS", [dev])
+
+            def fail(msg, dev=dev, cmd=cmd):
+                self.log_reply(dev, cmd, f"FAILED: {msg}")
+                self.ctx.log.append(dev.id, cmd.split()[0].lower(), msg, ok=False)
+
+            self.ctx.run_job(f"{cmd.split()[0]} {self.ctx.label(dev)}", transport.ble_command,
+                             dev.ble_address, cmd, lock="ble", on_done=done, on_fail=fail)
+
+    def start_recording(self):
+        devs = self._targets()
+        if not devs:
+            return
+        names = ", ".join(self.ctx.label(d) for d in devs)
+        if QMessageBox.question(self, "Start recording", f"Start a session on: {names}?") != QMessageBox.Yes:
+            return
+        epoch = int(time.time())
+        self.run_command(f"START {epoch}", devs, log_action="start")
+
+    def run_check(self):
+        devs = self._targets()
+        if not devs:
+            return
+        out_dir = self.ctx.config.data_root / "checks"
+        for dev in devs:
+            def done(result, dev=dev):
+                snap, findings, stem = result
+                self.findings.clear()
+                worst = "PASS"
+                for lvl, msg in findings:
+                    it = QListWidgetItem(f"{lvl:4s} {msg}")
+                    color = {"PASS": "#2a7", "WARN": "#d80", "FAIL": "#c22", "INFO": "#888"}[lvl]
+                    it.setForeground(Qt.GlobalColor.black)
+                    it.setBackground(Qt.GlobalColor.white)
+                    it.setToolTip(msg)
+                    it.setText(f"{lvl:4s} {msg}")
+                    it.setData(Qt.UserRole, lvl)
+                    from PySide6.QtGui import QColor
+                    it.setForeground(QColor(color))
+                    self.findings.addItem(it)
+                    if lvl == "FAIL" or (lvl == "WARN" and worst != "FAIL"):
+                        worst = lvl
+                import weecorder_check as wc
+                wc.plot(snap, findings, fig=self.canvas.figure, title=f"{self.ctx.label(dev)} sensor check {stem.name[-15:]}")
+                self.canvas.draw()
+                try:
+                    self.canvas.figure.savefig(stem.with_suffix(".png"), dpi=110)
+                except Exception:  # noqa: BLE001 - the PNG is a convenience
+                    pass
+                self.log_reply(dev, "CHECK", f"{worst}: " + "; ".join(f"{l} {m}" for l, m in findings if l != "INFO"))
+                self.ctx.log.append(dev.id, "check", f"{worst}; files {stem.name}", ok=worst != "FAIL",
+                                    findings=[{"level": l, "message": m} for l, m in findings])
+                self.ctx.registry.changed.emit()
+
+            def fail(msg, dev=dev):
+                self.log_reply(dev, "CHECK", f"FAILED: {msg}")
+                self.ctx.log.append(dev.id, "check", msg, ok=False)
+
+            self.ctx.run_job(f"CHECK {self.ctx.label(dev)}", transport.ble_check, dev.ble_address,
+                             self.ctx.label(dev, plain=True), out_dir, lock="ble", on_done=done, on_fail=fail)
+
+    def refresh_status_table(self):
+        dev = self.ctx.current_device()
+        self.status_table.setRowCount(0)
+        if dev is None or not dev.status:
+            return
+        for k, v in dev.status.items():
+            r = self.status_table.rowCount()
+            self.status_table.insertRow(r)
+            self.status_table.setItem(r, 0, QTableWidgetItem(k))
+            self.status_table.setItem(r, 1, QTableWidgetItem(str(v)))
+            self.status_table.setItem(r, 2, QTableWidgetItem(STATUS_HELP.get(k, "")))
+        self.status_table.resizeColumnsToContents()

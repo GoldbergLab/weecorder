@@ -173,11 +173,11 @@ static void handle_status(struct bt_conn *conn)
     /* Sensor statistics (stats.h): audio/IR in ADC LSB over the last
      * buffer; IMU = last accel x,y,z / gyro x,y,z raw; na = nothing yet. */
     snprintf(buf, sizeof(buf),
-             "state=%s id=%08x up_s=%lld batt_mv=%u batt_age_s=%u head=%s soc=%s "
+             "state=%s id=%08x fw=%s up_s=%lld batt_mv=%u batt_age_s=%u head=%s soc=%s "
              "disk_mib=%u written_mib=%u session=%u overruns=%u imu_chunks=%u "
              "buf=%u stats_age_s=%u audio_dc=%d audio_rms=%u audio_min=%d audio_max=%d "
              "ir_dc=%d ir_rms=%u ir_min=%d ir_max=%d body_imu=%s head_imu=%s imu_ovr=%u\nOK\n",
-             app_state_str(), storage_device_id(),
+             app_state_str(), storage_device_id(), WEE_FW_VERSION,
              k_uptime_get() / 1000, batt, batt_age, head_str, soc_str,
              (uint32_t)((uint64_t)st.disk_sectors * 512 / (1024 * 1024)),
              (uint32_t)((uint64_t)st.session_sectors * 512 / (1024 * 1024)),
