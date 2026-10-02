@@ -33,18 +33,28 @@ class DataTab(QWidget):
         self.dock_combo = QComboBox()
         self.dock_combo.setMinimumWidth(260)
         row.addWidget(self.dock_combo)
-        self.b_query = QPushButton("Query sessions (INFO)")
-        self.b_query.setToolTip("Sends the first USB command: a session still recording is finalized first.")
+        self.b_query = QPushButton("Query sessions")
+        self.b_query.setToolTip("Ask the docked backpack what sessions are on its card. This is the first USB "
+                                "command: a session still recording is finalized, and the backpack stays in "
+                                "offload mode until undocked.")
         row.addWidget(self.b_query)
         self.b_offload = QPushButton("Offload selected")
+        self.b_offload.setToolTip("Copy the sessions selected in the table to the data folder "
+                                  "(<data root>/<backpack>/<start time>/raw). The card is left untouched "
+                                  "unless 'Erase card after offload' is ticked.")
         self.b_offload_all = QPushButton("Offload all")
+        self.b_offload_all.setToolTip("Copy every session on the card to the data folder.")
         row.addWidget(self.b_offload)
         row.addWidget(self.b_offload_all)
         self.cb_parse = QCheckBox("Parse after offload")
+        self.cb_parse.setToolTip("Convert each offloaded session to WAV / npz / meta JSON right away and run the "
+                                 "quality checks. The raw file is kept either way.")
         self.cb_parse.setChecked(bool(ctx.config["auto_parse"]))
         self.cb_parse.toggled.connect(lambda v: ctx.config.__setitem__("auto_parse", bool(v)))
         row.addWidget(self.cb_parse)
         self.cb_erase = QCheckBox("Erase card after offload")
+        self.cb_erase.setToolTip("After a successful download, clear the backpack's session directory so the "
+                                 "card starts empty. Asks for confirmation.")
         row.addWidget(self.cb_erase)
         row.addStretch()
         tl.addLayout(row)
@@ -74,8 +84,12 @@ class DataTab(QWidget):
         ll.addWidget(self.tree, 1)
         row3 = QHBoxLayout()
         self.b_parse = QPushButton("Parse now")
+        self.b_parse.setToolTip("Parse the selected session's raw file (for sessions offloaded without parsing).")
         self.b_align = QPushButton("Align with DAQ file...")
+        self.b_align.setToolTip("Fit the backpack's IR sync stream to a DAQ recording of the sync emitter and "
+                                "write <session>_sync.json with the alignment and its quality.")
         self.b_open = QPushButton("Open folder")
+        self.b_open.setToolTip("Open the selected session folder in Explorer.")
         for b in (self.b_parse, self.b_align, self.b_open):
             row3.addWidget(b)
         ll.addLayout(row3)
@@ -150,10 +164,12 @@ class DataTab(QWidget):
         dev = self._dock_device()
         if dev is None:
             return
-        if not dev.sessions and dev.status.get("state") == "recording":
-            if QMessageBox.question(self, "Finalize session?",
-                                    f"{self.ctx.label(dev)} was recording. The first USB command finalizes "
-                                    "the session and puts the backpack in offload mode until undocked. Continue?") != QMessageBox.Yes:
+        if not dev.sessions and dev.status.get("state") not in ("idle", "offload"):
+            if QMessageBox.question(self, "Query sessions",
+                                    f"Query {self.ctx.label(dev)} on {dev.com_port}?\n\nThis is the first USB "
+                                    "command to it: if it is still recording, the session is finalized now, and "
+                                    "the backpack stays in offload mode until undocked.",
+                                    QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
                 return
         port = dev.com_port
 
@@ -202,9 +218,16 @@ class DataTab(QWidget):
             QMessageBox.information(self, "Nothing selected", "Select sessions in the table, or use Offload all.")
             return
         erase = self.cb_erase.isChecked()
-        if erase and QMessageBox.warning(self, "Erase after offload",
-                                         "The card's session directory will be erased after a successful download. Continue?",
-                                         QMessageBox.Yes | QMessageBox.No) != QMessageBox.Yes:
+        total_mib = sum(s["len"] * 512 / 2**20 for s in sessions)
+        msg = (f"Offload {len(sessions)} session(s), {total_mib:.0f} MiB, from {self.ctx.label(dev)}?")
+        if erase:
+            msg += ("\n\nAfter a successful download the card's session directory will be ERASED. "
+                    "Sessions not downloaded will be lost.")
+            if QMessageBox.warning(self, "Offload and erase", msg, QMessageBox.Yes | QMessageBox.No,
+                                   QMessageBox.No) != QMessageBox.Yes:
+                return
+        elif QMessageBox.question(self, "Offload", msg, QMessageBox.Yes | QMessageBox.No,
+                                  QMessageBox.Yes) != QMessageBox.Yes:
             return
         parse_after = self.cb_parse.isChecked()
 

@@ -7,16 +7,46 @@ import sys
 import time
 
 from PySide6.QtCore import QObject, Qt, QTimer, Signal
-from PySide6.QtWidgets import (QAbstractItemView, QApplication, QHBoxLayout, QHeaderView, QLabel, QMainWindow,
-                               QMessageBox, QProgressBar, QPushButton, QSplitter, QTableWidget, QTableWidgetItem,
-                               QTabWidget, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QAbstractItemView, QApplication, QGroupBox, QHBoxLayout, QHeaderView, QLabel,
+                               QMainWindow, QMessageBox, QProgressBar, QPushButton, QSplitter, QTableWidget,
+                               QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget)
 
 from . import transport
 from .config import Config, SessionLog
 from .devices import Registry
 from .worker import Worker
 
-COLS = ["nickname", "device id", "BLE", "docked", "state", "battery", "head", "firmware"]
+COLS = ["nickname", "device id", "Bluetooth", "docked", "state", "battery", "head", "firmware"]
+GITHUB_URL = "https://github.com/GoldbergLab/weecorder"
+
+ABOUT_HTML = f"""
+<h3>Weecorder</h3>
+<p>Control panel for the Goldberg Lab budgerigar backpack recorders: find backpacks over
+Bluetooth or in the dock, check their sensors before a session, start and stop recordings,
+offload and parse the data, look at it, and keep the firmware up to date.</p>
+<p>Source, hardware designs, firmware and documentation:
+<a href="{GITHUB_URL}">{GITHUB_URL}</a></p>
+<p>Everything here is a window over the command-line tools in <code>host/</code>, which work
+on their own too (see <code>host/README.md</code>).</p>
+"""
+
+GUIDE_HTML = """
+<h3>Quick guide</h3>
+<p><b>Backpack list</b> (left): one row per backpack. <i>Scan Bluetooth</i> finds backpacks that are
+switched on and in range (6 s). <i>Scan USB</i> lists backpacks sitting in the dock; this also happens
+by itself every 5 s and never sends the backpack anything. Double-click the nickname cell to name a
+backpack after its bird. Select one or more rows, then use the tabs.</p>
+<p><b>Morning, bird in the cage:</b> Devices tab &rarr; STATUS (battery, head cable) &rarr; CHECK
+(sensor test with plots) &rarr; START. All three go to every selected backpack.</p>
+<p><b>Evening:</b> Devices tab &rarr; STOP, then dock the backpacks. Data tab &rarr; Query sessions &rarr;
+Offload. Parsing runs automatically if the box is ticked; raw files are always kept. The browser
+below shows each session's quality summary and plots.</p>
+<p><b>Firmware:</b> Maintenance tab, backpack in dock slot 1, pick a release, Flash.</p>
+<p>Every action is written to the session log (Maintenance tab).</p>
+<p><b>Caution:</b> the first USB command to a docked backpack (Query sessions) finalizes a recording
+in progress and keeps the backpack in offload mode until it is undocked. STOP it over Bluetooth
+first if it is still recording.</p>
+"""
 
 
 class Context(QObject):
@@ -95,14 +125,32 @@ class MainWindow(QMainWindow):
         split = QSplitter(Qt.Horizontal)
         lay.addWidget(split, 1)
 
+        # ---- menu
+        m_file = self.menuBar().addMenu("&File")
+        m_file.addAction("Open data folder", self._open_data_root)
+        m_file.addAction("Settings...", lambda: self.tabs.setCurrentIndex(2))
+        m_file.addSeparator()
+        m_file.addAction("Quit", self.close)
+        m_help = self.menuBar().addMenu("&Help")
+        m_help.addAction("Quick guide", self.show_guide)
+        m_help.addAction("About Weecorder", self.show_about)
+
         # ---- left: device list
-        left = QWidget()
+        left = QGroupBox("Backpacks")
         ll = QVBoxLayout(left)
         row = QHBoxLayout()
-        self.b_scan = QPushButton("Scan BLE")
-        self.b_usb = QPushButton("Refresh USB")
+        self.b_scan = QPushButton("Scan Bluetooth")
+        self.b_scan.setToolTip("Look for backpacks that are switched on and in Bluetooth range (takes a few seconds).")
+        self.b_usb = QPushButton("Scan USB")
+        self.b_usb.setToolTip("List backpacks sitting in the dock. Also happens by itself every 5 s. "
+                              "Nothing is sent to the backpacks.")
+        self.b_help = QPushButton("Help")
+        self.b_help.setToolTip("Quick guide")
+        self.b_help.clicked.connect(self.show_guide)
         row.addWidget(self.b_scan)
         row.addWidget(self.b_usb)
+        row.addStretch()
+        row.addWidget(self.b_help)
         ll.addLayout(row)
         self.table = QTableWidget(0, len(COLS))
         self.table.setHorizontalHeaderLabels(COLS)
@@ -114,8 +162,8 @@ class MainWindow(QMainWindow):
         self.table.itemChanged.connect(self._nick_edited)
         self.table.itemSelectionChanged.connect(self.ctx.selection_changed)
         ll.addWidget(self.table, 1)
-        ll.addWidget(QLabel("Double-click a nickname to name a backpack (bird). USB is refreshed every 5 s without "
-                            "talking to the backpack; BLE needs a scan."))
+        self.table.setToolTip("Select one or more backpacks, then use the tabs on the right. "
+                              "Double-click the nickname cell to name a backpack after its bird.")
         split.addWidget(left)
 
         # ---- status bar
@@ -142,7 +190,7 @@ class MainWindow(QMainWindow):
         split.setSizes([620, 900])
 
         self.b_scan.clicked.connect(self.scan_ble)
-        self.b_usb.clicked.connect(self.refresh_usb)
+        self.b_usb.clicked.connect(lambda: self.refresh_usb(announce=True))
         self.ctx.registry.changed.connect(self.refresh_table)
         self.ctx.settings_changed.connect(self.data_tab.refresh_tree)
         self.usb_timer = QTimer(self)
@@ -186,20 +234,57 @@ class MainWindow(QMainWindow):
 
     # ------------------------------------------------------------------ devices
     def scan_ble(self):
-        self.ctx.run_job("BLE scan", transport.ble_scan, float(self.ctx.config["ble_scan_s"]), lock="ble",
-                         on_done=self.ctx.registry.update_ble)
+        def done(found):
+            self.ctx.registry.update_ble(found)
+            if found:
+                self.statusBar().showMessage(f"Bluetooth scan: {len(found)} backpack(s) in range", 15000)
+            else:
+                QMessageBox.information(self, "Bluetooth scan",
+                                        "No backpacks found over Bluetooth.\n\nThey advertise only while switched on; "
+                                        "a backpack in offload mode (docked and queried) does not.")
+        self.ctx.run_job("Bluetooth scan", transport.ble_scan, float(self.ctx.config["ble_scan_s"]), lock="ble",
+                         on_done=done)
 
-    def refresh_usb(self):
+    def refresh_usb(self, announce: bool = False):
         try:
-            self.ctx.registry.update_usb(transport.usb_ports())
+            ports = transport.usb_ports()
+            self.ctx.registry.update_usb(ports)
         except Exception as e:  # noqa: BLE001
-            self.statusBar().showMessage(f"USB enumeration failed: {e}", 5000)
+            self.statusBar().showMessage(f"USB scan failed: {e}", 8000)
+            return
+        if announce:
+            if ports:
+                self.statusBar().showMessage(f"USB scan: {len(ports)} docked backpack(s): " +
+                                             ", ".join(p["port"] for p in ports), 15000)
+            else:
+                QMessageBox.information(self, "USB scan",
+                                        "No docked backpacks found.\n\nA backpack in a powered dock slot shows up as a "
+                                        "\"Weecorder\" COM port within a few seconds of docking.")
+
+    def _open_data_root(self):
+        import os
+        self.ctx.config.data_root.mkdir(parents=True, exist_ok=True)
+        os.startfile(str(self.ctx.config.data_root))
+
+    def show_guide(self):
+        QMessageBox.information(self, "Weecorder quick guide", GUIDE_HTML)
+
+    def show_about(self):
+        QMessageBox.about(self, "About Weecorder", ABOUT_HTML)
 
     def refresh_table(self):
         selected = {d.id for d in self.selected_devices()}
         self.table.blockSignals(True)
         self.table.setRowCount(0)
-        for d in self.ctx.registry.sorted():
+        devices = self.ctx.registry.sorted()
+        if not devices:
+            self.table.insertRow(0)
+            it = QTableWidgetItem("no backpacks found yet: Scan Bluetooth, or put one in the dock")
+            it.setFlags(Qt.ItemIsEnabled)
+            it.setForeground(Qt.gray)
+            self.table.setItem(0, 0, it)
+            self.table.setSpan(0, 0, 1, len(COLS))
+        for d in devices:
             r = self.table.rowCount()
             self.table.insertRow(r)
             st = d.status
@@ -231,6 +316,8 @@ class MainWindow(QMainWindow):
         if item.column() != 0:
             return
         dev_id = item.data(Qt.UserRole)
+        if not dev_id:
+            return
         self.ctx.config.set_nickname(dev_id, item.text().strip())
         self.ctx.registry.changed.emit()
 
@@ -238,7 +325,7 @@ class MainWindow(QMainWindow):
         ids = []
         for it in self.table.selectedItems():
             dev_id = it.data(Qt.UserRole)
-            if dev_id not in ids:
+            if dev_id and dev_id not in ids:
                 ids.append(dev_id)
         return [self.ctx.registry.devices[i] for i in ids if i in self.ctx.registry.devices]
 

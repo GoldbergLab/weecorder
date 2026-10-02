@@ -44,25 +44,36 @@ class DevicesTab(QWidget):
         self.ctx = ctx
         lay = QVBoxLayout(self)
 
+        title = QLabel("<b>Send backpack command</b>  (over Bluetooth, to every backpack selected in the list)")
+        lay.addWidget(title)
         row = QHBoxLayout()
         self.b_status = QPushButton("STATUS")
-        self.b_check = QPushButton("CHECK (sensor test)")
+        self.b_status.setToolTip("Ask for state, battery, head cable, firmware version and the live sensor "
+                                 "statistics. Safe in any state.")
+        self.b_check = QPushButton("CHECK sensors")
+        self.b_check.setToolTip("Sensor test: the backpack records 1.1 s of audio, IR and both IMUs and sends it "
+                                "back for plots and PASS/WARN/FAIL verdicts (2 to 10 s). Only works on an idle "
+                                "backpack; a recording one refuses and keeps recording.")
         self.b_start = QPushButton("START recording")
-        self.b_stop = QPushButton("STOP")
+        self.b_start.setToolTip("Begin a session on each selected backpack, stamped with this computer's clock. "
+                                "A backpack that is already recording refuses (nothing is restarted).")
+        self.b_stop = QPushButton("STOP recording")
+        self.b_stop.setToolTip("End the session on each selected backpack and write it to the card. "
+                               "Asks for confirmation.")
         self.b_ident = QPushButton("IDENT")
+        self.b_ident.setToolTip("Flash the backpack's LEDs in a chase pattern for the given time, to tell "
+                                "backpacks apart (e.g. on video). Safe in any state.")
         self.ident_s = QSpinBox()
         self.ident_s.setRange(1, 120)
         self.ident_s.setValue(10)
         self.ident_s.setSuffix(" s")
+        self.ident_s.setToolTip("IDENT duration")
         for b in (self.b_status, self.b_check, self.b_start, self.b_stop, self.b_ident):
+            b.setStatusTip(b.toolTip())
             row.addWidget(b)
         row.addWidget(self.ident_s)
         row.addStretch()
         lay.addLayout(row)
-        self.hint = QLabel("Commands go to the devices selected in the list on the left (BLE only). "
-                           "STATUS and IDENT work in any state; CHECK and START need an idle backpack; STOP a recording one.")
-        self.hint.setWordWrap(True)
-        lay.addWidget(self.hint)
 
         split = QSplitter(Qt.Horizontal)
         lay.addWidget(split, 1)
@@ -95,7 +106,7 @@ class DevicesTab(QWidget):
         split.setSizes([450, 800])
 
         self.b_status.clicked.connect(lambda: self.run_command("STATUS"))
-        self.b_stop.clicked.connect(lambda: self.run_command("STOP"))
+        self.b_stop.clicked.connect(self.stop_recording)
         self.b_ident.clicked.connect(lambda: self.run_command(f"IDENT {self.ident_s.value()}"))
         self.b_start.clicked.connect(self.start_recording)
         self.b_check.clicked.connect(self.run_check)
@@ -105,9 +116,25 @@ class DevicesTab(QWidget):
     def _targets(self):
         devs = [d for d in self.ctx.selected_devices() if d.ble_address]
         if not devs:
-            QMessageBox.information(self, "No BLE device selected",
-                                    "Select one or more backpacks that were seen on BLE (scan first).")
+            QMessageBox.information(self, "No backpack selected",
+                                    "Select one or more backpacks that were found over Bluetooth "
+                                    "(Scan Bluetooth first).")
         return devs
+
+    def _confirm(self, title: str, verb: str, devs, caveat: str) -> bool:
+        names = "\n".join("  " + self.ctx.label(d) for d in devs)
+        return QMessageBox.question(self, title, f"{verb} on {len(devs)} backpack(s)?\n{names}\n\n{caveat}",
+                                    QMessageBox.Yes | QMessageBox.No, QMessageBox.No) == QMessageBox.Yes
+
+    def stop_recording(self):
+        devs = self._targets()
+        if not devs:
+            return
+        if not self._confirm("Stop recording", "STOP recording", devs,
+                             "Each session is finalized and written to the card. A backpack that is not "
+                             "recording just answers 'not recording'."):
+            return
+        self.run_command("STOP", devs, log_action="stop")
 
     def log_reply(self, dev, cmd, text):
         self.replies.appendPlainText(f"[{time.strftime('%H:%M:%S')}] {self.ctx.label(dev)} {cmd}: {text.replace(chr(10), ' | ')}")
@@ -138,8 +165,8 @@ class DevicesTab(QWidget):
         devs = self._targets()
         if not devs:
             return
-        names = ", ".join(self.ctx.label(d) for d in devs)
-        if QMessageBox.question(self, "Start recording", f"Start a session on: {names}?") != QMessageBox.Yes:
+        if not self._confirm("Start recording", "START a new session", devs,
+                             "A backpack that is already recording refuses and keeps its current session."):
             return
         epoch = int(time.time())
         self.run_command(f"START {epoch}", devs, log_action="start")
@@ -147,6 +174,10 @@ class DevicesTab(QWidget):
     def run_check(self):
         devs = self._targets()
         if not devs:
+            return
+        if not self._confirm("Sensor check", "Run the sensor CHECK", devs,
+                             "Takes 2 to 10 s per backpack. Only an idle backpack runs it; a recording one "
+                             "refuses and keeps recording (nothing is stopped)."):
             return
         out_dir = self.ctx.config.data_root / "checks"
         for dev in devs:

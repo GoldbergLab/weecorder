@@ -38,7 +38,10 @@ class MaintTab(QWidget):
         bl.addWidget(self.fw_list)
         row = QHBoxLayout()
         self.b_flash = QPushButton("Flash selected firmware to slot 1")
+        self.b_flash.setToolTip("Erase and program the backpack in dock slot 1 over the J-Link with the selected "
+                                "release. The card and its sessions are untouched. Asks for confirmation.")
         self.b_flash_other = QPushButton("Flash a .hex file...")
+        self.b_flash_other.setToolTip("Same, with a hex file from anywhere (e.g. a fresh build).")
         row.addWidget(self.b_flash)
         row.addWidget(self.b_flash_other)
         bl.addLayout(row)
@@ -51,7 +54,9 @@ class MaintTab(QWidget):
         # ---------------- card erase
         box2 = QGroupBox("Card")
         b2 = QHBoxLayout(box2)
-        self.b_erase = QPushButton("Erase session directory of the docked backpack selected in the Data tab")
+        self.b_erase = QPushButton("Erase card of the docked backpack chosen in the Data tab")
+        self.b_erase.setToolTip("Clear the session directory on that backpack's card. Sessions not yet offloaded "
+                                "are lost. Asks for confirmation.")
         b2.addWidget(self.b_erase)
         left.addWidget(box2)
 
