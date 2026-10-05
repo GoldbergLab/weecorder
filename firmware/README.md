@@ -62,6 +62,23 @@ the dock's slot-1 Cortex connector (needs the SEGGER J-Link driver):
 ... -- west flash -d "$FW\build_v1"
 ```
 
+## Flashing and logs through an external J-Link
+
+When the DK's on-board interface chip is unavailable (or for the backpack
+in dock slot 1), any J-Link on the SWD lines does both jobs. On the DK the
+lines are on the P20 pin header (VDD_nRF, GND, SWDIO, SWDCLK, RESET) and on
+the P19 10-pin Cortex header; power the board from the nRF USB port J3.
+
+```powershell
+# flash (either target's hex; chip erase restores the UICR words from the hex)
+~
+ordic-tools
+rfutil.exe device program --firmware buildirmware\zephyr\zephyr.hex `
+    --options chip_erase_mode=ERASE_ALL,reset=RESET_SYSTEM --traits jlink
+# logs: both targets log over SEGGER RTT (the DK also over its UART)
+toolstt_log.cmd            # streams to the console and rtt_log.txt
+```
+
 ## Runtime behaviour on the backpack
 
 - Boot → IDLE: green blinks briefly every 2 s; the AFE is unpowered.
