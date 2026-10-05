@@ -137,8 +137,11 @@ struct storage_status {
     bool session_open;
 };
 
-/* Mount the disk and read/init the superblock. Once, at boot. */
+/* Mount the disk and read/init the superblock. Once, at boot. A failure is
+ * not fatal to the application: the device stays reachable over BLE/USB for
+ * diagnosis (STATUS shows disk_mib=0) and refuses START. */
 enum wee_err storage_mount(void);
+bool storage_ready(void);
 
 /* Create a new session in the directory. Resets the buffer pools. */
 enum wee_err storage_session_open(const struct session_info *info);

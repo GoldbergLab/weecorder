@@ -58,6 +58,7 @@ static struct session_header session_hdr;
 static uint32_t session_index;
 static uint32_t next_data_sector;
 static uint32_t disk_sector_count;
+static bool mounted;
 static uint32_t overruns;
 static uint32_t saadc_chunks, imu_chunks;
 
@@ -114,13 +115,24 @@ enum wee_err storage_mount(void)
         memset(&sb, 0, sizeof(sb));
         sb.magic = SB_MAGIC;
         sb.version = SB_VERSION;
-        return write_superblock();
+        enum wee_err err = write_superblock();
+        mounted = (err == WEE_OK);
+        return err;
     }
+    mounted = true;
     return WEE_OK;
+}
+
+bool storage_ready(void)
+{
+    return mounted;
 }
 
 enum wee_err storage_session_open(const struct session_info *info)
 {
+    if (!mounted) {
+        return WEE_NO_DISK;
+    }
     if (sb.session_count >= MAX_SESSIONS) {
         return WEE_FILE_ERR;
     }

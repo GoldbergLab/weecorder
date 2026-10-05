@@ -209,8 +209,9 @@ static void received(struct bt_conn *conn, const uint8_t *const data,
     } else if (strncmp(line, "START", 5) == 0) {
         uint32_t epoch = strtoul(line + 5, NULL, 10);
 
-        reply(conn, app_request_start(epoch) == 0 ? "OK\n"
-                                                  : "ERR not idle\n");
+        int rc = app_request_start(epoch);
+
+        reply(conn, rc == 0 ? "OK\n" : rc == -ENODEV ? "ERR no disk\n" : "ERR not idle\n");
     } else if (strcmp(line, "CHECK") == 0) {
         reply(conn, app_request_check() == 0 ? "OK check\n" : "ERR not idle\n");
     } else if (strcmp(line, "STOP") == 0) {

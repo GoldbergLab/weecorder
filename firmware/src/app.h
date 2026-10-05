@@ -25,7 +25,7 @@ enum app_state app_state_get(void);
 const char *app_state_str(void);
 
 /* Begin a session. epoch = host wall-clock seconds, or 0 if unknown.
- * Returns 0, or -EBUSY if not in IDLE. */
+ * Returns 0, -EBUSY if not in IDLE, -ENODEV if no card was mounted. */
 int app_request_start(uint32_t epoch);
 
 /* Run the sensor check (check.h). Returns 0, or -EBUSY if not in IDLE. */

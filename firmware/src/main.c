@@ -50,6 +50,9 @@ int app_request_start(uint32_t epoch)
     if (state != APP_IDLE) {
         return -EBUSY;
     }
+    if (!storage_ready()) {
+        return -ENODEV;
+    }
     pending_epoch = epoch;
     pending_request = REQ_START;
     k_sem_give(&start_sem);
@@ -155,8 +158,11 @@ int main(void)
 
     err = storage_mount();
     if (err != WEE_OK) {
-        LOG_ERR("storage mount failed: %d", err);
-        leds_fatal(err);
+        /* Not fatal: stay reachable over BLE and USB so the fault can be
+         * diagnosed (STATUS reports disk_mib=0; START is refused). Also what
+         * lets a bare DK without the microSD breakout run the control plane. */
+        LOG_ERR("storage mount failed: %d (no card?) - continuing without storage", err);
+        leds_warn();
     }
 
     if (usb_offload_init() != 0) {
