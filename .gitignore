@@ -80,3 +80,4 @@ __pycache__/
 *.lck
 # Ignore FreeCAD backup files
 *.FCBak
+.history
