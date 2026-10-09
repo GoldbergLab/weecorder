@@ -945,6 +945,7 @@
 		(property "Reference" "H1"
 			(at 0 -7.35 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "6bc86595-b805-4c3d-ba11-716847e6418a")
 			(effects
 				(font
@@ -2545,6 +2546,7 @@
 		(property "Reference" "H2"
 			(at 0 -7.35 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "eefdfb1c-7f8f-4d44-a513-63187a9b12d3")
 			(effects
 				(font
@@ -6286,6 +6288,18 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "5a8a3e8c-8323-41cd-85d7-ebcf82a6b66a")
+	)
+	(gr_text "bmk27\nIR Sync v1\n10/2026"
+		(at 74.325 108.35 0)
+		(layer "F.SilkS")
+		(uuid "ceb7d8fe-cf54-49cf-ae93-be7c06e3a5ba")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
 	)
 	(gr_text "+5V"
 		(at 132.05 93.525 0)
