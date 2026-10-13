@@ -6,6 +6,20 @@
  * Each SAMPLE task converts both channels back-to-back (scan mode) into the
  * current DMA buffer; the CPU is only involved when a buffer fills. This is
  * the same architecture as the legacy nRF5 SDK firmware, ported to nrfx v4.
+ *
+ * WHY THIS WAY
+ *   The sample clock must be jitter-free and independent of anything the
+ *   CPU is doing (BLE, card writes): TIMER1 is a free-running hardware
+ *   counter and PPI is a hardware wire from its compare event to the
+ *   SAADC's SAMPLE task, so no software runs per sample. The SAADC writes
+ *   results straight into RAM by DMA, double-buffered: while one 32 KB
+ *   buffer fills, the next is already queued, and the interrupt only has
+ *   to hand the full one to storage and supply another. That is also why
+ *   the nrfx driver is used directly rather than Zephyr's generic ADC API,
+ *   which has no hardware-triggered continuous mode.
+ *
+ * The sample rate is 16 MHz / 726 = 22 038.57 Hz, recorded exactly in
+ * every session header as the rational num/den.
  */
 #include "acquisition.h"
 #include "storage.h"
@@ -32,6 +46,15 @@ static bool timer_running;
 static volatile uint32_t buffers_done;      /* DMA buffers completed since START */
 static volatile int64_t last_done_ms;       /* k_uptime at the last DONE */
 
+/*
+ * Interrupt context. Two events matter:
+ *   BUF_REQ  the SAADC has started on its current buffer and wants the
+ *            *next* one queued now, so there is never a gap between them.
+ *   DONE     a buffer is full: pass it to storage with its sequence number.
+ * If storage has no free buffer (writer stalled), take_free steals the
+ * oldest unwritten one, counting an overrun; the stream never stops, a
+ * buffer is simply lost and visible as a gap in the sequence numbers.
+ */
 static void saadc_handler(nrfx_saadc_evt_t const *p_event)
 {
     switch (p_event->type) {
@@ -53,7 +76,9 @@ static void saadc_handler(nrfx_saadc_evt_t const *p_event)
     }
 }
 
-/* One-time hardware setup: IRQ routing, sample timer, PPI link. */
+/* One-time hardware setup: IRQ routing, sample timer, PPI link. The SAADC
+ * itself is (re)initialised on every start because battery_sample_mv()
+ * borrows it in between. */
 static enum wee_err setup_once(void)
 {
     static bool done;
@@ -116,7 +141,10 @@ enum wee_err acquisition_start(void)
         return WEE_ADC_ERR;
     }
 
-    /* Prime the double-buffer: current + next. */
+    /* Prime the double-buffer: current + next. From here on the handler
+     * keeps the "next" slot filled (BUF_REQ) and recycles finished buffers
+     * (DONE). start_on_end above makes the SAADC roll straight into the
+     * next buffer without a software START. */
     for (int i = 0; i < 2; i++) {
         int16_t *buf = storage_buffer_take_free();
 
@@ -136,6 +164,12 @@ enum wee_err acquisition_start(void)
     return WEE_OK;
 }
 
+/*
+ * Where in the audio stream are we right now? Completed buffers are exact;
+ * the fraction inside the current buffer is estimated from elapsed kernel
+ * time (1 ms resolution, ~22 frames). The IMU drain stamps its chunks with
+ * this so the host can place IMU samples on the audio timeline.
+ */
 uint32_t acquisition_frame_index(void)
 {
     uint32_t done = buffers_done;

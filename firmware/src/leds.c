@@ -8,6 +8,11 @@
 /*
  * Two LEDs on the backpack (green = state, amber = offload/warning), four on
  * the DK. Anything beyond led1 is optional.
+ *
+ * A kernel timer ticks every 250 ms and repaints the LEDs from the current
+ * state, so callers just set a state (or a flag) and never touch the pins.
+ * leds_fatal() is the one exception: it stops the ticker and blinks the
+ * error code forever on the calling thread. Patterns are in leds.h.
  */
 static const struct gpio_dt_spec leds[] = {
     GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios),
@@ -33,6 +38,8 @@ static void set_all(int value)
     }
 }
 
+/* 4 Hz tick (timer context): identify pattern wins if active, otherwise
+ * amber for offload / latched warning, green for the state. */
 static void ticker_fn(struct k_timer *timer)
 {
     tick++;

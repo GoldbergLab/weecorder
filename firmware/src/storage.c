@@ -208,6 +208,12 @@ enum wee_err storage_session_open(const struct session_info *info)
     return WEE_OK;
 }
 
+/*
+ * Called from the SAADC interrupt. Normally the free queue has a buffer.
+ * If not, the writer has fallen behind (card busy): rather than let the
+ * SAADC stop, sacrifice the oldest buffer still waiting to be written and
+ * count an overrun. IMU items in the queue are left alone.
+ */
 int16_t *storage_buffer_take_free(void)
 {
     int16_t *buf;
@@ -358,6 +364,12 @@ void storage_capture_end(void)
     capture_mode = false;
 }
 
+/*
+ * Crash safety: the session's length in the superblock, and the counters
+ * in the session header, are rewritten every SB_UPDATE_PERIOD_ITEMS
+ * chunks. If power fails, everything up to the last update is recoverable;
+ * at most ~48 s of the newest data is orphaned.
+ */
 static void update_directory(void)
 {
     sb.sessions[session_index].length_sectors =
@@ -368,6 +380,11 @@ static void update_directory(void)
     write_session_header();
 }
 
+/*
+ * One chunk on the card = a header sector describing the payload, then the
+ * payload sectors. SAADC payloads are always a whole 32 KB buffer; IMU
+ * payloads are whatever the drain produced, padded to IMU_CHUNK_SECTORS.
+ */
 static void write_chunk(const struct write_item *it)
 {
     uint32_t payload_sectors = (it->stream == STREAM_SAADC) ? SECTORS_PER_BUFFER
@@ -398,6 +415,12 @@ static void write_chunk(const struct write_item *it)
     next_data_sector += 1 + payload_sectors;
 }
 
+/*
+ * The writer loop, run by the main thread for the whole session: take the
+ * next item from the queue, write it, give its buffer back to the right
+ * pool. The 100 ms poll lets a finalize request through when the queue is
+ * idle; on finalize, drain whatever is left, update the directory, done.
+ */
 void storage_run(void)
 {
     uint32_t items_written = 0;

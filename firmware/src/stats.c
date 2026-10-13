@@ -11,6 +11,8 @@ static struct k_spinlock lock;
 #define TAG_GYRO   0x01
 #define TAG_ACCEL  0x02
 
+/* Integer square root (no floating point on this path): RMS from the
+ * variance computed in one pass as E[x^2] - E[x]^2 with 64-bit sums. */
 static uint32_t isqrt32(uint32_t v)
 {
     uint32_t r = 0, bit = 1u << 30;

@@ -1,3 +1,10 @@
+/*
+ * One-shot VDD measurement. The SAADC has an internal input that reads the
+ * chip's own supply, so no external divider is needed. The whole SAADC is
+ * initialised, used in simple blocking mode, and released again, because
+ * acquisition.c owns it the rest of the time: this must only run while
+ * nothing is recording (main.c calls it in IDLE and just before START).
+ */
 #include "battery.h"
 
 #include <nrfx_saadc.h>

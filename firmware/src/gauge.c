@@ -1,3 +1,8 @@
+/*
+ * MAX17048 fuel gauge: two 16-bit registers read over I2C, cell voltage and
+ * state of charge. The gauge does its own battery modelling; the firmware
+ * only reports what it says (STATUS, CHECK header, session header).
+ */
 #include "gauge.h"
 
 #include <errno.h>

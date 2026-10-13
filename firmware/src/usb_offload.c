@@ -1,3 +1,19 @@
+/*
+ * USB offload service (the dock side of the backpack).
+ *
+ * The nRF52840's USB peripheral presents a CDC-ACM device, i.e. a virtual
+ * COM port, using Zephyr's "new" USB device stack (usbd). Bytes arriving
+ * from the host land in a ring buffer from the UART-style interrupt
+ * callback; a dedicated thread pulls them out line by line and runs the
+ * command. Replies are written back through the same interrupt-driven path.
+ *
+ * Plugging in alone does nothing to a recording: the USB stack enumerates,
+ * but the device keeps recording until the host's *first command*, which
+ * finalizes the session and switches the device to OFFLOAD (main.c). From
+ * then on the card is served read-only by sector number; the host parser
+ * reassembles sessions from the superblock it reads first. Unplugging
+ * (VBUS removed) in OFFLOAD reboots the device to a clean IDLE.
+ */
 #include "usb_offload.h"
 #include "app.h"
 #include "storage.h"
@@ -52,6 +68,9 @@ static char info_buf[4096];
 
 static bool recording_stopped;
 
+/* Interrupt callback for the CDC-ACM "UART": move received bytes into the
+ * ring buffer and wake the thread; on the transmit side feed the FIFO from
+ * tx_ptr until tx_remaining hits zero, then signal send(). */
 static void uart_cb(const struct device *dev, void *user_data)
 {
     while (uart_irq_update(dev) && uart_irq_is_pending(dev)) {
@@ -81,6 +100,7 @@ static void uart_cb(const struct device *dev, void *user_data)
     }
 }
 
+/* Blocking send of a byte range: hand it to the interrupt and wait. */
 static void send(const void *data, size_t len)
 {
     tx_ptr = data;
@@ -149,6 +169,8 @@ static void handle_info(void)
     send(info_buf, MIN(pos, sizeof(info_buf) - 1));
 }
 
+/* READ <sector> <count>: up to 64 sectors, framed as "DATA" + length +
+ * payload + CRC-32 so the host can verify each block and retry. */
 static void handle_read(const char *args)
 {
     char *end;
@@ -207,6 +229,8 @@ static void offload_thread_fn(void *a, void *b, void *c)
 K_THREAD_DEFINE(offload_thread, 2048, offload_thread_fn, NULL, NULL, NULL,
                 K_PRIO_PREEMPT(8), 0, 0);
 
+/* VBUS events: enable the USB device when power appears on the connector,
+ * disable it when power goes; a disconnect in OFFLOAD means "undocked". */
 static void usbd_msg_cb(struct usbd_context *const ctx,
                         const struct usbd_msg *msg)
 {
@@ -224,6 +248,8 @@ static void usbd_msg_cb(struct usbd_context *const ctx,
     }
 }
 
+/* Build the USB device: string descriptors, one full-speed configuration,
+ * the CDC-ACM class from the devicetree, then arm the receive path. */
 int usb_offload_init(void)
 {
     int err;

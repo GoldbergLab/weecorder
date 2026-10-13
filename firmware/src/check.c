@@ -19,6 +19,16 @@ LOG_MODULE_REGISTER(check, LOG_LEVEL_INF);
 
 BUILD_ASSERT(CHECK_BUFFERS <= NUM_BUFFERS - 1, "one pool buffer is the IMU capture area");
 
+/*
+ * The check in four steps, all on the main thread:
+ *   1. power up exactly as START does (front end + warm-up)
+ *   2. capture: storage in "capture mode" keeps SAADC buffers instead of
+ *      writing them and copies IMU drains into the spare pool buffer;
+ *      acquisition and the IMU thread run unmodified, then stop
+ *   3. power down (device is back to its IDLE condition)
+ *   4. stream header + raw buffers + IMU records + CRC over BLE; this is
+ *      the slow part (seconds), and it happens with nothing else running
+ */
 int check_run(void)
 {
     enum wee_err err;

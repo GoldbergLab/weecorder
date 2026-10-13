@@ -89,6 +89,14 @@ static bool probe(struct imu_dev *d)
     return true;
 }
 
+/*
+ * Bring one IMU from power-down to streaming, in the order the datasheet
+ * wants: software reset; FIFO to bypass to flush it; timestamp counter on;
+ * accel and gyro on at the ODR / full scale; FIFO batching rates; then
+ * FIFO to continuous mode, which starts batching. From here the chip
+ * produces, every sample period, a timestamp word, a gyro word and an
+ * accel word (7 bytes each: tag + 6 data bytes) into its FIFO.
+ */
 static int configure(struct imu_dev *d)
 {
     int err = 0;
@@ -114,7 +122,17 @@ static void power_down(struct imu_dev *d)
     wr(d->addr, REG_CTRL2_G, 0x00);
 }
 
-/* Drain everything currently in one IMU's FIFO into one or more chunks. */
+/*
+ * Drain everything currently in one IMU's FIFO into one or more chunks.
+ *
+ * The important moment is the pair of reads right after taking a chunk
+ * buffer: the audio frame index "now" and the IMU's own timestamp register
+ * "now". That pair is the anchor the host uses to convert IMU time to audio
+ * time; the words themselves carry only IMU timestamps. The FIFO is read
+ * in bursts of BURST_WORDS words per I2C transaction (the data registers
+ * auto-advance), and a drain that cannot get a chunk buffer leaves the
+ * rest in the FIFO for next time, flagging the following chunk.
+ */
 static void drain(struct imu_dev *d)
 {
     uint8_t st[2];
@@ -167,6 +185,12 @@ static void drain(struct imu_dev *d)
     }
 }
 
+/*
+ * Low-priority thread: wake every IMU_DRAIN_MS, drain both IMUs, sleep.
+ * 250 ms of data is ~156 words per IMU, far below the FIFO's capacity, so
+ * being preempted by the writer or BLE for a while costs nothing. On stop
+ * it takes the final records and powers the sensors down.
+ */
 static void imu_thread_fn(void *a, void *b, void *c)
 {
     ARG_UNUSED(a); ARG_UNUSED(b); ARG_UNUSED(c);

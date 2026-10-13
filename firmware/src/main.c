@@ -1,3 +1,27 @@
+/*
+ * Weecorder backpack firmware: entry point and top-level state machine.
+ *
+ * HOW THE PIECES FIT
+ *   main thread (this file)  owns the state (IDLE / RECORDING / CHECK /
+ *                            OFFLOAD) and performs every transition. While
+ *                            RECORDING it *is* the storage writer: it sits
+ *                            in storage_run() committing buffers to the card.
+ *   SAADC interrupt          (acquisition.c) fills 32 KB DMA buffers with the
+ *                            audio + IR samples, hardware-timed; hands full
+ *                            buffers to storage through a queue.
+ *   IMU thread               (imu.c) drains the two LSM6DSO FIFOs every
+ *                            250 ms into small chunks for the same queue.
+ *   BLE host threads         (ble_ctrl.c) answer STATUS and turn START /
+ *                            STOP / CHECK into requests for the main thread.
+ *   USB offload thread       (usb_offload.c) serves the card to the dock;
+ *                            its first command moves the device to OFFLOAD.
+ *   LED timer                (leds.c) paints the state 4 times a second.
+ *
+ * Other modules never change the state themselves: they call
+ * app_request_*() and the main thread acts, so every power-up / power-down
+ * sequence (front end, IMUs, SAADC, session) lives in one place. The full
+ * transition table is in README.md, "State machine".
+ */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
@@ -19,13 +43,20 @@
 
 LOG_MODULE_REGISTER(weecorder, LOG_LEVEL_INF);
 
+/* Current state; read from other threads (hence volatile), written only here. */
 static volatile enum app_state state = APP_IDLE;
+
+/* The main thread blocks on this semaphore while IDLE. A BLE command (or the
+ * DK button) records what it wants in pending_request / pending_epoch and
+ * gives the semaphore; main wakes and does it. */
 static K_SEM_DEFINE(start_sem, 0, 1);
-static uint32_t pending_epoch;
+static uint32_t pending_epoch;          /* host wall clock passed with START, 0 if none */
 
 enum app_request { REQ_START, REQ_CHECK };
 static volatile enum app_request pending_request;
 
+/* Last supply-voltage reading and when it was taken (the SAADC is shared
+ * with acquisition, so it can only be sampled while nothing is recording). */
 static uint32_t battery_mv;
 static int64_t battery_sampled_at;
 
@@ -80,6 +111,11 @@ int app_request_stop(void)
     return 0;
 }
 
+/*
+ * Docked and the host has spoken: stop whatever is running and let the USB
+ * service own the card. OFFLOAD is terminal; undocking (VBUS removed)
+ * reboots the device back to IDLE (usb_offload.c).
+ */
 void app_enter_offload(void)
 {
     /* Runs on the USB offload thread. */
@@ -110,7 +146,8 @@ static void sample_battery(void)
     }
 }
 
-/* Optional hardware start button (present on the DK, maybe not the backpack). */
+/* Optional hardware start button (present on the DK, not on the backpack):
+ * a plain START with no wall-clock epoch, for bench use. */
 #if DT_NODE_EXISTS(DT_ALIAS(sw0))
 static const struct gpio_dt_spec start_button =
     GPIO_DT_SPEC_GET(DT_ALIAS(sw0), gpios);
@@ -142,6 +179,9 @@ int main(void)
 {
     enum wee_err err;
 
+    /* ---- boot: bring up every module once. Only storage and the SAADC
+     * can stop us later; everything else degrades to a warning so the
+     * device stays reachable for diagnosis. */
     if (leds_init() != 0) {
         LOG_ERR("LED init failed");
         /* Continue anyway — LEDs are diagnostics, not function. */
@@ -175,12 +215,16 @@ int main(void)
     }
     button_init();
 
+    /* ---- main loop: one pass per session (or per check). */
     while (1) {
         state = APP_IDLE;
         leds_set_state(LEDS_IDLE);
         LOG_INF("idle; waiting for START");
 
-        /* Refresh the battery reading every 30 s while idle. */
+        /* Refresh the battery reading every 30 s while idle. The 30 s
+         * timeout is the only reason this wait ever returns without a
+         * request; a USB command arriving meanwhile is noticed by the
+         * state check inside the loop. */
         while (k_sem_take(&start_sem, K_SECONDS(30)) != 0) {
             if (state == APP_OFFLOAD) {
                 goto offload;
@@ -192,6 +236,8 @@ int main(void)
         LOG_INF("head board: %d (1 present, 0 absent, <0 not fitted)",
                 headboard_present());
 
+        /* ---- CHECK: capture ~1 s of every sensor into RAM, stream it over
+         * BLE, and come back here with the hardware exactly as it was. */
         if (pending_request == REQ_CHECK) {
             state = APP_CHECK;
             leds_set_state(LEDS_CHECK);
@@ -205,6 +251,14 @@ int main(void)
             continue;   /* back to IDLE, front end off, ready for START */
         }
 
+        /* ---- START, in order:
+         *   1. front end on and settled        (below)
+         *   2. gather what goes in the session header (battery, gauge,
+         *      head cable, which IMUs answer)
+         *   3. open the session on the card
+         *   4. SAADC running, then the IMU drain thread
+         *   5. become the storage writer until STOP or a USB command
+         */
         /* Power the analog front end and let its bias networks settle
          * before the first sample; a no-op with zero wait on the DK. */
         afe_enable(true);
@@ -260,6 +314,9 @@ int main(void)
         leds_set_state(LEDS_RECORDING);
         LOG_INF("recording");
 
+        /* The main thread is the writer for the whole session: this call
+         * returns only after STOP (or a USB command) has asked storage to
+         * finalize and the queue has been drained to the card. */
         storage_run(); /* returns once a stop/offload request drains it */
         afe_enable(false);
 

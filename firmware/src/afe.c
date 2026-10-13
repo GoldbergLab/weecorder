@@ -1,3 +1,10 @@
+/*
+ * Analog front-end power switch. Everything analog on the backpack (mic
+ * bias, amplifier, IR sensor) hangs off AFE_3V3, switched by a P-FET whose
+ * gate is this pin (active low). Off in IDLE saves the quiescent current
+ * and leaves the mic unpowered on the bench; on takes about a second for
+ * the bias RC networks to settle, which main.c waits out before sampling.
+ */
 #include "afe.h"
 
 #include <zephyr/kernel.h>

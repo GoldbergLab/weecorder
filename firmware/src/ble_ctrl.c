@@ -1,3 +1,18 @@
+/*
+ * BLE control plane.
+ *
+ * The device is a BLE peripheral advertising the Nordic UART Service (NUS):
+ * two GATT characteristics that behave like a serial port, one the central
+ * writes commands into (RX), one the device sends replies on as
+ * notifications (TX). Any NUS terminal app or the host tools can talk to it.
+ *
+ * Threads: the Bluetooth host delivers connection events and incoming
+ * writes on its own RX thread; received() runs there, so it must be quick
+ * and must never block. It therefore only *requests* state changes (the
+ * main thread performs them) and sends replies best-effort. The CHECK
+ * capture is streamed by the main thread through ble_ctrl_send(), which may
+ * wait for TX buffers.
+ */
 #include "ble_ctrl.h"
 #include "app.h"
 #include "storage.h"
@@ -29,6 +44,9 @@ static struct bt_data sd[1]; /* name, filled at init (it's dynamic) */
 
 static struct bt_conn *current_conn;
 
+/* Advertise as connectable, name "WEEC-<device id>" in the scan response.
+ * Advertising stops while a central is connected (BT_MAX_CONN=1) and is
+ * restarted by recycled() once the connection object is released. */
 static void adv_start(void)
 {
     int err = bt_le_adv_start(BT_LE_ADV_CONN_FAST_2,
@@ -146,6 +164,9 @@ static void imu_str(char *out, size_t n, const struct imu_stats *s)
     }
 }
 
+/* STATUS: one key=value line with everything a human or the GUI wants to
+ * know without touching the recording: state, firmware, battery, head
+ * cable, card usage, overruns, and the running sensor statistics. */
 static void handle_status(struct bt_conn *conn)
 {
     struct storage_status st;
@@ -189,6 +210,7 @@ static void handle_status(struct bt_conn *conn)
     reply(conn, buf);
 }
 
+/* One incoming NUS write = one command line. Runs on the BT RX thread. */
 static void received(struct bt_conn *conn, const uint8_t *const data,
                      uint16_t len)
 {
