@@ -81,3 +81,6 @@ __pycache__/
 # Ignore FreeCAD backup files
 *.FCBak
 .history
+
+# Ignore Visual Studio cruft
+.vs/
