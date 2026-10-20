@@ -1013,6 +1013,36 @@ practiced on scrap before the backpack build.
   VSS pads of U1, and that no trace other than the planned four crosses
   the module's inner block.
 
+### 17.1 Changes for a backpack v2 (running list from the v1 build)
+
+Collected during the first rev 0.4 assembly and bring-up, October 2026.
+None of these block v1; they are what a respin should pick up.
+
+- **Battery pads further apart, with lead routing in mind.** The two
+  through-holes are close enough that a lead poking through on the far
+  side lies across neighbouring parts; soldering the second lead with the
+  first already live shorted the pack and tripped its protection (twice).
+  Space the pads, keep a component-free zone around them on both sides,
+  and consider a slot or edge notch so the leads exit without crossing
+  copper. (Brian, 2026-10-20)
+- **A way to disconnect the battery without unsoldering.** There is no
+  power switch, so a connected pack drains at the idle rate (1-2 mA) and
+  a tripped protection circuit cannot release while the board loads it.
+  A tiny slide switch in the battery line, or a 2-pin jumper, would have
+  saved an hour; the backpack-on-bird case does not need the switch to be
+  reachable.
+- **Test pads for BAT, 3V3 and GND**, labelled, on the accessible face.
+  The head-board header and the pogo pads served as test points this
+  time; dedicated pads make the bring-up measurements routine.
+- **Bottom-side reflow.** The soldered microSD and the other bottom-side
+  parts depend on heat reaching the back of the board through the hot
+  plate; a copper spreader is planned for the next build, but a layout
+  that puts the card and the regulator on the same face as the module
+  would remove the problem.
+- **Mark the pogo pad names on the silkscreen** (VTREF, SWDIO, SWCLK,
+  RESET, VBUS, D+, D-, GND): the dock debugging was done by matching
+  pad coordinates to the netlist.
+
 ## 18. References
 
 - Insight SiP ISP1807 datasheet R19 (`documentation/ISP1807_datasheet_R19.pdf`)
