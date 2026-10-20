@@ -120,14 +120,33 @@ mirrored (pad 2 VBUS onto pad 1 GND would short the hub port).
 
 ## 4. Programming slot (slot 1)
 
-Pads 5–8 route to a **2 × 5, 1.27 mm Cortex debug header** (standard
-ARM 10-pin: 1 VTref, 2 SWDIO, 3 GND, 4 SWDCLK, 5 GND, 7 NC/SWO, 9 GND,
-10 nRESET). The nRF52840-DK's "Debug out" (P19) drives it over a 10-pin
-ribbon; VTref from the backpack's 3.3 V tells the DK's J-Link to level-
-shift correctly, and the DK programs the external target instead of its
-own chip. The backpack must be powered (battery or VBUS) while being
-programmed. Firmware side: P0.18 is configured as reset via
-`CONFIG_GPIO_AS_PINRESET`.
+As built (rev 0.2): pads 5-8 of slot 1 (SWDIO, SWCLK, nRESET, VTREF) go
+through two USBLC6-2SC6 ESD arrays (U7 for SWDIO/SWCLK, U8 for nRESET/
+VTREF) to a **Samtec TST-110 2 x 10 0.1" header** wired to the J-Link
+20-pin pinout (1 VTref, 4/6/8/... GND, 7 SWDIO, 9 SWCLK, 15 nRESET), and
+a **J-Link EDU** with its 20-pin ribbon programs the backpack. VTREF is
+sense-only: the backpack must be powered (battery or VBUS) while being
+programmed, and its 3.3 V on VTREF is what lets the J-Link see the chip
+and lights the slot-1 "docked" LED. Firmware side: P0.18 is the reset pin
+through the UICR words in every hex. Host side: `nrfutil device program`
+over the J-Link, which the GUI's Maintenance tab runs.
+
+### 4.1 Errata, rev 0.2 as built (2026-10-20)
+
+**U7 crosses SWDIO and SWCLK.** The USBLC6-2SC6 is a flow-through array:
+pin 1 is the same line as pin 6 and pin 3 the same as pin 4. The schematic
+puts backpack SWCLK on pin 1 with the header's TMS (= SWDIO in SWD mode)
+on pin 6, and backpack SWDIO on pin 3 with TCK (= SWCLK) on pin 4, so the
+J-Link clocks the backpack's SWDIO pin and nothing answers. Found on the
+first flash attempt; the JTAG names on the header symbol hid it.
+
+- *Rework on the built board:* cut the two top-layer traces from slot-1
+  pogo pins 5 and 6 down to U7 pins 3 and 1 (2.9 mm each, 1.9 mm apart),
+  then jumper pogo pin 5 (SWDIO) to U7 pin 1 and pogo pin 6 (SWCLK) to U7
+  pin 3. The header side of U7 stays. ESD protection is kept. Verify:
+  pogo 5 to ribbon pin 7, pogo 6 to ribbon pin 9, no continuity between.
+- *Next revision:* swap the nets on U7 pins 4 and 6 (or 1 and 3) in the
+  schematic, and rename the header pins SWDIO/SWCLK instead of TMS/TCK.
 
 ## 5. Power
 
@@ -193,8 +212,8 @@ the dock overnight is full and erased by morning.
   and the cradle plate thickness.
 - Cradle CAD (depends on the final backpack outline, battery height and
   harness attachment).
-- Confirm the DK Debug-out pinout against the header (standard ARM 10-pin,
-  but check pin 1 orientation on the ribbon).
+- Rev 0.3 schematic: U7 pin swap (section 4.1).
+- The 20-pin ribbon to the J-Link is unkeyed: mark pin 1 on both ends.
 - Pick the hub and measure its real per-port supply under a 7-backpack
   load.
 - Host script `--all` parallel offload.
