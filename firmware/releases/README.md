@@ -22,3 +22,4 @@ erase restores them.
 |---|---|
 | `weecorder_v1_v0.1-103-gc56611f-20261001.hex` | first release with CHECK state, sensor statistics, IMU overrun flags, fw= version string |
 | `weecorder_v1_v0.1-119-g69a3cb8-20261020.hex` | missing card no longer fatal (BLE/USB stay up, START refused), RTT logging, comments; the build for the first assembled backpack |
+| `weecorder_v1_v0.1-124-g8427b1c-20261020.hex` | fixes the BT RX thread stack overflow on STATUS (static reply buffers, 2 KB RX stack); SDC TX packet pool 8. First build to pass STATUS on hardware. |

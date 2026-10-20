@@ -170,9 +170,14 @@ static void imu_str(char *out, size_t n, const struct imu_stats *s)
 static void handle_status(struct bt_conn *conn)
 {
     struct storage_status st;
-    struct wee_stats ws;
-    char buf[512];
-    char body_s[48], head_s[48];
+    /* Static, not on the stack: this runs on the Bluetooth RX thread, whose
+     * stack is small (CONFIG_BT_RX_STACK_SIZE), and a 512-byte reply plus
+     * snprintf's own needs overflowed it on the first STATUS on real
+     * hardware (MPU fault, 2026-10-20). One connection at a time makes a
+     * single static buffer safe. */
+    static struct wee_stats ws;
+    static char buf[512];
+    static char body_s[48], head_s[48];
     uint32_t vcell_mv = 0;
     uint16_t soc = 0xFFFF;
     char soc_str[12] = "na";
