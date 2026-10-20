@@ -124,10 +124,17 @@ enum wee_err acquisition_start(void)
         return WEE_ADC_ERR;
     }
 
-    static const nrfx_saadc_channel_t channels[NUM_CHANNELS] = {
+    nrfx_saadc_channel_t channels[NUM_CHANNELS] = {
         NRFX_SAADC_DEFAULT_CHANNEL_SE(AUDIO_INPUT, 0),
         NRFX_SAADC_DEFAULT_CHANNEL_SE(IR_INPUT, 1),
     };
+    /* The nrfx default channel is gain 1 against the 0.6 V internal
+     * reference, i.e. 0.6 V full scale: every signal above that reads
+     * 4095 (first backpack, 2026-10-20). The design, the legacy firmware
+     * and all host-side scaling assume gain 1/6 = 3.6 V full scale. */
+    for (int i = 0; i < NUM_CHANNELS; i++) {
+        channels[i].channel_config.gain = NRF_SAADC_GAIN1_6;
+    }
     if (nrfx_saadc_channels_config(channels, NUM_CHANNELS) != 0) {
         return WEE_ADC_ERR;
     }
