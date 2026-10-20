@@ -75,7 +75,7 @@ async def send_command(device, command):
                 return text.strip()
 
 
-async async def run_check(device, out_dir=".", show=True, timeout_s=180.0):
+async def run_check(device, out_dir=".", show=True, timeout_s=180.0):
     """CHECK: stream the capture, decode, assess, save, plot. Returns 0/1."""
     import weecorder_check as wc
 
@@ -120,7 +120,7 @@ async async def run_check(device, out_dir=".", show=True, timeout_s=180.0):
     return wc.report(snap, findings, device.name, out_dir=out_dir, show=show)
 
 
-def run_on(targets, command, label):
+async def run_on(targets, command, label):
     ok = True
     for device in targets:
         try:
