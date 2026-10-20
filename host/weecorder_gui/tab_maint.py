@@ -27,6 +27,15 @@ class MaintTab(QWidget):
         self.tool_label = QLabel("")
         self.tool_label.setWordWrap(True)
         bl.addWidget(self.tool_label)
+        prow = QHBoxLayout()
+        self.probe_label = QLabel("")
+        self.probe_label.setWordWrap(True)
+        prow.addWidget(self.probe_label, 1)
+        self.b_probe = QPushButton("Check J-Link")
+        self.b_probe.setToolTip("Ask nrfutil whether the dock's J-Link debugger is connected to this computer. "
+                                "Also runs at startup. A backpack need not be in slot 1 for this.")
+        prow.addWidget(self.b_probe)
+        bl.addLayout(prow)
         row = QHBoxLayout()
         row.addWidget(QLabel("Release folder:"))
         self.fw_dir = QLabel(str(ctx.config.firmware_dir))
@@ -112,9 +121,27 @@ class MaintTab(QWidget):
         self.refresh_log()
         self.tool_label.setText("checking flashing tool ...")
         ctx.run_job("flash tool check", self._tool_check, on_done=lambda s: self.tool_label.setText(s))
+        self.probe_ok = False
+        self.b_probe.clicked.connect(self.check_probe)
+        self.check_probe()
 
     async def _tool_check(self, job):
         return await self.ctx.worker.blocking(transport.flash_tool_status)
+
+    async def _probe_check(self, job):
+        job.report("looking for the J-Link")
+        return await self.ctx.worker.blocking(transport.probe_status)
+
+    def check_probe(self):
+        self.probe_label.setText("looking for the J-Link ...")
+
+        def done(result):
+            ok, msg = result
+            self.probe_ok = ok
+            self.probe_label.setText(("✓ " if ok else "✗ ") + msg)
+            self.probe_label.setStyleSheet("color: #2a7;" if ok else "color: #c22;")
+
+        self.ctx.run_job("J-Link check", self._probe_check, lock="flash", on_done=done)
 
     def _browse(self, edit: QLineEdit):
         d = QFileDialog.getExistingDirectory(self, "Choose folder", edit.text())
@@ -157,9 +184,13 @@ class MaintTab(QWidget):
             self.flash(pathlib.Path(p))
 
     def flash(self, hex_path: pathlib.Path):
+        warn = "" if self.probe_ok else ("\n\nNo J-Link was detected at the last check. Press 'Check J-Link' first; "
+                                         "flashing will fail without it.")
         if QMessageBox.question(self, "Flash firmware",
                                 f"Erase and program the backpack in dock slot 1 with\n{hex_path.name}?\n\n"
-                                "The card contents are untouched; the session directory survives.") != QMessageBox.Yes:
+                                "The card contents are untouched; the session directory survives." + warn,
+                                QMessageBox.Yes | QMessageBox.No,
+                                QMessageBox.Yes if self.probe_ok else QMessageBox.No) != QMessageBox.Yes:
             return
         self.flash_out.clear()
 

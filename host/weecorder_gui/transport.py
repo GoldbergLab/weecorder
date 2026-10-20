@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import asyncio
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -237,6 +238,32 @@ def flash_tool_status() -> str:
         return f"{exe}: 'device' command missing; run: nrfutil install device"
     except Exception as e:  # noqa: BLE001
         return f"{exe}: {e}"
+
+
+def probe_status() -> tuple[bool, str]:
+    """(connected, message): is a J-Link probe attached? Parses `nrfutil device list`."""
+    exe = nrfutil_path()
+    if not exe:
+        return False, "no nrfutil"
+    try:
+        r = subprocess.run([exe, "device", "list"], capture_output=True, text=True, timeout=60)
+    except Exception as e:  # noqa: BLE001
+        return False, f"nrfutil device list failed: {e}"
+    out = (r.stdout or "") + (r.stderr or "")
+    if "JLinkARM DLL not found" in out:
+        return False, "SEGGER J-Link software not installed"
+    # entries: a serial number line followed by "Product  J-Link ..." and "Traits  jlink, ..."
+    serials, cur = [], None
+    for line in out.splitlines():
+        s = line.strip()
+        if re.fullmatch(r"\d{6,}", s):
+            cur = s
+        elif cur and s.lower().startswith("traits") and "jlink" in s.lower():
+            serials.append(cur)
+            cur = None
+    if serials:
+        return True, "J-Link connected (serial " + ", ".join(serials) + ")"
+    return False, "no J-Link detected: the dock's slot-1 debugger is not plugged into this computer"
 
 
 async def flash_firmware(job, worker, hex_path: pathlib.Path) -> str:
