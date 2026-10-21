@@ -104,8 +104,8 @@ the card), streams it back, and this module decodes it, judges it and
 draws it: audio waveform and spectrum, IR waveform with the decoded sync
 frames marked, accelerometer and gyroscope of both IMUs on the audio
 timeline, and a PASS/WARN/FAIL panel. Everything is saved as
-`check_<device>_<time>.npz` (arrays), `.json` (header, verdicts, sync
-frames) and `.png`. `--no-show` for unattended use, `--all` for every
+`check_<device>_<time>.npz` (arrays), `_audio.wav` (the 1.1 s of audio,
+listenable), `.json` (header, verdicts, sync frames) and `.png`. `--no-show` for unattended use, `--all` for every
 backpack in range. The verdicts:
 
 | check | FAIL | WARN |

@@ -248,6 +248,7 @@ def save(snap: dict, findings, out_dir, name: str) -> pathlib.Path:
         for kk, v in d.items():
             arrays[f"{k}_{kk}"] = v
     np.savez_compressed(stem.with_suffix(".npz"), **arrays)
+    wp.write_wav(stem.with_name(stem.name + "_audio.wav"), snap["audio"], snap["fs"])   # listenable copy
     rec = {
         "device": name, "time": stamp, "header": snap["hdr"],
         "findings": [{"level": l, "message": m} for l, m in findings],
