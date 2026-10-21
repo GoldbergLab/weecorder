@@ -32,6 +32,7 @@
 #include <zephyr/bluetooth/conn.h>
 #include <zephyr/bluetooth/gatt.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/sys/reboot.h>
 
 #include <bluetooth/services/nus.h>
 
@@ -44,6 +45,16 @@ static const struct bt_data ad[] = {
 static struct bt_data sd[1]; /* name, filled at init (it's dynamic) */
 
 static struct bt_conn *current_conn;
+
+/* REBOOT: a cold reset, delayed so the reply gets out first. Lets a docked
+ * backpack leave OFFLOAD (otherwise only undocking does) and recovers any
+ * odd state remotely. On a bird it is harmless: boot lands in IDLE. */
+static void reboot_work_fn(struct k_work *work)
+{
+    ARG_UNUSED(work);
+    sys_reboot(SYS_REBOOT_COLD);
+}
+static K_WORK_DELAYABLE_DEFINE(reboot_work, reboot_work_fn);
 
 /* Advertise as connectable, name "WEEC-<device id>" in the scan response.
  * Advertising stops while a central is connected (BT_MAX_CONN=1) and is
@@ -250,6 +261,13 @@ static void received(struct bt_conn *conn, const uint8_t *const data,
         int rc = app_request_start(epoch);
 
         reply(conn, rc == 0 ? "OK\n" : rc == -ENODEV ? "ERR no disk\n" : "ERR not idle\n");
+    } else if (strcmp(line, "REBOOT") == 0) {
+        if (app_state_get() == APP_RECORDING) {
+            reply(conn, "ERR recording (STOP first)\n");
+        } else {
+            reply(conn, "OK rebooting\n");
+            k_work_schedule(&reboot_work, K_MSEC(300));
+        }
     } else if (strcmp(line, "CHECK") == 0) {
         reply(conn, app_request_check() == 0 ? "OK check\n" : "ERR not idle\n");
     } else if (strcmp(line, "STOP") == 0) {

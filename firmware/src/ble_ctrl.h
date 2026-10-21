@@ -20,6 +20,8 @@
  *   START [epoch]   -> begin recording (optional host wall-clock seconds)
  *   STOP            -> finalize the running session, return to idle
  *   IDENT [seconds] -> play the identify LED pattern (default 10 s)
+ *   REBOOT          -> cold reset into IDLE (refused while recording); the
+ *                      way out of OFFLOAD without undocking
  *
  * Host-side counterpart: host/weecorder_ble.py (or any NUS terminal app,
  * e.g. nRF Toolbox).

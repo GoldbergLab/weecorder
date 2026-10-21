@@ -14,6 +14,8 @@ Commands (device side: firmware/src/ble_ctrl.c):
                        weecorder_check.py): plots + PASS/WARN/FAIL verdicts,
                        saved as check_<device>_<time>.npz/.json/.png
     IDENT [seconds] -> flash the identify LED chase pattern
+    REBOOT          -> cold reset into idle (refused while recording); the
+                       way out of offload mode without undocking
 
 Usage:
     python weecorder_ble.py scan
@@ -152,7 +154,7 @@ def main():
     sub = ap.add_subparsers(dest="command", required=True)
 
     sub.add_parser("scan")
-    for cmd in ("status", "start", "stop", "ident", "check"):
+    for cmd in ("status", "start", "stop", "ident", "check", "reboot"):
         p = sub.add_parser(cmd)
         p.add_argument("name", nargs="?", help="device name, e.g. WEEC-1a2b3c4d")
         p.add_argument("--all", action="store_true",
@@ -187,6 +189,7 @@ def main():
         "start": f"START {int(time.time())}",
         "stop": "STOP",
         "ident": f"IDENT {getattr(args, 'seconds', 10)}",
+        "reboot": "REBOOT",
     }[args.command]
     asyncio.run(run_on(targets, command, args.command))
 

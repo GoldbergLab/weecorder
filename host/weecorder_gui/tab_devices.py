@@ -60,6 +60,9 @@ class DevicesTab(QWidget):
         self.b_stop = QPushButton("STOP recording")
         self.b_stop.setToolTip("End the session on each selected backpack and write it to the card. "
                                "Asks for confirmation.")
+        self.b_reboot = QPushButton("REBOOT")
+        self.b_reboot.setToolTip("Restart the backpack into idle. The way out of offload mode without undocking; "
+                                 "refused while recording.")
         self.b_ident = QPushButton("IDENT")
         self.b_ident.setToolTip("Flash the backpack's LEDs in a chase pattern for the given time, to tell "
                                 "backpacks apart (e.g. on video). Safe in any state.")
@@ -72,6 +75,8 @@ class DevicesTab(QWidget):
             b.setStatusTip(b.toolTip())
             row.addWidget(b)
         row.addWidget(self.ident_s)
+        self.b_reboot.setStatusTip(self.b_reboot.toolTip())
+        row.addWidget(self.b_reboot)
         row.addStretch()
         lay.addLayout(row)
 
@@ -107,6 +112,7 @@ class DevicesTab(QWidget):
 
         self.b_status.clicked.connect(lambda: self.run_command("STATUS"))
         self.b_stop.clicked.connect(self.stop_recording)
+        self.b_reboot.clicked.connect(lambda: self.run_command("REBOOT", log_action="reboot"))
         self.b_ident.clicked.connect(lambda: self.run_command(f"IDENT {self.ident_s.value()}"))
         self.b_start.clicked.connect(self.start_recording)
         self.b_check.clicked.connect(self.run_check)
