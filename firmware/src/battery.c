@@ -8,9 +8,34 @@
 #include "battery.h"
 
 #include <nrfx_saadc.h>
+#include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
 
 LOG_MODULE_REGISTER(battery, LOG_LEVEL_INF);
+
+#define ZUSER DT_PATH(zephyr_user)
+#if DT_NODE_HAS_PROP(ZUSER, charger_stat_gpios)
+static const struct gpio_dt_spec chg_stat = GPIO_DT_SPEC_GET(ZUSER, charger_stat_gpios);
+
+int battery_charging(void)
+{
+    static bool configured;
+
+    if (!gpio_is_ready_dt(&chg_stat)) {
+        return -ENOTSUP;
+    }
+    if (!configured) {
+        gpio_pin_configure_dt(&chg_stat, GPIO_INPUT);  /* pull-up from the DT flags */
+        configured = true;
+    }
+    return gpio_pin_get_dt(&chg_stat);                 /* active low: 1 = charging */
+}
+#else
+int battery_charging(void)
+{
+    return -ENOTSUP;
+}
+#endif
 
 uint32_t battery_sample_mv(void)
 {

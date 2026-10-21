@@ -11,4 +11,11 @@
  */
 uint32_t battery_sample_mv(void);
 
+/*
+ * Charger status from the MCP73832 STAT pin (open drain, low while a
+ * charge cycle is in progress). 1 = charging, 0 = not charging (complete,
+ * or no VBUS), -ENOTSUP on boards without the pin (DK).
+ */
+int battery_charging(void);
+
 #endif

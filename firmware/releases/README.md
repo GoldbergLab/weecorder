@@ -24,3 +24,4 @@ erase restores them.
 | `weecorder_v1_v0.1-119-g69a3cb8-20261020.hex` | missing card no longer fatal (BLE/USB stay up, START refused), RTT logging, comments; the build for the first assembled backpack |
 | `weecorder_v1_v0.1-124-g8427b1c-20261020.hex` | fixes the BT RX thread stack overflow on STATUS (static reply buffers, 2 KB RX stack); SDC TX packet pool 8. First build to pass STATUS on hardware. |
 | `weecorder_v1_v0.1-126-gae5a119-20261020.hex` | SAADC gain 1/6 (3.6 V full scale; audio and IR were reading 4095), card SPI at 8 MHz (a finalize at 24 MHz wrote the superblock one sector off with a corrupted magic), battery sampler logs failures. First build with working analog channels and an intact session on the card. |
+| `weecorder_v1_v0.1-127-gf8d872b-20261021.hex` | STATUS: batt_mv from the fuel gauge's cell voltage, chg= from the charger STAT pin |

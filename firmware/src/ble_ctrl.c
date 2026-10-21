@@ -21,6 +21,7 @@
 #include "headboard.h"
 #include "gauge.h"
 #include "stats.h"
+#include "battery.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -187,6 +188,16 @@ static void handle_status(struct bt_conn *conn)
     }
     uint32_t batt_age;
     uint32_t batt = app_battery_mv(&batt_age);
+
+    /* On the backpack the chip's own supply is the regulator output, so the
+     * gauge's cell voltage is the battery figure; the ADC reading is only a
+     * DK fallback. */
+    if (vcell_mv > 0) {
+        batt = vcell_mv;
+        batt_age = 0;
+    }
+    int chg = battery_charging();
+    const char *chg_str = chg == 1 ? "1" : chg == 0 ? "0" : "na";
     int head = headboard_present();
     /* head=1 attached, head=0 cable open/unseated/broken, head=na no
      * detect line on this board (DK). Read live on every STATUS. */
@@ -199,12 +210,12 @@ static void handle_status(struct bt_conn *conn)
     /* Sensor statistics (stats.h): audio/IR in ADC LSB over the last
      * buffer; IMU = last accel x,y,z / gyro x,y,z raw; na = nothing yet. */
     snprintf(buf, sizeof(buf),
-             "state=%s id=%08x fw=%s up_s=%lld batt_mv=%u batt_age_s=%u head=%s soc=%s "
+             "state=%s id=%08x fw=%s up_s=%lld batt_mv=%u batt_age_s=%u chg=%s head=%s soc=%s "
              "disk_mib=%u written_mib=%u session=%u overruns=%u imu_chunks=%u "
              "buf=%u stats_age_s=%u audio_dc=%d audio_rms=%u audio_min=%d audio_max=%d "
              "ir_dc=%d ir_rms=%u ir_min=%d ir_max=%d body_imu=%s head_imu=%s imu_ovr=%u\nOK\n",
              app_state_str(), storage_device_id(), WEE_FW_VERSION,
-             k_uptime_get() / 1000, batt, batt_age, head_str, soc_str,
+             k_uptime_get() / 1000, batt, batt_age, chg_str, head_str, soc_str,
              (uint32_t)((uint64_t)st.disk_sectors * 512 / (1024 * 1024)),
              (uint32_t)((uint64_t)st.session_sectors * 512 / (1024 * 1024)),
              st.session_index, st.overruns, st.imu_chunks,
