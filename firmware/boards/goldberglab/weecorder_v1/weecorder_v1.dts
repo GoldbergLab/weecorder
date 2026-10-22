@@ -111,7 +111,7 @@
 &i2c0 {
 	compatible = "nordic,nrf-twim";
 	status = "okay";
-	clock-frequency = <I2C_BITRATE_FAST>;
+	clock-frequency = <I2C_BITRATE_STANDARD>;  /* 100 kHz: the 10 k pull-ups cannot meet fast-mode rise times with the head cable on the bus (2026-10-21) */
 	pinctrl-0 = <&i2c0_default>;
 	pinctrl-1 = <&i2c0_sleep>;
 	pinctrl-names = "default", "sleep";
