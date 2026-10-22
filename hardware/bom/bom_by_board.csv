@@ -31,7 +31,8 @@ Backpack,"R2, R5, R6(head)",2,24,2.2k 0402 1%,0402,Yageo,RC0402FR-072K2L,Digikey
 Backpack,R7,1,8,220k 0402 1%,0402,Yageo,RC0402FR-07220KL,Digikey,13-RC0402FR-07220KLCT-ND,NEW,0,100,
 Backpack,R9,1,8,4.99k 0402 1%,0402,Yageo,RC0402FR-074K99L,Digikey,13-RC0402FR-074K99LCT-ND,NEW,0,100,
 Backpack,"R10, R11",2,16,1k 0402 1% (LED series),0402,Yageo,RC0402FR-071KL,Digikey,13-RC0402FR-071KLCT-ND,NEW,0,100,
-Backpack,"R12, R13, R14, R20(head)",3,32,10k 0402 1%,0402,Yageo,RC0402FR-7W10KL,Digikey,13-RC0402FR-7W10KLCT-ND,HAVE-SHORT,50,0,"3 per backpack + 1 per head board = 32 for 8+8; 50 on hand is enough, 100 more for spares"
+Backpack,"R14, R20(head)",1,16,10k 0402 1%,0402,Yageo,RC0402FR-7W10KL,Digikey,13-RC0402FR-7W10KLCT-ND,HAVE,50,0,"charger PROG + head detect series; 1 per backpack + 1 per head board"
+Backpack,"R12, R13",2,16,4.7k 0402 1%,0402,Yageo,RC0402FR-074K7L,Digikey,13-RC0402FR-074K7LCT-ND,NEW,0,100,"I2C pull-ups; was 10k, too weak for 400 kHz with the head cable (2026-10-21); fit 4.7k from backpack #2 on"
 Backpack,"R15, R16",2,16,13k 0402 1% (Sallen-Key),0402,Yageo,RC0402FR-0713KL,Digikey,13-RC0402FR-0713KLCT-ND,NEW,0,100,
 Backpack,"R17, R18(head)",1,16,100 ohm 0402,0402,Yageo,AC0402JR-7W100RL,Digikey,13-AC0402JR-7W100RLCT,HAVE,100,0,1 per backpack + 1 per head board
 Backpack,R19,1,8,1M 0402 1% (head-detect pull-down),0402,Yageo,AC0402FR-7W1ML,Digikey,13-AC0402FR-7W1MLCT,HAVE,150,0,
