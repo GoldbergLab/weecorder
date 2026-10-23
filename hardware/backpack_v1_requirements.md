@@ -1039,7 +1039,7 @@ None of these block v1; they are what a respin should pick up.
   plate; a copper spreader is planned for the next build, but a layout
   that puts the card and the regulator on the same face as the module
   would remove the problem.
-- **I2C pull-ups 2.2-4.7 k instead of 10 k (R12, R13).** At 400 kHz the
+- **I2C pull-ups 4.99 k instead of 10 k (R12, R13; same part as R9).** At 400 kHz the
   10 k pull-ups cannot meet the fast-mode rise time once the head cable's
   capacitance is on the bus: the head IMU and the fuel gauge stopped
   answering while the body IMU still did (2026-10-21). The firmware now
