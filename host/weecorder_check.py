@@ -146,7 +146,7 @@ def decode_snapshot(hdr: dict, body: bytes) -> dict:
         name = STREAM_NAMES.get(stream, f"stream{stream}")
         t_a = np.concatenate(r["t_a"]); t_g = np.concatenate(r["t_g"])
         a = np.concatenate(r["a"]) * (accel_fs / 32768.0)
-        g = np.concatenate(r["g"]) * (gyro_fs / 32768.0)
+        g = np.concatenate(r["g"]) * wp.gyro_dps_per_lsb(gyro_fs)
         ok_a = np.isfinite(t_a); ok_g = np.isfinite(t_g)
         snap["imu"][name] = {"t_a": t_a[ok_a], "accel_g": a[ok_a], "t_g": t_g[ok_g], "gyro_dps": g[ok_g]}
     return snap

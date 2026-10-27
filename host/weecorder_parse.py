@@ -132,6 +132,17 @@ def iter_chunks(data):
         off = start + payload_sectors * SECTOR
 
 
+# LSM6DSO gyroscope sensitivity by full-scale setting, dps per LSB (datasheet
+# table 2). Not full_scale / 32768: the nominal ranges are rounded, e.g. the
+# "2000 dps" setting really spans about +/-2290 dps at 70 mdps/LSB. The
+# accelerometer ranges are exact powers of two, so fs / 32768 is right there.
+GYRO_DPS_PER_LSB = {125: 0.004375, 250: 0.00875, 500: 0.0175, 1000: 0.035, 2000: 0.070}
+
+
+def gyro_dps_per_lsb(full_scale_dps):
+    return GYRO_DPS_PER_LSB.get(int(full_scale_dps), full_scale_dps / 32768.0)
+
+
 def decode_imu_words(payload):
     """Raw FIFO words -> (ts_raw, kind, x, y, z) per sensor record. kind: 'a' or 'g'."""
     n = len(payload) // 7
@@ -217,7 +228,7 @@ def assemble_v2(hdr, data):
         v_all = np.concatenate(recs_v).astype(np.float64)
         frame_all = intercept + slope * ts_all
         acc = v_all[a_all] * (accel_fs / 32768.0)
-        gyr = v_all[g_all] * (gyro_fs / 32768.0)
+        gyr = v_all[g_all] * gyro_dps_per_lsb(gyro_fs)
         # Sample loss shows as jumps in the per-sample timestamps: the FIFO
         # overwrites its oldest words when full, and a drain that had to leave
         # words behind can lead to the same. Nominal spacing = 1/ODR in ticks.
