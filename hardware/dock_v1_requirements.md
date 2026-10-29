@@ -1,5 +1,7 @@
 # Weecorder dock v1 — requirements
 
+> Rendered copy: [`dock_v1_spec.html`](dock_v1_spec.html) (open in a browser). The Markdown is the source of record.
+
 **Rev 0.2 · 2026-09-16 · draft for KiCad design** (0.2: as-built backpack geometry in §2.1, VTREF sense-only) · companion to
 `backpack_v1_requirements.md`
 

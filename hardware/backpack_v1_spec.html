@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Self-contained rendering of the companion Markdown spec in this folder.
+     Formerly a claude.ai artifact; exported to the repository 2026-10-29.
+     The one Mermaid diagram renders when online (mermaid from jsDelivr);
+     offline it shows as its source text, which is readable. -->
+<style>
+  body { margin: 0; padding: 0 16px; background: #F4F6F5; color: #1a1a1a;
+         font: 14px/1.5 "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+</script>
+</head>
+<body>
+<title>Weecorder Backpack v1 Spec</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #F4F6F5;
+    --surface: #FFFFFF;
+    --ink: #1E2A26;
+    --muted: #5C6B66;
+    --rule: #D6DDD9;
+    --accent: #2F7D4C;
+    --accent-soft: #E3F1E8;
+    --amber: #B7780B;
+    --amber-soft: #FBF1DC;
+    --code-bg: #EAEFEC;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141A18;
+      --surface: #1C2320;
+      --ink: #E4EBE7;
+      --muted: #98A7A0;
+      --rule: #2E3935;
+      --accent: #6CC48A;
+      --accent-soft: #1F3328;
+      --amber: #E2AB3F;
+      --amber-soft: #33290F;
+      --code-bg: #232C28;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141A18;
+    --surface: #1C2320;
+    --ink: #E4EBE7;
+    --muted: #98A7A0;
+    --rule: #2E3935;
+    --accent: #6CC48A;
+    --accent-soft: #1F3328;
+    --amber: #E2AB3F;
+    --amber-soft: #33290F;
+    --code-bg: #232C28;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+  h1, h2, h3 {
+    font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    text-wrap: balance;
+    line-height: 1.15;
+    margin: 0;
+  }
+  h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.005em; }
+  h2 { font-size: 1.55rem; font-weight: 600; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.15rem; font-weight: 600; margin-top: 1.75rem; color: var(--ink); }
+  h2 .num, h3 .num { color: var(--accent); font-weight: 600; margin-right: 0.5rem; font-variant-numeric: tabular-nums; }
+  p { margin: 0.9rem 0; }
+  a { color: var(--accent); }
+  code, .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.86em; }
+  code { background: var(--code-bg); padding: 0.05em 0.35em; border-radius: 3px; }
+  pre {
+    background: var(--code-bg);
+    padding: 1rem 1.1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  pre.mermaid { background: transparent; padding: 0.5rem 0; display: flex; justify-content: center; }
+  .titleblock {
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--accent);
+    background: var(--surface);
+    padding: 1.5rem 1.6rem 1.3rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .titleblock .eyebrow {
+    font-family: "Barlow Semi Condensed", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.6rem 1.5rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.9rem;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  .meta dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; font-weight: 600; }
+  .meta dd { margin: 0.1rem 0 0; font-variant-numeric: tabular-nums; }
+  .lede { color: var(--muted); margin: 0; }
+  .tablewrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg); }
+  tr:last-child td { border-bottom: none; }
+  td.n, th.n { text-align: right; }
+  tr.total td { font-weight: 600; }
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 0.8rem 1rem;
+    margin: 1.2rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout.open { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout .label {
+    font-family: "Barlow Semi Condensed", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .callout.open .label { color: var(--amber); }
+  .callout p { margin: 0.3rem 0; }
+  ul, ol { padding-left: 1.3rem; }
+  li { margin: 0.3rem 0; }
+  li::marker { color: var(--muted); }
+  .toc { columns: 2; column-gap: 2rem; font-size: 0.92rem; margin: 1.5rem 0 0; padding-left: 1.2rem; }
+  .toc li { break-inside: avoid; }
+  .toc a { text-decoration: none; color: var(--ink); }
+  .toc a:hover, .toc a:focus-visible { color: var(--accent); text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .revnote { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 0.8rem; }
+  @media (max-width: 40rem) { .toc { columns: 1; } h1 { font-size: 2rem; } }
+</style>
+
+<main>
+  <header class="titleblock">
+    <span class="eyebrow">Goldberg Lab · Weecorder project</span>
+    <h1>Backpack v1 — PCB requirements and pin map</h1>
+    <p class="lede">Specification for the first nRF52840-based backpack board, written to drive the KiCad design. Consistent with the firmware in <code>firmware/</code> at commit <code>968d555</code>; where the board forces a firmware change, it is listed in §16.</p>
+    <dl class="meta">
+      <div><dt>Revision</dt><dd>0.3 — draft</dd></div>
+      <div><dt>Date</dt><dd>2026-09-04</dd></div>
+      <div><dt>Module</dt><dd>Insight SiP ISP1807-LR</dd></div>
+      <div><dt>Storage</dt><dd>microSD card, soldered</dd></div>
+      <div><dt>Head sensor</dt><dd>ST LSM6DSO 6-axis IMU</dd></div>
+      <div><dt>Target board</dt><dd>~24 × 18 mm, 4-layer, 0.8 mm</dd></div>
+      <div><dt>Endurance target</dt><dd>12 h recording</dd></div>
+      <div><dt>Canonical copy</dt><dd><code>hardware/backpack_v1_requirements.md</code></dd></div>
+    </dl>
+  </header>
+
+  <ol class="toc">
+    <li><a href="#s1">System overview</a></li>
+    <li><a href="#s2">Budgets: mass, power, storage</a></li>
+    <li><a href="#s3">Module: ISP1807-LR</a></li>
+    <li><a href="#s4">Power tree</a></li>
+    <li><a href="#s5">Storage interface</a></li>
+    <li><a href="#s6">Analog front end and mic mounting</a></li>
+    <li><a href="#s7">Head IMU and body IMU</a></li>
+    <li><a href="#s8">IR sync channel</a></li>
+    <li><a href="#s9">Indicators</a></li>
+    <li><a href="#s10">Dock and programming interface</a></li>
+    <li><a href="#s11">Pin map</a></li>
+    <li><a href="#s12">PCB, stackup, layout</a></li>
+    <li><a href="#s13">Bring-up order</a></li>
+    <li><a href="#s14">Breakout board</a></li>
+    <li><a href="#s15">BOM shortlist</a></li>
+    <li><a href="#s16">Firmware changes</a></li>
+    <li><a href="#s17">Open items</a></li>
+  </ol>
+
+  <p>Decisions already made and taken as given here: onboard logging, 22.05 kHz nominal sample rate, 12 h target endurance, bone-conduction mic back-mounted on a plucked patch, BLE control plane, USB offload through a dock, ISP1807-LR module, hot-plate reflow in lab, head-mounted IMU.</p>
+  <p class="revnote">Rev 0.2 added §7 (head IMU + optional body IMU). Rev 0.3 replaces the SD-NAND chips (unobtainable as of 2026-09-04) with a <strong>microSD card soldered directly to the board</strong>, socket as fallback — see §2.3 and §5. Rev 0.4 (2026-09-15) re-assigns the module pins so every choosable signal sits on a directly routable outer pad (§11), adds the sixth head-cable conductor (head detect / aux analog, §7.3) and records the fab rules used for routing (§12).</p>
+
+  <h2 id="s1"><span class="num">1</span>System overview</h2>
+  <pre class="mermaid">
+flowchart LR
+    MIC[Knowles BU-23173<br/>bone-conduction mic] --> AFE[Analog front end<br/>bias · gain ×30 · 2-pole LPF]
+    IR[IR phototransistor<br/>cage sync] --> RL[load resistor]
+    AFE -->|AIN1| MCU[ISP1807-LR<br/>nRF52840 SiP]
+    RL -->|AIN2| MCU
+    HEAD[Head unit<br/>LSM6DSO 6-axis IMU] <-->|I²C, 4-wire cable, J1| MCU
+    BODY[Body IMU<br/>LSM6DSO, optional] <-->|I²C| MCU
+    MCU <-->|SPI| SD[microSD card<br/>soldered to pads]
+    MCU <-->|I²C| FG[Fuel gauge<br/>MAX17048]
+    MCU --> LED[2 LEDs]
+    BAT[LiPo 120–150 mAh] --> CHG[Charger<br/>MCP73832]
+    BAT --> LDO[3.3 V LDO] --> MCU
+    LDO --> SD
+    LDO --> AFE
+    DOCK[Dock pogo pads<br/>VBUS D+ D− GND<br/>SWDIO SWCLK nRESET] --> CHG
+    DOCK <-->|USB FS| MCU
+  </pre>
+  <p class="revnote">Abbreviations: <strong>AFE</strong> = analog front end (the mic bias, gain and anti-alias circuit of §6); <strong>AFE_3V3</strong> = the switched 3.3 V rail feeding the AFE and the IR sensor (not the IMUs — see §4); <strong>AFE_EN</strong> = the GPIO that enables that rail only while recording.</p>
+  <p>Single rigid PCB, ~24 × 18 mm target, 4-layer 0.8 mm FR4. The mic hangs below the board on a resilient mount (§6.1). The battery sits on top or alongside. Dock contacts and SWD share one pogo-pad array on the underside (§10). The head IMU is a separate ~5 × 6 mm unit on a 4-wire cable (§7).</p>
+
+  <h2 id="s2"><span class="num">2</span>Budgets</h2>
+  <h3><span class="num">2.1</span>Mass (estimates; measure as parts arrive)</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Item</th><th class="n">Est. mass</th><th>Notes</th></tr>
+    <tr><td>ISP1807-LR module</td><td class="n">0.15 g</td><td>8 × 8 × 1 mm</td></tr>
+    <tr><td>microSD card, soldered directly</td><td class="n">0.25 g</td><td>11 × 15 × 1.0 mm; no socket</td></tr>
+    <tr><td>LDO, charger, fuel gauge, op-amp, passives, LEDs</td><td class="n">0.3 g</td><td></td></tr>
+    <tr><td>Body IMU + head-cable header J1</td><td class="n">0.1 g</td><td></td></tr>
+    <tr><td>PCB 24 × 18 mm, 0.8 mm FR4, 4-layer</td><td class="n">0.9 g</td><td>0.6 mm saves ~0.2 g</td></tr>
+    <tr><td>Knowles BU-23173</td><td class="n">0.28 g</td><td>datasheet nominal weight; 7.9 × 5.5 × 4.1 mm</td></tr>
+    <tr><td>LiPo 502020 150 mAh (402020 120 mAh as the lighter option)</td><td class="n">2.5–3.2 g</td><td>20 × 20 mm footprint sits inside the battery band, clear of the antenna keep-out and the sensor strip</td></tr>
+    <tr><td>Mic mount, foam, wires, potting</td><td class="n">0.3 g</td><td></td></tr>
+    <tr class="total"><td>Backpack electronics total</td><td class="n">~4.8–5.5 g</td><td>before harness</td></tr>
+    <tr><td>Head unit (IMU board, cable, epoxy)</td><td class="n">~0.25 g</td><td>on the head, not in the backpack total</td></tr>
+  </table></div>
+  <p>That is roughly 17 % of a 30 g budgie — far above the 3–5 % field-biologging rule, acceptable only because the backpack is worn for bounded sessions and removed. State the number explicitly in the IACUC amendment. The one real lever is the battery: 6–8 h sessions permit a 60 mAh cell (~1.5 g).</p>
+
+  <h3><span class="num">2.2</span>Power and battery</h3>
+  <p>Estimated average draw while recording. This is the number that sizes the battery, and it must be measured on the DK before the cell is chosen.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Block</th><th class="n">Est. avg current</th></tr>
+    <tr><td>nRF52840 running, SAADC + SPI DMA active, mostly idle-waiting</td><td class="n">3–5 mA</td></tr>
+    <tr><td>microSD card (50–100 mA write bursts at ~3 % duty + 0.5–1 mA card idle)</td><td class="n">3–4 mA</td></tr>
+    <tr><td>Analog front end (mic 30 µA + op-amp ~150 µA)</td><td class="n">0.2 mA</td></tr>
+    <tr><td>IMUs, head + body, accel + gyro at 208 Hz</td><td class="n">0.3–0.6 mA</td></tr>
+    <tr><td>BLE advertising / occasional connection</td><td class="n">0.05 mA</td></tr>
+    <tr><td>Fuel gauge + LDO quiescent</td><td class="n">&lt;0.05 mA</td></tr>
+    <tr class="total"><td>Total</td><td class="n">~7–11 mA</td></tr>
+  </table></div>
+  <p>12 h × 11 mA ≈ 130 mAh. Baseline cell: <strong>3.7 V LiPo 502020, 150 mAh (5 × 20 × 20 mm), with built-in protection circuit</strong>; the 402020 (120 mAh, ~0.6 g lighter) is the fallback if the measured draw comes in at ≤ 9 mA. The square 20 × 20 footprint is what lets the cell sit on top of the board between the antenna keep-out and the sensor strip (§12). The microSD card's idle current varies a lot by brand (0.2–2 mA); measure the chosen card and gate the card's supply from AFE_EN if it is high. Charge at 100 mA. Usable window 4.2 → ~3.5 V; firmware low-battery action below 3.5 V (fuel-gauge alert or SOC under 10 %). Idle — advertising, everything else gated off — should sit near 50 µA, i.e. months on a charge, so there is <strong>no power switch</strong>.</p>
+
+  <h3><span class="num">2.3</span>Storage</h3>
+  <p>Data rate per stream as built (layout v2, §16: 16-bit samples, IR at full rate, chunked container; the 12-bit packing and IR decimation once planned here were dropped once the 32 GB card made capacity a non-issue):</p>
+  <table>
+    <tr><th>Stream</th><th>Rate</th><th class="n">Bytes/s</th></tr>
+    <tr><td>Audio, 16-bit</td><td>22 038.6 Hz</td><td class="n">44.1 KB/s</td></tr>
+    <tr><td>IR sync, 16-bit, full rate</td><td>22 038.6 Hz</td><td class="n">44.1 KB/s</td></tr>
+    <tr><td>Head IMU, accel + gyro + timestamp, raw FIFO words (3 × 7 B per sample)</td><td>208 Hz</td><td class="n">4.4 KB/s</td></tr>
+    <tr><td>Body IMU, same</td><td>208 Hz</td><td class="n">4.4 KB/s</td></tr>
+    <tr><td>Chunk headers (1 sector per 32 KB audio buffer, 1 per IMU drain)</td><td></td><td class="n">~2.5 KB/s</td></tr>
+    <tr><td><strong>Total</strong></td><td></td><td class="n"><strong>~99.5 KB/s → 4.3 GB / 12 h</strong> (13 % of the card)</td></tr>
+  </table>
+  <p>Raising both IMUs to 416 Hz would add 8.8 KB/s; the header records the rate, so the parser needs no change.</p>
+  <div class="callout open">
+    <span class="label">Finding · 2026-09-04</span>
+    <p>SD-NAND is not obtainable. The 1 GB and 512 MB XTX LGA-8 parts are "not available" at LCSC (and were never stocked at Western distributors); the only XTX part in stock is a 512 MB WSON at an anomalous ~$34; the 4–8 GB MK/Zetta parts exist only through Chinese channels. Raw SPI NAND (Winbond W25N04KV, 512 MB, well stocked) would need a custom driver and four chips for 12 h.</p>
+  </div>
+  <div class="callout">
+    <span class="label">Decision</span>
+    <p>A <strong>32 GB microSD card soldered directly to pads on the board</strong> (§5) — no socket. Same SD-over-SPI driver the firmware already targets; 0.25 g; 11 × 15 × 1.0 mm; ~30× the required capacity, so the IMU rate can be raised if ever wanted and the 12-bit packing / IR decimation were dropped (§16). Fallback if the direct-attach process disappoints on the coupon test: the Hirose DM3AT-SF-PEJM5 push-push socket (~0.5 g, 14.6 × 14.9 × 1.9 mm) on a v1.1 respin — same firmware. SD-NAND stays a v2 option if supply recovers.</p>
+  </div>
+
+  <h2 id="s3"><span class="num">3</span>Module: Insight SiP ISP1807-LR</h2>
+  <p>From the datasheet (isp_ble_DS1807 R19, filed in <code>documentation/</code>):</p>
+  <ul>
+    <li>nRF52840 SiP, 8 × 8 × 1.0 mm LGA, <strong>double-row pads on 0.65 mm pitch</strong>; pads 1–64 signal, 65–78 NC. NC pads must land on isolated copper pads for mechanical strength.</li>
+    <li>Integrated antenna, matching, 32 MHz + 32 kHz crystals, DC/DC inductor. Antenna gain 0.6 dBi. Performance depends on the host ground plane; their smallest characterized plane is 18 × 30 mm, so our ~24 × 18 mm board sits below it. Expect reduced but adequate range for a 1–3 m cage. <strong>Follow datasheet §4.3 keep-out exactly: no copper on any layer in the keep-out; module at a board edge with the antenna side outward.</strong></li>
+    <li>Pins 20 (OUT_ANT) and 22 (OUT_MOD) must be <strong>bridged on the PCB</strong> for the internal antenna.</li>
+    <li><strong>VCC_nRF (pin 26): 1.7–3.6 V. No high-voltage input</strong> — a LiPo cannot feed it directly; the 3.3 V LDO is mandatory.</li>
+    <li>VBUS (pin 12) feeds only the internal USB 3.3 V regulator; D+ pin 8, D− pin 10 → dock pads.</li>
+    <li>SWDIO pin 28, SWDCLK pin 30; P0.18 (pin 13) configurable as nRESET.</li>
+    <li>Analog inputs exposed: AIN0–AIN7 (P0.02–P0.05, P0.28–P0.31).</li>
+    <li>Assembly: MSL-3 (bake 125 °C ≥ 8 h if the bag has been open more than 168 h), JEDEC J-STD-020 profile, peak 260 °C. Hot-plate reflow is fine; the inner pad row is not inspectable, which is what the breakout board (§14) de-risks.</li>
+  </ul>
+
+  <h2 id="s4"><span class="num">4</span>Power tree</h2>
+  <pre>LiPo 3.0–4.2 V ──┬── MCP73832T-2ACI/OT charger ◄── VBUS (dock pogo, 5 V)
+                 │       Rprog 10 kΩ → 100 mA; STAT → P0.29 (optional)
+                 ├── MAX17048G+T10 fuel gauge (I²C 0x36, ALRT → P0.28 optional)
+                 └── 3.3 V LDO, EN tied to IN — ALWAYS ON
+                     (TPS7A0233 / XC6220B331, ≥200 mA, low IQ)
+                          ├── ISP1807 VCC_nRF (pin 26)                always on
+                          ├── microSD VDD (10 µF + 100 nF)             always on
+                          ├── IMUs (head + body) and I²C pull-ups       always on
+                          │     idle = LSM6DSO software power-down, ~3 µA each
+                          └── AFE_3V3 = 3V3 through a P-FET high-side switch
+                                 Q2 DMG3415U (SOT-23), gate 100 kΩ pull-up to 3V3,
+                                 gate driven LOW by P0.09 = AFE_EN to turn ON
+                                 → mic bias, op-amp, IR phototransistor (&lt;1 mA)</pre>
+  <ul>
+    <li><strong>No bootstrap dependency:</strong> the LDO is never gated. AFE_EN only controls the downstream P-FET. nRF GPIOs reset as high-impedance inputs, so the gate pull-up guarantees the analog rail is <em>off</em> until firmware asserts it.</li>
+    <li><strong>IMUs stay on the always-on rail.</strong> The I²C bus is shared with the always-on fuel gauge, so its pull-ups must be on the always-on rail; an IMU on a switched rail would be back-powered through its ESD diodes whenever that rail was off. Idle current is handled in software instead (LSM6DSO power-down mode).</li>
+    <li><strong>Warm-up:</strong> the mic bias RC (2.2 kΩ · 10 µF), the VMID network (50 kΩ · 1 µF) and the input bias (R6 220 kΩ · C3 1 µF, τ ≈ 0.22 s — the slowest) need time to settle after AFE_EN. Firmware asserts AFE_EN, waits ~1 s, then starts the SAADC (§16).</li>
+    <li>The nRF52840's own DC/DC is inside the module (enable in firmware with <code>CONFIG_BOARD_ENABLE_DCDC=y</code>), so the LDO sees a light load except microSD write bursts. Place ≥22 µF at the LDO output near the card.</li>
+    <li>USB detection is automatic: the module's VBUS pin drives the nRF USB peripheral's VBUS sense, which the firmware's dock logic already uses.</li>
+    <li>Use a cell with built-in protection; no additional protection IC on the board.</li>
+  </ul>
+
+  <h2 id="s5"><span class="num">5</span>Storage: directly soldered microSD card</h2>
+  <p>One microSD card in SPI mode, soldered to pads on the board. Precedent: dotmana.com, 2015 — a card survived a full 3-minute IR reflow and worked; the author only declined to ship it on a 1,000-unit run. 24 MHz SCK, short traces, series 22 Ω on SCK if needed; 10 µF + 100 nF at the card's VDD. Zephyr sees it as one <code>zephyr,sdhc-spi-slot</code> child of the SPI node. The firmware's storage layer is unchanged.</p>
+  <h3>Pads</h3>
+  <p>microSD contacts: 8 pads on 1.1 mm pitch along the card's front edge, on the underside, in a slight recess. Draw a custom footprint:</p>
+  <ul>
+    <li>Pads generously long (extend ~1 mm past the contact zone toward the card body) and full contact width. The card's contact recess is bridged by paste volume: since the card goes on in its own low-temperature pass (below), <strong>hand-dispense the Sn42/Bi58 paste for these eight pads</strong> with a generous dot each rather than relying on the board's stencil, which is cut thin (0.12 mm) for the ISP1807's 0.65 mm LGA.</li>
+    <li>SPI-mode usage: CS (card DAT3), CLK, DI (CMD), DO (DAT0), VDD, VSS. <strong>Pull-ups 47–100 kΩ to 3V3 on CS/DAT3, CMD/DI, DAT0/DO, DAT1 and DAT2</strong> (SD Physical Layer spec: no card input may float; CS must be high except during CMD0, which is how the card enters SPI mode). <strong>No pull-up on CLK</strong> — host-driven, and it idles low in SPI mode 0, so a pull-up would waste current. A bussed resistor network is a convenient way to do this; leave its CLK element unconnected.</li>
+    <li>Silkscreen card outline plus two mask-defined locating bumps or a board-edge notch so the card indexes repeatably; keep the card's chamfered corner in the outline.</li>
+    <li>Reserve the card outline area on the top face; nothing under it. The card contains metal — keep it out of the antenna keep-out (§12).</li>
+  </ul>
+  <h3>Attach process (two-pass)</h3>
+  <p>Reflow the board with SAC305 first (module, everything else). Then attach the card in a second hot-plate pass with <strong>Sn42/Bi58 (or Sn42/Bi57/Ag1) low-temperature paste</strong>, melting ~138 °C, peak ~165–175 °C: gentler on the card by ~90 °C than the precedent, and the SAC joints do not remelt. Bismuth joints are brittle, so after test <strong>edge-pot the card body to the board with epoxy</strong> — the joints then carry no mechanical load. The card is always the last part on and can be replaced with hot air.</p>
+  <h3>Card selection</h3>
+  <p>32 GB, monolithic construction (single molded package: SanDisk, Kingston), industrial or high-endurance line for sustained sequential-write behavior. Measure idle current of the chosen card (§2.2). Avoid no-name cards (die-on-substrate assemblies, unknown mold compound).</p>
+  <div class="callout">
+    <span class="label">Validate first</span>
+    <p>The spin-0 coupon (§14) carries the same pad pattern: attach a sacrificial card there, read it back through a USB reader or the socketed breakout, and run the firmware's storage soak on it before the backpack build.</p>
+  </div>
+  <p><strong>Fallback:</strong> Hirose DM3AT-SF-PEJM5 push-push socket on a v1.1 respin. A second SD device (SD-NAND, v2) can use the reserved CS1 (§11).</p>
+
+  <h2 id="s6"><span class="num">6</span>Analog front end (bone-conduction mic)</h2>
+  <p>Transducer: Knowles BU-series piezo-ceramic accelerometer with internal JFET, single axis, three solder-pad terminals (negative = case, output, positive) on a 1.61 mm pitch. <strong>Part in use: BU-27135-141</strong> (the lab's existing stock; same terminal pitch, slightly slimmer than the BU-23173). The numbers below are from the <strong>BU-23173-000</strong> sheet (7.87 × 5.54 × 4.06 mm, 0.28 g), the only BU datasheet on file — file the BU-27135-141 sheet in <code>documentation/</code> and confirm its sensitivity and test mode; the generic −45 dB (2-wire) / −37 dB (3-wire) figures in TB-26 may be the BU-27135's.</p>
+  <p>Part datasheet (sheet 2.1), measured in the <strong>2-wire</strong> configuration — 5.6 kΩ from the positive terminal to +1.5 V, signal taken across the 5.6 kΩ, output terminal unused:</p>
+  <ul>
+    <li>Sensitivity −39 dB re 1 V/g nominal (−43.5 … −34.5) ≈ 11 mV/g at 1 kHz; flat ±1.5 dB at 300 Hz, +2/−1 dB at 3 kHz; rising above 3 kHz toward the element resonance</li>
+    <li>Output impedance 5.2 kΩ (4.9–5.5); ≤ 50 µA at 1.5 V; A-weighted noise ≤ −103 dB re 1 V (≈ 7 µV ≈ 0.0006 g)</li>
+  </ul>
+  <p>Internal circuit (TB-26 p.2): the piezo sits between the JFET's gate and source; a hi-meg resistor biases the gate to common; 22 kΩ from source to common; drain = positive terminal, source = output terminal. Because the piezo sets V<sub>GS</sub> directly, the drain current is g<sub>m</sub>·V<sub>piezo</sub> whatever load it flows through, so:</p>
+  <ul>
+    <li><strong>2-wire mode</strong> (negative + positive terminals only): the signal is developed across the external R<sub>L</sub> in the drain → sensitivity ∝ R<sub>L</sub> (the datasheet numbers above, R<sub>L</sub> = 5.6 kΩ). TB-26 p.4's block headed "3-wire mode" is this 2-wire case mislabeled — its 5.2 kΩ output impedance, "for load resistor of 5.6 kΩ" note, two-terminal diagram and −45 dB (generic BU) sensitivity all belong to 2-wire mode; the real 3-wire numbers are on p.3.</li>
+    <li><strong>3-wire mode</strong> (supply across negative/positive, output from the output terminal): the internal 22 kΩ ∥ r<sub>ds</sub> (≈13 kΩ) is the load, so expect roughly <strong>+8 dB → ≈ −31 dB ≈ 28 mV/g</strong> for this part, 13 kΩ source impedance, ~0.2–0.9 V DC on the output, ~10 g max before the FET's operating point clips.</li>
+  </ul>
+  <div class="callout">
+    <span class="label">Mode decision: 3-wire</span>
+    <p>The case is grounded (it touches the bird), supply feed-through is lowest, and sensitivity is highest; the third lead costs nothing. Supply 1.1–20 V — we use 3.3 V through the bias RC. Negative terminal → analog ground; positive → bias; output → gain stage.</p>
+  </div>
+  <p>Circuit, using one TLV9002 dual op-amp (or similar low-power RRIO part near 25 nV/√Hz):</p>
+  <ol>
+    <li><strong>Supply filter / bias:</strong> a series–shunt RC low-pass on the supply: AFE_3V3 → 2.2 kΩ in series → node; 10 µF from that node to analog ground; the node feeds the transducer's positive terminal. Corner ≈ 7 Hz (−43 dB at 1 kHz); DC drop ≤ 110 mV at the FET's ≤ 50 µA. (TB-26: R<sub>F</sub> &lt; 2 kΩ, C<sub>F</sub> &gt; 1 µF — the 2 kΩ limit matters only in 2-wire mode; 1.8 kΩ if you prefer to match it.) Negative terminal (case) to analog ground, same node as the capacitor's return.
+<pre>AFE_3V3 ──[2.2 kΩ]──┬──► BU positive (+)
+                    │
+                  10 µF
+                    │
+                   AGND ◄── BU negative (−, case)</pre></li>
+    <li><strong>Gain stage:</strong> output terminal → C3 1 µF AC coupling → non-inverting amp, gain 1 + R8/R9 = 21 (R8 100 kΩ, R9 4.99 kΩ; make R8 a 0402 you can swap for 10–30). <strong>R9 returns to ground through a 10 µF capacitor</strong>, so DC gain is 1 (output rests at VMID) and full gain applies above ~3 Hz; this keeps the feedback current off the VMID node. Input biased to VMID = 1.65 V through <strong>R6 = 220 kΩ</strong> (high-pass 0.7 Hz with C3; input settles in ~1 s after AFE_EN — 1 MΩ would take ~5 s). VMID from a 100 kΩ/100 kΩ divider + 1 µF.</li>
+    <li><strong>Anti-alias:</strong> 2-pole Sallen-Key low-pass on the second op-amp, unity gain, Butterworth, <strong>f<sub>c</sub> ≈ 8 kHz</strong> (Nyquist is 11.0 kHz). Concrete values (equal-R design, Q = √(C1/C2)/2 ≈ 0.74): OUT1 → R<sub>a</sub> 13 kΩ → node A → R<sub>b</sub> 13 kΩ → IN2+; C1 2.2 nF from OUT2 back to node A; C2 1 nF from IN2+ to GND; OUT2 → IN2− (follower). Use C0G caps and 1 % resistors. f<sub>c</sub> = 1/(2π·13k·√(2.2n·1n)) ≈ 8.3 kHz. Attenuation: ≈ −5 dB at 11 kHz, −13 dB at 15 kHz, −20 dB at 20 kHz, −67 dB at 400 kHz (I²C edges), −95 dB at 24 MHz (SPI). The DC level (VMID) passes straight through the resistors, so no re-biasing. Why it matters: anything above 11 kHz folds back into 0–11 kHz (f<sub>alias</sub> = 22.04 kHz − f), indistinguishable afterwards — the mic's response rises toward its element resonance, beak clicks and feather rustle are broadband, and I²C/SPI edges couple in electrically.</li>
+    <li><strong>Output</strong> (OUT2) → 100 Ω → AIN1 (P0.03), with 10 nF to ground at the pin (a 160 kHz third pole plus a charge reservoir for the SAADC's sampling capacitor).</li>
+  </ol>
+  <p>SAADC configuration: single-ended, gain 1/6, internal 0.6 V reference → 0–3.6 V full scale, 0.88 mV/LSB. With gain 20 and ≈28 mV/g (3-wire) the input-referred LSB is 44 µV ≈ 0.0016 g — below the transducer's ~0.003 g floor — and full scale is ≈ ±2.9 g. If recordings clip, drop the gain; if the floor is quantization-limited, raise it or move the SAADC to gain 1/4. Both are resistor or firmware changes, not layout changes.</p>
+
+  <h3><span class="num">6.1</span>Mic mounting (mechanical requirement)</h3>
+  <p>The transducer measures the acceleration of its own case, coupled to the skin through tissue compliance. That coupling stiffness k and the moving mass m form a resonance f₀ = (1/2π)√(k/m): below f₀ the case follows the skin, above it the response rolls off. Rigidly bolting the 0.28 g mic to the ~5 g board-plus-battery lowers f₀ by about √18 ≈ 4×, pushing it toward the 2–8 kHz band budgies vocalize in. Knowles' guidance (TB-26) is explicit: <em>"Resilient mounting is required to provide predictable contact force yet still allow vibration"</em> — a cantilever spring arm, or a "trampoline" with the mic centered and the perimeter fixed to the structure.</p>
+  <div class="callout">
+    <span class="label">Requirement</span>
+    <p>The mic must not be rigidly attached to the main board.</p>
+  </div>
+  <ul>
+    <li><strong>v1 (recommended): wires + foam trampoline.</strong> Mic on three fine leads (36–40 AWG, strain-relieved with epoxy at the mic pads per TB-26), seated in a soft foam or silicone frame under the board so the frame supplies a repeatable preload against the plucked patch. Cheapest, fastest, and adjustable by swapping foam durometer.</li>
+    <li><strong>v2 option: flex cantilever.</strong> A 2-layer 0.1 mm polyimide flex finger carrying the three mic pads (polyimide stiffener under the mic), soldered to tabs on the main board. Reflow on polyimide flex is routine industrially (260 °C-capable); on a hot plate, tape the flex flat or put a stiffener under the component area. Do <strong>not</strong> make the harness itself from flex: polyimide tears readily once nicked, copper fatigues under repeated flexing, and beaks will nick it. Keep the Teflon-ribbon harness.</li>
+  </ul>
+  <p>The preload spring must be much softer than the tissue coupling so the board mass stays decoupled; foam of roughly 10–20 kPa modulus, 3–4 mm thick, compressed about 30 %, is the starting point.</p>
+
+  <h2 id="s7"><span class="num">7</span>Head IMU and body IMU</h2>
+  <h3><span class="num">7.1</span>Why a digital IMU rather than the ADXL316</h3>
+  <p>The ADXL316WBCSZ used previously is an analog-output part: three 57 mV/g outputs, ±16 g, 1.6 kHz bandwidth on X/Y but only 550 Hz on Z, 350 µA, 4 × 4 × 1.45 mm. On this design it would cost three SAADC scan channels — the SAADC is a single peripheral already in continuous 2-channel scan, and every added channel is converted at 22 kHz whether wanted or not (+130 KB/s, or firmware decimation) — plus five conductors carrying millivolt analog signals down a bird's neck, and bandwidth-setting capacitors at the head. A digital IMU needs four wires, is immune to cable noise, gives 16-bit data, and its FIFO decouples it from the audio timing.</p>
+
+  <h3><span class="num">7.2</span>Sensor: ST LSM6DSO (6-axis)</h3>
+  <ul>
+    <li>LGA-14, 2.5 × 3.0 × 0.83 mm. Accelerometer ±2/4/8/16 g; gyroscope ±125–2000 dps. ODR to 6.66 kHz. <strong>9 KB FIFO</strong> with 25 µs hardware timestamps. 0.55 mA in high-performance combo mode, less at the ODRs used here. I²C to 400 kHz or SPI to 10 MHz. ~$5, stocked everywhere.</li>
+    <li><strong>Why 6-axis:</strong> the gyroscope measures head <em>rotation</em> — turns, tilts, bobs — directly. A lone accelerometer confounds gravity orientation with linear acceleration and cannot separate a head turn from a body hop. The gyro costs ~0.4 mA and about 2× the IMU data, both cheap.</li>
+    <li>Accel-only alternatives if the gyro is not wanted: LIS2DW12 (2 × 2 × 0.7 mm, 1.6 kHz ODR, 32-sample FIFO, ~100 µA) or Kionix KX132-1211 (2 × 2 × 0.9 mm, 16-bit, ODR to 25.6 kHz, 512-byte buffer). Both are smaller but their small FIFOs force the MCU to service them every ~20 ms; the LSM6DSO's 9 KB FIFO relaxes that to every ~0.5 s.</li>
+    <li>ODR: <strong>208 Hz</strong> accel + gyro on both IMUs (<code>IMU_ODR_HZ</code>, firmware <code>imu.h</code>; 4.8 ms resolution). Bird head saccades last tens of milliseconds, so 208 Hz resolves them with several samples each, and the LSM6DSO's gyro noise is lowest in its 104–208 Hz low-noise modes. The rate is written to the session header, so 416 or 833 Hz is a one-constant change (plus the CTRL1_XL/CTRL2_G ODR code and FIFO batching rate in <code>imu.c</code>) with no parser change; storage is not the constraint (§2.3). Earlier drafts specified 416 Hz default / 833 Hz option; 208 Hz was chosen at firmware bring-up.</li>
+  </ul>
+
+  <h3><span class="num">7.3</span>Head unit</h3>
+  <ul>
+    <li>PCB ~5 × 6 mm, 2-layer 0.4 mm FR4 (or 0.1 mm flex + stiffener): LSM6DSO, 100 nF + 1 µF on VDD, 100 nF on VDDIO, four cable pads.</li>
+    <li><strong>LSM6DSO pin handling in I²C ("Mode 1", datasheet Table 1):</strong> pin 1 SDO/SA0 = I²C address LSB — tie to VDDIO on the head unit (0x6B) and to GND on the body IMU (0x6A); never leave floating. Pins 2 SDx and 3 SCx (sensor-hub master bus, unused) — <strong>connect to GND</strong> (datasheet: "VDDIO or GND"). Pin 12 CS → VDDIO (I²C enabled). Pins 10 OCS_Aux and 11 SDO_Aux — leave unconnected (pad soldered, no trace). INT1/INT2 — leave unconnected on the head unit (FIFO is polled); INT1 optional on the body IMU. VDD and VDDIO share the 3.3 V rail here.</li>
+    <li>Cable: <strong>6 conductors (3V3, GND, SCL, SDA, mic, aux/detect)</strong>, 38–40 AWG silicone-insulated, 8–12 cm. The fifth conductor carries the Stage-2 head mic's output (§6) back to the backpack's C3; in Stage 1 it is simply unused.</li>
+    <li><strong>Sixth conductor — head detect / aux analog (rev 0.4).</strong> On the backpack it lands on <span class="mono">P0.05 / AIN3</span> (module pad 36) through a <strong>1 MΩ pull-down to GND</strong> (R_det, 0402). On the current head board the conductor is tied to 3V3_head <strong>through a 10 kΩ series resistor</strong> (not a direct tie), so the backpack reads ≈3.27 V with the head board connected and ≈0 V with the cable open, unseated or broken. A future head board can drive the same conductor with an extra sensor (0–3.3 V; the 1 MΩ load is negligible) and firmware reads it as an SAADC channel instead. Why the two resistors: the 1 MΩ makes the open-cable state deterministic (GPIO input leakage is &lt; 0.1 µA, so the open pin sits below 0.1 V rather than floating into the switching threshold and drawing shoot-through current) at a cost of 3.3 µA when connected; the 10 kΩ at the head end means a cable conductor chafed to GND costs 0.33 mA instead of shorting the always-on 3V3 rail and browning out the board. Firmware: read the pin as a plain digital input (no internal pull) at START and with every STATUS; report "head present" over BLE and record it in the session header. The head IMU answering on I²C is a second, independent presence check — the detect line is what tells a broken cable from a dead IMU.</li>
+    <li><strong>Why the head board is on the always-on 3V3 rail, not AFE_3V3:</strong> an I²C device must never see bus voltage while unpowered (V<sub>IN</sub> ≤ VDDIO + 0.3 V; otherwise it is back-powered through its ESD diodes and can hold the bus low). The bus pull-ups live on the backpack on 3V3 so the always-on fuel gauge can be read in IDLE, so every device on that bus — including the head IMU — must share that rail. Consequence: the Stage-2 head mic's bias network (R6/C5 on the head board) is also always on. That costs ~30 µA (≈0.7 mAh/day against a 150 mAh cell) and only in Stage 2; a second switched conductor for 30 µA is not worth a wire and a socket pin (the sixth conductor went to head detect / aux instead). The backpack mic, op-amp and IR sensors remain on the switched AFE_3V3.</li>
+    <li>INT1 is not run down the cable: the FIFO is drained on a timer.</li>
+    <li><strong>Head-mic line buffer (populate-optional, Stage 2):</strong> the head mic's 13 kΩ output must not drive the cable directly next to SCL/SDA — coupled I²C edges reach the backpack's ×21 gain stage <em>before</em> the anti-alias filter and can clip it, and clipping products are in-band and unfilterable. Lay out a unity-gain follower on the head board: <strong>TLV9001IDCKR</strong> (SC70-5, RRIO, 1 MHz GBW, 60 µA) with mic Out → +IN, OUT → −IN, OUT → 100 Ω → cable "mic" conductor; 100 nF on V+ from 3V3_head. No VMID network is needed (the mic output sits at 0.2–0.9 V DC, inside the input range; the backpack's C3 AC-couples as before). Provide a 0 Ω bypass from mic Out to the cable pad for the unpopulated case. Twisting the mic conductor with GND remains worthwhile but is secondary to the buffer.</li>
+    <li>Potting: epoxy dome; mark the axis-orientation arrow on the dome. Mass target under 0.3 g including cable.</li>
+    <li>Mounting: Stage 1 glue-attached to head feathers/skin (cyanoacrylate; the glue-attachment literature in <code>literature/</code> applies). Stage 2 incorporated into the skull implant alongside the mic, in dental acrylic.</li>
+  </ul>
+
+  <h3><span class="num">7.4</span>Backpack-end connector (J1)</h3>
+  <p>Required because the backpack comes off after each session while the head unit stays on the bird. The connector lives at the <strong>backpack end only</strong>; at the head board the cable is soldered into a single row of six 1.27 mm plated holes (J3, stubs filed flush under the mic; no socket on the bird's head — saves the largest part and ~0.1 g). Backpack side: <strong>Mill-Max 850-10-006 six-position socket (J2)</strong>, 1.27 mm pitch, the cable's pins soldered to its mating end. Pin order (v0.4 schematic J2/J3): 1 GND, 2 mic, 3 SCL, 4 SDA, 5 3V3, 6 aux/detect (§7.3). In the cable, twist the mic conductor with GND and keep it apart from the SCL/SDA pair — it is a 13 kΩ-source analog line next to 400 kHz logic edges (the §6 anti-alias filter also helps; a head-side buffer is the Stage-2 fix if crosstalk shows). JST SH 1.0 mm is smaller but rated ~10 cycles — too few for daily sessions. Mating cycles are the weak point of every micro connector: treat the backpack-side header as a replaceable wear item, and see §17 for the protocol question that could remove the connector entirely.</p>
+
+  <h3><span class="num">7.5</span>Body IMU (optional populate, recommended)</h3>
+  <p>A second LSM6DSO on the backpack PCB (address 0x6A), same bus. Gives body posture, flight and hop detection, and lets head kinematics be expressed relative to the body (head − body), which is the socially meaningful quantity. Default 208 Hz. Cost: ~$5, ~0.01 g, 2.5 KB/s.</p>
+
+  <h2 id="s8"><span class="num">8</span>IR sync channel</h2>
+  <p>Sensor: <strong>Stanley VTPS1192HB-TR</strong> (selected 2026-09-03; datasheet in <code>documentation/</code>). 0805 top-view flat-lens package, 2.0 × 1.25 × 0.8 mm, 2.84 mg, <strong>visible-ray-cut resin</strong>, peak 900 nm, half-sensitivity angle 120° (lateral) / 130° (longitudinal), dark current ≤ 0.1 µA, t<sub>r</sub>/t<sub>f</sub> ≈ 1.8/2.3 µs (V<sub>CE</sub> 10 V, R<sub>L</sub> 100 Ω), V<sub>CEO</sub> 12 V, I<sub>C</sub> ≤ 20 mA. Match the cage emitters to 850–940 nm. The prototype used the phototransistor half of an LTH-301-32 slot interrupter.</p>
+  <div class="callout open">
+    <span class="label">Sensitivity spread</span>
+    <p>Photocurrent at the datasheet test condition (5 mW/cm², 2856 K tungsten, V<sub>CE</sub> 5 V) ships in <strong>mixed sensitivity ranks VA–VG, 0.45–2.27 mA</strong> — a 5× unit-to-unit spread. The channel is therefore not amplitude-calibrated across backpacks (irrelevant for sync-pulse timing), and the load resistor must be sized so the most sensitive rank cannot saturate.</p>
+  </div>
+  <p>Circuit: AFE_3V3 → collector; emitter → R<sub>L</sub> to ground; emitter node → 1 kΩ → AIN2 (P0.04) with 10 nF to ground (f<sub>c</sub> ≈ 16 kHz; the sync sequence only needs about 1 kHz).</p>
+  <ul>
+    <li><strong>R<sub>L</sub>: 2.2 kΩ default</strong>, 0402, population range 1–47 kΩ. Sizing rule: R<sub>L</sub> × (ambient + peak IR photocurrent of a rank-VG part) &lt; 2.5 V. Tune on the bench under the real cage emitters. Detection is by correlation over many pulses, so 50–100 mV pulses (60–110 LSB at 0.88 mV/LSB) are ample.</li>
+    <li><strong>AC-coupling option (DNP):</strong> break the 1 kΩ link with a 100 nF series capacitor and bias the ADC node to VMID through 1 MΩ (f<sub>c</sub> ≈ 1.6 Hz); fit 0 Ω across the capacitor for DC coupling. Use AC coupling if ambient IR (sunlight, incandescent lighting) eats headroom — the sync is a pulse train, so only the changes matter.</li>
+    <li>Mount on the top face, lens up, so cage-ceiling emitters see it in any perch orientation.</li>
+    <li><strong>Second phototransistor (populate-optional) against shadowing:</strong> lay out a second VTPS1192HB on a different face (a side, or angled), wired <strong>in parallel</strong> with the first — collectors and emitters joined, one shared R<sub>L</sub>. Phototransistors are current sources, so the photocurrents add: if one is shadowed the other's pulses still arrive, with identical timing, which is all correlation-based sync detection needs. No extra parts or firmware. Size R<sub>L</sub> for two sensors (2× the rank-VG ambient + peak current in the rule above). Add a solder jumper so the second device can instead be routed to its own R<sub>L</sub> and <strong>AIN3 (P0.05, pad 36)</strong> if per-sensor recording is ever wanted for diagnostics. An op-amp/diode "max" circuit is not worth it; a firmware max needs a third SAADC scan channel for no timing benefit.</li>
+    <li>Assembly: 260 °C peak / 40 s max, at most two reflows; moisture-sensitive — solder within 168 h of opening the bag, else bake 60 °C for 10–12 h.</li>
+    <li>DAQ-side note: sending the sync as modulated bursts (e.g. a 1 kHz carrier gated into a code) rather than slow on/off makes detection immune to ambient light level and to brief shadowing.</li>
+  </ul>
+
+  
+  <h3><span class="num">8.1</span>Sync code (decided 2026-09-25)</h3>
+  <p><strong>Why a code, not a pulse train.</strong> Fine timing comes from edges: every transition the backpack sees is a timestamp good to one IR sample (~0.7 ms at the decimated rate, better with interpolation), and a straight line fitted through hundreds of them removes the clocks' ppm-level drift. Identity is the hard part: after the bird shadows the sensor for an unknown time, each edge must be recognisable without counting through the gap. So the emitter sends absolute frame numbers, and any single clean frame re-establishes alignment.</p>
+  <p><strong>Code.</strong> 100 bit/s Manchester (bit 10 ms; <code>1</code> = LOW→HIGH, <code>0</code> = HIGH→LOW). Frames of 32 bit-periods (320 ms, 3.125 frames/s) sent back to back forever:</p>
+  <div class="tablewrap"><table>
+  <tr><th>Field</th><th>Length</th><th>Content</th></tr>
+  <tr><td>marker</td><td>4 bit-periods</td><td>20 ms HIGH then 20 ms LOW — a Manchester violation (data never holds a level &gt; 10 ms), so it is unique</td></tr>
+  <tr><td>counter</td><td>24 bits, MSB first</td><td>free-running frame number; wraps every 2<sup>24</sup> frames = 62 days</td></tr>
+  <tr><td>CRC</td><td>4 bits</td><td>CRC-4-ITU (x⁴+x+1, init 0) over the counter</td></tr>
+  </table></div>
+  <p>Manchester keeps the light DC-free with a transition at least every 10 ms, so the receiver's threshold can track ambient IR (sun, room lights, video illuminators) with a 40 ms moving average. At the decimated IR rate (22 038.57/16 ≈ 1377 Hz) a half-bit is ~7 samples.</p>
+  <p><strong>Generation: an always-on emitter, not the DAQ.</strong> Because the emitted signal is looped back into the hardware-timed acquisition, the DAQ records what actually happened on the same clock as the cage microphones and cameras; the generator's own timing is irrelevant. An Arduino on permanent power (<code>firmware/sync_emitter/sync_emitter.ino</code>) drives the cage's IR LED strings through a logic-level MOSFET, and the same output pin feeds a DAQ input (AI through 1 kΩ, or DI direct) in the session's PyVAQ task. There is no daily "start the sync" step; the only session-time requirement is that the loopback channel is in the rig's saved acquisition config, and the decoder fails loudly if it finds no frames there. The sketch also emits the same counter at 2 bit/s on a second pin for a camera-visible LED (optional).</p>
+  <p><strong>Decoding and alignment</strong> (<code>host/weecorder_sync.py</code>): box-smooth over 0.5 ms and binarise against the 40 ms moving-average midpoint, discarding level runs shorter than a third of a half-bit (glitches); find markers as a falling edge with ≥ 20 ms of level on both sides; read the 28 data bits coherently at fixed offsets from the marker (clock error &lt; 100 ppm is &lt; 0.03 ms over a frame); keep frames whose CRC checks. Do this for the backpack IR stream and for the DAQ loopback, pair frames by counter value, and fit <code>DAQ_sample = offset + slope × backpack_sample</code> with sigma clipping. Repeated counter values — a 62-day wrap or an emitter reset mid-session — are resolved by taking the offset most candidate pairs agree on (1 s histogram) before the fit. The BLE START epoch gives the coarse ±1 s alignment that makes this unambiguous. Self-test (<code>python host/weecorder_sync.py selftest</code>): 37 ppm clock error, 7.5 s shadow, ambient offset and slow illumination drift, a wrap and a reset → residual RMS ≈ 0.2 ms, mapping error &lt; 0.02 ms, drift recovered to &lt; 1 ppm. Frame yield is complete down to a 3:1 signal-to-noise ratio on the IR channel and about 80 % at 2:1.</p>
+  <p><strong>Quality record.</strong> Shadowing (bird under a perch, sensor turned away) shows up as stretches with no decodable frames, and the fit simply interpolates across them on the backpack crystal's stability (a few ppm → about 1 ms per 5 min). So the parser scores every session automatically: <code>weecorder_parse.py</code> decodes the IR stream of each extracted session and stores a <code>sync</code> block in <code>&lt;stem&gt;_meta.json</code> with frames decoded vs expected, per-minute frame counts, the longest gap and the five largest gaps; <code>weecorder_sync.py align</code> adds fit quality (pairs, matched fraction, residual RMS, clock error) to <code>&lt;stem&gt;_sync.json</code>. Both print warnings to stderr: SEVERE for fewer than 10 frames or a gap over 10 min (alignment inside the gap may be off by milliseconds), WARN for a gap over 2 min, less than half the minutes covered, residual over 1 ms, under 90 % of frames matched, or an implausible clock error. Thresholds are constants at the top of the quality section of <code>weecorder_sync.py</code>.</p>
+  <p><strong>Emitter power.</strong> Manchester is 50 % duty, so LED strings run at half their rated average current. Aim for enough 850–950 nm irradiance at perch height to put the phototransistor mid-scale, not saturated: a saturated level hides the edge shape the decoder interpolates on.</p>
+
+  <h2 id="s9"><span class="num">9</span>Indicators</h2>
+  <p>Two 0603 LEDs, both driven low-side from GPIO through 1 kΩ (≈1 mA). On the DK the firmware uses four LEDs; the backpack board definition gets two (§16). Visible from above through any potting.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Alias</th><th>Color</th><th>Use</th></tr>
+    <tr><td class="mono">led0</td><td>green</td><td>idle blink · recording heartbeat · identify chase</td></tr>
+    <tr><td class="mono">led1</td><td>amber</td><td>offload mode · sticky warning · fatal-code bit 1</td></tr>
+  </table></div>
+
+  <h2 id="s10"><span class="num">10</span>Dock and programming interface</h2>
+  <p class="revnote">The dock itself is specified in the companion page <em>Weecorder Dock v1 Spec</em> (<code>hardware/dock_v1_requirements.md</code>): 7 slots, passive carrier over a commercial powered hub.</p>
+  <p>One <strong>8-pad pogo array</strong> on the board underside, 1.5 mm pads on 2.0 mm pitch, 2 × 4, keyed by an asymmetric board outline so the backpack seats in the dock only one way. The same array serves the charge/offload dock and — via a small adapter to the nRF52840-DK "Debug out" header (P19) — programming. No Tag-Connect or separate header. Keep D+/D− as a short 90 Ω differential pair.</p>
+  <div class="tablewrap"><table>
+    <tr><th class="n">Pad</th><th>Signal</th><th>To</th></tr>
+    <tr><td class="n">1</td><td>GND</td><td>ground</td></tr>
+    <tr><td class="n">2</td><td>VBUS</td><td>charger IN + ISP1807 pin 12 (5 V)</td></tr>
+    <tr><td class="n">3</td><td>USB D−</td><td>ISP1807 pin 10</td></tr>
+    <tr><td class="n">4</td><td>USB D+</td><td>ISP1807 pin 8</td></tr>
+    <tr><td class="n">5</td><td>SWDIO</td><td>ISP1807 pin 28</td></tr>
+    <tr><td class="n">6</td><td>SWDCLK</td><td>ISP1807 pin 30</td></tr>
+    <tr><td class="n">7</td><td>nRESET</td><td>P0.18 (pin 13), 10 kΩ pull-up</td></tr>
+    <tr><td class="n">8</td><td>VTREF (3.3 V)</td><td>LDO output — lets a debugger sense target voltage</td></tr>
+  </table></div>
+
+  <h2 id="s11"><span class="num">11</span>Pin map</h2>
+  <p>ISP1807 pad → nRF52840 pin → function. Pins the nRF52840 datasheet marks "standard drive, low-frequency only" (P0.02–P0.05, P0.28–P0.31, P1.01–P1.07, P1.10–P1.15) are kept off SPI and I²C; LEDs, status lines and analog inputs are fine there.</p>
+  <p><strong>Rev 0.4 re-assignment — why.</strong> The module's pads are 0.4 mm on a 0.65 mm pitch, so neighbouring pads are 0.25 mm apart and no trace can pass between them at the fab's standard 0.1 mm clearance. Each pad therefore falls into one of three escape classes:</p>
+  <ul>
+    <li><strong>A — direct:</strong> the outermost row on each side (pads 2, 4, 6 on the left; 26, 28, 30 on the right; 32–48 even along the top). A trace leaves straight off the module with no threading. Twelve pads; five of them (2, 4, 6, 32, 34) are full-speed GPIO, the other seven (36–48 even) are the LF analog-capable pins.</li>
+    <li><strong>B — one thread:</strong> the second row (3, 5; 27, 29; 33–47 odd). The trace passes once between two class-A pads, using the 0.08 mm local clearance rule inside U1's courtyard (§12).</li>
+    <li><strong>C — through the grid:</strong> the inner 4 × 4 block (49–64) and the two rows nearest the antenna (8–24). These thread through several constrictions and jog around the top rows. Only the fixed USB and reset pads live here now.</li>
+  </ul>
+  <p>Every choosable signal is on class A, the two least critical SPI lines are on class B, and the inner block is unused. The class-C traces that remain (D+, D−, VBUS, nRESET) are fixed by the module and have a planned channel each (§12).</p>
+  <div class="tablewrap"><table>
+    <tr><th>Function</th><th>nRF pin</th><th class="n">ISP1807 pad</th><th class="n">Class</th><th>Notes / firmware</th></tr>
+    <tr><td>Audio in</td><td class="mono">P0.03 / AIN1</td><td class="n">38</td><td class="n">A</td><td>SAADC ch0 (as today)</td></tr>
+    <tr><td>IR sync in</td><td class="mono">P0.02 / AIN0</td><td class="n">40</td><td class="n">A</td><td>SAADC ch1 (was P0.04, pad 35)</td></tr>
+    <tr><td>Head detect / aux in</td><td class="mono">P0.05 / AIN3</td><td class="n">36</td><td class="n">A</td><td>J2 pin 6; 1 MΩ pull-down; digital read for detect, SAADC ch2 for a future sensor (§7.3)</td></tr>
+    <tr><td>SPI SCK</td><td class="mono">P0.08</td><td class="n">32</td><td class="n">A</td><td>microSD; the timing-critical line gets a direct pad</td></tr>
+    <tr><td>SPI MOSI</td><td class="mono">P0.06</td><td class="n">34</td><td class="n">A</td><td>card DI (CMD)</td></tr>
+    <tr><td>SPI MISO</td><td class="mono">P0.07</td><td class="n">33</td><td class="n">B</td><td>card DO (DAT0); threads between 32 and 34</td></tr>
+    <tr><td>microSD CS</td><td class="mono">P0.17</td><td class="n">27</td><td class="n">B</td><td>card DAT3; threads between 26 (VCC) and 28 (SWDIO); <code>cs-gpios</code> entry 0 — unchanged from rev 0.3</td></tr>
+    <tr><td>microSD DAT1, DAT2</td><td>—</td><td class="n">—</td><td class="n">—</td><td>not connected to the MCU; pull-ups only</td></tr>
+    <tr><td>I²C SDA</td><td class="mono">P0.26</td><td class="n">6</td><td class="n">A</td><td>fuel gauge 0x36, body IMU 0x6A, head IMU 0x6B; 4.7 kΩ pull-ups</td></tr>
+    <tr><td>I²C SCL</td><td class="mono">P0.12</td><td class="n">3</td><td class="n">B</td><td>threads once between pads 2 and 4, straight to the left beside SDA. Not P0.10: Nordic marks the NFC pads "low frequency I/O only" (≤ ~10 kHz), so 400 kHz SCL does not belong there. TRACEDATA1 is an unused alternate function — was P0.27, pad 39</td></tr>
+    <tr><td>AFE enable</td><td class="mono">P0.09</td><td class="n">2</td><td class="n">A</td><td>NFC1 pad as GPIO (<code>CONFIG_NFCT_PINS_AS_GPIOS=y</code>, sets UICR.NFCPINS); a static line, so the low-frequency-only note on the NFC pads does not matter here; drive LOW = AFE_3V3 on — was P0.24, pad 19</td></tr>
+    <tr><td>LED0 (green)</td><td class="mono">P0.31</td><td class="n">42</td><td class="n">A (LF)</td><td>active-low — was P1.10, pad 60</td></tr>
+    <tr><td>LED1 (amber)</td><td class="mono">P0.30</td><td class="n">44</td><td class="n">A (LF)</td><td>active-low — was P1.11, pad 61</td></tr>
+    <tr><td>Charger STAT (optional)</td><td class="mono">P0.29</td><td class="n">46</td><td class="n">A (LF)</td><td>open-drain, 100 kΩ pull-up — was P1.13, pad 53</td></tr>
+    <tr><td>Fuel-gauge ALRT (optional)</td><td class="mono">P0.28</td><td class="n">48</td><td class="n">A (LF)</td><td>was P1.14, pad 52</td></tr>
+    <tr><td>Body-IMU INT1 (optional)</td><td class="mono">P0.14</td><td class="n">5</td><td class="n">B</td><td>threads between 4 and 6; FIFO is polled, so drop the trace if it gets in the way</td></tr>
+    <tr><td>Head IMU cable J2</td><td>—</td><td class="n">—</td><td class="n">—</td><td>1 GND, 2 mic, 3 SCL, 4 SDA, 5 3V3 (always on), 6 aux/detect</td></tr>
+    <tr><td>USB D+ / D−</td><td>—</td><td class="n">8 / 10</td><td class="n">C</td><td>to pogo 4 / 3; fixed pads</td></tr>
+    <tr><td>VBUS</td><td>—</td><td class="n">12</td><td class="n">C</td><td>to pogo 2; fixed pad</td></tr>
+    <tr><td>nRESET</td><td class="mono">P0.18</td><td class="n">13</td><td class="n">C</td><td>to pogo 7; fixed pad</td></tr>
+    <tr><td>SWDIO / SWDCLK</td><td>—</td><td class="n">28 / 30</td><td class="n">A</td><td>to pogo 5 / 6</td></tr>
+    <tr><td>VCC_nRF</td><td>—</td><td class="n">26</td><td class="n">A</td><td>3.3 V LDO</td></tr>
+    <tr><td>OUT_ANT ↔ OUT_MOD</td><td>—</td><td class="n">20 ↔ 22</td><td class="n">—</td><td>0.2 mm bridge between the two adjacent pads, nothing else on it</td></tr>
+    <tr><td>VSS</td><td>—</td><td class="n">1, 7, 14, 16, 18, 21, 23, 24, 25, 31</td><td class="n">—</td><td>ground plane; see §12 for how the interior VSS pads reach it</td></tr>
+    <tr><td>Tied to GND on the PCB</td><td class="mono">P0.20, P0.22, P0.24</td><td class="n">15, 17, 19</td><td class="n">—</td><td>unused GPIOs between the antenna-side VSS pads; grounding them lets the top pour join pads 14–19, 21, 23 into one strip that reaches the interior vias without necks. Reserved in the board DTS (<code>gpio-reserved-ranges</code>) so firmware cannot drive them</td></tr>
+    <tr><td>Freed, leave unconnected</td><td class="mono">P0.04, P0.10, P0.13, P0.15, P0.16, P0.19, P0.21, P0.23, P0.25, P0.27, P1.xx</td><td class="n">4, 9, 11, 29, 35, 37, 39, 41, 43, 45, 47, 49–64</td><td class="n">—</td><td>pads soldered, mask-opened, no trace (49–64 have no host pads, §12); the reserved SD-NAND CS1 is dropped</td></tr>
+    <tr><td>NC</td><td>—</td><td class="n">65–78</td><td class="n">—</td><td>isolated mechanical pads, soldered</td></tr>
+  </table></div>
+  <p>The inner block 49–64 carries no host pads at all (§12): its area is used for the tented vias that take the fixed USB/reset escapes off the top layer.</p>
+
+  <h2 id="s12"><span class="num">12</span>PCB, stackup, layout</h2>
+  <ul>
+    <li><strong>4-layer, 0.8 mm FR4.</strong> Standard 4-layer at JLCPCB/PCBWay is cheap and gives the module the solid ground plane the antenna needs. Layer 2 solid ground. 0.6 mm if mass matters more than stiffness.</li>
+    <li>Order a <strong>frameless top-side stencil, 0.12 mm</strong>, with the boards; paste the SAC305 pass through it. Panelize the breakout and coupon so one stencil covers everything.</li>
+    <li><strong>Fab rules (verified against PCBWay's capability page 2026-09-15):</strong> standard 4-layer is 0.10 mm trace/space, 0.20 mm drill (0.15 at a surcharge), 0.15 mm annular ring, 0.28 mm via-to-via, 0.25 mm copper to a milled edge, 0.10 mm green-mask dam, 0.15 mm silk lines / 0.8 mm text. KiCad constraints are set to those numbers with 0.3 mm copper-to-edge and a 0.5/0.2 mm default via. ENIG finish (LGA, 0.4 mm pitch QFN and the pogo pads all want it). <strong>No blind, buried or via-in-pad</strong> — at PCBWay each is an "advanced" quote, a different process pathway whose first via costs most of the premium.</li>
+    <li><strong>Module escape strategy.</strong> 0.4 mm module pads on 0.65 mm pitch leave 0.25 mm between neighbours, which a 0.1 mm trace at 0.1 mm clearance cannot pass (0.30 mm needed). So: (1) host pads drawn at <strong>0.35 mm</strong> (module pads stay 0.4; a slightly smaller host pad is normal LGA practice and Insight SiP's own HDI note uses 0.25 mm catch pads), giving 0.30 mm gaps; (2) a custom rule (<code>weecorder_board_backpack.kicad_dru</code>) relaxes clearance to <strong>0.08 mm inside U1's courtyard only</strong>, and the board is ordered with PCBWay's <strong>3/3 mil</strong> option; (3) the pin map (§11) puts every choosable signal on a directly routable outer pad, so the only traces that thread the grid are the fixed USB and reset lines. <strong>Interior vias (datasheet §4.2, reduced-pinout case):</strong> the inner block 49–64 is unused, so its 16 host pads are deleted (or left with no mask opening and no paste) and the ~5.1 × 1.1 mm area they occupied takes tented 0.5/0.2 mm vias. Each fixed escape then threads once — between the pads of the row directly anterior of it — into that interior and drops to In2/bottom, where J1 sits right underneath. That is Insight SiP's own recommendation ("placing normal vias in the centre of the device"), it leaves pads 41–47 free, and it needs no via-in-pad. SD CS on pad 27 can enter the interior the same way; pads 3 and 33 thread outward once. Do not put vias between pads anywhere else under the module: a 0.5 mm via needs 0.7 mm with clearance and the gaps are 0.30 mm.</li>
+    <li><strong>Interior VSS pads (14, 16, 18, 21, 23, 24):</strong> they sit next to the antenna feed and must be grounded, but every path out is a thread. Connect them with the top-layer GND fill: set U1's zone connection to <em>solid</em> (no thermal spokes), zone minimum width 0.1 mm, and let the 0.08 mm local clearance carry the fill through the 0.30 mm gaps to the corner pads and the plane vias beside the module. Check the fill actually reaches each of the six before ordering (highlight the GND net); if one is orphaned, a short 0.1 mm trace to its neighbour fixes it.</li>
+    <li><strong>Antenna keep-out (datasheet §4.3, verbatim rule):</strong> "no metal, no traces and no components on any application PCB layer except mechanical LGA pads." That includes ground plane — the keep-out is copper-free on every layer. Geometry from the §4.3 figure: a strip <strong>4.0 mm deep</strong> from the module's antenna edge to the board edge, <strong>18.0 mm wide minimum</strong> (module centered → ≥5 mm copper-free flank on each side), plus the area under the module's antenna end, where only the isolated NC pads 65–78 are allowed (that exception is how you identify the antenna end: confirm on the p.12 pad-placement figure). Air is a perfect keep-out, so the antenna edge may sit flush with the board edge, but the copper-free flanks along that edge still apply. Nothing metallic in 3D either: battery, microSD card, mic case and harness crimps stay out of the zone.</li>
+    <li><strong>Ground plane everywhere else — required, not optional.</strong> The module's antenna works against the host PCB ground as its counterpoise; the module's own internal ground (8 × 8 mm) is not a substitute. The datasheet's ground-plane simulation shows performance falling with host plane size (smallest characterized: 18 × 30 mm). Solid ground on layer 2 under the rest of the module and the whole board, stitched to top and bottom fills, every VSS pad to the plane with its own via.</li>
+    <li>Board width at the antenna end should therefore be <strong>≥18 mm</strong>.</li>
+    <li><strong>Three bands along the board's length</strong> (from the 2026-09-12 placement review): an <strong>anterior strip (~7 mm)</strong> at the head-facing edge carrying J2, the battery pads, both LEDs and both IR phototransistors — nothing here may be covered; a <strong>battery band (20 mm)</strong> where the 502020 cell sits on top on a foam standoff, over the analog section, gauge and charger (bottom side beneath it: microSD, op-amp, pull-up network); and the <strong>module + antenna keep-out</strong> at the posterior edge. The cell must not extend over the keep-out. Pogo array on the underside in whatever bottom-side gap remains (beside the mic or under the module's inner half) — never under the card. Board ≈ 18–20 × 33 mm.</li>
+    <li>Analog: keep the AFE and AIN traces away from SPI; star the analog ground at the module's VSS; no SPI trace under the op-amp.</li>
+    <li>microSD card on the <strong>bottom</strong> face (§5, placement rev of 2026-09-15): nothing else under its outline, at least 1 mm from the pogo pads (a spring-pin plunger is ~1 mm across and must not ride the card edge), outside the antenna keep-out, contact edge toward the board's right edge.</li>
+    <li>Body IMU near the board's center of mass with axes aligned to the board edges; orientation on the silkscreen.</li>
+    <li>J1 at the head-facing (anterior) board edge, latch accessible.</li>
+    <li>Underside reserved for the pogo array and the mic mount; all components on top so the board reflows once, face up.</li>
+    <li>Silkscreen: <strong>blank write-in box</strong> for the 8-hex device ID, board rev, IMU axis arrows, and a pin-1 marker for the pogo array.</li>
+    <li>Test pads (0.8 mm) for 3.3 V, VMID, AFE out, IR out, SCK, CS0/CS1, SDA/SCL.</li>
+    <li>Conformal coat or thin epoxy pot after test; leave LEDs, pogo pads, J1 and the phototransistor lens uncovered.</li>
+  </ul>
+
+  <h2 id="s13"><span class="num">13</span>Bring-up order</h2>
+  <ol>
+    <li>DK + breadboard: mic AFE, IR sensor, SD-NAND on a breakout, charger, an LSM6DSO breakout — validate each block against the firmware before the board arrives.</li>
+    <li>ISP1807 breakout (§14): reflow practice, antenna range check, flash via the DK Debug-out header.</li>
+    <li>Backpack v1: power tree first (LDO, charger, gauge) with the module unpopulated, then the module, then everything else.</li>
+  </ol>
+
+  
+  <h3><span class="num">13.1</span>Post-reflow manual inspection list (rev 0.4 board as fabricated)</h3>
+  <p>Work down this list under the microscope after each reflow pass, before power-up. It covers every joint that has a via inside or touching its pad (PCBWay EQ Q3, 2026-09-21: the vias were moved out of pads where the layout allowed; these are the ones that could not move) plus the joints that are always worth a look. Symptom of a via in a pad: a concave, starved fillet, or solder visible on the far side of the board at the via. Fix: add flux and a little wire solder, or hot-air reflow the joint.</p>
+  <p><strong>Backpack, top side</strong></p>
+  <div class="tablewrap"><table>
+<tr><th>#</th><th>Item</th><th>What to check</th></tr>
+<tr><td>1</td><td>J2 pad 4 (SCL)</td><td>via fully inside the pad — fillet may be starved; reflow with flux, then continuity J2.4 ↔ U1 pad 3</td></tr>
+<tr><td>2</td><td>C16 pad 2</td><td>via 0.14 mm into the pad; fillet shape</td></tr>
+<tr><td>3</td><td>R4 pad 1</td><td>via 0.18 mm into the pad; fillet shape</td></tr>
+<tr><td>4</td><td>Q2 pads 1 and 2 (IR phototransistor)</td><td>vias 0.10 / 0.12 mm into the pads; also confirm the body's polarity mark is at the silk bar (pad 1 = collector)</td></tr>
+<tr><td>5</td><td>Q3 pad 1</td><td>via 0.07 mm into the pad; polarity mark at the silk bar</td></tr>
+<tr><td>6</td><td>U1 corner ground pads 25 and 31</td><td>via ring tangent to the mask opening; look for solder on the bottom-side via caps opposite these corners, and check the module sits flat (all four corners at the same height)</td></tr>
+<tr><td>7</td><td>U4 pad 4 (INT1)</td><td>via ring tangent to the mask opening; unused signal, no action unless the whole side looks starved</td></tr>
+<tr><td>8</td><td>U1 in general</td><td>pin-1 dot at the pad-1 corner, shaded band toward the antenna end; no solder balls between the 0.35 mm pads; corner pads wetted on all four corners</td></tr>
+<tr><td>9</td><td>U2 (0.4 mm pitch op-amp)</td><td>no bridges between pads; mask dams intact</td></tr>
+<tr><td>10</td><td>D1, D2</td><td>cathode bar orientation; via near D1 pad 2 / D2 pad 2</td></tr>
+</table></div>
+  <p><strong>Backpack, bottom side</strong></p>
+  <div class="tablewrap"><table>
+<tr><th>#</th><th>Item</th><th>What to check</th></tr>
+<tr><td>11</td><td>U5 pads 2, 3, 5 (LDO)</td><td>vias within 0.02–0.08 mm of the mask opening; fillets on all five leads</td></tr>
+<tr><td>12</td><td>C11, C15, C1, C9, C4</td><td>vias tangent to the pad mask openings (0.00–0.08 mm); fillet shape</td></tr>
+<tr><td>13</td><td>R2 pads 1 and 2</td><td>vias tangent (0.06–0.07 mm)</td></tr>
+<tr><td>14</td><td>U7 pads 4, 5 (fuel gauge)</td><td>vias 0.07–0.13 mm from the mask openings</td></tr>
+<tr><td>15</td><td>J4 pads 4, 5, 7 (microSD)</td><td>vias 0.00–0.13 mm from the pad mask openings on the low-temperature pass; check the SnBi fillets run the full pad length and no solder has wicked to the top side</td></tr>
+<tr><td>16</td><td>J1 pogo pads</td><td>flat, bare gold, no solder (paste was removed from these pads)</td></tr>
+<tr><td>17</td><td>RN1 pad 5</td><td>via 0.09–0.10 mm from the mask opening</td></tr>
+</table></div>
+  <p><strong>Head board</strong></p>
+  <div class="tablewrap"><table>
+<tr><th>#</th><th>Item</th><th>What to check</th></tr>
+<tr><td>18</td><td>U3 pads 2 and 3 (SDx/SCx, tied to GND_head)</td><td>one via between the two pads, inside both; starved joints here are electrically harmless but the part must still sit flat</td></tr>
+<tr><td>19</td><td>U3 pad 1 (SA0 → VDDIO, sets 0x6B)</td><td>via tangent; a starved joint here changes the I²C address — verify the head IMU answers at 0x6B</td></tr>
+<tr><td>20</td><td>C19 pad 1</td><td>via fully inside the pad; reflow with flux</td></tr>
+<tr><td>21</td><td>C5, C7, C6, R20, JP1</td><td>vias 0.01–0.13 mm from the mask openings; fillet shape. JP1 must be open when U8 is fitted</td></tr>
+<tr><td>22</td><td>MK2 pad 3 (V+)</td><td>via fully inside the pad; hand-soldered anyway, add flux and confirm</td></tr>
+<tr><td>23</td><td>U8 pads 1, 4, 5</td><td>vias 0.09–0.15 mm from the mask openings; SC-70 fillets</td></tr>
+<tr><td>24</td><td>J3</td><td>wire stubs filed flush under the mic footprint before MK2 is fitted</td></tr>
+</table></div>
+  <p>After the visual pass: 3V3 to GND resistance before power (expect &gt; 1 kΩ), then the power tree with the module unpopulated as in §13.</p>
+
+  <h2 id="s14"><span class="num">14</span>Breakout board (spin 0)</h2>
+  <p>A 2-layer ~22 × 18 mm board: ISP1807 footprint with the datasheet keep-out, all 64 pads to 0.1" headers on two sides, 3.3 V input, SWD + USB + nRESET on a 6-pin header. Doubles as the panelized second design on the backpack fab order for a few dollars. Panelize the head-unit board (§7.3) and a <strong>microSD direct-solder coupon</strong> (the §5 pad pattern brought out to a 0.1" header) on the same order, so the low-temperature card attach is practiced on scrap before the backpack build.</p>
+
+  <h2 id="s15"><span class="num">15</span>BOM shortlist</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Ref</th><th>Part</th><th>Package</th><th>Notes</th></tr>
+    <tr><td class="mono">U1</td><td>Insight SiP ISP1807-LR-RS</td><td>8×8 LGA</td><td>Mouser / Digikey</td></tr>
+    <tr><td class="mono">SD1</td><td>microSD 32 GB, SanDisk Industrial / High Endurance (monolithic), soldered</td><td>11×15×1.0</td><td>plus sacrificial cards for the coupon; fallback Hirose DM3AT-SF-PEJM5 socket (v1.1)</td></tr>
+    <tr><td>—</td><td>Sn42/Bi58 low-temperature solder paste</td><td>—</td><td>card attach, second pass (§5)</td></tr>
+    <tr><td class="mono">U4</td><td>TPS7A0233PDBVR or XC6220B331MR-G</td><td>SOT-23-5</td><td>3.3 V LDO, ≥200 mA, low I<sub>Q</sub></td></tr>
+    <tr><td class="mono">U5</td><td>MCP73832T-2ACI/OT</td><td>SOT-23-5</td><td>LiPo charger, 100 mA (10 kΩ)</td></tr>
+    <tr><td class="mono">U6</td><td>MAX17048G+T10</td><td>TDFN-8 2×2</td><td>fuel gauge, I²C</td></tr>
+    <tr><td class="mono">U7</td><td>TLV9002IDDFR (or TLV9062 for lower noise)</td><td>SOT-23-8</td><td>dual op-amp</td></tr>
+    <tr><td class="mono">U8</td><td>LSM6DSOTR (body IMU, optional)</td><td>LGA-14 2.5×3</td><td>SA0 → GND (0x6A)</td></tr>
+    <tr><td class="mono">Q2</td><td>DMG3415U (or any SOT-23 P-FET, V<sub>GS(th)</sub> &lt; 1 V)</td><td>SOT-23</td><td>AFE_3V3 high-side switch; 100 kΩ gate pull-up; 1 µF at output</td></tr>
+    <tr><td class="mono">J2</td><td>Mill-Max 850-10-006-40-001000 6-position socket (backpack end; cable pins soldered)</td><td>1.27 mm</td><td>hundreds of cycles</td></tr>
+    <tr><td class="mono">R_det</td><td>1 MΩ 0402 pull-down on the head aux/detect line (P0.05)</td><td>0402</td><td>§7.3</td></tr>
+    <tr><td class="mono">M1</td><td>Knowles BU-23173-000</td><td>7.9×5.6×4.1</td><td>Digikey / Mouser</td></tr>
+    <tr><td class="mono">Q1</td><td>Stanley VTPS1192HB-TR</td><td>0805</td><td>IR phototransistor, visible-cut, 900 nm, 130°; Digikey ~$0.40</td></tr>
+    <tr><td class="mono">D1, D2</td><td>0603 LED green / amber</td><td>0603</td><td></td></tr>
+    <tr><td class="mono">BT1</td><td>LiPo 3.7 V 502020 150 mAh with PCM (402020 120 mAh alternate)</td><td>20 × 20 mm</td><td>leads soldered into JST-PH-pitch plated holes; measure mass</td></tr>
+    <tr><td>—</td><td>0402 passives</td><td>—</td><td>see §4, §6, §7, §8</td></tr>
+    <tr><td>—</td><td>Pogo pads (bare copper, ENIG)</td><td>—</td><td>§10</td></tr>
+    <tr class="total"><td>Head unit</td><td>LSM6DSOTR + 100 nF ×2 + 1 µF, 9×7 mm PCB, TLV9001 buffer (opt.), 10 kΩ detect series R, 6× 38–40 AWG silicone wire, pins for the Mill-Max socket</td><td>—</td><td>SA0 → VDD (0x6B)</td></tr>
+  </table></div>
+
+  <h2 id="s16"><span class="num">16</span>Firmware changes this board triggers</h2>
+  <ul>
+    <li>Custom board definition <code>firmware/boards/weecorder_v1/</code> (pin map §11, rev 0.4 pins: SPI on P0.08/P0.06/P0.07 with CS P0.17, I²C on P0.26/P0.12, SAADC AIN1 mic / AIN0 IR / AIN3 head aux, LEDs P0.31/P0.30, STAT P0.29, ALRT P0.28, AFE_EN P0.09, body-IMU INT1 P0.14; two LEDs; no button; one SD CS; I²C fuel gauge + IMUs). <code>CONFIG_NFCT_PINS_AS_GPIOS=y</code> is mandatory — P0.09 is an NFC antenna pad until UICR.NFCPINS is written, and AFE_EN lives on it. Charger STAT is open-drain (MCP73832): enable the internal pull-up on P0.29.</li>
+    <li><strong>Head detect:</strong> read P0.05 as a digital input at START and on every STATUS; "head present" goes into the STATUS reply and the session header. When a future head board carries a sensor on that conductor, the same pin becomes SAADC ch2 and the detect logic moves to the head IMU's I²C acknowledge.</li>
+    <li><strong>Chunked container format, layout v2:</strong> the write stream becomes 32 KiB chunks, each with a small header {magic, stream id, sequence, first sample index / timestamp, payload length}. Streams: 0 audio (12-bit packed), 1 IR (decimated 16:1, 12-bit packed), 2 head IMU, 3 body IMU. The parser demultiplexes to WAV (audio, IR) + NPY/CSV (IMU) + JSON.</li>
+    <li><strong>12-bit sample packing</strong> (2 samples per 3 bytes) and <strong>IR decimation 16:1</strong> in the storage path — no longer needed for capacity with a 32 GB card, but they still halve offload time; keep them in the plan.</li>
+    <li><strong>IMU FIFO driver:</strong> thin I²C reader for the LSM6DSO FIFO (tag + 25 µs hardware timestamp per record), drained every ~250 ms by a low-priority thread; each drain is stamped with the current audio sample counter so the parser aligns IMU records to audio to better than a millisecond.</li>
+    <li><strong>Sensor check and running statistics — done 2026-09-25.</strong> BLE <code>CHECK</code> from IDLE enters a CHECK state: front end powered exactly as for START, three SAADC buffers (1.1 s) and both IMU FIFOs captured into the idle storage pools (no card writes, no new RAM), front end off again, capture streamed over NUS with a CRC, back to IDLE. The host plots it and gives PASS/WARN/FAIL verdicts (<code>host/weecorder_check.py</code>). During RECORDING the storage writer summarises each buffer after committing it (min, max, DC, RMS per channel, ~1 ms per buffer) and the IMU drain keeps the last accel/gyro words; STATUS reports them, so a bird can be health-checked mid-session with no effect on the data path. State transition table: <code>firmware/README.md</code> “State machine”.</li>
+  <li>(Deferred) storage layer spanning two SD devices — only if an SD-NAND v2 ever uses the reserved CS1.</li>
+    <li>Fuel-gauge driver (the MAX17048 is trivial I²C); STATUS reports SOC and mV live during recording, plus per-stream sample counts so a dead head cable is visible over BLE.</li>
+    <li>AFE_EN gating tied to the IDLE / RECORDING state machine: drive P0.09 low, wait ~1 s for the bias networks to settle (R6·C3 dominates), then start the SAADC; release it on STOP. IMUs stay powered and are put into LSM6DSO software power-down in IDLE.</li>
+  </ul>
+
+  <h2 id="s17"><span class="num">17</span>Open items</h2>
+  <div class="callout open">
+    <span class="label">Open</span>
+    <ul>
+      <li><strong>Validate the soldered-microSD process on the spin-0 coupon</strong> (low-temp paste, 0.15 mm stencil, pad recess bridging, read-back, soak test) before the backpack build; measure the chosen card's idle current.</li>
+      <li>Weigh a candidate 120–150 mAh cell and the head unit; revise §2.1.</li>
+      <li>Confirm the 3-wire sensitivity of the BU-23173 on the bench (the ≈28 mV/g figure is derived from TB-26's mode ratio, not a datasheet number) and set the gain resistor accordingly.</li>
+      <li>Measure recording current on the DK; revise §2.2 and the cell choice.</li>
+      <li>Foam/silicone durometer and preload for the mic trampoline — bench-test on a phantom before the first bird.</li>
+      <li>IR emitter wavelength in the cage (drives the phototransistor choice).</li>
+      <li>Antenna range with the ~24 × 18 mm ground plane (below the datasheet's smallest characterized 18 × 30 mm) — the breakout range test answers this; 1–3 m in the cage needs only a few dB of the available margin.</li>
+      <li><strong>Head-unit protocol:</strong> if in Stage 1 the head unit is attached and removed with the backpack each session, the cable can be hard-soldered and J1 omitted. If it stays glued between sessions, J1's ~30 mating cycles (about a month of daily sessions) sets a header-replacement cadence.</li>
+      <li>Mating-cycle life of the Mill-Max 850 socket with soldered cable pins (rated for many hundreds of cycles; confirm on the bench that the 38–40 AWG solder joints survive the insertion force).</li>
+      <li>After routing: confirm the top-layer GND fill reaches all six interior VSS pads of U1, and that no trace other than the planned four crosses the module's inner block.</li>
+    </ul>
+  </div>
+
+  <h3><span class="num">17.1</span>Changes for a backpack v2 (running list from the v1 build)</h3>
+  <p>Collected during the first rev 0.4 assembly and bring-up, October 2026. None of these block v1; they are what a respin should pick up.</p>
+  <ul>
+    <li><strong>Battery pads further apart, with lead routing in mind.</strong> The two through-holes are close enough that a lead poking through on the far side lies across neighbouring parts; soldering the second lead with the first already live shorted the pack and tripped its protection (twice). Space the pads, keep a component-free zone around them on both sides, and consider a slot or edge notch so the leads exit without crossing copper. (Brian, 2026-10-20)</li>
+    <li><strong>A way to disconnect the battery without unsoldering.</strong> There is no power switch, so a connected pack drains at the idle rate (1&ndash;2 mA) and a tripped protection circuit cannot release while the board loads it. A tiny slide switch in the battery line, or a 2-pin jumper, would have saved an hour; the backpack-on-bird case does not need the switch to be reachable.</li>
+    <li><strong>Test pads for BAT, 3V3 and GND</strong>, labelled, on the accessible face. The head-board header and the pogo pads served as test points this time; dedicated pads make the bring-up measurements routine.</li>
+    <li><strong>Bottom-side reflow.</strong> The soldered microSD and the other bottom-side parts depend on heat reaching the back of the board through the hot plate; a copper spreader is planned for the next build, but a layout that puts the card and the regulator on the same face as the module would remove the problem.</li>
+    <li><strong>I2C pull-ups 4.99 k instead of 10 k (R12, R13; same part as R9).</strong> At 400 kHz the 10 k pull-ups cannot meet the fast-mode rise time once the head cable's capacitance is on the bus: the head IMU and the fuel gauge stopped answering while the body IMU still did (2026-10-21). The firmware now runs the bus at 100 kHz, which is ample for the IMU traffic (~35 kbit/s per IMU); v2 should allow 400 kHz with proper pull-ups anyway.</li>
+    <li><strong>Mark the pogo pad names on the silkscreen</strong> (VTREF, SWDIO, SWCLK, RESET, VBUS, D+, D&minus;, GND): the dock debugging was done by matching pad coordinates to the netlist.</li>
+  </ul>
+  <h2><span class="num">18</span>References</h2>
+  <ul>
+    <li>Insight SiP ISP1807 datasheet R19 — <code>documentation/ISP1807_datasheet_R19.pdf</code></li>
+    <li>Knowles TB-26 "The use of BU series accelerometers"; BU-23173-000 data sheet — <code>documentation/</code></li>
+    <li>ST LSM6DSO datasheet (iNEMO 6-axis, 9 KB FIFO)</li>
+    <li>dotmana.com, "microSD card reflow: quick and dirty PCB with KiCad" (2015) — direct-solder precedent</li>
+    <li>XTX XTSD01G/02G/04G/08G SD-NAND datasheet rev 2.6; MK Founder SD NAND product page (MKDV032/064 series) — v2 option only</li>
+    <li>nRF52840 Product Specification — GPIO low-frequency pin list</li>
+    <li>Analog Devices ADXL316 datasheet (previous head sensor, for comparison)</li>
+  </ul>
+</main>
+
+</body>
+</html>

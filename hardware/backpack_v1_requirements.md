@@ -1,5 +1,7 @@
 # Weecorder backpack v1 — PCB requirements and pin map
 
+> Rendered copy: [`backpack_v1_spec.html`](backpack_v1_spec.html) (open in a browser; same content, nicer tables and the block diagram). The Markdown is the source of record.
+
 **Rev 0.4 · 2026-09-15 · draft for KiCad design (routing)**
 
 Spec for the first nRF52840-based backpack board. Everything here is
