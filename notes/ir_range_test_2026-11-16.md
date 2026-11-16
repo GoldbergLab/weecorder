@@ -26,9 +26,9 @@ Conclusions
 - Orientation barely matters out to 60 deg, and even edge-on the room
   scatter decodes. Mounting tolerance is wide.
 - Either sensor alone carries ~60 % of the signal.
-- The dropped frames (about one in six) are at all distances including
-  6 in, so they are not signal-limited: they coincide with the IMU I2C
-  drain bursts coupling into the analog front end (see the audio channel
-  bursts every 280 ms). Expected yield in a session therefore ~80 % of
-  frames, which the alignment fit does not need more of; the coupling is
-  a v2 layout item.
+- The "dropped frames" in the checks (about one in six) are not losses:
+  a 1.1 s capture holds either two or three complete 320 ms frames
+  depending on where it starts. A 3-minute recording at 2 ft decoded 468
+  frames with consecutive counters and no loss at all while the emitter
+  was on (`ir_session_2026-11-16_meta.json`); the IMU I2C bursts visible
+  on the analog channels do not cost sync frames.

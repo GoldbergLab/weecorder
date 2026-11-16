@@ -1,0 +1,75 @@
+{
+  "layout_version": 2,
+  "num_channels": 2,
+  "sample_rate_num": 16000000,
+  "sample_rate_den": 726,
+  "sample_rate_hz": 22038.567493112947,
+  "bits_per_sample": 16,
+  "overruns": 0,
+  "device_id": "f818e387",
+  "start_epoch": 1794859273,
+  "start_battery_mv": 3321,
+  "chunk_data_sectors": 64,
+  "flags": {
+    "head_present": false,
+    "body_imu": true,
+    "head_imu": false,
+    "gauge": true
+  },
+  "start_soc_pct": 99.55,
+  "imu": {
+    "odr_hz": 208,
+    "accel_fs_g": 8,
+    "gyro_fs_dps": 2000,
+    "timestamp_lsb_ns": 25000
+  },
+  "saadc_chunks_at_finalize": 495,
+  "imu_chunks_at_finalize": 425,
+  "num_frames": 4055040,
+  "duration_s": 183.99744,
+  "source_file": "weec_f818e387_s000.wee",
+  "chunks": {
+    "saadc_chunks": 495,
+    "imu_chunks": {
+      "head": 0,
+      "body": 425
+    },
+    "dropped_buffers": 0,
+    "seq_gaps": []
+  },
+  "sync": {
+    "duration_s": 183.997,
+    "frames_decoded": 468,
+    "frames_expected": 574,
+    "decoded_pct": 81.4,
+    "window_s": 60.0,
+    "windows_with_sync_pct": 75.0,
+    "longest_gap_s": 34.1,
+    "largest_gaps": [
+      {
+        "start_s": 149.9,
+        "duration_s": 34.1
+      }
+    ],
+    "frames_per_window": [
+      187,
+      187,
+      94,
+      0
+    ],
+    "warnings": []
+  },
+  "imu_streams": {
+    "body": {
+      "accel_samples": 38426,
+      "gyro_samples": 38426,
+      "anchors": 425,
+      "frames_per_imu_tick": 0.5481763137983025,
+      "dropped_samples": 0,
+      "gaps": [],
+      "chunks_flagged_overrun": 0,
+      "chunks_flagged_partial": 0,
+      "warnings": []
+    }
+  }
+}
