@@ -645,8 +645,8 @@ are constants at the top of the quality section of `weecorder_sync.py`.
 **Range test (2026-11-16, board #2, one emitter at ~370 mA):** frames
 decode from 6 in to 4 ft straight on (3.1 V down to 0.10 V swing, inverse
 square), at 30/60/90 deg off axis at 2 ft (0.35/0.30/0.05 V), and with
-either sensor covered. The ~1 in 6 frame loss is the IMU I2C burst
-coupling, not range. Details: `notes/ir_range_test_2026-11-16.md`.
+either sensor covered. A 3-minute recording at 2 ft decoded every
+frame (468 consecutive counters); the IMU I2C bursts do not cost frames. Details: `notes/ir_range_test_2026-11-16.md`.
 
 **Emitter power.** Manchester is 50 % duty, so LED strings run at half
 their rated average current. Aim for enough 850–950 nm irradiance at
@@ -1057,8 +1057,9 @@ None of these block v1; they are what a respin should pick up.
   the bottom layer run directly over the Sync trace on In2 (0.05 mm
   lateral offset, one prepreg apart) near the sensors and within 0.3 mm of
   the mic trace and AFE_3V3. Every IMU drain (every 250 ms, ~30 ms of
-  100 kHz I2C) shows up as a burst on both analog channels and costs
-  about one sync frame in six (range test, 2026-11-16). Route the analog
+  100 kHz I2C) shows up as a burst on both analog channels, audible as a tick on the
+  mic and ~20 LSB on the IR input (it did not cost sync frames in the
+  2026-11-16 recording, but it is noise on the audio). Route the analog
   nets on the top layer with the In1 ground plane beneath and nothing
   digital on the adjacent layer; 33-100 ohm series resistors on SDA/SCL
   at the module to slow the edges; and a separate LDO or at least an RC

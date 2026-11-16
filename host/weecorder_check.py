@@ -180,7 +180,7 @@ def assess(snap: dict) -> list[tuple[str, str]]:
         ctrs = [f.counter for f in frames]
         out.append(("PASS", f"IR sync: {len(frames)} frames decoded in {dur:.2f} s (counter {ctrs[0]}..{ctrs[-1]}), swing {pp} LSB"))
     elif len(frames) == 1:
-        out.append(("WARN", f"IR sync: only 1 frame decoded in {dur:.2f} s (expect 3); swing {pp} LSB, check the waveform"))
+        out.append(("WARN", f"IR sync: only 1 frame decoded in {dur:.2f} s (a full capture holds 2 or 3); swing {pp} LSB, check the waveform"))
     elif pp > 80:
         out.append(("WARN", f"IR modulation present (swing {pp} LSB) but no valid frames: emitter saturating the sensor, or interference; check the waveform"))
     else:
