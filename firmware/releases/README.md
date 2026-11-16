@@ -27,3 +27,4 @@ erase restores them.
 | `weecorder_v1_v0.1-127-gf8d872b-20261021.hex` | STATUS: batt_mv from the fuel gauge's cell voltage, chg= from the charger STAT pin |
 | `weecorder_v1_v0.1-129-g4839864-20261021.hex` | BLE REBOOT command (leave offload mode without undocking; refused while recording) |
 | `weecorder_v1_v0.1-130-g81f0747-20261021.hex` | I2C bus at 100 kHz: with the 10 k pull-ups and the head cable, 400 kHz lost the head IMU and the gauge |
+| `weecorder_v1_WEE_FW_VERSION="v0.1-135-gd2f39e5-20261116.hex` | **SAADC input numbering fixed**: nrfx v4 numbers analog inputs from 0; every channel was one input high, so 'audio' sampled the unconnected P0.04 and 'IR' sampled the mic, and the chip's VDD reading failed. Sessions and checks recorded with earlier builds have the mic in the IR column and a smeared copy in the audio column, and no IR data. Also: PINTEST diagnostic command, check header reports the gauge voltage. |

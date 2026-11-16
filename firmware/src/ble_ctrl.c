@@ -33,6 +33,7 @@
 #include <zephyr/bluetooth/gatt.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/sys/reboot.h>
+#include <zephyr/drivers/gpio.h>
 
 #include <bluetooth/services/nus.h>
 
@@ -55,6 +56,24 @@ static void reboot_work_fn(struct k_work *work)
     sys_reboot(SYS_REBOOT_COLD);
 }
 static K_WORK_DELAYABLE_DEFINE(reboot_work, reboot_work_fn);
+
+/*
+ * PINTEST: assembly diagnostic. Drives the IR sync analog input (AIN0 =
+ * P0.02, module pad 40) high as a GPIO for 10 s, then releases it. With a
+ * meter on R5's Sync pad the node reads ~3 V if the module pad is soldered
+ * and the trace intact, and stays at the sensor's own level if open. Only
+ * in IDLE (the front end is off, the SAADC is not using the pin). The node
+ * has 2.2 k to ground, so the pin sources ~1.4 mA: harmless.
+ */
+#define PINTEST_PORT DT_NODELABEL(gpio0)
+#define PINTEST_PIN  2
+static void pintest_release_fn(struct k_work *work)
+{
+    ARG_UNUSED(work);
+    gpio_pin_configure(DEVICE_DT_GET(PINTEST_PORT), PINTEST_PIN, GPIO_INPUT);
+    LOG_INF("pintest: P0.%02d released", PINTEST_PIN);
+}
+static K_WORK_DELAYABLE_DEFINE(pintest_release, pintest_release_fn);
 
 /* Advertise as connectable, name "WEEC-<device id>" in the scan response.
  * Advertising stops while a central is connected (BT_MAX_CONN=1) and is
@@ -261,6 +280,16 @@ static void received(struct bt_conn *conn, const uint8_t *const data,
         int rc = app_request_start(epoch);
 
         reply(conn, rc == 0 ? "OK\n" : rc == -ENODEV ? "ERR no disk\n" : "ERR not idle\n");
+    } else if (strcmp(line, "PINTEST") == 0) {
+        if (app_state_get() != APP_IDLE) {
+            reply(conn, "ERR not idle\n");
+        } else if (gpio_pin_configure(DEVICE_DT_GET(PINTEST_PORT), PINTEST_PIN,
+                                      GPIO_OUTPUT_ACTIVE) != 0) {
+            reply(conn, "ERR gpio\n");
+        } else {
+            k_work_schedule(&pintest_release, K_SECONDS(10));
+            reply(conn, "OK P0.02 high for 10 s\n");
+        }
     } else if (strcmp(line, "REBOOT") == 0) {
         if (app_state_get() == APP_RECORDING) {
             reply(conn, "ERR recording (STOP first)\n");

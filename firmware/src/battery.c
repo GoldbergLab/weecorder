@@ -50,7 +50,7 @@ uint32_t battery_sample_mv(void)
     }
 
     nrfx_saadc_channel_t channel =
-        NRFX_SAADC_DEFAULT_CHANNEL_SE(NRF_SAADC_INPUT_VDD, 0);
+        NRFX_SAADC_DEFAULT_CHANNEL_SE(NRFX_ANALOG_INTERNAL_VDD, 0);   /* nrfx v4 input numbering */
     channel.channel_config.gain = NRF_SAADC_GAIN1_6;   /* 3.6 V full scale (see acquisition.c) */
 
     if ((err = nrfx_saadc_channel_config(&channel)) != 0 ||

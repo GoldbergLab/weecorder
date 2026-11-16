@@ -37,7 +37,14 @@
  * AIN1/AIN2 on the DK (A0/A1), AIN1/AIN0 on the backpack (pin map §11).
  * nrfx numbers AINn as NRF_SAADC_INPUT_AIN0 + n.
  */
-#define SAADC_AIN(n) ((nrf_saadc_input_t)(NRF_SAADC_INPUT_AIN0 + (n)))
+/*
+ * nrfx v4 numbers analog inputs from zero (NRFX_ANALOG_EXTERNAL_AIN0 = 0) and
+ * maps them to the hardware PSEL values itself. Passing the hardware enum
+ * (NRF_SAADC_INPUT_AIN0 = 1) shifted every channel up by one input: "audio"
+ * sampled the unconnected P0.04 and "IR" sampled the mic on P0.03, on both
+ * assembled backpacks (found 2026-11-16 after a long hunt for a bad joint).
+ */
+#define SAADC_AIN(n) ((nrfx_analog_input_t)(NRFX_ANALOG_EXTERNAL_AIN0 + (n)))
 #define AUDIO_INPUT  SAADC_AIN(DT_PROP(DT_PATH(zephyr_user), audio_ain))
 #define IR_INPUT     SAADC_AIN(DT_PROP(DT_PATH(zephyr_user), ir_ain))
 

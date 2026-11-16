@@ -20,6 +20,8 @@
  *   START [epoch]   -> begin recording (optional host wall-clock seconds)
  *   STOP            -> finalize the running session, return to idle
  *   IDENT [seconds] -> play the identify LED pattern (default 10 s)
+ *   PINTEST         -> drive the IR sync input P0.02 high for 10 s (IDLE only):
+ *                      assembly check of module pad 40 with a meter on R5
  *   REBOOT          -> cold reset into IDLE (refused while recording); the
  *                      way out of OFFLOAD without undocking
  *

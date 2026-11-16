@@ -90,7 +90,7 @@ stop:
              SAMPLE_TIMER_HZ, SAMPLE_RATE_TICKS, NUM_CHANNELS, saadc_bytes, imu_bytes,
              IMU_ODR_HZ, IMU_ACCEL_FS_G, IMU_GYRO_FS_DPS,
              head == 1 ? "1" : head == 0 ? "0" : "na", body_imu, head_imu,
-             soc_str, app_battery_mv(NULL));
+             soc_str, vcell_mv > 0 ? vcell_mv : app_battery_mv(NULL));   /* gauge cell voltage when it answers */
 
     LOG_INF("sending %u + %u bytes", saadc_bytes, imu_bytes);
     int64_t t0 = k_uptime_get();
