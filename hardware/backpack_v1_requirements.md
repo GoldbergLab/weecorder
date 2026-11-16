@@ -1053,6 +1053,16 @@ None of these block v1; they are what a respin should pick up.
   answering while the body IMU still did (2026-10-21). The firmware now
   runs the bus at 100 kHz, which is ample for the IMU traffic (~35 kbit/s
   per IMU); v2 should allow 400 kHz with proper pull-ups anyway.
+- **Keep the I2C and SD lines away from the analog traces.** SDA/SCL on
+  the bottom layer run directly over the Sync trace on In2 (0.05 mm
+  lateral offset, one prepreg apart) near the sensors and within 0.3 mm of
+  the mic trace and AFE_3V3. Every IMU drain (every 250 ms, ~30 ms of
+  100 kHz I2C) shows up as a burst on both analog channels and costs
+  about one sync frame in six (range test, 2026-11-16). Route the analog
+  nets on the top layer with the In1 ground plane beneath and nothing
+  digital on the adjacent layer; 33-100 ohm series resistors on SDA/SCL
+  at the module to slow the edges; and a separate LDO or at least an RC
+  filter for AFE_3V3 instead of switching the digital 3.3 V rail.
 - **Mark the pogo pad names on the silkscreen** (VTREF, SWDIO, SWCLK,
   RESET, VBUS, D+, D-, GND): the dock debugging was done by matching
   pad coordinates to the netlist.
