@@ -1,0 +1,34 @@
+# IR sync range test, 2026-11-16
+
+Backpack WEEC-f818e387 (board #2, firmware v0.1-135), one IR sync light
+board (VSMA1085600 at ~370 mA, 5.6 ohm) driven by the Arduino emitter at
+100 bit/s Manchester, emitter held above the backpack's sensors, room
+lights on. Each row: two or three 1.1 s CHECK captures (3 frames each).
+Raw per-capture numbers in `ir_range_test_2026-11-16.jsonl`.
+
+| position | frames decoded | IR swing at the ADC |
+|---|---|---|
+| 6 in, straight on | 5/6 | 3.08 V (saturating) |
+| 1 ft | 5/6 | 1.36 V |
+| 2 ft | 5/6 (docked), 5/6 (undocked, 0.39 V) | 0.34 V |
+| 3 ft | 4/6 | 0.18 V |
+| 4 ft | 9/9 | 0.10 V |
+| 2 ft, 30 deg off axis | 6/6 | 0.35 V |
+| 2 ft, ~60 deg | 4/6 | 0.30 V |
+| 2 ft, 90 deg (edge-on) | 6/6 | 0.05 V |
+| 2 ft, left sensor covered | 5/6 | 0.24 V |
+| 2 ft, right sensor covered | 5/6 | 0.21 V |
+
+Conclusions
+- Fall-off is close to inverse square; 4 ft still gives 5x the decoder's
+  floor (~20 LSB / 18 mV swing). One emitter at ceiling height covers a
+  cage; the planned four are margin against shadowing, not range.
+- Orientation barely matters out to 60 deg, and even edge-on the room
+  scatter decodes. Mounting tolerance is wide.
+- Either sensor alone carries ~60 % of the signal.
+- The dropped frames (about one in six) are at all distances including
+  6 in, so they are not signal-limited: they coincide with the IMU I2C
+  drain bursts coupling into the analog front end (see the audio channel
+  bursts every 280 ms). Expected yield in a session therefore ~80 % of
+  frames, which the alignment fit does not need more of; the coupling is
+  a v2 layout item.

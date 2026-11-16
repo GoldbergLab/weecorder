@@ -642,6 +642,12 @@ gap over 2 min, less than half the minutes covered, residual over 1 ms,
 under 90 % of frames matched, or an implausible clock error. Thresholds
 are constants at the top of the quality section of `weecorder_sync.py`.
 
+**Range test (2026-11-16, board #2, one emitter at ~370 mA):** frames
+decode from 6 in to 4 ft straight on (3.1 V down to 0.10 V swing, inverse
+square), at 30/60/90 deg off axis at 2 ft (0.35/0.30/0.05 V), and with
+either sensor covered. The ~1 in 6 frame loss is the IMU I2C burst
+coupling, not range. Details: `notes/ir_range_test_2026-11-16.md`.
+
 **Emitter power.** Manchester is 50 % duty, so LED strings run at half
 their rated average current. Aim for enough 850–950 nm irradiance at
 perch height to put the phototransistor mid-scale, not saturated: a
