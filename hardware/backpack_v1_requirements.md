@@ -645,8 +645,8 @@ are constants at the top of the quality section of `weecorder_sync.py`.
 **Range test (2026-11-16, board #2, one emitter at ~370 mA):** frames
 decode from 6 in to 4 ft straight on (3.1 V down to 0.10 V swing, inverse
 square), at 30/60/90 deg off axis at 2 ft (0.35/0.30/0.05 V), and with
-either sensor covered. A 3-minute recording at 2 ft decoded every
-frame (468 consecutive counters); the IMU I2C bursts do not cost frames. Details: `notes/ir_range_test_2026-11-16.md`.
+either sensor covered. A 5-minute recording at 2 ft decoded 928 of 929
+frames (the one miss was a card chunk lost, not the link); the IMU I2C bursts do not cost frames. Details: `notes/ir_range_test_2026-11-16.md`, `notes/head_board_session_2026-11-16.md`.
 
 **Emitter power.** Manchester is 50 % duty, so LED strings run at half
 their rated average current. Aim for enough 850–950 nm irradiance at
@@ -1067,6 +1067,14 @@ None of these block v1; they are what a respin should pick up.
 - **Mark the pogo pad names on the silkscreen** (VTREF, SWDIO, SWCLK,
   RESET, VBUS, D+, D-, GND): the dock debugging was done by matching
   pad coordinates to the netlist.
+- **SD-NAND chip select and supply.** Twice the card has gone into a state
+  where it acknowledges every block and stores it one sector late with the
+  first word zeroed, once while the board was being pressed on
+  (`notes/head_board_session_2026-11-16.md`). The firmware now detects it
+  by read-back and re-inits the card, but the trigger is unknown; for v2
+  give CS a pull-up to the card's rail so it never floats, keep the
+  10 uF + 100 nF right at the card's VDD pin, and bring CS, SCK and a
+  ground to test pads so the event can be caught on a scope.
 
 ## 18. References
 

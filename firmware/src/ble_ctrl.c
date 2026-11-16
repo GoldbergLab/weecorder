@@ -207,7 +207,7 @@ static void handle_status(struct bt_conn *conn)
      * hardware (MPU fault, 2026-10-20). One connection at a time makes a
      * single static buffer safe. */
     static struct wee_stats ws;
-    static char buf[512];
+    static char buf[640];
     static char body_s[48], head_s[48];
     uint32_t vcell_mv = 0;
     uint16_t soc = 0xFFFF;
@@ -243,7 +243,8 @@ static void handle_status(struct bt_conn *conn)
              "state=%s id=%08x fw=%s up_s=%lld batt_mv=%u batt_age_s=%u chg=%s head=%s soc=%s "
              "disk_mib=%u written_mib=%u session=%u overruns=%u imu_chunks=%u "
              "buf=%u stats_age_s=%u audio_dc=%d audio_rms=%u audio_min=%d audio_max=%d "
-             "ir_dc=%d ir_rms=%u ir_min=%d ir_max=%d body_imu=%s head_imu=%s imu_ovr=%u\nOK\n",
+             "ir_dc=%d ir_rms=%u ir_min=%d ir_max=%d body_imu=%s head_imu=%s imu_ovr=%u "
+             "card_fix=%u card_bad=%u\nOK\n",
              app_state_str(), storage_device_id(), WEE_FW_VERSION,
              k_uptime_get() / 1000, batt, batt_age, chg_str, head_str, soc_str,
              (uint32_t)((uint64_t)st.disk_sectors * 512 / (1024 * 1024)),
@@ -252,7 +253,7 @@ static void handle_status(struct bt_conn *conn)
              ws.buffers, ws.buffers ? (uint32_t)((k_uptime_get() - ws.updated_ms) / 1000) : 0,
              ws.ch[0].mean, ws.ch[0].rms, ws.ch[0].min, ws.ch[0].max,
              ws.ch[1].mean, ws.ch[1].rms, ws.ch[1].min, ws.ch[1].max, body_s, head_s,
-             ws.imu[0].overruns + ws.imu[1].overruns);
+             ws.imu[0].overruns + ws.imu[1].overruns, st.card_reinits, st.write_faults);
     reply(conn, buf);
 }
 

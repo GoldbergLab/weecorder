@@ -97,13 +97,31 @@ def parse_session_header(raw):
     return hdr
 
 
-def iter_sessions(path):
-    """Yield (name, header_dict, data_bytes) for each session in the file."""
+def iter_sessions(path, header_from=None, start_epoch=None):
+    """Yield (name, header_dict, data_bytes) for each session in the file.
+
+    header_from: another .wee from the same device whose header stands in
+    when this file's header sector is damaged (the chunk stream after it is
+    still readable). The borrowed per-session fields (start time, battery,
+    flags, finalize counters) are then wrong and marked as such."""
     blob = path.read_bytes()
     magic = int.from_bytes(blob[:4], "little")
 
     if magic == SESSION_MAGIC:  # single downloaded session
         yield path.stem, parse_session_header(blob), blob[SECTOR:]
+    elif header_from is not None and blob[SECTOR:SECTOR + 4] in (
+            CHUNK_MAGIC.to_bytes(4, "little"), b"\0\0\0\0"):
+        hdr = parse_session_header(header_from.read_bytes()[:SECTOR])
+        hdr["header_borrowed_from"] = header_from.name
+        hdr["header_sector_magic"] = f"{magic:#010x}"
+        hdr["start_epoch"] = int(start_epoch) if start_epoch else 0
+        for k in ("start_battery_mv", "start_soc_pct", "saadc_chunks_at_finalize",
+                  "imu_chunks_at_finalize", "overruns"):
+            hdr[k] = None
+        hdr["flags"] = None
+        print(f"  {path.stem}: header sector damaged (magic {magic:#010x}); "
+              f"using the header of {header_from.name}", file=sys.stderr)
+        yield path.stem, hdr, blob[SECTOR:]
     elif magic == SB_MAGIC:  # full disk image
         _magic, _ver, _pad, count = struct.unpack_from("<IHHI", blob)
         entries = struct.unpack_from(f"<{2 * count}I", blob, 12)
@@ -117,14 +135,60 @@ def iter_sessions(path):
         raise ValueError(f"{path}: unrecognized file (magic {magic:#010x})")
 
 
-def iter_chunks(data):
-    """Yield (header_dict, payload_bytes) for a v2 chunk sequence."""
+CHUNK_VERSION = 1
+RESYNC_SCAN_SECTORS = 140   # a little over two audio chunks
+
+
+def _plausible_chunk_header(fields):
+    """A chunk header whose magic word was lost but whose other fields hold up.
+
+    Seen on hardware (2026-11-16): the card started placing every block one
+    sector late with the first four bytes zeroed; the headers are otherwise
+    intact, so the stream can be followed by shape alone."""
+    (magic, version, stream, _flags, _seq, payload_bytes, payload_sectors,
+     record_size, _fi, _up, _ts, _res) = fields
+    return (magic == 0 and version == CHUNK_VERSION
+            and stream in (STREAM_SAADC, STREAM_IMU_HEAD, STREAM_IMU_BODY)
+            and 1 <= payload_sectors <= 256
+            and payload_bytes <= payload_sectors * SECTOR
+            and record_size in (4, 7))
+
+
+def iter_chunks(data, stats=None):
+    """Yield (header_dict, payload_bytes) for a v2 chunk sequence.
+
+    Tolerates two kinds of damage, counted in `stats` when given: a header
+    whose magic is zeroed (accepted when the rest is plausible), and a
+    header missing where one is expected (scan forward a couple of chunks
+    for the next one and record the resync)."""
     off = 0
     while off + SECTOR <= len(data):
+        fields = CHUNK_HDR.unpack_from(data, off)
+        if fields[0] != CHUNK_MAGIC:
+            if _plausible_chunk_header(fields):
+                if stats is not None:
+                    stats["damaged_headers"] += 1
+            else:
+                # Not a header. Look ahead for the next intact or damaged one.
+                found = None
+                for k in range(1, RESYNC_SCAN_SECTORS):
+                    o2 = off + k * SECTOR
+                    if o2 + SECTOR > len(data):
+                        break
+                    f2 = CHUNK_HDR.unpack_from(data, o2)
+                    if f2[0] == CHUNK_MAGIC or _plausible_chunk_header(f2):
+                        found = (k, o2, f2)
+                        break
+                if found is None:
+                    break  # end of written data
+                k, off, fields = found
+                if stats is not None:
+                    stats["resyncs"].append({"at_sector": off // SECTOR - k, "skipped_sectors": k,
+                                             "next_stream": fields[2], "next_seq": fields[4]})
+                    if fields[0] != CHUNK_MAGIC:
+                        stats["damaged_headers"] += 1
         (magic, version, stream, flags, seq, payload_bytes, payload_sectors,
-         record_size, frame_index, uptime_ms, imu_ts, _res) = CHUNK_HDR.unpack_from(data, off)
-        if magic != CHUNK_MAGIC:
-            break  # end of written data (or corruption): stop here
+         record_size, frame_index, uptime_ms, imu_ts, _res) = fields
         start = off + SECTOR
         yield {"stream": stream, "seq": seq, "flags": flags, "payload_bytes": payload_bytes,
                "record_size": record_size, "frame_index": frame_index,
@@ -165,9 +229,9 @@ def assemble_v2(hdr, data):
     audio_chunks = []
     imu = {STREAM_IMU_HEAD: [], STREAM_IMU_BODY: []}
     stats = {"saadc_chunks": 0, "imu_chunks": {"head": 0, "body": 0}, "dropped_buffers": 0,
-             "seq_gaps": []}
+             "seq_gaps": [], "damaged_headers": 0, "resyncs": []}
     expected_seq = 0
-    for ch, payload in iter_chunks(data):
+    for ch, payload in iter_chunks(data, stats):
         if ch["stream"] == STREAM_SAADC:
             frames = np.frombuffer(payload, dtype="<i2")
             frames = frames[:len(frames) - len(frames) % n_ch].reshape(-1, n_ch)
@@ -262,8 +326,8 @@ def write_wav(path, samples, rate_hz):
         w.writeframes(samples.astype("<i2").tobytes())
 
 
-def extract(path, out_dir, csv=False, sync=True):
-    for name, hdr, data in iter_sessions(path):
+def extract(path, out_dir, csv=False, sync=True, header_from=None, start_epoch=None):
+    for name, hdr, data in iter_sessions(path, header_from, start_epoch):
         n_ch = hdr["num_channels"]
         imu_out, stats = {}, None
         if hdr["layout_version"] >= 2:
@@ -279,6 +343,22 @@ def extract(path, out_dir, csv=False, sync=True):
         hdr["source_file"] = path.name
         if stats:
             hdr["chunks"] = stats
+            storage_warnings = []
+            if stats["damaged_headers"]:
+                storage_warnings.append(
+                    f"WARN: {stats['damaged_headers']} chunk headers had a zeroed magic word "
+                    "(card wrote the stream displaced; data followed by shape)")
+            for r in stats["resyncs"]:
+                storage_warnings.append(
+                    f"WARN: chunk chain broken at sector {r['at_sector']}: skipped {r['skipped_sectors']} "
+                    f"sectors to stream {r['next_stream']} seq {r['next_seq']}")
+            if stats["seq_gaps"]:
+                storage_warnings.append(
+                    f"WARN: {stats['dropped_buffers']} audio chunks missing "
+                    f"(first after seq {stats['seq_gaps'][0]['after_seq']}); zero-filled")
+            stats["warnings"] = storage_warnings
+            for wmsg in storage_warnings:
+                print(f"  {name}: {wmsg}", file=sys.stderr)
         write_wav(out_dir / f"{name}_audio.wav", audio, hdr["sample_rate_hz"])
         write_wav(out_dir / f"{name}_ir.wav", ir, hdr["sample_rate_hz"])
         if sync and len(ir):
@@ -341,11 +421,18 @@ def main():
                     help="output directory")
     ap.add_argument("--csv", action="store_true", help="also write IMU streams as CSV")
     ap.add_argument("--no-sync", action="store_true", help="skip the IR sync coverage analysis")
+    ap.add_argument("--header-from", type=pathlib.Path, metavar="WEE",
+                    help="recovery: borrow the session header from this .wee (same device) "
+                         "when the file's own header sector is damaged")
+    ap.add_argument("--start-epoch", type=int, metavar="S",
+                    help="recovery: the session's START wall-clock time (Unix seconds) "
+                         "to record with a borrowed header")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     for f in args.files:
         try:
-            extract(f, args.out, csv=args.csv, sync=not args.no_sync)
+            extract(f, args.out, csv=args.csv, sync=not args.no_sync,
+                    header_from=args.header_from, start_epoch=args.start_epoch)
         except ValueError as e:
             sys.exit(str(e))
 

@@ -135,6 +135,8 @@ struct storage_status {
     uint32_t overruns;
     uint32_t imu_chunks;
     bool session_open;
+    uint32_t card_reinits;      /* card re-inits forced by a read-back mismatch (storage.c) */
+    uint32_t write_faults;      /* sectors still wrong after that: the stream may be displaced */
 };
 
 /* Mount the disk and read/init the superblock. Once, at boot. A failure is

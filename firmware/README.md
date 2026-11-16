@@ -114,6 +114,15 @@ connected. The GUI's Maintenance tab runs the same program command.
   buffers summarised, `stats_age_s`. The writer computes them after
   committing each buffer (about 1 ms per 372 ms buffer, no extra RAM), so
   polling STATUS during a session costs the data path nothing.
+- Card read-back (`src/storage.c`): the superblock, the session header and
+  every chunk header are read back after they are written. Twice now the
+  SD-NAND has acknowledged every block as good and still stored the rest of
+  the session one sector late with each block's first word zeroed (once at
+  24 MHz SPI, once at 8 MHz on 2026-11-16, see
+  `notes/head_board_session_2026-11-16.md`). A mismatch re-initialises the
+  card (CMD0 onwards) and repeats the write; `card_fix=` in STATUS counts
+  those, `card_bad=` the mismatches that survived it. The recording goes on
+  either way: the parser can follow a displaced stream.
 
 
 ## State machine

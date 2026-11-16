@@ -81,6 +81,22 @@ flagged as FIFO-overrun or left behind, in `imu_streams` of the meta JSON;
 warnings go to stderr. The firmware also counts overruns live (`imu_ovr=` in
 STATUS).
 
+Damaged sessions: the parser follows the chunk chain by shape when a header's
+magic word is missing, and scans ahead a couple of chunks when a header is not
+where the previous one said it would be; both are counted under `chunks` in
+the meta JSON (`damaged_headers`, `resyncs`, `warnings`). Seen on 2026-11-16:
+the card began storing every block one sector late with its first word zeroed
+(firmware now reads headers back and re-inits the card, `card_fix=` /
+`card_bad=` in STATUS). If the session header sector itself is gone, borrow one
+from another session of the same device and supply the START time:
+
+```
+python weecorder_parse.py s001.wee --header-from s000.wee --start-epoch 1794869160
+```
+
+The borrowed per-session fields (battery, flags, finalize counters) are set
+to null in the JSON and `header_borrowed_from` names the donor.
+
 Exact sample rate: WAV headers carry the rounded integer rate (22 039 Hz); for
 cross-device alignment use the exact rational rate in the JSON
 (`sample_rate_num / sample_rate_den` = 16 MHz / 726) together with the IR sync

@@ -32,3 +32,7 @@ Conclusions
   frames with consecutive counters and no loss at all while the emitter
   was on (`ir_session_2026-11-16_meta.json`); the IMU I2C bursts visible
   on the analog channels do not cost sync frames.
+- That recording lost the signal abruptly at 150 s. Cause: the emitter's
+  Arduino Uno was fed 5 V at its barrel jack (needs 7 V) and browned out.
+  On its own 9 V supply a 5-minute recording decoded 928 of 929 frames
+  (`head_board_session_2026-11-16.md`).

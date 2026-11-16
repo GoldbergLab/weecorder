@@ -53,6 +53,9 @@ static volatile bool finalize_requested;
 static bool session_open;
 
 static uint8_t sector_buf[SECTOR_SIZE] __aligned(4);
+static uint8_t verify_buf[SECTOR_SIZE] __aligned(4);
+static uint32_t write_faults;   /* sectors that read back wrong even after a card re-init */
+static uint32_t card_reinits;   /* card re-inits forced by a read-back mismatch */
 static struct superblock sb;
 static struct session_header session_hdr;
 static uint32_t session_index;
@@ -72,14 +75,65 @@ static K_SEM_DEFINE(capture_sem, 0, 1);
 #define CAPTURE_IMU_AREA  ((uint8_t *)saadc_pool[NUM_BUFFERS - 1])
 #define CAPTURE_IMU_CAP   (BUFFER_SAMPLES * sizeof(int16_t))
 
+/*
+ * Displaced writes. Seen on the SD-NAND twice (once at 24 MHz SPI, once at
+ * 8 MHz on 2026-11-16, 143 s into a recording): from some moment on the
+ * card acknowledges every block as good, CRC and all, yet stores each one
+ * a sector late with its first word zeroed, for the rest of the session.
+ * Nothing in the protocol shows it; only a read-back does. So the directory
+ * sectors and every chunk header are read back after the write. A mismatch
+ * re-initialises the card (CMD0 onwards, which resets its state machine)
+ * and the write is repeated once. A fault that survives that is counted
+ * and reported (STATUS card_bad=) rather than ending the recording: the
+ * parser can follow a displaced stream (weecorder_parse.py resyncs on the
+ * chunk headers), so the data is still worth having.
+ */
+static bool sector_matches(uint32_t sector, const uint8_t *expect, size_t n)
+{
+    if (disk_access_read(DISK_NAME, verify_buf, sector, 1) != 0) {
+        return false;
+    }
+    return memcmp(verify_buf, expect, n) == 0;
+}
+
+static void card_reinit(void)
+{
+    card_reinits++;
+    LOG_ERR("card re-init #%u", card_reinits);
+    (void)disk_access_ioctl(DISK_NAME, DISK_IOCTL_CTRL_DEINIT, NULL);
+    k_msleep(10);
+    if (disk_access_ioctl(DISK_NAME, DISK_IOCTL_CTRL_INIT, NULL) != 0) {
+        LOG_ERR("card re-init failed");
+    }
+}
+
+/* Write sector_buf to `sector` and read it back; on a mismatch re-init the
+ * card and try once more. Only a refused write is an error. */
+static enum wee_err write_sector_verified(uint32_t sector, const char *what)
+{
+    for (int attempt = 0; attempt < 2; attempt++) {
+        if (disk_access_write(DISK_NAME, sector_buf, sector, 1) != 0) {
+            return WEE_WRITE_ERR;
+        }
+        if (sector_matches(sector, sector_buf, SECTOR_SIZE)) {
+            return WEE_OK;
+        }
+        LOG_ERR("%s at sector %u read back wrong (word0 %08x, wrote %08x)", what, sector,
+                *(uint32_t *)verify_buf, *(uint32_t *)sector_buf);
+        if (attempt == 0) {
+            card_reinit();
+        }
+    }
+    write_faults++;
+    leds_warn();
+    return WEE_OK;
+}
+
 static enum wee_err write_superblock(void)
 {
     memset(sector_buf, 0, SECTOR_SIZE);
     memcpy(sector_buf, &sb, sizeof(sb));
-    if (disk_access_write(DISK_NAME, sector_buf, 0, 1) != 0) {
-        return WEE_WRITE_ERR;
-    }
-    return WEE_OK;
+    return write_sector_verified(0, "superblock");
 }
 
 static enum wee_err write_session_header(void)
@@ -89,11 +143,7 @@ static enum wee_err write_session_header(void)
     session_hdr.imu_chunks = imu_chunks;
     memset(sector_buf, 0, SECTOR_SIZE);
     memcpy(sector_buf, &session_hdr, sizeof(session_hdr));
-    if (disk_access_write(DISK_NAME, sector_buf,
-                          sb.sessions[session_index].start_sector, 1) != 0) {
-        return WEE_WRITE_ERR;
-    }
-    return WEE_OK;
+    return write_sector_verified(sb.sessions[session_index].start_sector, "session header");
 }
 
 enum wee_err storage_mount(void)
@@ -377,7 +427,9 @@ static void update_directory(void)
     if (write_superblock() != WEE_OK) {
         leds_fatal(WEE_WRITE_ERR);
     }
-    write_session_header();
+    if (write_session_header() != WEE_OK) {
+        LOG_ERR("session header write refused");
+    }
 }
 
 /*
@@ -408,9 +460,24 @@ static void write_chunk(const struct write_item *it)
     }
     memset(sector_buf, 0, SECTOR_SIZE);
     memcpy(sector_buf, &hdr, sizeof(hdr));
-    if (disk_access_write(DISK_NAME, sector_buf, next_data_sector, 1) != 0 ||
-        disk_access_write(DISK_NAME, it->data, next_data_sector + 1, payload_sectors) != 0) {
-        leds_fatal(WEE_WRITE_ERR);
+    /* Header, payload, then read the header back (see write_sector_verified):
+     * a displaced write shows up here as a zero magic word one sector early. */
+    for (int attempt = 0; attempt < 2; attempt++) {
+        if (disk_access_write(DISK_NAME, sector_buf, next_data_sector, 1) != 0 ||
+            disk_access_write(DISK_NAME, it->data, next_data_sector + 1, payload_sectors) != 0) {
+            leds_fatal(WEE_WRITE_ERR);
+        }
+        if (sector_matches(next_data_sector, sector_buf, sizeof(hdr))) {
+            break;
+        }
+        LOG_ERR("chunk header at sector %u read back wrong (word0 %08x)", next_data_sector,
+                *(uint32_t *)verify_buf);
+        if (attempt == 0) {
+            card_reinit();
+        } else {
+            write_faults++;
+            leds_warn();
+        }
     }
     next_data_sector += 1 + payload_sectors;
 }
@@ -490,6 +557,8 @@ void storage_status_get(struct storage_status *out)
     out->overruns = overruns;
     out->imu_chunks = imu_chunks;
     out->session_open = session_open;
+    out->card_reinits = card_reinits;
+    out->write_faults = write_faults;
 }
 
 const struct superblock *storage_superblock(void)

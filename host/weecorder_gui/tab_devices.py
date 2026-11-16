@@ -23,6 +23,8 @@ STATUS_HELP = {
     "overruns": "SAADC buffers lost this session (should stay 0)",
     "imu_chunks": "IMU drains written this session",
     "imu_ovr": "IMU FIFO overruns seen this session",
+    "card_fix": "card re-inits after a sector read back wrong (recovered; should stay 0)",
+    "card_bad": "sectors still wrong after a re-init: the session may need parser recovery",
     "buf": "SAADC buffers summarised in the statistics below",
     "stats_age_s": "age of the statistics",
     "audio_dc": "audio DC level, ADC LSB (0..4095 = 0..3.6 V)",
