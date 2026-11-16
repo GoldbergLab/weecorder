@@ -96,6 +96,13 @@ connected. The GUI's Maintenance tab runs the same program command.
   latched. Fatal errors: amber steady while green blinks the error code
   (`enum wee_err`) N times, repeated. (The DK shows the 4-bit code on its
   four LEDs instead.)
+- Assembly screen: a BLE `CHECK` right after assembly tells you in a minute
+  whether every sensor path works (`host/weecorder_ble.py check`). For the
+  IR input specifically, `PINTEST` drives P0.02 high for 10 s so a meter on
+  the Sync net (Q3 pin 2) shows ~3 V if module pad 40 is soldered; a CHECK
+  with a light on the sensors should move the IR channel. Note the November
+  2026 lesson: both first backpacks looked like an open pad 40 and it was a
+  firmware input-numbering bug (nrfx v4 counts analog inputs from 0).
 - `STATUS` and USB `INFO` report `fw=<git describe>-<build date>`, set by
   CMake at configure time (a pristine build refreshes it). Release hex files
   live in `releases/` under that name.
