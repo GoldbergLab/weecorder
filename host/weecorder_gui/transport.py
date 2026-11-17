@@ -282,7 +282,13 @@ async def flash_firmware(job, worker, hex_path: pathlib.Path) -> str:
                 job.report(line.strip()[:120], -1)
             p.wait()
             if p.returncode != 0:
-                raise RuntimeError("nrfutil failed:\n" + "\n".join(lines[-15:]))
+                msg = "nrfutil failed:\n" + "\n".join(lines[-15:])
+                if any("Timed out waiting for response from worker" in l for l in lines):
+                    msg += ("\n\nThis timeout usually means the J-Link EDU's 'Terms of use' dialog is "
+                            "waiting for a click: look for a window titled 'J-Link ... - Terms of use' "
+                            "(it belongs to JLinkGUIServer.exe and may be behind other windows), accept "
+                            "it, then flash again.")
+                raise RuntimeError(msg)
         return "\n".join(lines)
 
     job.report(f"flashing {pathlib.Path(hex_path).name}")

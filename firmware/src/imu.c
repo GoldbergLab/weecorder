@@ -82,8 +82,17 @@ static int rd(uint8_t addr, uint8_t reg, uint8_t *buf, size_t n)
 static bool probe(struct imu_dev *d)
 {
     uint8_t who = 0;
+    int err = rd(d->addr, REG_WHO_AM_I, &who, 1);
 
-    if (rd(d->addr, REG_WHO_AM_I, &who, 1) != 0 || who != WHO_AM_I_VALUE) {
+    /* Say why, for hardware debugging: -EIO is a NACK (nothing at this
+     * address: power, SDA/SCL continuity, SA0 strap), a wrong WHO_AM_I
+     * means something answered but is not an LSM6DSO. */
+    if (err != 0) {
+        LOG_INF("imu %02x: probe no ack (%d)", d->addr, err);
+        return false;
+    }
+    if (who != WHO_AM_I_VALUE) {
+        LOG_WRN("imu %02x: who_am_i 0x%02x, expected 0x%02x", d->addr, who, WHO_AM_I_VALUE);
         return false;
     }
     return true;

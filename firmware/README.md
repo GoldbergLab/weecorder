@@ -84,6 +84,24 @@ firmware\tools\rtt_log.cmd            # streams to the console and rtt_log.txt
 devices, the SEGGER J-Link software is not installed or the probe is not
 connected. The GUI's Maintenance tab runs the same program command.
 
+Two traps seen on the bench (2026-11-17):
+
+- **"Timed out waiting for response from worker"** from `nrfutil device
+  program` or `recover`, while `device-info` works: the J-Link EDU's
+  *Terms of use* dialog is waiting for a click. nrfutil's worker opens it
+  through `JLinkGUIServer.exe` but the window does not come to the front,
+  and the worker gives up after about a minute. Find the window titled
+  "J-Link V9.xx - Terms of use" (or run `JLink.exe -USB <serial>` once,
+  type `connect`, and accept it there), then flash again. The acceptance
+  holds for the rest of the login session.
+- **Flash with nrfutil, not J-Link Commander.** Commander's `erase` +
+  `loadfile` programs only the code bank and leaves the UICR erased. On
+  rev 3 nRF52840 silicon an erased `UICR.APPROTECT` enables access-port
+  protection at the next reset, so the debug port locks itself and the
+  reset pin and NFC-pad settings are gone. nrfutil writes `APPROTECT =
+  0x5A` (HwDisabled) together with the hex. Recovery: `nrfutil device
+  recover --traits jlink`, then program normally.
+
 ## Runtime behaviour on the backpack
 
 - Boot → IDLE: green blinks briefly every 2 s; the AFE is unpowered.
