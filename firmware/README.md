@@ -101,6 +101,13 @@ Two traps seen on the bench (2026-11-17):
   reset pin and NFC-pad settings are gone. nrfutil writes `APPROTECT =
   0x5A` (HwDisabled) together with the hex. Recovery: `nrfutil device
   recover --traits jlink`, then program normally.
+- **RTT captures can start with an older boot's log.** The RTT ring
+  buffer lives in RAM and survives a warm reset (REBOOT, J-Link reset), so
+  the first KB a logger reads may be from a previous boot; trust the lines
+  only after a `*** Booting` banner you caused. And the backend drops log
+  lines once its 1 KB buffer is full and nobody reads it, so a logger
+  attached mid-session sees nothing from before it attached. For a full
+  session log, start `JLinkRTTLogger` before START.
 
 ## Runtime behaviour on the backpack
 
