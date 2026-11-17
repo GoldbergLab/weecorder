@@ -45,8 +45,7 @@ when a test changes what we know; the dated history is the audit trail.
 - 2026-11-17 14:18: cause found at the microscope: the head cable had
   been plugged in with reversed polarity (both sessions). Plugged in
   correctly, CHECK passes on every sensor. Polarity marks to be added to
-  both sides of the connector. Whether the fresh head board (head board 2)
-  survived its reversed session is untested.
+  both sides of the connector. Head board 2 retested at 14:28: also passes.
 
 ## Head boards
 
@@ -55,7 +54,7 @@ No serial scheme yet; two exist. Add one (`H001`, ...) if more get built.
 | name | built | connector | status (2026-11-17) |
 |---|---|---|---|
 | head board 1 | with A001, Oct 2026 | reworked 2026-11-17 to the new connector scheme | Good. Passes CHECK on A002 (2026-11-17) once the cable was plugged in the right way round. Its earlier "faults" on A002 were the reversed cable. |
-| head board 2 | fresh, 2026-11-16 | new scheme | Only ever run with the cable reversed (2026-11-16 session). Retest with the polarity marks on; mic and IMU unverified. |
+| head board 2 | fresh, 2026-11-16 | new scheme | Good. Passes CHECK on A002 (2026-11-17 14:28): mic quiet at 1.72 V, IMU streaming, detect and gauge fine in idle. Survived its reversed-cable session on 2026-11-16. |
 
 ## Dock
 

@@ -132,16 +132,17 @@ def decode_snapshot(hdr: dict, body: bytes) -> dict:
     while p + REC.size <= end:
         stream, flags, nbytes, frame_index, imu_ts = REC.unpack_from(body, p)
         p += REC.size
-        if flags & 0x01:
-            snap.setdefault("imu_overrun", set()).add(STREAM_NAMES.get(stream, str(stream)))
         payload = body[p:p + nbytes]
         p += nbytes
         if frame_index > n_frames:
             # Drained after the SAADC stopped: the audio frame counter is frozen
             # while the IMU clock runs on, so these samples cannot be placed on
             # the audio timeline (they would land on top of earlier ones). They
-            # are after the capture window anyway.
+            # are after the capture window anyway, and a FIFO-full flag raised
+            # there reflects the slow drains during shutdown, not the sensor.
             continue
+        if flags & 0x01:
+            snap.setdefault("imu_overrun", set()).add(STREAM_NAMES.get(stream, str(stream)))
         ts_cur, is_a, is_g, vals = wp.decode_imu_words(payload)
         # audio-timeline time of every word: drain time minus the IMU's own age of the word
         age = ((imu_ts - ts_cur) % 2**32) * IMU_TS_S
