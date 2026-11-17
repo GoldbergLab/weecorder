@@ -14,7 +14,7 @@ when a test changes what we know; the dated history is the audit trail.
 
 | serial | was called | device id / BLE name | BLE address | USB serial (CDC) | firmware | status (2026-11-17) |
 |---|---|---|---|---|---|---|
-| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-130 | Working reference board. Needs v0.1-145 (dock slot 1, GUI Maintenance). Gauge was intermittently silent in idle on 2026-10-21; recheck with current firmware. Mic never tested with a real signal since the SAADC fix. |
+| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-145 | All sensors pass CHECK with head board 1 (2026-11-17 15:20 to 15:29, four runs): mic quiet at 1.71 V bias (RMS 35 to 42 LSB), both IMUs at 208 Hz, detect high and gauge answering in idle (4.11 V, 92 %). Flashed by the user through the GUI; UICR verified. Docked in slot 1, charger done. Open: the gauge's intermittent silence of 2026-10-21 has not recurred, keep watching; card sessions not yet recorded with v0.1-145. |
 | **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-145 | All sensors pass CHECK with head board 1 (2026-11-17 14:18): mic quiet at 1.72 V bias, both IMUs at 208 Hz, detect and gauge fine in idle. The earlier "oscillating mic / silent head IMU" was the head cable plugged in reversed. Card SD-NAND 30436 MiB, sessions 0 and 1 of 2026-11-16 still on it; card twice stored a session tail one sector late (now detected/re-inited by firmware), trigger unknown. Two charge cycles done, charger terminates normally. Undocked at the bench. |
 
 ### A001 history
@@ -26,8 +26,15 @@ when a test changes what we know; the dated history is the audit trail.
   the head cable attached); REBOOT command; charger 6-hour timer stall
   understood. Last firmware v0.1-130. Its head board worked (head IMU
   answered at 100 kHz).
-- Open: gauge silent in idle at times (`soc=na`); DAQ loopback alignment;
-  cradle pogo reliability (slot-1 SWD needed a re-seat on 2026-11-17).
+- 2026-11-17 15:19: user flashed v0.1-145 through the GUI's Maintenance
+  tab (first flash done without the assistant; UICR words read back
+  correct afterwards). CHECK with head board 1 passes on every sensor,
+  user's two runs and two independent runs; only IR fails with the
+  emitter off. One run had mic RMS 267 LSB from bench activity, the next
+  was back to 35 LSB. Gauge answered in idle on every STATUS and CHECK.
+- Open: DAQ loopback alignment; cradle pogo reliability (slot-1 SWD needed
+  a re-seat on 2026-11-17 with A002). Gauge silence of 2026-10-21 not seen
+  since; recheck on a longer idle session.
 
 ### A002 history
 
@@ -53,7 +60,7 @@ No serial scheme yet; two exist. Add one (`H001`, ...) if more get built.
 
 | name | built | connector | status (2026-11-17) |
 |---|---|---|---|
-| head board 1 | with A001, Oct 2026 | reworked 2026-11-17 to the new connector scheme | Good. Passes CHECK on A002 (2026-11-17) once the cable was plugged in the right way round. Its earlier "faults" on A002 were the reversed cable. |
+| head board 1 | with A001, Oct 2026 | reworked 2026-11-17 to the new connector scheme | Good. Passes CHECK on A002 (2026-11-17 14:18) and on A001 (2026-11-17 15:20 to 15:29) once the cable was plugged in the right way round. Its earlier "faults" on A002 were the reversed cable. |
 | head board 2 | fresh, 2026-11-16 | new scheme | Good. Passes CHECK on A002 (2026-11-17 14:28): mic quiet at 1.72 V, IMU streaming, detect and gauge fine in idle. Survived its reversed-cable session on 2026-11-16. |
 
 ## Dock
