@@ -32,11 +32,14 @@ sample is 4.4 kB/s; two are 8.7 kB/s, and with the sleep the duty cycle is
 over 100 %. The 11-16 sessions were clean only because the head IMU was
 silent (reversed cable).
 
-Fix (v0.1-146): `DEC_TS_BATCH = 32` (FIFO_CTRL4 0xC6), a timestamp word per
-32 samples, bus load 5.9 kB/s. The parser already gives every sample its
-own time by counting from the last timestamp word at the nominal period;
-the IMU data itself is untouched. Verified on the bench: see the end of
-this note.
+Fix (v0.1-154): `DEC_TS_BATCH = 32` (FIFO_CTRL4 0xC6), a timestamp word per
+32 samples, bus load 5.9 kB/s. The parser gives every sample its own time
+by counting samples from the last timestamp word, at the tick spacing
+measured between consecutive timestamp words (the chips' timestamp clocks
+differ from nominal by up to a percent); the IMU data itself is untouched.
+Verified on A001 at 16:55: CHECK with both IMUs, head 166 samples at
+207.6 Hz, body 150 at its usual rate, 4.80 ms spacing throughout. A full
+recording with the fix needs A002 (card) in slot 1, or A001's card back.
 
 The parser had under-reported the loss (26 samples in 1 gap): words before
 the first timestamp word of a chunk got a NaN time, and the NaN sat exactly

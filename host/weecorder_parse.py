@@ -241,13 +241,30 @@ def decode_imu_words(payload, nominal_ticks=NOMINAL_TICKS_208HZ):
     # samples of this kind since the governing timestamp word (0 for the first)
     m = np.where(is_a, ca - np.where(has, ca[last_c], 0) - 1,
                  np.where(is_g, cg - np.where(has, cg[last_c], 0) - 1, 0))
-    ts_cur = base + np.clip(m, 0, None) * nominal_ticks
-    if is_ts.any():
-        j = int(np.argmax(is_ts))
+    # Ticks per sample: measured between consecutive timestamp words when the
+    # count of samples between them is plausible (the chip's timestamp clock
+    # is a few percent off the nominal 25 us), else the nominal period. A
+    # group that lost samples to an overrun fails the plausibility test and
+    # falls back to nominal, so the loss still shows as a jump.
+    ticks = np.full(n, nominal_ticks)
+    ts_idx = np.nonzero(is_ts)[0]
+    if len(ts_idx) >= 2:
+        grp = np.cumsum(is_ts) - 1
+        n_a_grp = np.bincount(grp[is_a & (grp >= 0)], minlength=len(ts_idx))
+        span = np.diff(ts_words[ts_idx].astype(np.int64))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            per = span / n_a_grp[:-1]
+        good = (n_a_grp[:-1] > 0) & (np.abs(per / nominal_ticks - 1) < 0.1)
+        per_grp = np.where(good, per, nominal_ticks)
+        per_grp = np.append(per_grp, per_grp[-1])   # last group: same clock as the one before
+        ticks = np.where(grp >= 0, per_grp[np.clip(grp, 0, len(per_grp) - 1)], ticks)
+    ts_cur = base + np.clip(m, 0, None) * ticks
+    if len(ts_idx):
+        j = int(ts_idx[0])
         if j > 0:
             # accel words in [i, j): how many samples before the first timestamp
             k = ca[j - 1] - np.concatenate(([0], ca[:j - 1]))
-            ts_cur[:j] = float(ts_words[j]) - k * nominal_ticks
+            ts_cur[:j] = float(ts_words[j]) - k * ticks[j]
     return ts_cur, is_a, is_g, vals
 
 

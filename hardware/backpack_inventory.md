@@ -14,8 +14,8 @@ when a test changes what we know; the dated history is the audit trail.
 
 | serial | was called | device id / BLE name | BLE address | USB serial (CDC) | firmware | status (2026-11-17) |
 |---|---|---|---|---|---|---|
-| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-145 | **Card wedged (2026-11-17 16:16)**: writer stalled 25 s into a recording after six read-back mismatches; after REBOOT the SD-NAND fails CMD0 at boot and does not mount. Needs a battery power-cycle, then a session to see if it recovers. **IR channel dead**: trace damaged during the hardware attempt at the SAADC numbering bug; records without IR. Everything else passes CHECK with head board 1 (15:20 to 16:15, six runs). Docked in slot 1. Gauge fine in idle all day. |
-| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-145 | Reference board. 545 s dual session 2026-11-17 (`notes/dual_session_2026-11-17.md`): card clean (card_fix=0), IR 98.9 % of frames, mic floor 6 LSB RMS, both IMUs starved by the I2C budget (13 % lost; fixed in v0.1-146, needs flashing). Card holds sessions 0 to 3 (offloaded, not erased). Docked in slot 2 (no J-Link). |
+| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-154 | **Card wedged (2026-11-17 16:16)**: writer stalled 25 s into a recording after six read-back mismatches; after REBOOT the SD-NAND fails CMD0 at boot and does not mount. Needs a battery power-cycle, then a session to see if it recovers. **IR channel dead**: trace damaged during the hardware attempt at the SAADC numbering bug; records without IR. Everything else passes CHECK with head board 1 (15:20 to 16:15, six runs). Docked in slot 1. Gauge fine in idle all day. |
+| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-145 | Reference board. 545 s dual session 2026-11-17 (`notes/dual_session_2026-11-17.md`): card clean (card_fix=0), IR 98.9 % of frames, mic floor 6 LSB RMS, both IMUs starved by the I2C budget (13 % lost; fixed in v0.1-154, needs flashing: it sits in slot 2). Card holds sessions 0 to 3 (offloaded, not erased). Docked in slot 2 (no J-Link). |
 
 ### A001 history
 
@@ -36,7 +36,9 @@ when a test changes what we know; the dated history is the audit trail.
   (card_fix=6, 1395 dropped buffers, 2 MiB written, never finalized);
   after REBOOT the card fails CMD0 at boot, twice. Waiting for a battery
   power-cycle. IR channel confirmed dead (9 LSB under the emitter): trace
-  damaged by the hardware fix attempt in October.
+  damaged by the hardware fix attempt in October. 16:55: flashed
+  v0.1-154 (IMU timestamp per 32 samples); CHECK shows both IMUs at
+  208 Hz with uniform spacing.
 - Open: card wedge recovery; DAQ loopback alignment; cradle pogo
   reliability (slot-1 SWD needed a re-seat on 2026-11-17 with A002). Gauge
   silence of 2026-10-21 not seen since.
