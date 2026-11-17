@@ -147,3 +147,23 @@ Meter checks that decide it (backpack idle, docked):
    0x6A behind the body IMU and never answers at 0x6B.
 4. Continuity backpack J2 pins 3/4 (SCL/SDA) to the IMU pins through the
    reworked connector.
+
+### Resolved, 2026-11-17 14:18: the head cable was plugged in reversed
+
+Found at the microscope: the head connector had been plugged in with the
+polarity reversed, in last night's session and in this morning's. Plugged
+in correctly, A002 with head board 1 passes every CHECK line: mic quiet at
+a 1.72 V bias (RMS 50 LSB, no oscillation), both IMUs streaming at 208 Hz
+with contiguous timestamps, detect high and gauge answering in idle. So the
+motorboating, the silent head IMU and the idle detect/gauge symptom were
+all the reversed cable, not the front end, the rework or the bus. The
+meter checks above are moot. Polarity marks go on both sides of the
+connector. Head board 2 (the fresh one) has only ever run reversed and
+needs a retest.
+
+One tool fix fell out of it: with two IMUs streaming, the check reported
+too many IMU samples. The firmware drains the IMUs after the SAADC has
+stopped, those records carry a frozen audio frame index, and the host
+placed their samples on top of earlier ones. `weecorder_check.py` now
+drops drains that fall after the audio window and compares the count with
+the span the samples cover.

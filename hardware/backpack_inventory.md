@@ -15,7 +15,7 @@ when a test changes what we know; the dated history is the audit trail.
 | serial | was called | device id / BLE name | BLE address | USB serial (CDC) | firmware | status (2026-11-17) |
 |---|---|---|---|---|---|---|
 | **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-130 | Working reference board. Needs v0.1-145 (dock slot 1, GUI Maintenance). Gauge was intermittently silent in idle on 2026-10-21; recheck with current firmware. Mic never tested with a real signal since the SAADC fix. |
-| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-145 | Under hardware debug. Card SD-NAND 30436 MiB, sessions 0 and 1 of 2026-11-16 still on it. Audio front end motorboats with either head board; head IMU never acknowledges (0x6B); in idle with the reworked head board the detect reads low and the gauge is silent, both fine with the AFE on. Card twice stored a session tail one sector late (now detected/re-inited by firmware). Two charge cycles done, charger terminates normally. |
+| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-145 | All sensors pass CHECK with head board 1 (2026-11-17 14:18): mic quiet at 1.72 V bias, both IMUs at 208 Hz, detect and gauge fine in idle. The earlier "oscillating mic / silent head IMU" was the head cable plugged in reversed. Card SD-NAND 30436 MiB, sessions 0 and 1 of 2026-11-16 still on it; card twice stored a session tail one sector late (now detected/re-inited by firmware), trigger unknown. Two charge cycles done, charger terminates normally. Undocked at the bench. |
 
 ### A001 history
 
@@ -42,6 +42,11 @@ when a test changes what we know; the dated history is the audit trail.
   terms dialog, APPROTECT lock and recovery; firmware README). Old head
   board (reworked) tried: same oscillation, head IMU no ack, idle
   detect/gauge symptom. Undocked for microscope and meter work.
+- 2026-11-17 14:18: cause found at the microscope: the head cable had
+  been plugged in with reversed polarity (both sessions). Plugged in
+  correctly, CHECK passes on every sensor. Polarity marks to be added to
+  both sides of the connector. Whether the fresh head board (head board 2)
+  survived its reversed session is untested.
 
 ## Head boards
 
@@ -49,8 +54,8 @@ No serial scheme yet; two exist. Add one (`H001`, ...) if more get built.
 
 | name | built | connector | status (2026-11-17) |
 |---|---|---|---|
-| head board 1 | with A001, Oct 2026 | reworked 2026-11-17 to the new connector scheme | Worked on A001 (IMU answered). On A002 after rework: IMU no ack, audio oscillates, detect low and gauge silent in idle. Rework under inspection. |
-| head board 2 | fresh, 2026-11-16 | new scheme | Untested on A001. On A002: IMU no ack, audio oscillates; idle detect and gauge were fine. |
+| head board 1 | with A001, Oct 2026 | reworked 2026-11-17 to the new connector scheme | Good. Passes CHECK on A002 (2026-11-17) once the cable was plugged in the right way round. Its earlier "faults" on A002 were the reversed cable. |
+| head board 2 | fresh, 2026-11-16 | new scheme | Only ever run with the cable reversed (2026-11-16 session). Retest with the polarity marks on; mic and IMU unverified. |
 
 ## Dock
 

@@ -128,6 +128,7 @@ def decode_snapshot(hdr: dict, body: bytes) -> dict:
     p = hdr["saadc_bytes"]
     end = p + hdr["imu_bytes"]
     recs = {}
+    n_frames = len(frames)
     while p + REC.size <= end:
         stream, flags, nbytes, frame_index, imu_ts = REC.unpack_from(body, p)
         p += REC.size
@@ -135,6 +136,12 @@ def decode_snapshot(hdr: dict, body: bytes) -> dict:
             snap.setdefault("imu_overrun", set()).add(STREAM_NAMES.get(stream, str(stream)))
         payload = body[p:p + nbytes]
         p += nbytes
+        if frame_index > n_frames:
+            # Drained after the SAADC stopped: the audio frame counter is frozen
+            # while the IMU clock runs on, so these samples cannot be placed on
+            # the audio timeline (they would land on top of earlier ones). They
+            # are after the capture window anyway.
+            continue
         ts_cur, is_a, is_g, vals = wp.decode_imu_words(payload)
         # audio-timeline time of every word: drain time minus the IMU's own age of the word
         age = ((imu_ts - ts_cur) % 2**32) * IMU_TS_S
@@ -201,7 +208,11 @@ def assess(snap: dict) -> list[tuple[str, str]]:
             out.append(("FAIL", f"{name} IMU answered but produced no FIFO samples"))
             continue
         n = len(d["accel_g"])
-        expect = hdr.get("imu_odr", 208) * dur
+        # The IMU starts streaming during the warm-up, before the audio window,
+        # so the expected count is ODR times the span the samples actually
+        # cover (drains after the window are dropped in decode_snapshot).
+        span = float(d["t_a"][-1] - d["t_a"][0]) if n > 1 else dur
+        expect = hdr.get("imu_odr", 208) * max(span, 0.5 * dur)
         mag = np.linalg.norm(d["accel_g"], axis=1)
         gmag = np.linalg.norm(d["gyro_dps"], axis=1).mean() if len(d["gyro_dps"]) else float("nan")
         lvl = "PASS"
