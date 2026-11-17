@@ -99,3 +99,51 @@ Done tonight:
 Open: find the trigger. A good test is a recording with the backpack
 clamped so it cannot flex, then one where the board is pressed on as it was
 tonight, both with the new firmware so the RTT log reports any re-init.
+
+## 2026-11-17 follow-up: firmware flashed, second head board, same symptoms
+
+Backpack #2 now runs v0.1-145 (card read-back plus an IMU probe that logs
+why it failed). Flashing stalled all morning behind the J-Link EDU
+"Terms of use" dialog, which nrfutil never brings to the front; see the
+firmware README. A J-Link Commander flash in between left the UICR erased
+and the access port locked (APPROTECT on rev 3 silicon); `nrfutil device
+recover` fixed it.
+
+The old head board from board #1, reworked to the new connector scheme,
+was tried in place of the fresh one. Three CHECK captures
+(`scratchpad/checks/check_WEEC-f818e387_20261117-13*.png`):
+
+- Audio: the same relaxation oscillation as last night, now at ~5 Hz
+  (burst, rail, settle), peak-to-peak full scale. Two head boards, one
+  waveform.
+- Head IMU: `imu 6b: probe no ack (-5)` in the RTT log at boot and at
+  every CHECK. Nothing answers at 0x6B at all (not a wrong WHO_AM_I), with
+  either head board.
+- Body IMU fine, gauge 4.15 V / 98 %, charger reports done (chg=0 after
+  the overnight charge).
+
+New today, and the most useful clue: with this head board attached, the
+*idle* STATUS reads `head=0` and the gauge does not answer (`soc=na`,
+batt_mv falls back to the 3.3 V rail), while CHECK, which powers the AFE
+first, reads `head=1` and the gauge normally. Last night with the fresh
+head board the idle STATUS read `head=1` with the gauge answering. The
+detect line is 3V3_head through 10 k, and 3V3_head is meant to be the
+always-on rail. A head board that is only powered while the AFE is on
+would give exactly this pair: detect low in idle, and an unpowered
+LSM6DSO back-powered through SDA/SCL holding the bus low so the gauge
+cannot be read (the failure mode §7.3 of the requirements warns about).
+If its supply is arriving through the mic conductor (mic bias is on the
+AFE rail), that load on the mic bias is also a candidate for the
+oscillation.
+
+Meter checks that decide it (backpack idle, docked):
+
+1. 3V3 at the head board's supply pin: should be 3.3 V in idle. If it is
+   0 V in idle and 3.3 V during a CHECK, the cable's 3V3 conductor is on
+   the wrong backpack pin (or the mic pin).
+2. SDA and SCL at the backpack in idle: should both sit at 3.3 V. Held low
+   means a device clamping the bus.
+3. SA0 on the head LSM6DSO: must be at VDD for 0x6B. Tied low it sits at
+   0x6A behind the body IMU and never answers at 0x6B.
+4. Continuity backpack J2 pins 3/4 (SCL/SDA) to the IMU pins through the
+   reworked connector.
