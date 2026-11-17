@@ -115,7 +115,7 @@ planned here were dropped once the 32 GB card made capacity a non-issue):
 |---|---|---:|
 | Audio, 16-bit | 22 038.6 Hz | 44.1 KB/s |
 | IR sync, 16-bit, full rate | 22 038.6 Hz | 44.1 KB/s |
-| Head IMU, accel + gyro + timestamp, raw FIFO words (3 × 7 B per sample) | 208 Hz | 4.4 KB/s |
+| Head IMU, accel + gyro, raw FIFO words (2 × 7 B per sample + a timestamp word per 32) | 208 Hz | 3.0 KB/s |
 | Body IMU, same | 208 Hz | 4.4 KB/s |
 | Chunk headers (1 sector per 32 KB audio buffer, 1 per IMU drain) | | ~2.5 KB/s |
 | **Total** | | **~99.5 KB/s → 4.3 GB / 12 h** (13 % of the card) |
@@ -969,7 +969,9 @@ practiced on scrap before the backpack build.
   and full-rate IR gives the sync decoder the best edges.
 - **IMU FIFO driver — done 2026-09-25** (`firmware/src/imu.c`): register-level
   I²C reader for both LSM6DSOs (208 Hz, ±8 g, ±2000 dps, FIFO continuous,
-  timestamp every sample), drained every 250 ms by a low-priority thread;
+  timestamp every 32 samples since 2026-11-17: one per sample put 8.7 kB/s
+  on the 100 kHz bus with two IMUs and overran both FIFOs), drained every
+  250 ms by a low-priority thread;
   each drain is stamped with the audio frame index and the IMU timestamp so
   the parser fits IMU time to audio time. Bench item: confirm the FIFO burst
   read (`BURST_WORDS`) on real parts.

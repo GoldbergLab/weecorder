@@ -14,8 +14,8 @@ when a test changes what we know; the dated history is the audit trail.
 
 | serial | was called | device id / BLE name | BLE address | USB serial (CDC) | firmware | status (2026-11-17) |
 |---|---|---|---|---|---|---|
-| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-145 | All sensors pass CHECK with head board 1 (2026-11-17 15:20 to 15:29, four runs): mic quiet at 1.71 V bias (RMS 35 to 42 LSB), both IMUs at 208 Hz, detect high and gauge answering in idle (4.11 V, 92 %). Flashed by the user through the GUI; UICR verified. Docked in slot 1, charger done. Open: the gauge's intermittent silence of 2026-10-21 has not recurred, keep watching; card sessions not yet recorded with v0.1-145. |
-| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-145 | All sensors pass CHECK with head board 1 (2026-11-17 14:18): mic quiet at 1.72 V bias, both IMUs at 208 Hz, detect and gauge fine in idle. The earlier "oscillating mic / silent head IMU" was the head cable plugged in reversed. Card SD-NAND 30436 MiB, sessions 0 and 1 of 2026-11-16 still on it; card twice stored a session tail one sector late (now detected/re-inited by firmware), trigger unknown. Two charge cycles done, charger terminates normally. Undocked at the bench. |
+| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-145 | **Card wedged (2026-11-17 16:16)**: writer stalled 25 s into a recording after six read-back mismatches; after REBOOT the SD-NAND fails CMD0 at boot and does not mount. Needs a battery power-cycle, then a session to see if it recovers. **IR channel dead**: trace damaged during the hardware attempt at the SAADC numbering bug; records without IR. Everything else passes CHECK with head board 1 (15:20 to 16:15, six runs). Docked in slot 1. Gauge fine in idle all day. |
+| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-145 | Reference board. 545 s dual session 2026-11-17 (`notes/dual_session_2026-11-17.md`): card clean (card_fix=0), IR 98.9 % of frames, mic floor 6 LSB RMS, both IMUs starved by the I2C budget (13 % lost; fixed in v0.1-146, needs flashing). Card holds sessions 0 to 3 (offloaded, not erased). Docked in slot 2 (no J-Link). |
 
 ### A001 history
 
@@ -32,9 +32,14 @@ when a test changes what we know; the dated history is the audit trail.
   user's two runs and two independent runs; only IR fails with the
   emitter off. One run had mic RMS 267 LSB from bench activity, the next
   was back to 35 LSB. Gauge answered in idle on every STATUS and CHECK.
-- Open: DAQ loopback alignment; cradle pogo reliability (slot-1 SWD needed
-  a re-seat on 2026-11-17 with A002). Gauge silence of 2026-10-21 not seen
-  since; recheck on a longer idle session.
+- 2026-11-17 16:15: dual session with A002. Writer stalled at 25 s
+  (card_fix=6, 1395 dropped buffers, 2 MiB written, never finalized);
+  after REBOOT the card fails CMD0 at boot, twice. Waiting for a battery
+  power-cycle. IR channel confirmed dead (9 LSB under the emitter): trace
+  damaged by the hardware fix attempt in October.
+- Open: card wedge recovery; DAQ loopback alignment; cradle pogo
+  reliability (slot-1 SWD needed a re-seat on 2026-11-17 with A002). Gauge
+  silence of 2026-10-21 not seen since.
 
 ### A002 history
 
@@ -53,6 +58,11 @@ when a test changes what we know; the dated history is the audit trail.
   been plugged in with reversed polarity (both sessions). Plugged in
   correctly, CHECK passes on every sensor. Polarity marks to be added to
   both sides of the connector. Head board 2 retested at 14:28: also passes.
+- 2026-11-17 16:15: 545 s dual session under the emitter with head board 2
+  (`notes/dual_session_2026-11-17.md`). Card clean, IR 98.9 %, mic floor
+  6 LSB RMS (phone music on the desk invisible, metal knocks barely), both
+  IMUs lost 13 % of samples to the I2C budget. Sessions 0 to 3 offloaded to
+  `~/WeecorderData/f818e387`, card not erased.
 
 ## Head boards
 

@@ -53,16 +53,20 @@ def chunk(stream, seq, payload, frame_index, imu_ts=0, record_size=4, flags=0):
     return sector_pad(hdr) + payload + b"\0" * (payload_sectors * SECTOR - len(payload))
 
 
-def imu_words(ts_start_ticks, n, base_ts_offset):
-    """n samples: per sample a timestamp word, an accel word, a gyro word."""
+def imu_words(ts_start_ticks, n, base_ts_offset, dec=1, first_index=0):
+    """n samples from the chip's FIFO: a timestamp word before every `dec`-th
+    sample (DEC_TS_BATCH; the firmware uses 32 since 2026-11-17), then the
+    gyro and accel words. first_index = the stream's running sample count,
+    so a chunk can start anywhere inside a timestamp group."""
     out = bytearray()
     ticks_per_sample = 1 / ODR / IMU_TS_S
     for i in range(n):
-        ts = int(ts_start_ticks + i * ticks_per_sample) & 0xFFFFFFFF
-        out += bytes([wp.TAG_TIMESTAMP << 3]) + struct.pack("<I", ts) + b"\0\0"
+        if (first_index + i) % dec == 0:
+            ts = int(ts_start_ticks + i * ticks_per_sample) & 0xFFFFFFFF
+            out += bytes([wp.TAG_TIMESTAMP << 3]) + struct.pack("<I", ts) + b"\0\0"
         ax, ay, az = 1000 + i, -2000, 4096            # raw int16
-        out += bytes([wp.TAG_ACCEL << 3]) + struct.pack("<hhh", ax, ay, az)
         out += bytes([wp.TAG_GYRO << 3]) + struct.pack("<hhh", 10 * i, -5, 0)
+        out += bytes([wp.TAG_ACCEL << 3]) + struct.pack("<hhh", ax, ay, az)
     return bytes(out)
 
 
@@ -78,6 +82,10 @@ def build_image():
     head_ts0 = 12345
     ticks_per_sample = 1 / ODR / IMU_TS_S
     next_ts = {wp.STREAM_IMU_BODY: float(body_ts0), wp.STREAM_IMU_HEAD: float(head_ts0)}  # unwrapped
+    # body: a timestamp on every sample (firmware up to v0.1-145); head: one
+    # per 32 samples (v0.1-146 on), with chunks cut mid-group
+    dec = {wp.STREAM_IMU_BODY: 1, wp.STREAM_IMU_HEAD: 32}
+    count = {wp.STREAM_IMU_BODY: 0, wp.STREAM_IMU_HEAD: 0}
     gap_t = None
     n_imu = 0
     for s in seq_present:
@@ -100,13 +108,14 @@ def build_image():
                     flags = wp.CHUNK_FLAG_IMU_PARTIAL
                 while n_samples > 0:          # the firmware splits a long drain into 97-sample chunks
                     n = min(n_samples, 97)
-                    words = imu_words(next_ts[stream], n, off)
+                    words = imu_words(next_ts[stream], n, off, dec[stream], count[stream])
                     if stream == wp.STREAM_IMU_BODY and s == 9 and k == 0:
                         # simulate a FIFO overrun: the chip overwrote 7 samples (3 words each)
                         words = words[:10 * 21] + words[17 * 21:]
                         flags = wp.CHUNK_FLAG_IMU_OVERRUN
                         gap_t = (next_ts[stream] - ts0) * IMU_TS_S + 9 / ODR   # last sample before the gap
                     next_ts[stream] += n * ticks_per_sample
+                    count[stream] += n
                     n_samples -= n
                     data += chunk(stream, n_imu, words, frame_index, ts_at_drain, 7, flags)
                     flags = 0
@@ -156,7 +165,14 @@ def main():
             ok &= abs(slope / (FS * IMU_TS_S) - 1) < 1e-3
             # accel scaling: az raw 4096 at +-8 g = 1.0 g
             ok &= abs(npz["accel_g"][0, 2] - 1.0) < 1e-6
-            print(f"{name}: {len(fr)} accel samples, frames {fr[0]:.0f}..{fr[-1]:.0f}, slope err {(slope/(FS*IMU_TS_S)-1)*1e6:+.1f} ppm")
+            # every sample has its own time, evenly spaced at 1/ODR, whether the
+            # chip stamped every sample (body) or every 32nd (head)
+            d_ticks = np.diff(npz["accel_ts_raw"])
+            even = np.abs(d_ticks - 1 / ODR / IMU_TS_S) < 1.0
+            ok &= bool(np.all(np.isfinite(npz["accel_ts_raw"])))
+            ok &= even.sum() >= len(even) - (1 if name == "body" else 0)   # body has the one real gap
+            print(f"{name}: {len(fr)} accel samples, frames {fr[0]:.0f}..{fr[-1]:.0f}, slope err {(slope/(FS*IMU_TS_S)-1)*1e6:+.1f} ppm, "
+                  f"{int((~even).sum())} uneven sample intervals")
         # IMU sample-loss detection: body lost 7 samples in one gap, one overrun-flagged chunk;
         # head has one partial-flagged chunk and no loss
         b = meta2["imu_streams"]["body"]; h = meta2["imu_streams"]["head"]

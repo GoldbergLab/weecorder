@@ -43,7 +43,7 @@
 #define FRAMES_PER_BUFFER   (BUFFER_SAMPLES / NUM_CHANNELS)
 #define SECTORS_PER_BUFFER  (BUFFER_SAMPLES * (int)sizeof(int16_t) / SECTOR_SIZE)
 
-/* IMU chunk payload buffers: 4 sectors each = 292 FIFO words (~1.4 s at 208 Hz, TS every sample). */
+/* IMU chunk payload buffers: 4 sectors each = 292 FIFO words (~0.7 s at 208 Hz, TS every 32 samples). */
 #define IMU_CHUNK_BYTES     2048
 #define IMU_CHUNK_SECTORS   (IMU_CHUNK_BYTES / SECTOR_SIZE)
 #define NUM_IMU_CHUNKS      4

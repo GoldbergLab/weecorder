@@ -6,11 +6,13 @@
 
 /*
  * LSM6DSO body IMU (0x6A) and head IMU (0x6B) on i2c0, read through their
- * hardware FIFOs with per-sample timestamps.
+ * hardware FIFOs with the chip's own timestamps.
  *
  * Both are configured identically (IMU_ODR_HZ, IMU_ACCEL_FS_G, IMU_GYRO_FS_DPS)
  * with FIFO in continuous mode, accel + gyro batched at the ODR and a
- * timestamp word before every sample. A low-priority thread drains each FIFO
+ * timestamp word every 32 samples (the host counts samples between
+ * timestamps; one per sample overloaded the 100 kHz bus with two IMUs, see
+ * FIFO_CTRL4_VAL in imu.c). A low-priority thread drains each FIFO
  * every IMU_DRAIN_MS into a storage chunk (raw FIFO words, 7 bytes each)
  * stamped with the audio frame index and the IMU's own timestamp counter at
  * the drain, so the host can put IMU samples on the audio timeline.

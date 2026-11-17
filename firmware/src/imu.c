@@ -40,7 +40,17 @@ static const struct device *const bus = DEVICE_DT_GET(DT_NODELABEL(i2c0));
 #define CTRL3_C_VAL         0x44   /* BDU | IF_INC */
 #define CTRL10_C_VAL        0x20   /* TIMESTAMP_EN */
 #define FIFO_CTRL3_VAL      0x55   /* BDR_GY = BDR_XL = 208 Hz */
-#define FIFO_CTRL4_VAL      0x46   /* DEC_TS_BATCH = 1 (every sample), continuous mode */
+/*
+ * DEC_TS_BATCH = 32 (bits 7:6 = 11): one timestamp word per 32 samples,
+ * continuous mode. With a timestamp on every sample (0x46) each IMU put 3
+ * words × 7 bytes × 208 Hz = 4.4 kB/s on the bus; two IMUs needed 8.7 kB/s
+ * of the ~10.5 kB/s a 100 kHz I2C bus delivers, and with the drain thread's
+ * 250 ms sleep the FIFOs filled and overran on every drain (13 % of samples
+ * lost on both IMUs, 2026-11-17). At 1/32 the load is 5.9 kB/s. The host
+ * (weecorder_parse.decode_imu_words) gives every sample its time by counting
+ * samples from the last timestamp word at the nominal period.
+ */
+#define FIFO_CTRL4_VAL      0xC6
 
 /*
  * Words read per I2C transaction. The LSM6DSO FIFO output registers
@@ -103,8 +113,9 @@ static bool probe(struct imu_dev *d)
  * wants: software reset; FIFO to bypass to flush it; timestamp counter on;
  * accel and gyro on at the ODR / full scale; FIFO batching rates; then
  * FIFO to continuous mode, which starts batching. From here the chip
- * produces, every sample period, a timestamp word, a gyro word and an
- * accel word (7 bytes each: tag + 6 data bytes) into its FIFO.
+ * produces, every sample period, a gyro word and an accel word (7 bytes
+ * each: tag + 6 data bytes) into its FIFO, and every 32 samples a
+ * timestamp word ahead of them.
  */
 static int configure(struct imu_dev *d)
 {

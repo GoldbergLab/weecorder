@@ -207,18 +207,47 @@ def gyro_dps_per_lsb(full_scale_dps):
     return GYRO_DPS_PER_LSB.get(int(full_scale_dps), full_scale_dps / 32768.0)
 
 
-def decode_imu_words(payload):
-    """Raw FIFO words -> (ts_raw, kind, x, y, z) per sensor record. kind: 'a' or 'g'."""
+NOMINAL_TICKS_208HZ = 1.0 / (208 * 25e-6)   # IMU timestamp ticks per sample at the firmware's ODR
+
+
+def decode_imu_words(payload, nominal_ticks=NOMINAL_TICKS_208HZ):
+    """Raw FIFO words -> (ts_raw, is_accel, is_gyro, xyz) per word.
+
+    The chip batches a timestamp word, then the sensor words of one or more
+    samples (DEC_TS_BATCH: every sample, every 8 or every 32). Each sensor
+    word gets the governing timestamp plus its sample count since that word
+    times the nominal period, so a decimated timestamp still gives every
+    sample its own time. Words that precede the first timestamp word of a
+    chunk (a sample split across two drains, or the survivors of a FIFO
+    overrun) are counted back from that first word; leaving them NaN hid
+    exactly the jumps that mark lost samples at chunk boundaries.
+    """
     n = len(payload) // 7
     w = np.frombuffer(payload[:n * 7], dtype=np.uint8).reshape(n, 7)
     tags = w[:, 0] >> 3
     vals = w[:, 1:7].copy().view("<i2").reshape(n, 3)
     ts_words = w[:, 1:5].copy().view("<u4").reshape(n)
     is_ts = tags == TAG_TIMESTAMP
-    last = np.maximum.accumulate(np.where(is_ts, np.arange(n), -1))
-    ts_cur = np.where(last >= 0, ts_words[np.clip(last, 0, n - 1)].astype(np.float64), np.nan)
     is_a = tags == TAG_ACCEL
     is_g = tags == TAG_GYRO
+    if n == 0:
+        return np.zeros(0), is_a, is_g, vals
+    idx = np.arange(n)
+    last = np.maximum.accumulate(np.where(is_ts, idx, -1))
+    has = last >= 0
+    last_c = np.clip(last, 0, n - 1)
+    base = np.where(has, ts_words[last_c].astype(np.float64), np.nan)
+    ca, cg = np.cumsum(is_a), np.cumsum(is_g)
+    # samples of this kind since the governing timestamp word (0 for the first)
+    m = np.where(is_a, ca - np.where(has, ca[last_c], 0) - 1,
+                 np.where(is_g, cg - np.where(has, cg[last_c], 0) - 1, 0))
+    ts_cur = base + np.clip(m, 0, None) * nominal_ticks
+    if is_ts.any():
+        j = int(np.argmax(is_ts))
+        if j > 0:
+            # accel words in [i, j): how many samples before the first timestamp
+            k = ca[j - 1] - np.concatenate(([0], ca[:j - 1]))
+            ts_cur[:j] = float(ts_words[j]) - k * nominal_ticks
     return ts_cur, is_a, is_g, vals
 
 
@@ -271,9 +300,10 @@ def assemble_v2(hdr, data):
             slope, intercept = np.polyfit(ts_unwrapped, anchors[:, 1], 1)   # frames per tick
         else:
             slope, intercept = fs * ts_lsb_s, anchors[0, 1] - fs * ts_lsb_s * ts_unwrapped[0]
+        nominal = 1.0 / (hdr["imu"]["odr_hz"] * ts_lsb_s)   # ticks per sample
         recs_ts, recs_a, recs_g, recs_v = [], [], [], []
         for c, payload in chunks:
-            ts_cur, is_a, is_g, vals = decode_imu_words(payload)
+            ts_cur, is_a, is_g, vals = decode_imu_words(payload, nominal)
             recs_ts.append(ts_cur)
             recs_a.append(is_a)
             recs_g.append(is_g)
@@ -296,7 +326,6 @@ def assemble_v2(hdr, data):
         # Sample loss shows as jumps in the per-sample timestamps: the FIFO
         # overwrites its oldest words when full, and a drain that had to leave
         # words behind can lead to the same. Nominal spacing = 1/ODR in ticks.
-        nominal = 1.0 / (hdr["imu"]["odr_hz"] * ts_lsb_s)
         ts_a = ts_all[a_all]
         d = np.diff(ts_a)
         gap_idx = np.nonzero((d > 1.5 * nominal) | (d < 0))[0]
