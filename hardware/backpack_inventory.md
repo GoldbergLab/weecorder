@@ -14,8 +14,8 @@ when a test changes what we know; the dated history is the audit trail.
 
 | serial | was called | device id / BLE name | BLE address | USB serial (CDC) | firmware | status (2026-11-17) |
 |---|---|---|---|---|---|---|
-| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-154 | Card mounts again (30436 MiB) after the 2026-11-18 battery power-cycle; the 2026-11-17 wedge (writer stalled, CMD0 failing at boot) is unexplained and may recur, so the next recording on it is a test. **IR channel dead**: trace damaged during the hardware attempt at the SAADC numbering bug; records without IR. Passes CHECK on mic, both IMUs, head detect with head board 1 (2026-11-18 10:16). Docked in slot 2 (no J-Link). |
-| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-154 | Reference board. Flashed v0.1-154 2026-11-18 10:35 (IMU timestamp per 32 samples); CHECK passes on every sensor incl. IR (swing 474 LSB), both IMUs streaming. 545 s dual session 2026-11-17 (`notes/dual_session_2026-11-17.md`): card clean, IR 98.9 %, mic floor 6 LSB RMS, 13 % IMU loss on v0.1-145 (the fix is what v0.1-154 is for; needs a recording to confirm zero loss). Card holds sessions 0 to 3 (offloaded, not erased). Battery leads on a small header (easy power-cycle). Docked in slot 1 (J-Link). |
+| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-154 | **Bench board** (user, 2026-11-18): first soldering attempt, MCU heat-stressed during a hand reflow; will not go on a bird, faults are logged not chased. Card mounts again after the 2026-11-18 battery power-cycle and recorded a full 321 s session 2 (one re-init and one dropped buffer at the start, clean after). **IR channel dead** (damaged trace). Head IMU did not stream in that session although CHECK at 10:16 saw it; cable probably disturbed in the slot swap. Useful as a second BLE/USB target in dual tests. Docked in slot 2 (no J-Link). |
+| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-154 | Reference board, the one that will go on a bird. **IMU loss fixed and verified**: 322 s session 2026-11-18 on v0.1-154, 0 lost samples and 0 overrun flags on both IMUs, IR in every minute, 0 dropped buffers (`notes/imu_fix_verification_2026-11-18.md`). One card read-back mismatch at 261 s, repaired by re-init with nothing lost (card_fix=1): the SD-NAND displaced-write trigger is still open and now matters. Card holds sessions 0 to 4 (all offloaded to `~/WeecorderData/f818e387`, not erased). Battery leads on a small header (easy power-cycle). Docked in slot 1 (J-Link). |
 
 ### A001 history
 
@@ -45,6 +45,13 @@ when a test changes what we know; the dated history is the audit trail.
 - 2026-11-18 10:30: battery disconnected and reconnected; card mounts
   (disk_mib=30436, card_fix=0). Moved to slot 2. Gauge SoC read 89 % right
   after the power-cycle (was 98 %); re-learning.
+- 2026-11-18 10:41: 321 s session 2 alongside A002. Body IMU 67 808
+  samples, 48 lost in the first 1.1 s with one card re-init and one
+  dropped buffer, clean afterwards; head IMU absent for the whole session
+  (detect high; cable probably disturbed in the slot swap). Post-STOP
+  STATUS showed the audio and IR dc stats swapped; seen once, not chased.
+  Sessions 0 to 2 offloaded to `~/WeecorderData/32c62f2c`.
+- User's decision 2026-11-18: A001 is a bench board, not a bird candidate.
 - Open: card wedge recovery; DAQ loopback alignment; cradle pogo
   reliability (slot-1 SWD needed a re-seat on 2026-11-17 with A002). Gauge
   silence of 2026-10-21 not seen since.
@@ -78,6 +85,12 @@ when a test changes what we know; the dated history is the audit trail.
   device program` timed out at the J-Link worker; the retry went through,
   UICR reads back correct). CHECK passes on every sensor, body IMU 148 and
   head IMU 167 samples in the window, IR swing 474 LSB.
+- 2026-11-18 10:41: 322 s session 4 under the emitter, nobody in the lab
+  (`notes/imu_fix_verification_2026-11-18.md`). Head 66 924 and body
+  67 346 IMU samples, 0 lost, 0 overrun flags; IR 1004 frames, every
+  minute; 0 dropped buffers. One chunk-header read-back mismatch at 261 s
+  (sector 227866, zeros), card re-init, nothing lost. Sessions 0 to 4
+  offloaded, card not erased.
 
 ## Head boards
 
