@@ -417,15 +417,22 @@ def fix_channel_slips(frames, block, fs):
             info["slips"].append({"from_block": int(s), "to_block": int(e - 1),
                                   "frame_index": int(s * block), "t_s": float(s * block / fs),
                                   "duration_s": float((e - s) * block / fs)})
+        # "whole_session" was set above when the *majority* was swapped; keep it
+        # true only when every decidable buffer was, so a session with many
+        # slips that spent most of its time swapped is not called uniform.
+        info["majority_swapped"] = info["whole_session"]
+        info["whole_session"] = bool(info["swapped"] == info["decidable"])
+        first = info["slips"][0]
         if info["whole_session"]:
             info["warnings"].append(
                 f"WARN: audio and IR channels were swapped for the whole session ({info['swapped']} of {n} "
                 "buffers); swapped back")
         else:
-            first = info["slips"][0]
+            started = "started swapped" if first["from_block"] == 0 else f"first slip at {first['t_s']:.1f} s"
             info["warnings"].append(
-                f"WARN: SAADC channel slip: audio and IR swapped in {info['swapped']} of {n} buffers "
-                f"(first at {first['t_s']:.1f} s, buffer {first['from_block']}); swapped back")
+                f"WARN: SAADC channel slips: audio and IR swapped in {info['swapped']} of {n} buffers "
+                f"over {len(info['slips'])} stretch(es), {started} (buffer {first['from_block']}); "
+                "swapped back")
     return frames, info
 
 

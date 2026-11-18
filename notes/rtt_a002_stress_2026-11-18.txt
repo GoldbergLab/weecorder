@@ -1,0 +1,132 @@
+[00:10:00.618,347] [0m<inf> usbd_cdc_acm: 
+                                       49 4e 46 4f 0a                                   |INFO.            [0m
+[1;31m--- 7 messages dropped ---
+[0m[00:10:00.692,657] [0m<inf> usbd_cdc_acm: UART dev 0x295cc, len 31744, remaining space 0[0m
+[1;31m--- 9 messages dropped ---
+[0m[00:10:00.695,404] [0m<inf> usbd_cdc_acm: UART dev 0x295cc, len 31168, remaining space 0[0m
+[1;31m--- 7 messages dropped ---
+[0m[00:10:00.697,448] [0m<inf> usbd_cdc_acm: UART dev 0x295cc, len 30720, remaining space 0[0m
+[1;31m--- 7 messages dropped ---
+[0m[00:10:00.700,195] [0m<inf> usbd_cdc_acm: UART dev 0x295cc, len 30144, remaining space 0[0m
+[1;31m--- 8 messages dropped ---
+[0m[00:10:00.702,972] [0m<inf> usbd_cdc_acm: UART dev 0x295cc, len 29568, remaining space 0[0m
+[1;31m--- 8 messages dropped ---
+[0m[00:10:00.705,383] [0m<inf> usbd_cdc_acm: UART dev 0x295cc, len 29056, remaining space 0[0m
+[1;31m--- 5 messages dropped ---
+[0m[00:10:00.707,485960619[00:13:56.867,248] [0m<inf> ble_ctrl: BLE connected[0m
+[00:13:57.555,328] [0m<inf> ble_ctrl: BLE cmd: START 1795023772[0m
+[00:13:57.555,816] [0m<inf> weecorder: head board: 1 (1 present, 0 absent, <0 not fitted)[0m
+[00:13:58.629,943] [0m<inf> storage: session 5 starting at sector 239566 (62094386 sectors free)[0m
+[00:13:58.679,077] [0m<inf> weecorder: recording[0m
+[00:14:00.705,474] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[00:14:47.274,841] [0m<inf> ble_ctrl: BLE connected[0m
+[00:14:47.933,044] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[00:14:51.098,236] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[00:17:13.592,010] [1;31m<err> storage: chunk header at sector 276967 read back wrong (word0 00000000)[0m
+[00:17:13.592,041] [1;31m<err> storage: card re-init #1[0m
+[00:17:13.636,779] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:22:19.516,540] [1;31m<err> storage: chunk header at sector 335697 read back wrong (word0 00000000)[0m
+[00:22:19.516,540] [1;31m<err> storage: card re-init #2[0m
+[00:22:19.572,875] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:24:35.570,404] [1;31m<err> storage: chunk header at sector 361812 read back wrong (word0 00000000)[0m
+[00:24:35.570,434] [1;31m<err> storage: card re-init #3[0m
+[00:24:35.626,770] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:25:31.585,083] [1;31m<err> storage: chunk header at sector 372522 read back wrong (word0 00000000)[0m
+[00:25:31.585,083] [1;31m<err> storage: card re-init #4[0m
+[00:25:31.629,882] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:25:50.349,304] [1;31m<err> storage: chunk header at sector 376157 read back wrong (word0 00000000)[0m
+[00:25:50.349,334] [1;31m<err> storage: card re-init #5[0m
+[00:25:50.405,670] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:32:48.274,871] [1;31m<err> storage: chunk header at sector 456367 read back wrong (word0 00000000)[0m
+[00:32:48.274,902] [1;31m<err> storage: card re-init #6[0m
+[00:32:48.331,268] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:34:13.011,596] [0m<inf> ble_ctrl: BLE connected[0m
+[00:34:13.726,684] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[00:34:16.891,906] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[00:36:25.558,471] [1;31m<err> storage: chunk header at sector 498107 read back wrong (word0 00000000)[0m
+[00:36:25.558,471] [1;31m<err> storage: card re-init #7[0m
+[00:36:25.603,240] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:36:31.879,577] [1;31m<err> storage: chunk header at sector 499322 read back wrong (word0 00000000)[0m
+[00:36:31.879,577] [1;31m<err> storage: card re-init #8[0m
+[00:36:31.924,346] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:53:39.298,156] [1;31m<err> storage: chunk header at sector 696552 read back wrong (word0 00000000)[0m
+[00:53:39.298,187] [1;31m<err> storage: card re-init #9[0m
+[00:53:39.354,492] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:54:21.513,214] [0m<inf> ble_ctrl: BLE connected[0m
+[00:54:22.186,431] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[00:54:25.351,654] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[00:56:42.896,789] [1;31m<err> storage: chunk header at sector 731802 read back wrong (word0 00000000)[0m
+[00:56:42.896,789] [1;31m<err> storage: card re-init #10[0m
+[00:56:42.941,558] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:59:08.660,888] [1;31m<err> storage: chunk header at sector 759772 read back wrong (word0 00000000)[0m
+[00:59:08.660,919] [1;31m<err> storage: card re-init #11[0m
+[00:59:08.705,657] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:03:23.382,873] [1;31m<err> storage: chunk header at sector 808652 read back wrong (word0 00000000)[0m
+[01:03:23.382,873] [1;31m<err> storage: card re-init #12[0m
+[01:03:23.439,208] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:08:11.366,241] [1;31m<err> storage: chunk header at sector 863952 read back wrong (word0 00000000)[0m
+[01:08:11.366,271] [1;31m<err> storage: card re-init #13[0m
+[01:08:11.422,576] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:08:34.052,154] [1;31m<err> storage: chunk header at sector 868302 read back wrong (word0 00000000)[0m
+[01:08:34.052,154] [1;31m<err> storage: card re-init #14[0m
+[01:08:34.108,489] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:15:33.413,879] [0m<inf> ble_ctrl: BLE connected[0m
+[01:15:34.090,881] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[01:15:37.241,088] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[01:16:57.934,661] [1;31m<err> storage: chunk header at sector 964997 read back wrong (word0 00000000)[0m
+[01:16:57.934,661] [1;31m<err> storage: card re-init #15[0m
+[01:16:57.979,431] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:18:09.860,717] [1;31m<err> storage: chunk header at sector 978837 read back wrong (word0 00000000)[0m
+[01:18:09.860,717] [1;31m<err> storage: card re-init #16[0m
+[01:18:09.905,487] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:19:38.335,144] [1;31m<err> storage: chunk header at sector 995822 read back wrong (word0 00000000)[0m
+[01:19:38.335,174] [1;31m<err> storage: card re-init #17[0m
+[01:19:38.391,479] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:20:02.876,678] [1;31m<err> storage: chunk header at sector 1000532 read back wrong (word0 00000000)[0m
+[01:20:02.876,708] [1;31m<err> storage: card re-init #18[0m
+[01:20:02.921,447] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:29:50.572,082] [1;31m<err> storage: chunk header at sector 1113347 read back wrong (word0 00000000)[0m
+[01:29:50.572,113] [1;31m<err> storage: card re-init #19[0m
+[01:29:50.628,417] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:30:24.409,454] [1;31m<err> storage: chunk header at sector 1119842 read back wrong (word0 00000000)[0m
+[01:30:24.409,484] [1;31m<err> storage: card re-init #20[0m
+[01:30:24.465,789] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:31:42.082,122] [1;31m<err> storage: chunk header at sector 1134752 read back wrong (word0 00000000)[0m
+[01:31:42.082,122] [1;31m<err> storage: card re-init #21[0m
+[01:31:42.126,892] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:34:21.698,272] [1;31m<err> storage: chunk header at sector 1165367 read back wrong (word0 00000000)[0m
+[01:34:21.698,303] [1;31m<err> storage: card re-init #22[0m
+[01:34:21.754,669] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:36:11.034,881] [0m<inf> ble_ctrl: BLE connected[0m
+[01:36:11.749,694] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[01:36:14.914,916] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[01:42:15.392,517] [1;31m<err> storage: chunk header at sector 1256277 read back wrong (word0 00000000)[0m
+[01:42:15.392,547] [1;31m<err> storage: card re-init #23[0m
+[01:42:15.437,286] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[02:01:01.926,849] [0m<inf> ble_ctrl: BLE connected[0m
+[02:01:04.187,377] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[02:01:07.487,670] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[02:01:37.592,559] [1;31m<err> storage: chunk header at sector 1479362 read back wrong (word0 00000000)[0m
+[02:01:37.592,559] [1;31m<err> storage: card re-init #24[0m
+[02:01:37.637,329] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[02:11:42.651,550] [1;31m<err> storage: chunk header at sector 1595532 read back wrong (word0 00000000)[0m
+[02:11:42.651,550] [1;31m<err> storage: card re-init #25[0m
+[02:11:42.707,885] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[02:11:55.696,319] [1;31m<err> storage: chunk header at sector 1598032 read back wrong (word0 00000000)[0m
+[02:11:55.696,319] [1;31m<err> storage: card re-init #26[0m
+[02:11:55.752,563] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[02:12:08.383,422] [1;31m<err> storage: chunk header at sector 1600457 read back wrong (word0 00000000)[0m
+[02:12:08.383,453] [1;31m<err> storage: card re-init #27[0m
+[02:12:08.428,192] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[02:14:57.436,065] [0m<inf> ble_ctrl: BLE connected[0m
+[02:14:58.151,763] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[02:15:01.301,971] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[02:15:10.483,642] [0m<inf> ble_ctrl: BLE connected[0m
+[02:15:11.074,981] [0m<inf> ble_ctrl: BLE cmd: STOP[0m
+[02:15:11.762,481] [0m<inf> storage: session 5 finalized: 1396140 sectors, 19566 audio chunks, 24870 IMU chunks, 0 overruns[0m
+[02:15:11.762,481] [0m<inf> weecorder: session closed[0m
+[02:15:11.762,512] [0m<inf> weecorder: idle; waiting for START[0m
+[02:15:14.720,214] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[02:15:55.389,831] [0m<inf> ble_ctrl: BLE connected[0m
+[02:15:56.074,951] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[02:15:59.225,128] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
