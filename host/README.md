@@ -64,8 +64,11 @@ python weecorder_parse.py data\2026-09-02\*.wee --out data\2026-09-02
 
 `download` pulls every session off the device as a `.wee` file (raw session
 header + data sectors, CRC-verified in 32 KiB chunks) and `--erase` clears the
-device's session directory afterward. `parse` turns each `.wee` into
-`*_audio.wav`, `*_ir.wav`, and `*_meta.json`.
+device's session directory afterward. `--session N` (repeatable) downloads
+only the named session(s); `--skip-existing` skips sessions whose `.wee`
+file in `--out` is already complete, so a card that is never erased does not
+get re-read every time. `parse` turns each `.wee` into `*_audio.wav`,
+`*_ir.wav`, and `*_meta.json`.
 
 Multiple docked devices: each enumerates as its own COM port (with a unique
 USB serial number), so run one `download --port COMx` per device — in parallel

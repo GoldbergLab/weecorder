@@ -146,10 +146,20 @@ def cmd_download(args):
     out_dir = pathlib.Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    wanted = set(args.session or [])
+    if wanted:
+        missing = wanted - {s["idx"] for s in sessions}
+        if missing:
+            sys.exit(f"no such session(s) on the device: {sorted(missing)}")
+        sessions = [s for s in sessions if s["idx"] in wanted]
+
     for s in sessions:
         # Header sector + data sectors, contiguous on disk.
         first, total = s["start"], 1 + s["len"]
         path = out_dir / f"weec_{device_id}_s{s['idx']:03d}.wee"
+        if args.skip_existing and path.exists() and path.stat().st_size == total * SECTOR:
+            print(f"  {path.name}: already downloaded, skipping")
+            continue
         t0 = time.monotonic()
         with open(path, "wb") as f:
             done = 0
@@ -187,6 +197,10 @@ def main():
         p.add_argument("--port", help="serial port (auto-detected if unique)")
         if name == "download":
             p.add_argument("--out", default=".", help="output directory")
+            p.add_argument("--session", type=int, action="append", metavar="N",
+                           help="download only session N (repeatable; default: all)")
+            p.add_argument("--skip-existing", action="store_true",
+                           help="skip sessions whose .wee file is already complete in --out")
             p.add_argument("--erase", action="store_true",
                            help="erase device after successful download")
         p.set_defaults(func=func)
