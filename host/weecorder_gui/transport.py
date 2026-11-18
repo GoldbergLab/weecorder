@@ -16,6 +16,7 @@ if str(HOST_DIR) not in sys.path:
     sys.path.insert(0, str(HOST_DIR))
 
 import weecorder_check as wc  # noqa: E402
+import weecorder_emitter as we  # noqa: E402
 import weecorder_offload as wo  # noqa: E402
 import weecorder_parse as wp  # noqa: E402
 
@@ -194,6 +195,36 @@ async def usb_erase(job, worker, port: str):
         with serial.Serial(port, timeout=5) as ser:
             wo.Weecorder(ser).erase()
     job.report(f"{port}: ERASE")
+    return await worker.blocking(run)
+
+
+# ----------------------------------------------------------------------------
+# IR sync emitter (Arduino on USB serial; weecorder_emitter.py)
+# ----------------------------------------------------------------------------
+emitter_status_text = we.status_text
+
+
+async def emitter_detect(job, worker, port: str | None = None) -> dict:
+    """Find the emitter: {'port', 'ident', 'status', 'description'}. Raises
+    EmitterError with the reason when nothing answers."""
+    job.report("looking for the IR sync emitter")
+    return await worker.blocking(we.detect, port)
+
+
+async def emitter_command(job, worker, port: str, cmd: str) -> dict:
+    """START / STOP / STATUS to the emitter on port; returns the status
+    dict afterwards. The port is opened without resetting the Arduino."""
+    def run():
+        with we.Emitter(port) as em:
+            if cmd == "START":
+                em.start()
+            elif cmd == "STOP":
+                em.stop()
+            elif cmd != "STATUS":
+                raise ValueError(f"unknown emitter command {cmd!r}")
+            return em.status()
+
+    job.report(f"emitter {cmd}")
     return await worker.blocking(run)
 
 

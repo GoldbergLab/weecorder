@@ -59,6 +59,8 @@ def main():
         from weecorder_gui import app as gui_app
         from weecorder_gui.config import Config
         gui_app.Config = lambda: Config(cfg.CONFIG_PATH)   # the window builds its own Config
+        import weecorder_emitter as we
+        we.candidate_ports = lambda: []                     # no serial: the IR sync tab's detect must fail cleanly
         qapp = QApplication(sys.argv[:1])
         w = gui_app.MainWindow()
         w.show()
@@ -143,8 +145,21 @@ def main():
         log = w.ctx.log.read_all()
         ok &= any(r["action"] == "parse" for r in log) and any(r["action"] == "check" for r in log)
 
-        # --- maintenance tab
+        # --- IR sync tab: the startup detect found no port, buttons disabled; a fake status renders
         w.tabs.setCurrentIndex(2)
+        et = w.emitter_tab
+        ok &= not et.b_start.isEnabled() and "no Arduino-like" in et.head_label.text()
+        et.port = "COMX"
+        et._set_found(True)
+        et._show_status({"running": True, "frame": 1234, "up_s": 400})
+        qapp.processEvents()
+        ok &= et.b_start.isEnabled() and "running" in et.l_running.text() and "1234" in et.l_frame.text()
+        if shots:
+            w.grab().save(str(shots / "tab_emitter.png"))
+        et.timer.stop()                                     # no auto-refresh against the fake port
+
+        # --- maintenance tab
+        w.tabs.setCurrentIndex(3)
         w.maint_tab.refresh_log()
         qapp.processEvents()
         ok &= w.maint_tab.log_table.rowCount() == len(log)

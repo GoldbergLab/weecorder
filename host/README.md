@@ -33,6 +33,9 @@ python -m weecorder_gui        # from this directory, or double-click run_gui.cm
   spectrogram of the visible window, IMU traces, sync frames per minute,
   "Parse now" for raw-only sessions, and alignment against a DAQ loopback
   file (writes `<stem>_sync.json`).
+- **IR sync tab**: detect the sync emitter's Arduino on USB, see whether
+  it is running and at which frame, start it (always from frame 0) or stop
+  it. Uses `weecorder_emitter.py` below.
 - **Maintenance & log tab**: flash a release hex from `firmware/releases`
   to the backpack in dock slot 1 (needs `nrfutil` with its `device`
   command: `nrfutil install device`), erase a card, settings, and the
@@ -135,6 +138,35 @@ backpack in range. The verdicts:
 The expected transfer time is 2 to 10 s depending on the central; Windows
 usually settles at the slow end. `python test_check.py` exercises the
 receiver, decoder and verdicts on a synthetic stream.
+
+## weecorder_emitter.py — IR sync emitter control
+
+The emitter (`firmware/sync_emitter/sync_emitter.ino` on an Arduino Uno)
+starts by itself at power-up and answers one-line commands at 115200 baud:
+`ID`, `STATUS` (`running=1 frame=1234 up_s=56`), `START` (counter to 0 and
+run; `RESET` is the same thing), `STOP` (output low, counter frozen).
+
+```powershell
+python weecorder_emitter.py detect        # find the Arduino, print its state
+python weecorder_emitter.py status
+python weecorder_emitter.py start         # frame counter restarts at 0
+python weecorder_emitter.py stop
+python weecorder_emitter.py raw STATUS    # any command, raw reply
+```
+
+The port is opened with DTR low so the Arduino is not reset: a plain open
+(Arduino IDE serial monitor, `serial.Serial("COM5")`) resets it and the
+counter restarts at 0 in the middle of any recording in progress. Verified
+on the lab's Uno 2026-11-18: counter 24385 → 24410 across a DTR-low open,
+→ 12 after a plain one. Don't open the port with other tools during a
+session.
+
+Upload the sketch with arduino-cli (board `arduino:avr:uno`), e.g.
+
+```powershell
+arduino-cli compile -b arduino:avr:uno ..\firmware\sync_emitter
+arduino-cli upload -b arduino:avr:uno -p COM5 ..\firmware\sync_emitter
+```
 
 ## weecorder_sync.py — IR sync code decoder and alignment
 

@@ -32,7 +32,7 @@ class Job(QObject):
 
 
 class Worker(QThread):
-    LOCKS = ("ble", "usb", "flash")
+    LOCKS = ("ble", "usb", "flash", "emitter")
 
     def __init__(self):
         super().__init__()

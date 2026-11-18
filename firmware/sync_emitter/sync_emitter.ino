@@ -1,5 +1,5 @@
 /*
- * Weecorder IR sync emitter — runs forever on any Arduino.
+ * Weecorder IR sync emitter — runs on any Arduino; starts by itself at power-up.
  *
  * WHAT THIS IS FOR
  * ----------------
@@ -21,7 +21,7 @@
  *             in its middle, so a level held for 20 ms can never occur in
  *             data; that makes the marker unambiguous. The decoder keys on
  *             the HIGH->LOW edge at the end of the 20 ms HIGH.
- *   counter : 24 bits, MSB first, the frame number since power-up. It
+ *   counter : 24 bits, MSB first, the frame number since the last start. It
  *             increments every 320 ms and wraps after 2^24 frames = 62 days,
  *             which the host handles.
  *   crc     : CRC-4-ITU over the 24 counter bits, so a corrupted frame
@@ -34,6 +34,34 @@
  * Manchester has a 50 % duty cycle whatever the data, so the receiver can
  * threshold on a short moving average and the LED runs at half its peak
  * average current.
+ *
+ * SERIAL CONTROL (115200 baud, one command per line, one line back)
+ * -----------------------------------------------------------------
+ *   ID       -> "WEECORDER-SYNC-EMITTER v2"            (for detection)
+ *   STATUS   -> "running=1 frame=1234 up_s=5678"       (frame = counter now)
+ *   START    -> counter reset to 0, output starts now  -> "OK started"
+ *   RESET    -> same as START (there is no other kind of reset: a start
+ *               always begins at frame 0, so nobody has to wonder)
+ *   STOP     -> output held LOW, counter frozen        -> "OK stopped"
+ *   anything else                                      -> "ERR unknown"
+ * Commands are case-insensitive; CR and LF both end a line.
+ *
+ * The emitter starts at power-up without being told, so a forgotten GUI is
+ * not a forgotten sync signal. Host side: host/weecorder_emitter.py and the
+ * GUI's "IR sync" tab.
+ *
+ * CAUTION, auto-reset: an Arduino Uno resets when a program opens its port
+ * with DTR asserted (the Arduino IDE serial monitor, a plain pyserial open).
+ * That restarts this sketch, i.e. restarts the counter at 0 in the middle
+ * of whatever the backpacks are recording. The host tools open the port
+ * with DTR low, which does not reset the board (verified 2026-11-18 on the
+ * lab's Uno: the counter ran on across the open). Use them, or keep DTR low
+ * yourself.
+ *
+ * Serial handling never disturbs the output timing: loop() reads at most
+ * one byte per pass (a few microseconds), acts only on a complete line, and
+ * replies are shorter than the 64-byte transmit buffer so Serial.print()
+ * returns at once. The output scheduler always runs first in each pass.
  *
  * WIRING (with the IR sync light boards)
  * --------------------------------------
@@ -49,8 +77,9 @@
  *   VIDEO_PIN -> optional: an LED in the cameras' field of view, carrying the
  *                same counter at 2 bit/s (16 s per frame) so video can be
  *                aligned coarsely without the DAQ. Leave unconnected if unused.
- *   LED_PIN   -> the Arduino's on-board LED blinks during each marker, as a
- *                sign of life.
+ *   LED_PIN   -> the Arduino's on-board LED blinks during each marker while
+ *                running (3 Hz), and gives a short blink every 2 s while
+ *                stopped, so "stopped" and "unpowered" look different.
  *
  * Grounds: the Arduino's ground (via its USB) and the sync light boards'
  * 5 V supply ground meet at the boards; nothing else is needed.
@@ -63,8 +92,6 @@
  * host measures everything against the DAQ's clock. The only thing that
  * would matter is a long stall of loop(), so keep it free of delay() and
  * of anything slow.
- *
- * There is nothing to start or stop: power the Arduino permanently.
  */
 
 // ---------------------------------------------------------------- pins
@@ -95,6 +122,18 @@ static uint8_t  vhalves[FRAME_HALVES];
 static uint8_t  vhalf_idx = 0;
 static uint32_t vnext_us;
 static uint32_t vcounter = 0;
+
+// ---------------------------------------------------------------- run state
+static bool     running = false;       // set by start(); cleared by stop()
+static uint32_t idle_blink_us;         // while stopped: next sign-of-life blink
+const uint32_t  IDLE_BLINK_PERIOD_US = 2000000UL;
+const uint32_t  IDLE_BLINK_ON_US     = 50000UL;
+
+// ---------------------------------------------------------------- serial
+const uint8_t  LINE_MAX = 16;          // longest command plus slack
+static char    line[LINE_MAX + 1];
+static uint8_t line_len = 0;
+static bool    line_overflow = false;
 
 // ---------------------------------------------------------------- CRC-4-ITU
 // Polynomial x^4 + x + 1 (0x3), no initial value, no final XOR, processing
@@ -134,15 +173,91 @@ static void build_frame(uint8_t *h, uint32_t ctr) {
   // n is now 8 + 56 = 64 = FRAME_HALVES
 }
 
+// ---------------------------------------------------------------- start / stop
+// start(): both codes begin at frame 0 right now. Called at power-up and by
+// START / RESET; a start in mid-frame simply abandons that frame (the
+// receiver's CRC drops it) and frame 0 follows.
+static void start_output(void) {
+  counter = 0;
+  vcounter = 0;
+  half_idx = 0;
+  vhalf_idx = 0;
+  build_frame(halves, counter);
+  build_frame(vhalves, vcounter);
+  next_us = micros();                 // first half-bit due immediately
+  vnext_us = next_us;
+  running = true;
+}
+
+// stop(): outputs LOW (no light, loopback LOW), LED off, counter frozen.
+static void stop_output(void) {
+  running = false;
+  digitalWrite(IR_PIN, LOW);
+  digitalWrite(VIDEO_PIN, LOW);
+  digitalWrite(LED_PIN, LOW);
+  idle_blink_us = micros() + IDLE_BLINK_PERIOD_US;
+}
+
+// ---------------------------------------------------------------- commands
+static bool line_is(const char *cmd) {
+  // case-insensitive compare of the received line with cmd
+  uint8_t i = 0;
+  for (; cmd[i] && i < line_len; i++) {
+    char c = line[i];
+    if (c >= 'a' && c <= 'z') c -= 'a' - 'A';
+    if (c != cmd[i]) return false;
+  }
+  return cmd[i] == 0 && i == line_len;
+}
+
+static void handle_line(void) {
+  if (line_overflow) {
+    Serial.println(F("ERR too long"));
+  } else if (line_len == 0) {
+    // blank line: ignore (a terminal's CR LF after a command)
+  } else if (line_is("ID")) {
+    Serial.println(F("WEECORDER-SYNC-EMITTER v2"));
+  } else if (line_is("STATUS")) {
+    // "running=1 frame=16777215 up_s=4294967" is 40 chars: fits the TX buffer
+    Serial.print(F("running="));
+    Serial.print(running ? 1 : 0);
+    Serial.print(F(" frame="));
+    Serial.print(counter);
+    Serial.print(F(" up_s="));
+    Serial.println(millis() / 1000UL);
+  } else if (line_is("START") || line_is("RESET")) {
+    start_output();
+    Serial.println(F("OK started"));
+  } else if (line_is("STOP")) {
+    stop_output();
+    Serial.println(F("OK stopped"));
+  } else {
+    Serial.println(F("ERR unknown"));
+  }
+  line_len = 0;
+  line_overflow = false;
+}
+
+// One byte per loop() pass: a few microseconds, never a wait.
+static void poll_serial(void) {
+  if (!Serial.available()) return;
+  int c = Serial.read();
+  if (c == '\n' || c == '\r') {
+    handle_line();
+  } else if (line_len < LINE_MAX) {
+    line[line_len++] = (char)c;
+  } else {
+    line_overflow = true;
+  }
+}
+
 // ---------------------------------------------------------------- setup
 void setup() {
   pinMode(IR_PIN, OUTPUT);
   pinMode(VIDEO_PIN, OUTPUT);
   pinMode(LED_PIN, OUTPUT);
-  build_frame(halves, counter);       // frame 0, ready to send
-  build_frame(vhalves, vcounter);
-  next_us = micros();                 // start both schedules now
-  vnext_us = next_us;
+  Serial.begin(115200);
+  start_output();                     // running from frame 0 at power-up
 }
 
 // ---------------------------------------------------------------- loop
@@ -159,26 +274,40 @@ void setup() {
 void loop() {
   uint32_t now = micros();
 
-  // --- 100 bit/s IR code
-  if ((int32_t)(now - next_us) >= 0) {
-    digitalWrite(IR_PIN, halves[half_idx]);
-    digitalWrite(LED_PIN, half_idx < 4);         // on-board LED on during marker HIGH
-    next_us += HALF_US;
-    if (++half_idx >= FRAME_HALVES) {            // frame finished:
-      half_idx = 0;
-      counter = (counter + 1) & 0xFFFFFFUL;      //   next frame number (wraps at 2^24)
-      build_frame(halves, counter);              //   build it (takes ~100 us, fine)
+  if (running) {
+    // --- 100 bit/s IR code
+    if ((int32_t)(now - next_us) >= 0) {
+      digitalWrite(IR_PIN, halves[half_idx]);
+      digitalWrite(LED_PIN, half_idx < 4);         // on-board LED on during marker HIGH
+      next_us += HALF_US;
+      if (++half_idx >= FRAME_HALVES) {            // frame finished:
+        half_idx = 0;
+        counter = (counter + 1) & 0xFFFFFFUL;      //   next frame number (wraps at 2^24)
+        build_frame(halves, counter);              //   build it (takes ~100 us, fine)
+      }
+    }
+
+    // --- 2 bit/s video code, same logic, 50x slower
+    if ((int32_t)(now - vnext_us) >= 0) {
+      digitalWrite(VIDEO_PIN, vhalves[vhalf_idx]);
+      vnext_us += VHALF_US;
+      if (++vhalf_idx >= FRAME_HALVES) {
+        vhalf_idx = 0;
+        vcounter = (vcounter + 1) & 0xFFFFFFUL;
+        build_frame(vhalves, vcounter);
+      }
+    }
+  } else {
+    // --- stopped: a 50 ms sign-of-life blink every 2 s, outputs stay LOW
+    int32_t since = (int32_t)(now - idle_blink_us);
+    if (since >= 0) {
+      digitalWrite(LED_PIN, (uint32_t)since < IDLE_BLINK_ON_US);
+      if ((uint32_t)since >= IDLE_BLINK_ON_US) {
+        idle_blink_us += IDLE_BLINK_PERIOD_US;
+      }
     }
   }
 
-  // --- 2 bit/s video code, same logic, 50x slower
-  if ((int32_t)(now - vnext_us) >= 0) {
-    digitalWrite(VIDEO_PIN, vhalves[vhalf_idx]);
-    vnext_us += VHALF_US;
-    if (++vhalf_idx >= FRAME_HALVES) {
-      vhalf_idx = 0;
-      vcounter = (vcounter + 1) & 0xFFFFFFUL;
-      build_frame(vhalves, vcounter);
-    }
-  }
+  // --- serial last, so a command can never delay a half-bit edge
+  poll_serial();
 }

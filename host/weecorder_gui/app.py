@@ -41,6 +41,9 @@ backpack after its bird. Select one or more rows, then use the tabs.</p>
 <p><b>Evening:</b> Devices tab &rarr; STOP, then dock the backpacks. Data tab &rarr; Query sessions &rarr;
 Offload. Parsing runs automatically if the box is ticked; raw files are always kept. The browser
 below shows each session's quality summary and plots.</p>
+<p><b>IR sync emitter:</b> IR sync tab. It starts by itself at power-up; <i>Detect</i> shows whether it
+is running and at which frame. <i>Start</i> restarts the frame counter at 0, so do it before the backpacks
+start, not during a session.</p>
 <p><b>Firmware:</b> Maintenance tab, backpack in dock slot 1, pick a release, Flash.</p>
 <p>Every action is written to the session log (Maintenance tab).</p>
 <p><b>Caution:</b> the first USB command to a docked backpack (Query sessions) finalizes a recording
@@ -128,7 +131,7 @@ class MainWindow(QMainWindow):
         # ---- menu
         m_file = self.menuBar().addMenu("&File")
         m_file.addAction("Open data folder", self._open_data_root)
-        m_file.addAction("Settings...", lambda: self.tabs.setCurrentIndex(2))
+        m_file.addAction("Settings...", lambda: self.tabs.setCurrentIndex(3))
         m_file.addSeparator()
         m_file.addAction("Quit", self.close)
         m_help = self.menuBar().addMenu("&Help")
@@ -177,14 +180,17 @@ class MainWindow(QMainWindow):
         # ---- right: tabs
         from .tab_data import DataTab
         from .tab_devices import DevicesTab
+        from .tab_emitter import EmitterTab
         from .tab_maint import MaintTab
         self.tabs = QTabWidget()
         self.devices_tab = DevicesTab(self.ctx)
         self.data_tab = DataTab(self.ctx)
         self.ctx.data_tab = self.data_tab
+        self.emitter_tab = EmitterTab(self.ctx)
         self.maint_tab = MaintTab(self.ctx)
         self.tabs.addTab(self.devices_tab, "Devices")
         self.tabs.addTab(self.data_tab, "Data")
+        self.tabs.addTab(self.emitter_tab, "IR sync")
         self.tabs.addTab(self.maint_tab, "Maintenance && log")
         split.addWidget(self.tabs)
         split.setSizes([620, 900])
