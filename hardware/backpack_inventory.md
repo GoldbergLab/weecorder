@@ -14,8 +14,8 @@ when a test changes what we know; the dated history is the audit trail.
 
 | serial | was called | device id / BLE name | BLE address | USB serial (CDC) | firmware | status (2026-11-17) |
 |---|---|---|---|---|---|---|
-| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-154 | **Card wedged (2026-11-17 16:16)**: writer stalled 25 s into a recording after six read-back mismatches; after REBOOT the SD-NAND fails CMD0 at boot and does not mount. Needs a battery power-cycle, then a session to see if it recovers. **IR channel dead**: trace damaged during the hardware attempt at the SAADC numbering bug; records without IR. Everything else passes CHECK with head board 1 (15:20 to 16:15, six runs). Docked in slot 1. Gauge fine in idle all day. |
-| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-145 | Reference board. 545 s dual session 2026-11-17 (`notes/dual_session_2026-11-17.md`): card clean (card_fix=0), IR 98.9 % of frames, mic floor 6 LSB RMS, both IMUs starved by the I2C budget (13 % lost; fixed in v0.1-154, needs flashing: it sits in slot 2). Card holds sessions 0 to 3 (offloaded, not erased). Docked in slot 2 (no J-Link). |
+| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-154 | Card mounts again (30436 MiB) after the 2026-11-18 battery power-cycle; the 2026-11-17 wedge (writer stalled, CMD0 failing at boot) is unexplained and may recur, so the next recording on it is a test. **IR channel dead**: trace damaged during the hardware attempt at the SAADC numbering bug; records without IR. Passes CHECK on mic, both IMUs, head detect with head board 1 (2026-11-18 10:16). Docked in slot 2 (no J-Link). |
+| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-154 | Reference board. Flashed v0.1-154 2026-11-18 10:35 (IMU timestamp per 32 samples); CHECK passes on every sensor incl. IR (swing 474 LSB), both IMUs streaming. 545 s dual session 2026-11-17 (`notes/dual_session_2026-11-17.md`): card clean, IR 98.9 %, mic floor 6 LSB RMS, 13 % IMU loss on v0.1-145 (the fix is what v0.1-154 is for; needs a recording to confirm zero loss). Card holds sessions 0 to 3 (offloaded, not erased). Battery leads on a small header (easy power-cycle). Docked in slot 1 (J-Link). |
 
 ### A001 history
 
@@ -42,6 +42,9 @@ when a test changes what we know; the dated history is the audit trail.
 - 2026-11-18 10:16: after the dock moved to a USB hub, CHECK passes on
   mic and both IMUs (IR dead as known). Still COM3, slot 1, J-Link sees
   it. Card still unmounted (not yet power-cycled).
+- 2026-11-18 10:30: battery disconnected and reconnected; card mounts
+  (disk_mib=30436, card_fix=0). Moved to slot 2. Gauge SoC read 89 % right
+  after the power-cycle (was 98 %); re-learning.
 - Open: card wedge recovery; DAQ loopback alignment; cradle pogo
   reliability (slot-1 SWD needed a re-seat on 2026-11-17 with A002). Gauge
   silence of 2026-10-21 not seen since.
@@ -71,6 +74,10 @@ when a test changes what we know; the dated history is the audit trail.
 - 2026-11-18 10:15: dock moved to a USB hub on a known-good port. CHECK
   passes on every sensor incl. IR (swing 476 LSB, emitter back on after the
   Arduino got a working USB connection, COM5). Still COM4, still v0.1-145.
+- 2026-11-18 10:35: moved to slot 1, flashed v0.1-154 (first `nrfutil
+  device program` timed out at the J-Link worker; the retry went through,
+  UICR reads back correct). CHECK passes on every sensor, body IMU 148 and
+  head IMU 167 samples in the window, IR swing 474 LSB.
 
 ## Head boards
 
