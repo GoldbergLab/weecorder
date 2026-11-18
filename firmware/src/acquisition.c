@@ -72,11 +72,15 @@ static void saadc_handler(nrfx_saadc_evt_t const *p_event)
         if (buf != NULL) {
             nrfx_saadc_buffer_set(buf, BUFFER_SAMPLES);
         } else {
-            /* No buffer for the next turnover (pool invariant broken). The
-             * PPI link would restart the SAADC on the buffer just handed to
-             * the writer; stop sampling instead and let the session end. */
+            /* No buffer for the next turnover: the CHECK capture after its
+             * last buffer (the pool hands out exactly CHECK_BUFFERS), or a
+             * broken pool invariant. The PPI link would restart the SAADC
+             * at END on the buffer just handed to the writer, so unhook it;
+             * the buffer now filling still runs to its END, after which nrfx
+             * sees no next buffer and finishes cleanly. The sample timer
+             * must keep running until then (v0.1-162 stopped it here and
+             * the CHECK's third buffer never completed). */
             nrfx_gppi_conn_disable(end_start_ppi);
-            nrfx_timer_disable(&sample_timer);
         }
         break;
     }
