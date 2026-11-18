@@ -50,6 +50,7 @@
 
 static nrfx_timer_t sample_timer = NRFX_TIMER_INSTANCE(NRF_TIMER1);
 static bool timer_running;
+static nrfx_gppi_handle_t end_start_ppi;    /* SAADC END event -> SAADC START task */
 static volatile uint32_t buffers_done;      /* DMA buffers completed since START */
 static volatile int64_t last_done_ms;       /* k_uptime at the last DONE */
 
@@ -70,6 +71,12 @@ static void saadc_handler(nrfx_saadc_evt_t const *p_event)
 
         if (buf != NULL) {
             nrfx_saadc_buffer_set(buf, BUFFER_SAMPLES);
+        } else {
+            /* No buffer for the next turnover (pool invariant broken). The
+             * PPI link would restart the SAADC on the buffer just handed to
+             * the writer; stop sampling instead and let the session end. */
+            nrfx_gppi_conn_disable(end_start_ppi);
+            nrfx_timer_disable(&sample_timer);
         }
         break;
     }
@@ -115,6 +122,28 @@ static enum wee_err setup_once(void)
     }
     nrfx_gppi_conn_enable(ppi_handle);
 
+    /*
+     * Buffer turnover in hardware. The nRF52840 SAADC has no END->START
+     * shortcut, so nrfx's start_on_end triggers START from the END
+     * interrupt, at whatever moment the CPU gets to it. In scan mode a
+     * START that lands between the two conversions of one SAMPLE makes the
+     * new buffer begin with the IR result: audio and IR swap places for the
+     * rest of the session (A001, 2026-11-18, exactly at a chunk boundary,
+     * no overrun). With END wired to START through PPI the restart happens
+     * a fixed few hundred ns after the last conversion of a buffer, 20 us
+     * before the next SAMPLE, so the interleave cannot slip. The next
+     * buffer's pointer is already latched by then (set at STARTED of the
+     * previous one, see saadc_handler). Enabled only while acquiring:
+     * battery_sample_mv() borrows the SAADC in between and must not be
+     * restarted by its own END.
+     */
+    if (nrfx_gppi_conn_alloc(
+            nrf_saadc_event_address_get(NRF_SAADC, NRF_SAADC_EVENT_END),
+            nrf_saadc_task_address_get(NRF_SAADC, NRF_SAADC_TASK_START),
+            &end_start_ppi) < 0) {
+        return WEE_PPI_ERR;
+    }
+
     done = true;
     return WEE_OK;
 }
@@ -147,7 +176,7 @@ enum wee_err acquisition_start(void)
     }
 
     nrfx_saadc_adv_config_t adv_config = NRFX_SAADC_DEFAULT_ADV_CONFIG;
-    adv_config.start_on_end = true;
+    adv_config.start_on_end = false;    /* END -> START is the PPI link, not the ISR */
     if (nrfx_saadc_advanced_mode_set(BIT(0) | BIT(1),
                                      NRF_SAADC_RESOLUTION_12BIT,
                                      &adv_config,
@@ -157,8 +186,8 @@ enum wee_err acquisition_start(void)
 
     /* Prime the double-buffer: current + next. From here on the handler
      * keeps the "next" slot filled (BUF_REQ) and recycles finished buffers
-     * (DONE). start_on_end above makes the SAADC roll straight into the
-     * next buffer without a software START. */
+     * (DONE); the PPI link rolls the SAADC straight into the next buffer at
+     * END. */
     for (int i = 0; i < 2; i++) {
         int16_t *buf = storage_buffer_take_free();
 
@@ -167,7 +196,9 @@ enum wee_err acquisition_start(void)
             return WEE_ADC_ERR;
         }
     }
+    nrfx_gppi_conn_enable(end_start_ppi);
     if (nrfx_saadc_mode_trigger() != 0) {
+        nrfx_gppi_conn_disable(end_start_ppi);
         return WEE_ADC_ERR;
     }
 
@@ -201,6 +232,7 @@ void acquisition_stop(void)
     if (timer_running) {
         timer_running = false;
         nrfx_timer_disable(&sample_timer);
+        nrfx_gppi_conn_disable(end_start_ppi);
         /* Releases the SAADC (and its in-flight buffers) so battery
          * measurement and a later acquisition_start can claim it. */
         nrfx_saadc_uninit();
