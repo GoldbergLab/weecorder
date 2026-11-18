@@ -184,8 +184,48 @@ def main():
         # v1 session
         ok &= meta1["layout_version"] == 1 and meta1["num_frames"] == 3 * FPB
         print("audio frames:", len(audio), "dropped:", meta2["chunks"]["dropped_buffers"], "gaps:", meta2["chunks"]["seq_gaps"])
+        # the synthetic image has no channel slip
+        ok &= meta2["chunks"]["channel_slips"]["swapped"] == 0
+        ok &= test_channel_slips()
         print("PARSE V2 TEST", "PASS" if ok else "FAIL")
         return 0 if ok else 1
+
+
+def test_channel_slips():
+    """fix_channel_slips on synthetic buffers: mic at its 1950 LSB bias on
+    channel 0, IR modulation about 260 LSB on channel 1."""
+    rng = np.random.default_rng(1)
+    blk, n = 256, 40
+    audio = 1950 + rng.normal(0, 8, n * blk)
+    ir = 260 + 240 * np.sign(np.sin(np.arange(n * blk) / 50.0))
+    good = np.column_stack([audio, ir]).astype("<i2")
+    ok = True
+    # 1. a slip at buffer 25 that lasts to the end, plus a zero-filled gap (undecidable) at 10..11
+    f = good.copy()
+    f[25 * blk:, [0, 1]] = f[25 * blk:, [1, 0]]
+    f[10 * blk:12 * blk] = 0
+    fixed, info = wp.fix_channel_slips(f, blk, 1000.0)
+    ok &= info["swapped"] == 15 and len(info["slips"]) == 1 and info["slips"][0]["from_block"] == 25
+    ok &= info["decidable"] == 38 and not info["whole_session"]
+    ok &= bool(np.array_equal(fixed[12 * blk:], good[12 * blk:]))
+    # 2. swapped from the first buffer: the majority is wrong, the mic bias says so
+    f = good.copy()
+    f[:, [0, 1]] = f[:, [1, 0]]
+    fixed, info = wp.fix_channel_slips(f, blk, 1000.0)
+    ok &= info["whole_session"] and info["swapped"] == n and bool(np.array_equal(fixed, good))
+    # 3. a slip and a recovery (two boundaries) -> two runs reported
+    f = good.copy()
+    f[5 * blk:8 * blk, [0, 1]] = f[5 * blk:8 * blk, [1, 0]]
+    f[20 * blk:21 * blk, [0, 1]] = f[20 * blk:21 * blk, [1, 0]]
+    fixed, info = wp.fix_channel_slips(f, blk, 1000.0)
+    ok &= info["swapped"] == 4 and [s["from_block"] for s in info["slips"]] == [5, 20]
+    ok &= bool(np.array_equal(fixed, good))
+    # 4. nothing to judge: both channels flat and equal
+    flat = np.full((n * blk, 2), 100, dtype="<i2")
+    _, info = wp.fix_channel_slips(flat, blk, 1000.0)
+    ok &= info["decidable"] == 0 and info["swapped"] == 0
+    print("channel slips:", "ok" if ok else "FAIL")
+    return ok
 
 
 if __name__ == "__main__":

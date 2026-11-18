@@ -283,6 +283,7 @@ def assemble_v2(hdr, data):
             frames = frames[:len(frames) - len(frames) % n_ch].reshape(-1, n_ch)
             if frames_per_buffer is None:
                 frames_per_buffer = len(frames)
+                stats["frames_per_buffer"] = frames_per_buffer
             if ch["seq"] > expected_seq:
                 gap = ch["seq"] - expected_seq
                 stats["dropped_buffers"] += gap
@@ -364,6 +365,70 @@ def assemble_v2(hdr, data):
     return frames, imu_out, stats
 
 
+MIC_BIAS_MIN_LSB = 1200     # the AFE biases the mic channel to ~1.72 V (~1950 LSB); IR sits far below
+IR_DC_MAX_LSB = 600         # IR photodiode DC under the emitter is a few hundred LSB
+SLIP_MIN_SEPARATION = 300   # a buffer whose two channel means differ by less cannot be judged
+
+
+def fix_channel_slips(frames, block, fs):
+    """Detect and undo DMA buffers whose two channels came out swapped.
+
+    Firmware before 2026-11-18 restarted the SAADC from the END interrupt;
+    a restart landing between the two conversions of one SAMPLE made the
+    next buffer start with the IR result, so audio and IR swapped places
+    from that buffer on (seen on A001, exactly at a chunk boundary, no
+    overrun). The slip can only happen at a buffer boundary, so judge each
+    buffer by its two channel means: the orientation most buffers share is
+    taken as right, unless it puts the mic's bias on the IR channel, and a
+    buffer in the other orientation is swapped back. Buffers whose means
+    are too close to tell (zero-filled gaps, unpowered head) are left alone.
+
+    Returns (frames, info) with frames corrected in place where needed.
+    """
+    n = len(frames) // block
+    info = {"blocks": int(n), "decidable": 0, "swapped": 0, "whole_session": False, "slips": [],
+            "warnings": []}
+    if n == 0:
+        return frames, info
+    m = frames[:n * block].reshape(n, block, 2).astype(np.float64).mean(axis=1)
+    sep = np.abs(m[:, 0] - m[:, 1]) > SLIP_MIN_SEPARATION
+    info["decidable"] = int(sep.sum())
+    if not sep.any():
+        return frames, info
+    sign = np.sign(m[:, 0] - m[:, 1])
+    dom = 1 if (sign[sep] > 0).sum() >= (sign[sep] < 0).sum() else -1
+    # the majority orientation is wrong if it puts the mic bias on the IR channel
+    maj = sep & (sign == dom)
+    if (np.median(m[maj, 1]) > MIC_BIAS_MIN_LSB and np.median(m[maj, 0]) < IR_DC_MAX_LSB):
+        dom = -dom
+        info["whole_session"] = True
+    swapped = sep & (sign == -dom)
+    if swapped.any():
+        if not frames.flags.writeable:
+            frames = frames.copy()
+        idx = np.nonzero(swapped)[0]
+        for i in idx:
+            blk = frames[i * block:(i + 1) * block]
+            blk[:, [0, 1]] = blk[:, [1, 0]]
+        info["swapped"] = int(len(idx))
+        # runs of swapped buffers = slips (start) and recoveries
+        edges = np.diff(np.concatenate(([0], swapped.astype(int), [0])))
+        for s, e in zip(np.nonzero(edges == 1)[0], np.nonzero(edges == -1)[0]):
+            info["slips"].append({"from_block": int(s), "to_block": int(e - 1),
+                                  "frame_index": int(s * block), "t_s": float(s * block / fs),
+                                  "duration_s": float((e - s) * block / fs)})
+        if info["whole_session"]:
+            info["warnings"].append(
+                f"WARN: audio and IR channels were swapped for the whole session ({info['swapped']} of {n} "
+                "buffers); swapped back")
+        else:
+            first = info["slips"][0]
+            info["warnings"].append(
+                f"WARN: SAADC channel slip: audio and IR swapped in {info['swapped']} of {n} buffers "
+                f"(first at {first['t_s']:.1f} s, buffer {first['from_block']}); swapped back")
+    return frames, info
+
+
 def write_wav(path, samples, rate_hz):
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1)
@@ -402,6 +467,11 @@ def extract(path, out_dir, csv=False, sync=True, header_from=None, start_epoch=N
                 storage_warnings.append(
                     f"WARN: {stats['dropped_buffers']} audio chunks missing "
                     f"(first after seq {stats['seq_gaps'][0]['after_seq']}); zero-filled")
+            if n_ch == 2 and stats.get("frames_per_buffer"):
+                frames, slips = fix_channel_slips(frames, stats["frames_per_buffer"], hdr["sample_rate_hz"])
+                audio, ir = frames[:, 0], frames[:, 1]
+                stats["channel_slips"] = slips
+                storage_warnings.extend(slips["warnings"])
             stats["warnings"] = storage_warnings
             for wmsg in storage_warnings:
                 print(f"  {name}: {wmsg}", file=sys.stderr)
