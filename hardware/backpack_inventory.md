@@ -39,6 +39,9 @@ when a test changes what we know; the dated history is the audit trail.
   damaged by the hardware fix attempt in October. 16:55: flashed
   v0.1-154 (IMU timestamp per 32 samples); CHECK shows both IMUs at
   208 Hz with uniform spacing.
+- 2026-11-18 10:16: after the dock moved to a USB hub, CHECK passes on
+  mic and both IMUs (IR dead as known). Still COM3, slot 1, J-Link sees
+  it. Card still unmounted (not yet power-cycled).
 - Open: card wedge recovery; DAQ loopback alignment; cradle pogo
   reliability (slot-1 SWD needed a re-seat on 2026-11-17 with A002). Gauge
   silence of 2026-10-21 not seen since.
@@ -65,6 +68,9 @@ when a test changes what we know; the dated history is the audit trail.
   6 LSB RMS (phone music on the desk invisible, metal knocks barely), both
   IMUs lost 13 % of samples to the I2C budget. Sessions 0 to 3 offloaded to
   `~/WeecorderData/f818e387`, card not erased.
+- 2026-11-18 10:15: dock moved to a USB hub on a known-good port. CHECK
+  passes on every sensor incl. IR (swing 476 LSB, emitter back on after the
+  Arduino got a working USB connection, COM5). Still COM4, still v0.1-145.
 
 ## Head boards
 
