@@ -12,10 +12,10 @@ when a test changes what we know; the dated history is the audit trail.
 
 ## Backpacks
 
-| serial | was called | device id / BLE name | BLE address | USB serial (CDC) | firmware | status (2026-11-17) |
+| serial | was called | device id / BLE name | BLE address | USB serial (CDC) | firmware | status (2026-11-18 evening) |
 |---|---|---|---|---|---|---|
-| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-154 | **Bench board** (user, 2026-11-18): first soldering attempt, MCU heat-stressed during a hand reflow; will not go on a bird, faults are logged not chased. Card mounts again after the 2026-11-18 battery power-cycle and recorded a full 321 s session 2 (one re-init and one dropped buffer at the start, clean after). **IR channel dead** (damaged trace). Head IMU did not stream in that session although CHECK at 10:16 saw it; cable probably disturbed in the slot swap. Useful as a second BLE/USB target in dual tests. Docked in slot 2 (no J-Link). |
-| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-154 | Reference board, the one that will go on a bird. **IMU loss fixed and verified**: 322 s session 2026-11-18 on v0.1-154, 0 lost samples and 0 overrun flags on both IMUs, IR in every minute, 0 dropped buffers (`notes/imu_fix_verification_2026-11-18.md`). One card read-back mismatch at 261 s, repaired by re-init with nothing lost (card_fix=1): the SD-NAND displaced-write trigger is still open and now matters. Card holds sessions 0 to 4 (all offloaded to `~/WeecorderData/f818e387`, not erased). Battery leads on a small header (easy power-cycle). Docked in slot 1 (J-Link). |
+| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-154 | **Bench board** (user, 2026-11-18): first soldering attempt, MCU heat-stressed during a hand reflow; will not go on a bird, faults are logged not chased. 2 h stress session 3 on 2026-11-18: 0 dropped buffers, body IMU 1.54 M samples, 53 card re-inits all repaired, 18 channel slips (parser corrects). **IR channel dead** (damaged trace). Head IMU has not streamed since the slot swap (cable). Kept on v0.1-154 as the control for the slip fix. Card holds sessions 0 to 3 (offloaded to `~/WeecorderData/32c62f2c`). Docked in slot 2 (no J-Link). |
+| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-166 | Reference board, the one that will go on a bird. **2 h stress session 5 (2026-11-18, v0.1-154): nothing lost** (0 dropped buffers, 0 lost IMU samples on either IMU, IR decoded every minute), but **8 channel slips** (`notes/stress_test_2026-11-18.md`) and **27 card re-inits**, all repaired, no displaced payload anywhere. v0.1-166 (SAADC END->START through PPI, the slip fix) flashed 16:33, CHECK passes; verification recording started 16:33 to show zero slips. Card displaced-write trigger still open (card-internal; see notes). Card holds sessions 0 to 5 (all offloaded to `~/WeecorderData/f818e387`, not erased). Battery leads on a small header (easy power-cycle). Docked in slot 1 (J-Link). |
 
 ### A001 history
 
@@ -52,6 +52,13 @@ when a test changes what we know; the dated history is the audit trail.
   STATUS showed the audio and IR dc stats swapped; seen once, not chased.
   Sessions 0 to 2 offloaded to `~/WeecorderData/32c62f2c`.
 - User's decision 2026-11-18: A001 is a bench board, not a bird candidate.
+- 2026-11-18 12:43 to 14:44: 2 h stress session 3 alongside A002, still
+  v0.1-154. 0 dropped buffers, 0 overruns; body IMU 1 537 929 samples
+  (211.5 Hz), no head IMU stream; 53 card re-inits, all repaired, payloads
+  intact; channels swapped from 49.8 s on and 17 more times (18 slips, 9
+  swapped stretches, parser corrects). Session 3 offloaded (82 min at
+  0.14 MiB/s). Stays on v0.1-154 as the control board for the slip fix.
+  16:33: second 3 h session started alongside A002's v0.1-166 verification.
 - Open: card wedge recovery; DAQ loopback alignment; cradle pogo
   reliability (slot-1 SWD needed a re-seat on 2026-11-17 with A002). Gauge
   silence of 2026-10-21 not seen since.
@@ -91,6 +98,19 @@ when a test changes what we know; the dated history is the audit trail.
   minute; 0 dropped buffers. One chunk-header read-back mismatch at 261 s
   (sector 227866, zeros), card re-init, nothing lost. Sessions 0 to 4
   offloaded, card not erased.
+- 2026-11-18 12:43 to 14:44: 2 h stress session 5 under the emitter, nobody
+  in the lab, RTT captured (`notes/stress_test_2026-11-18.md`). 19 566
+  audio buffers and 0 dropped; head 1 514 572 and body 1 524 717 IMU
+  samples, 0 lost, 0 overrun flags; IR 22 741 frames, every minute. 27 card
+  re-inits (one per 4.5 min, clustered, random sectors), every one
+  repaired, no displaced payload in a sector scan. 8 SAADC channel slips
+  (4 swapped stretches), so the slip is not an A001 quirk. Battery 100 %
+  docked. Session 5 offloaded (82 min).
+- 2026-11-18 16:08: flashed v0.1-162 (slip fix). CHECK timed out twice:
+  the no-buffer path stopped the sample timer under the CHECK's third
+  buffer. 16:33: flashed v0.1-166 with the fix; UICR correct, CHECK passes
+  on every sensor (IR swing 470 LSB, both IMUs). Verification recording
+  started 16:33 (planned 3 h, STOP 19:35) with RTT.
 
 ## Head boards
 

@@ -52,9 +52,13 @@ it twice** (`check: capture timed out`): the CHECK capture hands out
 exactly three buffers, the BUF_REQ after the last START finds none, and
 the new no-buffer path stopped the sample timer at once, freezing the
 third buffer mid-fill. Recording would not have hit this (the pool never
-returns NULL while recording). Fixed in e7d39aa (v0.1-165): only the
-END->START PPI link is unhooked there; the current buffer runs to END and
-nrfx finishes cleanly as before.
+returns NULL while recording). Fixed in e7d39aa, released as v0.1-166:
+only the END->START PPI link is unhooked there; the current buffer runs to
+END and nrfx finishes cleanly as before. Flashed to A002 at 16:33, UICR
+read back correct, CHECK passes on every sensor (IR swing 470 LSB, body
+148 and head 167 IMU samples in the window). Verification recording
+started 16:33 on both boards (A001 still on v0.1-154 as the control),
+planned 3 h; result appended below when it is in.
 
 ## Card: 27 displaced writes on A002 in 2 h, none left a trace
 
