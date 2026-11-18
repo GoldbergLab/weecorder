@@ -83,7 +83,13 @@ class Emitter:
         s.open()
         self.ser = s
         self.port = port
+        # Opening the port puts a glitch byte on the Arduino's receive line (seen on
+        # the lab's Uno); a bare newline ends that garbage line (the sketch answers
+        # "ERR unknown" or nothing) before the first real command.
         time.sleep(0.05)
+        self.ser.write(b"\n")
+        self.ser.flush()
+        time.sleep(0.1)
         self.ser.reset_input_buffer()
 
     def close(self):

@@ -105,4 +105,16 @@ No serial scheme yet; two exist. Add one (`H001`, ...) if more get built.
 
 One dock (rev 0.2 board), J-Link EDU serial 261012459 on slot 1. Slot-1
 SWD pogo contact is marginal: re-seat the backpack if `nrfutil device
-device-info` fails while USB on the same slot works.
+device-info` fails while USB on the same slot works. Since 2026-11-18 the
+dock and the emitter's Arduino hang off a USB hub on a known-good port.
+
+## IR sync emitter
+
+Arduino Uno (USB VID 2A03, enumerates as COM5 on the lab PC), 9 V supply,
+driving the IR light board about 2 ft above the dock. Sketch
+`firmware/sync_emitter/sync_emitter.ino` v2 with serial control (ID,
+STATUS, START, STOP at 115200 baud) uploaded 2026-11-18 with arduino-cli
+(`~/arduino-tools`); it still starts by itself at power-up. Control with
+`host/weecorder_emitter.py` or the GUI's IR sync tab, both of which open
+the port without resetting the board. Anything else that opens COM5
+(Arduino IDE serial monitor) resets it and the frame counter restarts at 0.

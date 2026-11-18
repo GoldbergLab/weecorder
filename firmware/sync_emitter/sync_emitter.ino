@@ -238,12 +238,17 @@ static void handle_line(void) {
   line_overflow = false;
 }
 
-// One byte per loop() pass: a few microseconds, never a wait.
+// One byte per loop() pass: a few microseconds, never a wait. Bytes outside
+// printable ASCII are dropped: opening the port puts a glitch byte on the
+// line (seen on the lab's Uno), which would otherwise poison the first
+// command after every open.
 static void poll_serial(void) {
   if (!Serial.available()) return;
   int c = Serial.read();
   if (c == '\n' || c == '\r') {
     handle_line();
+  } else if (c < 0x20 || c > 0x7E) {
+    // noise: ignore
   } else if (line_len < LINE_MAX) {
     line[line_len++] = (char)c;
   } else {
