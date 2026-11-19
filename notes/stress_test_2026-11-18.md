@@ -115,6 +115,14 @@ day). Firmware needs a bounded recovery: cap the re-init at a few attempts,
 then stop the session cleanly (or keep acquiring and drop with a counter)
 instead of blocking the writer forever.
 
+The card directory nevertheless lists session 4 (70 120 sectors, 34.2 MiB),
+offloaded and parsed at 21:45: 371.0 s of data, 998 audio buffers, 0
+sequence gaps, body IMU 78 396 samples, no head IMU, no IR (dead channel),
+one channel slip at 1.9 s (180 of 998 buffers swapped, parser corrects),
+sector scan clean. The file simply ends where the writer stalled, so the
+2.5 h of acquisition after that point is gone, as expected. (v0.1-154, so
+the slip is the known defect, not a regression.)
+
 Separately, A001 was not charging in slot 2 all day: SoC 89 % after the
 morning power-cycle, 86 % at 14:44, 78.8 % at 17:02, 36.1 % at 19:03
 (3608 mV), then "device not found" over BLE at 19:33 and absent from USB
