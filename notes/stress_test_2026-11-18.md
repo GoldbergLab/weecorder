@@ -68,10 +68,29 @@ Same setup, nobody in the lab, STATUS polled every 30 min, RTT on A002
 overruns, finalized cleanly on STOP. Every one of the seven STATUS polls
 had `ir_rms` 233 to 235 on the IR channel and `audio_rms` 37 to 56 on the
 audio channel: the orientation never changed during the session, where the
-v0.1-154 polls of the 2 h session had traded places three times. The
-parser's slip count on the offloaded file is the real verdict (appended
-below when the 2 h offload is done). Head IMU streamed throughout
-(`head_imu` present in every poll), `imu_ovr=0`, battery 100 % docked.
+v0.1-154 polls of the 2 h session had traded places three times. Head IMU
+streamed throughout (`head_imu` present in every poll), `imu_ovr=0`,
+battery 100 % docked.
+
+The offloaded file (`weec_f818e387_s006.wee`, 1029.5 MiB, 2 h 2 min at
+0.14 MiB/s) parsed with `host/weecorder_parse.py` from 929fc36:
+
+| | A002 session 6, v0.1-166 |
+|---|---|
+| duration | 10 986.3 s |
+| SAADC buffers | 29 556, 0 dropped, 0 sequence gaps, 0 damaged headers |
+| **channel slips** | **0 in 29 556 buffer turnovers** (all 29 556 decidable, 0 swapped) |
+| head IMU | 2 287 932 samples (208.3 Hz), 0 lost, 0 overrun or partial chunks |
+| body IMU | 2 303 255 samples (209.7 Hz), 0 lost, 0 overrun or partial chunks |
+| IR sync | 34 354 frames decoded of 34 332 expected, 100 % of minutes, longest gap 0.4 s |
+| sector scan | 1 891 584 audio sectors, 0 mic-zero sector starts, 0 unknown IMU tags, 0 seq gaps |
+| card re-inits | 20, all repaired, no trace in the file |
+
+**The slip fix is verified.** v0.1-154 slipped 8 times in 19 566 turnovers
+on this board (1 in 2400); v0.1-166 slipped 0 times in 29 556. With the
+old rate the expected count was 12 and the chance of seeing none is below
+one in 100 000. Together with the 2 h session this is 5 h of A002
+recording today with nothing lost on any stream.
 
 Card: 20 re-inits in 3 h (one per 9.2 min, versus one per 4.5 min in the
 2 h session), all repaired, `card_bad=0`, recovery 45 to 56 ms as before.
