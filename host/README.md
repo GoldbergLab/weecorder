@@ -25,7 +25,7 @@ python -m weecorder_gui        # from this directory, or double-click run_gui.cm
   IDENT. Commands go to all selected rows, one at a time.
 - **Data tab**: query the sessions on a docked backpack (this finalizes a
   recording session and puts the backpack in offload mode; from firmware
-  v0.1-170 it reboots to idle by itself 60 s after the last command, older
+  v0.1-172 it reboots to idle by itself 60 s after the last command, older
   builds stay in offload mode until undocked or sent REBOOT),
   offload selected or all sessions to
   `<data root>/<device id>/<start time>_sNNN/raw/*.wee`, optionally parse
