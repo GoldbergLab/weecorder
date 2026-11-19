@@ -113,8 +113,9 @@ int app_request_stop(void)
 
 /*
  * Docked and the host has spoken: stop whatever is running and let the USB
- * service own the card. OFFLOAD is terminal; undocking (VBUS removed)
- * reboots the device back to IDLE (usb_offload.c).
+ * service own the card. OFFLOAD is terminal; undocking (VBUS removed) or
+ * 60 s without a host command reboots the device back to IDLE
+ * (usb_offload.c).
  */
 void app_enter_offload(void)
 {

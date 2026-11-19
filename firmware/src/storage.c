@@ -55,7 +55,12 @@ static bool session_open;
 static uint8_t sector_buf[SECTOR_SIZE] __aligned(4);
 static uint8_t verify_buf[SECTOR_SIZE] __aligned(4);
 static uint32_t write_faults;   /* sectors that read back wrong even after a card re-init */
-static uint32_t card_reinits;   /* card re-inits forced by a read-back mismatch */
+static uint32_t card_reinits;   /* chunk headers that read back wrong and were repaired
+                                 * (STATUS card_fix=); the RTT log says how: rewrite
+                                 * alone or rewrite after a card re-init */
+static uint32_t card_rewrites_only; /* ... of which a plain rewrite fixed, no re-init */
+static uint32_t slow_writes;    /* chunk writes over SLOW_WRITE_MS (hidden driver retries?) */
+#define SLOW_WRITE_MS 100
 static struct superblock sb;
 static struct session_header session_hdr;
 static uint32_t session_index;
@@ -98,8 +103,7 @@ static bool sector_matches(uint32_t sector, const uint8_t *expect, size_t n)
 
 static void card_reinit(void)
 {
-    card_reinits++;
-    LOG_ERR("card re-init #%u", card_reinits);
+    LOG_ERR("card re-init");
     (void)disk_access_ioctl(DISK_NAME, DISK_IOCTL_CTRL_DEINIT, NULL);
     k_msleep(10);
     if (disk_access_ioctl(DISK_NAME, DISK_IOCTL_CTRL_INIT, NULL) != 0) {
@@ -121,6 +125,7 @@ static enum wee_err write_sector_verified(uint32_t sector, const char *what)
         LOG_ERR("%s at sector %u read back wrong (word0 %08x, wrote %08x)", what, sector,
                 *(uint32_t *)verify_buf, *(uint32_t *)sector_buf);
         if (attempt == 0) {
+            card_reinits++;
             card_reinit();
         }
     }
@@ -433,6 +438,48 @@ static void update_directory(void)
 }
 
 /*
+ * Diagnostic probes after a chunk header read back wrong, before anything is
+ * rewritten. They separate three stories that the plain mismatch cannot:
+ *   - a stale read: the header appears on a re-read a millisecond later
+ *     (the card served the read from NAND while the write sat in its cache);
+ *   - a displaced write: the header magic sits at N+1;
+ *   - a lost write: zeros at N, nothing at N+1 or after the payload.
+ * Results go to the RTT log only; the recording is not affected beyond the
+ * few milliseconds the reads take.
+ */
+static void probe_mismatch(uint32_t sector, uint32_t payload_sectors)
+{
+    for (int i = 1; i <= 3; i++) {
+        k_msleep(1);
+        if (disk_access_read(DISK_NAME, verify_buf, sector, 1) != 0) {
+            LOG_ERR("probe: re-read %d of sector %u failed", i, sector);
+            return;
+        }
+        uint32_t w = *(uint32_t *)verify_buf;
+
+        LOG_ERR("probe: re-read %d of sector %u: word0 %08x%s", i, sector, w,
+                w == CHUNK_MAGIC ? " = header present, stale read" : "");
+        if (w == CHUNK_MAGIC) {
+            break;
+        }
+    }
+
+    const uint32_t where[2] = { sector + 1, sector + 1 + payload_sectors };
+    const char *const name[2] = { "N+1 (first payload sector)", "sector after the payload" };
+
+    for (int i = 0; i < 2; i++) {
+        if (disk_access_read(DISK_NAME, verify_buf, where[i], 1) != 0) {
+            LOG_ERR("probe: read of %s %u failed", name[i], where[i]);
+            continue;
+        }
+        uint32_t w = *(uint32_t *)verify_buf;
+
+        LOG_ERR("probe: %s %u: word0 %08x%s", name[i], where[i], w,
+                w == CHUNK_MAGIC ? " = header displaced here" : "");
+    }
+}
+
+/*
  * One chunk on the card = a header sector describing the payload, then the
  * payload sectors. SAADC payloads are always a whole 32 KB buffer; IMU
  * payloads are whatever the drain produced, padded to IMU_CHUNK_SECTORS.
@@ -461,18 +508,44 @@ static void write_chunk(const struct write_item *it)
     memset(sector_buf, 0, SECTOR_SIZE);
     memcpy(sector_buf, &hdr, sizeof(hdr));
     /* Header, payload, then read the header back (see write_sector_verified):
-     * a displaced write shows up here as a zero magic word one sector early. */
-    for (int attempt = 0; attempt < 2; attempt++) {
+     * a displaced write shows up here as a zero magic word one sector early.
+     *
+     * Recovery ladder (2026-11-19, diagnostic; notes/stress_test_2026-11-18.md):
+     * attempt 0 is the write itself; on a mismatch, probe the card, then
+     * attempt 1 is a plain rewrite; if that also reads back wrong, re-init
+     * the card and write a third time. Until 2026-11-18 the first mismatch
+     * went straight to a re-init, which left open whether CMD0 was needed. */
+    for (int attempt = 0; attempt < 3; attempt++) {
+        int64_t t0 = k_uptime_get();
+
         if (disk_access_write(DISK_NAME, sector_buf, next_data_sector, 1) != 0 ||
             disk_access_write(DISK_NAME, it->data, next_data_sector + 1, payload_sectors) != 0) {
             leds_fatal(WEE_WRITE_ERR);
         }
+
+        uint32_t dt = (uint32_t)(k_uptime_get() - t0);
+
+        if (dt > SLOW_WRITE_MS) {
+            slow_writes++;
+            LOG_WRN("slow chunk write: %u ms at sector %u (attempt %d, %u sectors)", dt,
+                    next_data_sector, attempt, 1 + payload_sectors);
+        }
         if (sector_matches(next_data_sector, sector_buf, sizeof(hdr))) {
+            if (attempt == 1) {
+                card_rewrites_only++;
+                LOG_ERR("chunk header at sector %u fixed by rewrite alone (no re-init), #%u",
+                        next_data_sector, card_rewrites_only);
+            } else if (attempt == 2) {
+                LOG_ERR("chunk header at sector %u fixed after card re-init", next_data_sector);
+            }
             break;
         }
-        LOG_ERR("chunk header at sector %u read back wrong (word0 %08x)", next_data_sector,
-                *(uint32_t *)verify_buf);
+        LOG_ERR("chunk header at sector %u read back wrong (word0 %08x), attempt %d",
+                next_data_sector, *(uint32_t *)verify_buf, attempt);
         if (attempt == 0) {
+            card_reinits++; /* STATUS card_fix=: mismatch events, however repaired */
+            probe_mismatch(next_data_sector, payload_sectors);
+        } else if (attempt == 1) {
             card_reinit();
         } else {
             write_faults++;
@@ -531,6 +604,8 @@ void storage_run(void)
     LOG_INF("session %u finalized: %u sectors, %u audio chunks, %u IMU chunks, %u overruns",
             session_index, sb.sessions[session_index].length_sectors,
             saadc_chunks, imu_chunks, overruns);
+    LOG_INF("card: %u header mismatches (%u fixed by rewrite alone), %u faults, %u slow writes",
+            card_reinits, card_rewrites_only, write_faults, slow_writes);
     k_sem_give(&finalize_done_sem);
 }
 

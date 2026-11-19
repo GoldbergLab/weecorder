@@ -15,6 +15,10 @@
  *                             (count clamped to 64 sectors = 32 KiB)
  *   ERASE                  -> clears the session directory, replies "OK"
  * Unknown commands reply "ERR". Host-side counterpart: host/weecorder_offload.py
+ *
+ * Leaving offload mode: the device reboots to IDLE when USB power goes
+ * (undocked), 60 s after the last host command (so the host need not say
+ * goodbye), or on the BLE REBOOT command.
  */
 int usb_offload_init(void);
 

@@ -11,8 +11,10 @@
  *   IDLE ---CHECK (BLE cmd)-------------> CHECK      (capture ~1.1 s, stream
  *                                                     it over BLE, back to IDLE)
  *   RECORDING ---STOP (BLE cmd)---------> IDLE       (session finalized)
- *   any state ---first USB command------> OFFLOAD    (terminal; a reboot on
- *                                                     USB unplug returns to IDLE)
+ *   any state ---first USB command------> OFFLOAD    (terminal; a reboot on USB
+ *                                                     unplug, after 60 s without a
+ *                                                     host command, or on BLE
+ *                                                     REBOOT returns to IDLE)
  */
 enum app_state {
     APP_IDLE,

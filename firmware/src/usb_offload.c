@@ -12,7 +12,8 @@
  * finalizes the session and switches the device to OFFLOAD (main.c). From
  * then on the card is served read-only by sector number; the host parser
  * reassembles sessions from the superblock it reads first. Unplugging
- * (VBUS removed) in OFFLOAD reboots the device to a clean IDLE.
+ * (VBUS removed) in OFFLOAD reboots the device to a clean IDLE, and so does
+ * 60 s without a host command (OFFLOAD_IDLE_TIMEOUT below).
  */
 #include "usb_offload.h"
 #include "app.h"
@@ -201,6 +202,27 @@ static void handle_read(const char *args)
     send(crc_le, sizeof(crc_le));
 }
 
+/* OFFLOAD is left by a reboot. Undocking does it at once (VBUS callback
+ * below); a docked board does it after this long without a host command,
+ * so a finished download, a crashed host tool or a stray program that
+ * opened the COM port no longer leaves the board stuck until someone sends
+ * REBOOT over BLE. The host tool sends a READ every quarter second during
+ * a download, so the margin is wide. The timer is (re)armed after each
+ * command completes, so a long ERASE cannot be cut short. */
+#define OFFLOAD_IDLE_TIMEOUT K_SECONDS(60)
+
+static void offload_idle_expired(struct k_work *work)
+{
+    ARG_UNUSED(work);
+    if (app_state_get() == APP_OFFLOAD) {
+        LOG_INF("no host command for 60 s, leaving offload mode (reboot)");
+        k_msleep(20); /* let the log line out over RTT */
+        sys_reboot(SYS_REBOOT_COLD);
+    }
+}
+
+static K_WORK_DELAYABLE_DEFINE(offload_idle_work, offload_idle_expired);
+
 static void offload_thread_fn(void *a, void *b, void *c)
 {
     char line[64];
@@ -209,6 +231,7 @@ static void offload_thread_fn(void *a, void *b, void *c)
     while (1) {
         read_line(line, sizeof(line));
         ensure_stopped();
+        k_work_cancel_delayable(&offload_idle_work);
 
         if (strcmp(line, "INFO") == 0) {
             handle_info();
@@ -223,6 +246,7 @@ static void offload_thread_fn(void *a, void *b, void *c)
         } else {
             send_str("ERR\n");
         }
+        k_work_reschedule(&offload_idle_work, OFFLOAD_IDLE_TIMEOUT);
     }
 }
 

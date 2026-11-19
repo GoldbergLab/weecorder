@@ -172,7 +172,7 @@ performs them, so every entry and exit sequence runs in one place.
 | RECORDING | `STOP` (BLE) | IMU stop; SAADC stop; writer drains its queue; directory and session header finalized; AFE off | IDLE |
 | RECORDING | first USB command (docked) | IMU stop; SAADC stop; finalize as for STOP; serve the disk | OFFLOAD |
 | IDLE or CHECK | first USB command | a running check finishes (and returns to the caller) first; serve the disk | OFFLOAD |
-| OFFLOAD | USB VBUS removed | cold reboot | IDLE (via reset) |
+| OFFLOAD | USB VBUS removed, or 60 s without a host command, or BLE `REBOOT` | cold reboot | IDLE (via reset) |
 | RECORDING | writer stalls (card busy) | oldest unwritten buffer is reused, overrun counter incremented, amber warning latched; recording continues | RECORDING |
 | any | card write failure, disk full, SAADC/timer init failure | halt, blink the `enum wee_err` code | FATAL |
 
