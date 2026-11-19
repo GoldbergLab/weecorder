@@ -58,7 +58,52 @@ END and nrfx finishes cleanly as before. Flashed to A002 at 16:33, UICR
 read back correct, CHECK passes on every sensor (IR swing 470 LSB, body
 148 and head 167 IMU samples in the window). Verification recording
 started 16:33 on both boards (A001 still on v0.1-154 as the control),
-planned 3 h; result appended below when it is in.
+planned 3 h; result in the next section.
+
+## v0.1-166 verification: 3 h on A002, 16:32:25 to 19:35:29
+
+Same setup, nobody in the lab, STATUS polled every 30 min, RTT on A002
+(`notes/rtt_a002_v166_2026-11-18.txt`). A002 session 6: 10 987 s,
+2 108 360 sectors (1.0 GiB), 29 556 audio chunks, 37 444 IMU chunks, 0
+overruns, finalized cleanly on STOP. Every one of the seven STATUS polls
+had `ir_rms` 233 to 235 on the IR channel and `audio_rms` 37 to 56 on the
+audio channel: the orientation never changed during the session, where the
+v0.1-154 polls of the 2 h session had traded places three times. The
+parser's slip count on the offloaded file is the real verdict (appended
+below when the 2 h offload is done). Head IMU streamed throughout
+(`head_imu` present in every poll), `imu_ovr=0`, battery 100 % docked.
+
+Card: 20 re-inits in 3 h (one per 9.2 min, versus one per 4.5 min in the
+2 h session), all repaired, `card_bad=0`, recovery 45 to 56 ms as before.
+Same clustering (gaps 7 s to 37 min), same lack of any alignment in the
+sector addresses. So the slip fix changed nothing on the card side, as
+expected, and the rate varies by a factor of two between sessions on the
+same board.
+
+### A001 wedged again, then went dark
+
+A001 (control, v0.1-154, slot 2) reproduced the 2026-11-17 card wedge.
+Its first STATUS at 17:02 (1906 s into the session) already showed the
+writer stalled: `written_mib=35`, `imu_chunks=1092`, `card_fix=3`, and
+`overruns` climbing (3813, then 8686, 13 546, 18 403, 23 266 at the later
+polls) while `imu_ovr` climbed in step. 35 MiB at the 95 KB/s stream rate
+puts the stall at about 380 s after START, right after the third card
+re-init: the re-init failed, the writer blocked in the card driver, and
+acquisition kept running into full buffers for the next 2.5 hours. That is
+the unbounded-recovery hole listed as open in the card section, now seen
+twice on A001 and never on A002 (73 successful re-inits on A002 over the
+day). Firmware needs a bounded recovery: cap the re-init at a few attempts,
+then stop the session cleanly (or keep acquiring and drop with a counter)
+instead of blocking the writer forever.
+
+Separately, A001 was not charging in slot 2 all day: SoC 89 % after the
+morning power-cycle, 86 % at 14:44, 78.8 % at 17:02, 36.1 % at 19:03
+(3608 mV), then "device not found" over BLE at 19:33 and absent from USB
+(COM3 gone) at 19:36. Either slot 2's VBUS pogo is not making contact or
+the charger's safety timer tripped (the 6-hour timer stall of
+2026-10-21). The board is unreachable until someone in the lab
+disconnects and reconnects its battery; session 4 (the wedged one) is on
+its card for the record. A002 in slot 1 charged normally (4218 mV, 100 %).
 
 ## Card: 27 displaced writes on A002 in 2 h, none left a trace
 
@@ -98,9 +143,26 @@ argues against a single bad joint.
 
 Still open: whether the recovery can fail (A001 wedged on 2026-11-17 with
 `card_fix=6` and a card that then failed CMD0 until a battery
-power-cycle); bounded recovery in firmware so a wedging card cannot stall
-the writer; the rate undocked (no charger noise) once A002 records off the
-dock.
+power-cycle, and again in the evening session below); bounded recovery in
+firmware so a wedging card cannot stall the writer; the rate undocked (no
+charger noise) once A002 records off the dock.
+
+Alternatives to a card-internal cause, worked out on the evening of the
+18th (none excluded yet): (1) a stale read rather than a lost write, if
+the card serves the read of the header sector from NAND while the
+single-sector write still sits in its write cache; (2) Zephyr's SPI SD
+driver samples one byte after the data response to decide the card is not
+busy, and the SD spec allows the card up to one byte before it asserts
+busy, so a host can run ahead of a programming card (upstream main has the
+same code); (3) the card merging the one-sector header write with the
+64-sector payload write that follows it within microseconds. Also, the
+driver retries a CRC-rejected block up to three times and logs that only
+at debug level, so "no refused writes" is not something the INF-level RTT
+log can show. Diagnostic for the next long run: on a mismatch, re-read the
+sector a few times and read N+1 before re-initialising, and raise the sd
+and sdhc log level. Structural fix that sidesteps (2) and (3): put the
+header in a sector reserved at the front of each buffer and write header
+plus payload as one 65-sector multi-block write, no CMD24 in the hot path.
 
 ## Other observations
 

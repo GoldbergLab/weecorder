@@ -14,8 +14,8 @@ when a test changes what we know; the dated history is the audit trail.
 
 | serial | was called | device id / BLE name | BLE address | USB serial (CDC) | firmware | status (2026-11-18 evening) |
 |---|---|---|---|---|---|---|
-| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-154 | **Bench board** (user, 2026-11-18): first soldering attempt, MCU heat-stressed during a hand reflow; will not go on a bird, faults are logged not chased. 2 h stress session 3 on 2026-11-18: 0 dropped buffers, body IMU 1.54 M samples, 53 card re-inits all repaired, 18 channel slips (parser corrects). **IR channel dead** (damaged trace). Head IMU has not streamed since the slot swap (cable). Kept on v0.1-154 as the control for the slip fix. Card holds sessions 0 to 3 (offloaded to `~/WeecorderData/32c62f2c`). Docked in slot 2 (no J-Link). |
-| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-166 | Reference board, the one that will go on a bird. **2 h stress session 5 (2026-11-18, v0.1-154): nothing lost** (0 dropped buffers, 0 lost IMU samples on either IMU, IR decoded every minute), but **8 channel slips** (`notes/stress_test_2026-11-18.md`) and **27 card re-inits**, all repaired, no displaced payload anywhere. v0.1-166 (SAADC END->START through PPI, the slip fix) flashed 16:33, CHECK passes; verification recording started 16:33 to show zero slips. Card displaced-write trigger still open (card-internal; see notes). Card holds sessions 0 to 5 (all offloaded to `~/WeecorderData/f818e387`, not erased). Battery leads on a small header (easy power-cycle). Docked in slot 1 (J-Link). |
+| **A001** | board #1, "first backpack" | `32c62f2c` / WEEC-32c62f2c | EC:EA:23:CA:68:E4 | B59905C432C62F2C | v0.1-154 | **Bench board** (user, 2026-11-18): first soldering attempt, MCU heat-stressed during a hand reflow; will not go on a bird, faults are logged not chased. **Unreachable since 2026-11-18 19:33** (no BLE, no USB): battery ran down in slot 2 all day (89 % to 36 % at 19:03, never charged there), needs a battery disconnect/reconnect. **Card wedge reproduced** in the evening session 4 (writer stalled after the third re-init at about 380 s, overruns climbed for 2.5 h) as on 2026-11-17. 2 h stress session 3: 0 dropped buffers, body IMU 1.54 M samples, 53 card re-inits all repaired, 18 channel slips (parser corrects). **IR channel dead** (damaged trace). Head IMU has not streamed since the slot swap (cable). On v0.1-154 (control for the slip fix). Card holds sessions 0 to 4 (0 to 3 offloaded to `~/WeecorderData/32c62f2c`; 4 is the wedged one, not offloaded). Docked in slot 2 (no J-Link). |
+| **A002** | board #2, "second backpack" | `f818e387` / WEEC-f818e387 | DC:59:EF:01:F0:A8 | 0865B6FAF818E387 | v0.1-166 | Reference board, the one that will go on a bird. **2 h stress session 5 (2026-11-18, v0.1-154): nothing lost** (0 dropped buffers, 0 lost IMU samples on either IMU, IR decoded every minute), but **8 channel slips** (`notes/stress_test_2026-11-18.md`) and **27 card re-inits**, all repaired, no displaced payload anywhere. v0.1-166 (SAADC END->START through PPI, the slip fix) flashed 16:33, CHECK passes; **3 h verification session 6 (16:32 to 19:35): 0 overruns, 0 IMU overruns, 1.0 GiB finalized cleanly, channel orientation unchanged at all seven polls, 20 card re-inits all repaired** (parser slip count pending the offload, running 19:37 to about 21:40). Card displaced-write trigger still open (see notes for the candidate list). Card holds sessions 0 to 6 (0 to 5 offloaded to `~/WeecorderData/f818e387`, 6 in progress, not erased). Battery leads on a small header (easy power-cycle). Docked in slot 1 (J-Link). |
 
 ### A001 history
 
@@ -59,7 +59,15 @@ when a test changes what we know; the dated history is the audit trail.
   swapped stretches, parser corrects). Session 3 offloaded (82 min at
   0.14 MiB/s). Stays on v0.1-154 as the control board for the slip fix.
   16:33: second 3 h session started alongside A002's v0.1-166 verification.
-- Open: card wedge recovery; DAQ loopback alignment; cradle pogo
+- 2026-11-18 16:32 to 19:35: session 4 (control for the slip fix) **wedged
+  at about 380 s** after the third card re-init: `written_mib` frozen at
+  35, `imu_chunks` at 1092, `overruns` and `imu_ovr` climbing at every
+  poll for 2.5 h. Second wedge on this board (first 2026-11-17). Battery
+  fell from 78.8 % (17:02) to 36.1 % (19:03, 3608 mV) while docked in
+  slot 2, so slot 2 was not charging; 19:33 BLE "not found", 19:36 COM3
+  gone. Needs a battery disconnect/reconnect; session 4 still on the card.
+- Open: card wedge recovery (bounded re-init in firmware, now urgent);
+  slot-2 charging; DAQ loopback alignment; cradle pogo
   reliability (slot-1 SWD needed a re-seat on 2026-11-17 with A002). Gauge
   silence of 2026-10-21 not seen since.
 
@@ -111,6 +119,12 @@ when a test changes what we know; the dated history is the audit trail.
   buffer. 16:33: flashed v0.1-166 with the fix; UICR correct, CHECK passes
   on every sensor (IR swing 470 LSB, both IMUs). Verification recording
   started 16:33 (planned 3 h, STOP 19:35) with RTT.
+- 2026-11-18 16:32 to 19:35: 3 h verification session 6 on v0.1-166
+  (`notes/stress_test_2026-11-18.md`). 2 108 360 sectors, 29 556 audio and
+  37 444 IMU chunks, 0 overruns, 0 IMU overruns, finalized cleanly; IR on
+  the IR channel at every poll (no visible slip, parser verdict pending
+  the offload); 20 card re-inits, all repaired. Battery 100 % docked in
+  slot 1. Offload of session 6 started 19:37 (about 2 h).
 
 ## Head boards
 
