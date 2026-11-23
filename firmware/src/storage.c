@@ -14,6 +14,7 @@
 #include "leds.h"
 #include "stats.h"
 
+#include <errno.h>
 #include <string.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
@@ -60,6 +61,9 @@ static uint32_t card_reinits;   /* chunk headers that read back wrong and were r
                                  * alone or rewrite after a card re-init */
 static uint32_t card_rewrites_only; /* ... of which a plain rewrite fixed, no re-init */
 static uint32_t slow_writes;    /* chunk writes over SLOW_WRITE_MS (hidden driver retries?) */
+static uint32_t card_recoveries; /* refused writes that a re-init brought back (write_recovering) */
+static bool card_dead;          /* a write stayed refused through the recovery ladder: the
+                                 * session was ended, START is refused until a reboot */
 #define SLOW_WRITE_MS 100
 static struct superblock sb;
 static struct session_header session_hdr;
@@ -111,12 +115,51 @@ static void card_reinit(void)
     }
 }
 
+/*
+ * disk_access_write with bounded recovery. A refused write (the driver gave
+ * up after its own retries, or the card has stopped answering) used to end
+ * in leds_fatal(): the main thread blinked forever while acquisition kept
+ * running into full buffers and STATUS still said "recording" (A001 on
+ * 2026-11-17 and 2026-11-18, the "wedge"). Now: re-init the card and retry
+ * up to three times with growing pauses; if the write still fails, mark the
+ * card dead and end the session cleanly (storage_run returns, main.c stops
+ * acquisition, STATUS shows card_dead=1, START is refused until a reboot).
+ * Everything up to the last periodic directory update stays readable.
+ */
+static int write_recovering(const void *buf, uint32_t sector, uint32_t count)
+{
+    static const uint32_t pause_ms[] = { 10, 100, 500 };
+
+    if (card_dead) {
+        return -EIO;
+    }
+    if (disk_access_write(DISK_NAME, buf, sector, count) == 0) {
+        return 0;
+    }
+    for (int i = 0; i < ARRAY_SIZE(pause_ms); i++) {
+        LOG_ERR("write of %u sectors at %u refused; card recovery %d of %d", count, sector,
+                i + 1, (int)ARRAY_SIZE(pause_ms));
+        k_msleep(pause_ms[i]);
+        card_reinit();
+        if (disk_access_write(DISK_NAME, buf, sector, count) == 0) {
+            card_recoveries++;
+            LOG_ERR("card recovered (#%u)", card_recoveries);
+            return 0;
+        }
+    }
+    card_dead = true;
+    finalize_requested = true;
+    leds_warn();
+    LOG_ERR("card unresponsive after %d re-inits; ending the session", (int)ARRAY_SIZE(pause_ms));
+    return -EIO;
+}
+
 /* Write sector_buf to `sector` and read it back; on a mismatch re-init the
  * card and try once more. Only a refused write is an error. */
 static enum wee_err write_sector_verified(uint32_t sector, const char *what)
 {
     for (int attempt = 0; attempt < 2; attempt++) {
-        if (disk_access_write(DISK_NAME, sector_buf, sector, 1) != 0) {
+        if (write_recovering(sector_buf, sector, 1) != 0) {
             return WEE_WRITE_ERR;
         }
         if (sector_matches(sector, sector_buf, SECTOR_SIZE)) {
@@ -180,7 +223,12 @@ enum wee_err storage_mount(void)
 
 bool storage_ready(void)
 {
-    return mounted;
+    return mounted && !card_dead;
+}
+
+bool storage_card_dead(void)
+{
+    return card_dead;
 }
 
 enum wee_err storage_session_open(const struct session_info *info)
@@ -430,7 +478,8 @@ static void update_directory(void)
     sb.sessions[session_index].length_sectors =
         next_data_sector - (sb.sessions[session_index].start_sector + 1);
     if (write_superblock() != WEE_OK) {
-        leds_fatal(WEE_WRITE_ERR);
+        LOG_ERR("superblock write refused"); /* write_recovering has ended the session */
+        return;
     }
     if (write_session_header() != WEE_OK) {
         LOG_ERR("session header write refused");
@@ -502,6 +551,9 @@ static void write_chunk(const struct write_item *it)
         .imu_timestamp = it->imu_timestamp,
     };
 
+    if (card_dead) {
+        return; /* storage_run is on its way out */
+    }
     if (next_data_sector + 1 + payload_sectors > disk_sector_count) {
         leds_fatal(WEE_FILE_ERR); /* disk full */
     }
@@ -518,9 +570,9 @@ static void write_chunk(const struct write_item *it)
     for (int attempt = 0; attempt < 3; attempt++) {
         int64_t t0 = k_uptime_get();
 
-        if (disk_access_write(DISK_NAME, sector_buf, next_data_sector, 1) != 0 ||
-            disk_access_write(DISK_NAME, it->data, next_data_sector + 1, payload_sectors) != 0) {
-            leds_fatal(WEE_WRITE_ERR);
+        if (write_recovering(sector_buf, next_data_sector, 1) != 0 ||
+            write_recovering(it->data, next_data_sector + 1, payload_sectors) != 0) {
+            return; /* card dead: this chunk is lost, the session is ending */
         }
 
         uint32_t dt = (uint32_t)(k_uptime_get() - t0);
@@ -589,6 +641,9 @@ void storage_run(void)
         }
 
         items_written++;
+        if (card_dead) {
+            break; /* the card stopped answering; leave the queue, end the session */
+        }
         if (items_written % SB_UPDATE_PERIOD_ITEMS == 0) {
             update_directory();
         }
@@ -599,13 +654,21 @@ void storage_run(void)
         }
     }
 
-    update_directory();
+    if (card_dead) {
+        LOG_ERR("session %u aborted: card unresponsive; directory left at its last update "
+                "(%u sectors), %u audio chunks, %u IMU chunks, %u overruns",
+                session_index, sb.sessions[session_index].length_sectors,
+                saadc_chunks, imu_chunks, overruns);
+    } else {
+        update_directory();
+        LOG_INF("session %u finalized: %u sectors, %u audio chunks, %u IMU chunks, %u overruns",
+                session_index, sb.sessions[session_index].length_sectors,
+                saadc_chunks, imu_chunks, overruns);
+    }
     session_open = false;
-    LOG_INF("session %u finalized: %u sectors, %u audio chunks, %u IMU chunks, %u overruns",
-            session_index, sb.sessions[session_index].length_sectors,
-            saadc_chunks, imu_chunks, overruns);
-    LOG_INF("card: %u header mismatches (%u fixed by rewrite alone), %u faults, %u slow writes",
-            card_reinits, card_rewrites_only, write_faults, slow_writes);
+    LOG_INF("card: %u header mismatches (%u fixed by rewrite alone), %u faults, %u slow writes, "
+            "%u refused writes recovered",
+            card_reinits, card_rewrites_only, write_faults, slow_writes, card_recoveries);
     k_sem_give(&finalize_done_sem);
 }
 
@@ -634,6 +697,10 @@ void storage_status_get(struct storage_status *out)
     out->session_open = session_open;
     out->card_reinits = card_reinits;
     out->write_faults = write_faults;
+    out->card_rewrites_only = card_rewrites_only;
+    out->slow_writes = slow_writes;
+    out->card_recoveries = card_recoveries;
+    out->card_dead = card_dead;
 }
 
 const struct superblock *storage_superblock(void)

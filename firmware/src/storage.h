@@ -135,15 +135,21 @@ struct storage_status {
     uint32_t overruns;
     uint32_t imu_chunks;
     bool session_open;
-    uint32_t card_reinits;      /* card re-inits forced by a read-back mismatch (storage.c) */
+    uint32_t card_reinits;      /* chunk headers that read back wrong and were repaired (card_fix=) */
     uint32_t write_faults;      /* sectors still wrong after that: the stream may be displaced */
+    uint32_t card_rewrites_only; /* of card_reinits, those a plain rewrite fixed without a re-init */
+    uint32_t slow_writes;       /* chunk writes over 100 ms (proxy for hidden SPI SD retries) */
+    uint32_t card_recoveries;   /* refused writes that a card re-init brought back */
+    bool card_dead;             /* a write stayed refused through the recovery ladder; the
+                                 * session was ended and START is refused until a reboot */
 };
 
 /* Mount the disk and read/init the superblock. Once, at boot. A failure is
  * not fatal to the application: the device stays reachable over BLE/USB for
  * diagnosis (STATUS shows disk_mib=0) and refuses START. */
 enum wee_err storage_mount(void);
-bool storage_ready(void);
+bool storage_ready(void);       /* mounted and the card has not been given up on */
+bool storage_card_dead(void);   /* true once write_recovering gave up (see storage.c) */
 
 /* Create a new session in the directory. Resets the buffer pools. */
 enum wee_err storage_session_open(const struct session_info *info);

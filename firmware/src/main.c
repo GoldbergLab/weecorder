@@ -319,6 +319,16 @@ int main(void)
          * returns only after STOP (or a USB command) has asked storage to
          * finalize and the queue has been drained to the card. */
         storage_run(); /* returns once a stop/offload request drains it */
+        if (storage_card_dead()) {
+            /* The writer gave up on the card (storage.c write_recovering)
+             * and ended the session itself; do what STOP would have done.
+             * Both stops are no-ops if STOP already ran. START is refused
+             * from here on (storage_ready), STATUS shows card_dead=1. */
+            imu_stop();
+            acquisition_stop();
+            leds_warn();
+            LOG_ERR("session aborted: card unresponsive; REBOOT or power-cycle to use the card again");
+        }
         afe_enable(false);
 
         if (state == APP_OFFLOAD) {

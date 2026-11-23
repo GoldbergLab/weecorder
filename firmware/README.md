@@ -159,10 +159,22 @@ Two traps seen on the bench (2026-11-17):
   SD-NAND has acknowledged every block as good and still stored the rest of
   the session one sector late with each block's first word zeroed (once at
   24 MHz SPI, once at 8 MHz on 2026-11-16, see
-  `notes/head_board_session_2026-11-16.md`). A mismatch re-initialises the
-  card (CMD0 onwards) and repeats the write; `card_fix=` in STATUS counts
-  those, `card_bad=` the mismatches that survived it. The recording goes on
+  `notes/head_board_session_2026-11-16.md`). A mismatch is probed (re-reads,
+  N+1, the sector after the payload, all logged over RTT), then the chunk is
+  rewritten; a second mismatch re-initialises the card (CMD0 onwards) and
+  writes a third time. `card_fix=` in STATUS counts the mismatches,
+  `card_rw=` those a rewrite alone fixed, `card_bad=` those that survived
+  the re-init, `slow_w=` chunk writes over 100 ms. The recording goes on
   either way: the parser can follow a displaced stream.
+- Refused writes (`write_recovering()` in `src/storage.c`): a write the
+  driver gives up on is retried after a card re-init, three times with
+  growing pauses (`card_rec=` counts the recoveries). If the card still
+  refuses, the session is ended cleanly instead of halting the writer:
+  `storage_run` returns, main stops acquisition, STATUS shows `card_dead=1`
+  and the device sits in IDLE refusing START until a reboot or power-cycle.
+  Everything up to the last periodic directory update is on the card. This
+  replaces the `leds_fatal(WEE_WRITE_ERR)` that left A001 "recording" with a
+  halted writer for hours on 2026-11-17 and 2026-11-18.
 
 
 ## State machine
