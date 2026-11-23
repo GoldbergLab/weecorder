@@ -135,7 +135,9 @@ Two traps seen on the bench (2026-11-17):
 - Amber: solid in USB offload; a short blink every 2 s if a warning is
   latched. Fatal errors: amber steady while green blinks the error code
   (`enum wee_err`) N times, repeated. (The DK shows the 4-bit code on its
-  four LEDs instead.)
+  four LEDs instead.) `led_codes.html` in this directory is the one-page
+  bench sheet with timing strips for every pattern and the fatal-code
+  table; keep it in step with `src/leds.c`.
 - Assembly screen: a BLE `CHECK` right after assembly tells you in a minute
   whether every sensor path works (`host/weecorder_ble.py check`). For the
   IR input specifically, `PINTEST` drives P0.02 high for 10 s so a meter on

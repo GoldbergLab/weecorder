@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weecorder LED Codes</title>
+<!--
+  One-page bench sheet for the backpack's two LEDs. The timing strips are
+  drawn by the script at the bottom from the same tick logic as
+  firmware/src/leds.c (250 ms tick), so a change to leds.c should be
+  mirrored in tickState()/fatalSegments() below. Open in any browser; prints
+  on one page. First written 2026-11-17 (as a claude.ai artifact), moved
+  into the repo 2026-11-23 and updated for v0.1-172/176.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper: #fbfaf6;
+    --ink: #1d1c19;
+    --ink-2: #5c5a52;
+    --rule: #d9d6cc;
+    --card: #ffffff;
+    --green: #2e9e4f;
+    --green-dim: #d8eedd;
+    --amber: #e39a1c;
+    --amber-dim: #fbe8c2;
+    --off: #ebe9e2;
+    --accent: #2a5d8f;
+    --font-text: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #16171a; --ink: #ebe9e2; --ink-2: #a5a39b; --rule: #34363b; --card: #1f2024;
+      --green: #4cc26e; --green-dim: #1f3a28; --amber: #f0b03a; --amber-dim: #3f3016; --off: #2b2d32;
+      --accent: #7fb0e0; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #16171a; --ink: #ebe9e2; --ink-2: #a5a39b; --rule: #34363b; --card: #1f2024;
+    --green: #4cc26e; --green-dim: #1f3a28; --amber: #f0b03a; --amber-dim: #3f3016; --off: #2b2d32;
+    --accent: #7fb0e0; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-text);
+    font-size: 14px; line-height: 1.4; padding: 24px 16px;
+  }
+  main { max-width: 980px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 16px; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  header .meta { color: var(--ink-2); font-family: var(--font-mono); font-size: 12px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 16px; color: var(--ink-2); font-size: 13px; }
+  .key span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .key .g::before { background: var(--green); }
+  .key .a::before { background: var(--amber); }
+  .key .none::before { display: none; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin: 20px 0 8px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; min-width: 0; break-inside: avoid; }
+  .card h3 { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
+  .card .when { color: var(--ink-2); font-size: 12.5px; margin: 0 0 6px; }
+  .card .how { color: var(--ink); font-size: 12.5px; margin: 6px 0 0; }
+  .strip { display: block; width: 100%; max-width: 100%; height: auto; }
+  .fatal { grid-column: 1 / -1; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; color: var(--ink-2); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+  td.n { font-family: var(--font-mono); font-weight: 500; width: 2.5em; }
+  tr.unused td { color: var(--ink-2); }
+  code { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 24px; }
+  footer { margin-top: 18px; color: var(--ink-2); font-size: 12px; border-top: 1px solid var(--rule); padding-top: 8px; }
+  @media print {
+    :root { --paper: #fff; --card: #fff; }
+    body { padding: 0; font-size: 12.5px; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    @page { margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Weecorder LED Codes</h1>
+    <span class="meta">backpack v1 · firmware v0.1-145 to v0.1-176 · tick 250 ms · from firmware/src/leds.c</span>
+  </header>
+  <p class="key"><span class="g">green = state</span><span class="a">amber = docked / warning</span><span class="none">strips show 4 s of real time; one block = 250 ms</span></p>
+
+  <h2>Normal states</h2>
+  <div class="grid" id="states"></div>
+
+  <h2>Halted with an error code</h2>
+  <div class="grid">
+    <div class="card fatal">
+      <h3>Fatal: both flash twice, then amber stays on while green counts the code</h3>
+      <p class="when">The firmware has stopped. The pattern repeats forever: two fast flashes of both LEDs (150 ms), amber steady while green blinks the code number of times (250 ms on, 250 ms off), a 700 ms hold, 400 ms dark. Example below is code 3.</p>
+      <svg class="strip" id="fatalstrip"></svg>
+      <div class="two">
+        <table>
+          <tr><th>Blinks</th><th>Code</th><th>Raised when</th></tr>
+          <tr><td class="n">1</td><td>NO_DISK</td><td>START with no card mounted at boot (STATUS shows <code>disk_mib=0</code>)</td></tr>
+          <tr class="unused"><td class="n">2</td><td>BAD_DISK</td><td>card answers but sector count or superblock unreadable (boot only: a warning, not fatal)</td></tr>
+          <tr><td class="n">3</td><td>FILE_ERR</td><td>session table full, or the card is full mid-recording</td></tr>
+          <tr><td class="n">4</td><td>ADC_ERR</td><td>SAADC would not start (channel or buffer setup)</td></tr>
+          <tr class="unused"><td class="n">5</td><td>BUFFER_OVERRUN</td><td>not raised by this firmware (dropped buffers are a warning)</td></tr>
+        </table>
+        <table>
+          <tr><th>Blinks</th><th>Code</th><th>Raised when</th></tr>
+          <tr><td class="n">6</td><td>WRITE_ERR</td><td>card refused a write. <strong>Up to v0.1-172 only</strong>: from v0.1-176 a refused write is retried after card re-inits and, if the card stays dead, the session is ended cleanly instead (idle with the warning latched, STATUS <code>card_dead=1</code>, START refused until a reboot)</td></tr>
+          <tr><td class="n">7</td><td>PPI_ERR</td><td>timer-to-SAADC PPI channel setup failed</td></tr>
+          <tr><td class="n">8</td><td>TIMER_ERR</td><td>sample timer setup failed</td></tr>
+          <tr class="unused"><td class="n">9, 10</td><td>SYNC_ERR, LOW_BAT</td><td>reserved, not raised</td></tr>
+          <tr class="unused"><td class="n">15</td><td>UNKNOWN</td><td>reserved</td></tr>
+        </table>
+      </div>
+      <p class="how"><strong>Get out:</strong> BLE still runs, so <code>REBOOT</code> from the GUI or <code>weecorder_ble.py reboot</code> usually works; otherwise re-flash in dock slot 1. If it is in slot 1, grab the RTT log first: it names the failing call.</p>
+    </div>
+  </div>
+
+  <footer>Green is LED0 (state), amber is LED1. Identify and fatal patterns override everything else. A warning stays latched until the next reboot; STATUS fields <code>overruns=</code>, <code>card_fix=</code>, <code>card_bad=</code> and (v0.1-176+) <code>card_rec=</code>, <code>card_dead=</code> say why. Source: <code>firmware/led_codes.html</code> in the repo.</footer>
+</main>
+
+<script>
+(function () {
+  var PX = 64;            // pixels per second
+  var TICK = 0.25;        // leds.c TICK_MS
+  var H = 14, GAP = 6, TOP = 4;   // strip geometry
+  var NS = "http://www.w3.org/2000/svg";
+
+  // The ticker from leds.c, evaluated per 250 ms tick: returns [green, amber].
+  function tickState(state, tick, warned) {
+    var g = 0, a = 0;
+    if (state === "ident") { return [(tick % 2) === 0 ? 1 : 0, (tick % 2) === 1 ? 1 : 0]; }
+    a = (state === "offload" || (warned && (tick % 8) === 4)) ? 1 : 0;
+    if (state === "idle") g = (tick % 8) === 0 ? 1 : 0;
+    else if (state === "recording") g = (tick % 4) < 2 ? 1 : 0;
+    else if (state === "check") g = (tick % 2) === 0 ? 1 : 0;
+    else if (state === "offload") g = 0;
+    return [g, a];
+  }
+
+  // Build a list of [t0, t1, green, amber] segments for a window of `seconds`.
+  function stateSegments(state, warned, seconds) {
+    var segs = [];
+    for (var t = 0; t < seconds / TICK; t++) {
+      var s = tickState(state, t, warned);
+      segs.push([t * TICK, (t + 1) * TICK, s[0], s[1]]);
+    }
+    return segs;
+  }
+
+  // leds_fatal(code) timeline, two-LED build.
+  function fatalSegments(code) {
+    var segs = [], t = 0;
+    function add(d, g, a) { segs.push([t, t + d, g, a]); t += d; }
+    for (var i = 0; i < 2; i++) { add(0.15, 1, 1); add(0.15, 0, 0); }
+    for (var k = 0; k < code; k++) { add(0.25, 1, 1); add(0.25, 0, 1); }
+    add(0.7, 0, 1);
+    add(0.4, 0, 0);
+    return segs;
+  }
+
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function drawStrip(svg, segs, seconds) {
+    var W = seconds * PX + 2, Hs = TOP + 2 * H + GAP + 16;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + Hs);
+    svg.setAttribute("width", W); svg.setAttribute("height", Hs);
+    var css = getComputedStyle(document.documentElement);
+    var col = { g: css.getPropertyValue("--green").trim(), a: css.getPropertyValue("--amber").trim(),
+                off: css.getPropertyValue("--off").trim(), ink: css.getPropertyValue("--ink-2").trim() };
+    el("rect", { x: 1, y: TOP, width: seconds * PX, height: H, fill: col.off, rx: 2 }, svg);
+    el("rect", { x: 1, y: TOP + H + GAP, width: seconds * PX, height: H, fill: col.off, rx: 2 }, svg);
+    segs.forEach(function (s) {
+      var x = 1 + s[0] * PX, w = (s[1] - s[0]) * PX;
+      if (s[2]) el("rect", { x: x, y: TOP, width: w, height: H, fill: col.g }, svg);
+      if (s[3]) el("rect", { x: x, y: TOP + H + GAP, width: w, height: H, fill: col.a }, svg);
+    });
+    for (var sec = 0; sec <= seconds; sec++) {
+      var x = 1 + sec * PX;
+      el("line", { x1: x, y1: TOP + 2 * H + GAP, x2: x, y2: TOP + 2 * H + GAP + 4, stroke: col.ink, "stroke-width": 1 }, svg);
+      if (sec < seconds) {
+        var t = el("text", { x: x + 2, y: TOP + 2 * H + GAP + 13, "font-size": 9, fill: col.ink,
+                             "font-family": "IBM Plex Mono, Consolas, monospace" }, svg);
+        t.textContent = sec + " s";
+      }
+    }
+  }
+
+  var cards = [
+    { title: "Idle", when: "Charged or waiting; BLE advertising. Undocked and not recording.",
+      state: "idle", warned: false, how: "Green blinks once every 2 s. Amber off." },
+    { title: "Recording", when: "After START. The card is being written.",
+      state: "recording", warned: false, how: "Green heartbeat, 1 Hz (half a second on, half off). STOP ends it." },
+    { title: "Sensor check", when: "During a CHECK from the GUI or weecorder_ble.py; lasts a few seconds.",
+      state: "check", warned: false, how: "Green blinks fast, 2 Hz, then back to idle." },
+    { title: "Docked (offload mode)", when: "USB host has sent a command on the dock. Recording is refused; sessions can be read.",
+      state: "offload", warned: false, how: "Amber solid, green off. Leaves by itself 60 s after the last USB command (v0.1-172+), on REBOOT, or on undocking." },
+    { title: "Warning latched (shown here on idle)", when: "Something non-fatal happened since boot: a dropped audio buffer (writer behind), a card sector that read back wrong, a card that stopped answering and ended the session (v0.1-176+), or an init failure at boot (AFE, head detect, USB, BLE, card not mounted).",
+      state: "idle", warned: true, how: "Amber blinks once every 2 s, one second after the green blink. During recording it rides on the heartbeat. Clears on reboot; STATUS tells which counter moved." },
+    { title: "Identify", when: "IDENT command (default 10 s), to pick one bird out on video.",
+      state: "ident", warned: false, how: "Green and amber alternate four times a second." }
+  ];
+  var host = document.getElementById("states");
+  cards.forEach(function (c) {
+    var card = document.createElement("div"); card.className = "card";
+    var h = document.createElement("h3"); h.textContent = c.title; card.appendChild(h);
+    var w = document.createElement("p"); w.className = "when"; w.textContent = c.when; card.appendChild(w);
+    var svg = el("svg", { "class": "strip" }); card.appendChild(svg);
+    drawStrip(svg, stateSegments(c.state, c.warned, 4), 4);
+    var p = document.createElement("p"); p.className = "how"; p.textContent = c.how; card.appendChild(p);
+    host.appendChild(card);
+  });
+  drawStrip(document.getElementById("fatalstrip"), fatalSegments(3), 4);
+})();
+</script>
+</body>
+</html>
