@@ -64,7 +64,16 @@ static uint32_t slow_writes;    /* chunk writes over SLOW_WRITE_MS (hidden drive
 static uint32_t card_recoveries; /* refused writes that a re-init brought back (write_recovering) */
 static bool card_dead;          /* a write stayed refused through the recovery ladder: the
                                  * session was ended, START is refused until a reboot */
-#define SLOW_WRITE_MS 100
+static uint32_t preventive_reinits; /* card re-inits done right after a slow write (below) */
+/* A chunk write normally takes about 45 ms (65 sectors at 8 MHz). The card
+ * pauses for its own housekeeping now and then (130 to 176 ms seen), and on
+ * 2026-11-23 25 of 30 displaced chunks were the chunk written right after
+ * such a pause: the card comes out of it with its address state off by one
+ * sector until CMD0. So a slow write is followed by a preventive re-init
+ * before the next chunk (50 ms, a few times an hour) instead of letting the
+ * next chunk land late and repairing it. 80 ms catches pauses the 100 ms
+ * log threshold of v0.1-172 missed. */
+#define SLOW_WRITE_MS 80
 static struct superblock sb;
 static struct session_header session_hdr;
 static uint32_t session_index;
@@ -583,7 +592,14 @@ static void write_chunk(const struct write_item *it)
                     next_data_sector, attempt, 1 + payload_sectors);
         }
         if (sector_matches(next_data_sector, sector_buf, sizeof(hdr))) {
-            if (attempt == 1) {
+            if (attempt == 0 && dt > SLOW_WRITE_MS) {
+                /* Landed, but the card just paused: reset its address state
+                 * before the next chunk (see SLOW_WRITE_MS). */
+                preventive_reinits++;
+                LOG_WRN("preventive card re-init after the %u ms write (#%u)", dt,
+                        preventive_reinits);
+                card_reinit();
+            } else if (attempt == 1) {
                 card_rewrites_only++;
                 LOG_ERR("chunk header at sector %u fixed by rewrite alone (no re-init), #%u",
                         next_data_sector, card_rewrites_only);
@@ -666,9 +682,10 @@ void storage_run(void)
                 saadc_chunks, imu_chunks, overruns);
     }
     session_open = false;
-    LOG_INF("card: %u header mismatches (%u fixed by rewrite alone), %u faults, %u slow writes, "
-            "%u refused writes recovered",
-            card_reinits, card_rewrites_only, write_faults, slow_writes, card_recoveries);
+    LOG_INF("card: %u header mismatches (%u fixed by rewrite alone), %u faults, %u slow writes "
+            "(%u preventive re-inits), %u refused writes recovered",
+            card_reinits, card_rewrites_only, write_faults, slow_writes, preventive_reinits,
+            card_recoveries);
     k_sem_give(&finalize_done_sem);
 }
 
@@ -701,6 +718,7 @@ void storage_status_get(struct storage_status *out)
     out->slow_writes = slow_writes;
     out->card_recoveries = card_recoveries;
     out->card_dead = card_dead;
+    out->preventive_reinits = preventive_reinits;
 }
 
 const struct superblock *storage_superblock(void)

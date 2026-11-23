@@ -166,8 +166,13 @@ Two traps seen on the bench (2026-11-17):
   rewritten; a second mismatch re-initialises the card (CMD0 onwards) and
   writes a third time. `card_fix=` in STATUS counts the mismatches,
   `card_rw=` those a rewrite alone fixed, `card_bad=` those that survived
-  the re-init, `slow_w=` chunk writes over 100 ms. The recording goes on
-  either way: the parser can follow a displaced stream.
+  the re-init, `slow_w=` chunk writes over 80 ms. The recording goes on
+  either way: the parser can follow a displaced stream. Since the 4 h
+  probe run of 2026-11-23 showed that the displaced chunk is almost always
+  the one written right after a slow write (the card's housekeeping pause
+  leaves its address state one sector off until CMD0), a slow write is
+  followed by a **preventive card re-init** before the next chunk
+  (`card_prev=` counts them); the read-back remains the safety net.
 - Refused writes (`write_recovering()` in `src/storage.c`): a write the
   driver gives up on is retried after a card re-init, three times with
   growing pauses (`card_rec=` counts the recoveries). If the card still

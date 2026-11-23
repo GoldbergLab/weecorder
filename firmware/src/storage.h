@@ -140,6 +140,7 @@ struct storage_status {
     uint32_t card_rewrites_only; /* of card_reinits, those a plain rewrite fixed without a re-init */
     uint32_t slow_writes;       /* chunk writes over 100 ms (proxy for hidden SPI SD retries) */
     uint32_t card_recoveries;   /* refused writes that a card re-init brought back */
+    uint32_t preventive_reinits; /* card re-inits done right after a slow write (card_prev=) */
     bool card_dead;             /* a write stayed refused through the recovery ladder; the
                                  * session was ended and START is refused until a reboot */
 };
