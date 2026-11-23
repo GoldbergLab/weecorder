@@ -217,3 +217,19 @@ shows where in the session the shadowing happened.
 
 The emitter is `../firmware/sync_emitter/sync_emitter.ino` (any Arduino,
 always on).
+
+## rtt_card_events.py, rtt_pair_slow.py — card diagnostics from an RTT log
+
+Both read a backpack RTT log captured through the dock's slot-1 J-Link
+(`JLinkRTTLogger.exe`, see `../firmware/README.md`) and need no device.
+
+```powershell
+python rtt_card_events.py ..\notes\rtt_a002_v166_2026-11-18.txt   # one row per header mismatch: timing, sector, alignment
+python rtt_pair_slow.py   ..\notes\rtt_a002_v172_2026-11-23.txt   # pair each mismatch with the slow write before it (fw v0.1-172+)
+```
+
+`rtt_card_events.py` tabulates every "chunk header ... read back wrong"
+event with its interval, sector offset and sector modulo powers of two.
+`rtt_pair_slow.py` adds the v0.1-172 probe results and the "slow chunk
+write" lines and reports how many displaced chunks directly follow a slow
+write; on 2026-11-23 that was 25 of 30 (`../notes/stress_test_2026-11-18.md`).

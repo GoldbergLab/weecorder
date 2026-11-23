@@ -191,6 +191,58 @@ and sdhc log level. Structural fix that sidesteps (2) and (3): put the
 header in a sector reserved at the front of each buffer and write header
 plus payload as one 65-sector multi-block write, no CMD24 in the hot path.
 
+## 2026-11-23: the card probes answer it (v0.1-172, 4 h on A002)
+
+A002 flashed to v0.1-172 (mismatch probes, rewrite-before-re-init, slow
+write log; the J-Link EDU terms dialog had held the flash up since the
+19th). Session 7 recorded 09:57 to 14:00, docked in slot 1 with RTT until
+13:00, then on battery and in slot 3 so A003 could use slot 1 (`notes/
+rtt_a002_v172_2026-11-23.txt`, 3 h of it). STATUS at STOP: 0 overruns,
+`card_fix=38`, `card_bad=0`, IR on the IR channel at every poll. Offload
+and parse are reported below.
+
+Every one of the 30 mismatches in the RTT window was probed (tally by
+`host/rtt_pair_slow.py` on the log):
+
+| probe | result |
+|---|---|
+| re-read of the header sector N, three times, 1 ms apart | zeros 30 of 30: **not a stale read** |
+| rewrite without re-init (attempt 1) | **read back wrong 30 of 30** |
+| rewrite after a card re-init (attempt 2) | **fixed 30 of 30** |
+| N+1, the first payload sector | zeros 28 of 30 |
+| the sector right after the payload, which should be unwritten | **data in 28 of 30** |
+| write time of the chunk before the mismatch | **25 of 30 mismatches are the chunk written right after a slow write** (130 to 176 ms for a 65-sector audio chunk, normally about 45 ms) |
+
+So the whole chunk, header and payload, lands one sector late, exactly
+the 2026-11-16 signature, the card stays in that state until CMD0, and the
+trigger is the card's own housekeeping pause on the preceding write. 34
+slow writes in 3 h, all 65-sector audio chunks; 25 were followed by a
+displaced chunk (24 of the displaced chunks are the 5-sector IMU chunk
+that follows an audio chunk within 12 ms), 9 were not. The 5 mismatches
+without an immediately preceding logged slow write may follow a pause
+under the 100 ms log threshold. Nothing here involves the supply (the
+write is acknowledged, CRC and all, after a long busy) or the host's busy
+sampling (the displacement is persistent, not a one-off race): it is the
+card controller's address state after an internal operation.
+
+Consequences:
+
+- The 22 µF C12 on A003 will not change this, which is fine: it was
+  cheap and it answers the brownout question on its own.
+- A card from an industrial line with documented SPI behaviour (and a
+  pSLC part in particular, which has no TLC housekeeping of this kind) is
+  the real experiment; cards are on order.
+- **Firmware mitigation for the card we have** (planned as v0.1-177):
+  re-init the card right after any chunk write over the slow threshold,
+  before the next chunk. The re-init costs about 50 ms and slow writes
+  come one per 5 min, so the cost is nil, and it would have prevented 25
+  of the 30 displacements here instead of repairing them. The read-back
+  stays as the safety net for the rest. Lower the slow threshold to about
+  80 ms to catch pauses that the 100 ms log missed.
+- The rewrite-only rung of the ladder never helps on this card; keep it
+  for the diagnostic value until the mitigation run, then drop it so the
+  repair is 50 ms faster.
+
 ## Other observations
 
 - Both IMUs' sample counts differ by 0.7 % over the same wall time (head
