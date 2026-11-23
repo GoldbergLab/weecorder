@@ -93,7 +93,22 @@ Two traps seen on the bench (2026-11-17):
   and the worker gives up after about a minute. Find the window titled
   "J-Link V9.xx - Terms of use" (or run `JLink.exe -USB <serial>` once,
   type `connect`, and accept it there), then flash again. The acceptance
-  holds for the rest of the login session.
+  holds for the rest of the day (the dialog stores today's date). On the
+  lab PC the scheduled task **"JLink EDU terms accept"** runs
+  `tools/jlink_edu_agree.ps1` at logon and at 00:01, which writes today's
+  date into the dialog's "do not show again today" registry value
+  (`HKCU\Software\SEGGER\J-Link\DontShowAgain`, DWORD `0xYYYYMMDD`), so
+  unattended nrfutil runs no longer hit it (set up 2026-11-23 after A002
+  was left half-erased behind the dialog on 11-19). To register it on
+  another PC, run as the user who will flash:
+
+  ```powershell
+  $s = "<repo>\tools\jlink_edu_agree.ps1"
+  Register-ScheduledTask -TaskName 'JLink EDU terms accept' -Force `
+    -Action (New-ScheduledTaskAction -Execute powershell.exe -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$s`"") `
+    -Trigger (New-ScheduledTaskTrigger -Daily -At 00:01), (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) `
+    -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable)
+  ```
 - **Flash with nrfutil, not J-Link Commander.** Commander's `erase` +
   `loadfile` programs only the code bank and leaves the UICR erased. On
   rev 3 nRF52840 silicon an erased `UICR.APPROTECT` enables access-port
