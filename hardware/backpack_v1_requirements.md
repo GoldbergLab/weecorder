@@ -858,6 +858,49 @@ top layer.
 3. Backpack v1: power tree first (LDO, charger, gauge) with the module
    unpopulated, then module, then everything else.
 
+### 13.2 Assembly sequence as practised (2026-11-23, after A003)
+
+In practice the whole top side goes on in one pass, so the gate below
+replaces step 3's staged power-up. It exists because A003 came off the
+bench with a VBUS-to-GND solder bridge under the module that was only
+found at first docking, after the card was on; a module rework then needs
+a board preheat above the card paste's 138 °C, and the one attempt without
+it (100 °C local preheat, 450 °C air for minutes) never melted the joints
+and heat-stressed the module.
+
+1. **Top side, 217 °C paste (SAC).** Stencil (0.12 mm), inspect the print
+   between the module pads under the microscope, populate. Set the module
+   down once, lightly, from straight above; do not press or slide it
+   (reflow self-aligns an LGA; pressing and nudging are how a clean print
+   turns into a bridge at 0.65 mm pitch).
+2. **Reflow with a profile, not a ramp.** Hot plate to 150 °C and hold a
+   minute (flux activates, volatiles leave), then 250 to 260 °C; a
+   thermocouple taped to the board beside the module should read 240 °C
+   for 30 to 60 s. The module is molten when a gentle nudge with tweezers
+   makes it float back. A 230 °C plate leaves the board at the melting
+   point for minutes, which is when paste slumps and bridges.
+3. **Cool in place.** Plate off (or slide the board onto a cold aluminium
+   block); lift only once the joints are dull and solid. Lifting a board
+   with liquid joints shifts the module.
+4. **Gate, before any low-temperature paste touches the board:**
+   - meter: VBUS to GND, 3V3 to GND, BAT+ to GND, all open or
+     capacitor-like, never ohms;
+   - battery (or 3.7 V on the battery pads through a current meter): a few
+     hundred µA idle, 3.3 V on the 3V3 pad;
+   - dock in slot 1, flash the current release, run CHECK over BLE. The
+     firmware tolerates the missing card (boots, advertises, STATUS shows
+     `disk_mib=0`, START refused), so mic, IR, body IMU and the device ID
+     for the inventory are all checked with nothing low-temp on the board.
+     A fault found here is reworked with a proper 180 °C preheat.
+   - clean (IPA) and the §13.1 top-side inspection.
+5. **Bottom side, Sn42/Bi58 paste.** Stencil, hand-dispense the eight card
+   pads (§5) and inspect them for bridges before placing the card,
+   populate, board top-side-down on the copper standoff, plate 150 °C
+   (thermocouple on the top side: stay under 165 °C so the SAC joints keep
+   a margin), cool in place.
+6. §13.1 bottom-side inspection; card mounts (STATUS `disk_mib`); head
+   cable; first recording.
+
 ### 13.1 Post-reflow manual inspection list (rev 0.4 board as fabricated)
 
 Work down this list under the microscope after each reflow pass, before

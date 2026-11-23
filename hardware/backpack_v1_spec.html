@@ -528,7 +528,24 @@ flowchart LR
     <li>Backpack v1: power tree first (LDO, charger, gauge) with the module unpopulated, then the module, then everything else.</li>
   </ol>
 
-  
+  <h3><span class="num">13.2</span>Assembly sequence as practised (2026-11-23, after A003)</h3>
+  <p>In practice the whole top side goes on in one pass, so the gate below replaces step 3's staged power-up. It exists because A003 came off the bench with a VBUS-to-GND solder bridge under the module that was only found at first docking, after the card was on; a module rework then needs a board preheat above the card paste's 138 °C, and the one attempt without it (100 °C local preheat, 450 °C air for minutes) never melted the joints and heat-stressed the module.</p>
+  <ol>
+    <li><strong>Top side, 217 °C paste (SAC).</strong> Stencil (0.12 mm), inspect the print between the module pads under the microscope, populate. Set the module down once, lightly, from straight above; do not press or slide it (reflow self-aligns an LGA; pressing and nudging are how a clean print turns into a bridge at 0.65 mm pitch).</li>
+    <li><strong>Reflow with a profile, not a ramp.</strong> Hot plate to 150 °C and hold a minute (flux activates, volatiles leave), then 250 to 260 °C; a thermocouple taped to the board beside the module should read 240 °C for 30 to 60 s. The module is molten when a gentle nudge with tweezers makes it float back. A 230 °C plate leaves the board at the melting point for minutes, which is when paste slumps and bridges.</li>
+    <li><strong>Cool in place.</strong> Plate off (or slide the board onto a cold aluminium block); lift only once the joints are dull and solid. Lifting a board with liquid joints shifts the module.</li>
+    <li><strong>Gate, before any low-temperature paste touches the board:</strong>
+      <ul>
+        <li>meter: VBUS to GND, 3V3 to GND, BAT+ to GND, all open or capacitor-like, never ohms;</li>
+        <li>battery (or 3.7 V on the battery pads through a current meter): a few hundred µA idle, 3.3 V on the 3V3 pad;</li>
+        <li>dock in slot 1, flash the current release, run CHECK over BLE. The firmware tolerates the missing card (boots, advertises, STATUS shows <code>disk_mib=0</code>, START refused), so mic, IR, body IMU and the device ID for the inventory are all checked with nothing low-temp on the board. A fault found here is reworked with a proper 180 °C preheat.</li>
+        <li>clean (IPA) and the §13.1 top-side inspection.</li>
+      </ul>
+    </li>
+    <li><strong>Bottom side, Sn42/Bi58 paste.</strong> Stencil, hand-dispense the eight card pads (§5) and inspect them for bridges before placing the card, populate, board top-side-down on the copper standoff, plate 150 °C (thermocouple on the top side: stay under 165 °C so the SAC joints keep a margin), cool in place.</li>
+    <li>§13.1 bottom-side inspection; card mounts (STATUS <code>disk_mib</code>); head cable; first recording.</li>
+  </ol>
+
   <h3><span class="num">13.1</span>Post-reflow manual inspection list (rev 0.4 board as fabricated)</h3>
   <p>Work down this list under the microscope after each reflow pass, before power-up. It covers every joint that has a via inside or touching its pad (PCBWay EQ Q3, 2026-09-21: the vias were moved out of pads where the layout allowed; these are the ones that could not move) plus the joints that are always worth a look. Symptom of a via in a pad: a concave, starved fillet, or solder visible on the far side of the board at the via. Fix: add flux and a little wire solder, or hot-air reflow the joint.</p>
   <p><strong>Backpack, top side</strong></p>
