@@ -198,8 +198,39 @@ write log; the J-Link EDU terms dialog had held the flash up since the
 19th). Session 7 recorded 09:57 to 14:00, docked in slot 1 with RTT until
 13:00, then on battery and in slot 3 so A003 could use slot 1 (`notes/
 rtt_a002_v172_2026-11-23.txt`, 3 h of it). STATUS at STOP: 0 overruns,
-`card_fix=38`, `card_bad=0`, IR on the IR channel at every poll. Offload
-and parse are reported below.
+`card_fix=38`, `card_bad=0`, IR on the IR channel at every poll.
+
+Offloaded 14:35 to 16:55 (1365 MiB, 2 794 921 sectors) and parsed:
+
+| | A002 session 7, v0.1-172 |
+|---|---|
+| duration | 14 560 s (4 h 03 min), 3 h docked in slot 1, then 10 min on battery, then slot 3 |
+| SAADC buffers | 39 170, 0 dropped, 0 sequence gaps, 0 damaged headers |
+| channel slips | 0 in 39 170 (all decidable) |
+| head IMU | 3 032 075 samples, 0 lost, 0 overrun or partial chunks |
+| body IMU | 3 052 486 samples, 0 lost, 0 overrun or partial chunks |
+| IR sync | 45 441 of 45 499 frames (99.9 %), 100 % of minutes; gaps of 2.9 to 6.4 s at 13:18, 13:49 to 13:50 and 13:52, all while the board was being handled at the dock |
+| card | 38 mismatches repaired (30 in the RTT window, all displaced by one sector), 0 faults, sector scan clean |
+| battery | 4212 mV, 100 % after 3 h docked, 10 min on battery, 1 h in slot 3 |
+
+Combined with the 18th that is 12 h of A002 recording on the slip fix with
+0 slips in 88 000 buffer turnovers and nothing lost on any stream.
+
+One new observation, 13:54 (uptime 14 180 s, audio buffers 37 828 and
+37 829): the mic DC fell from 1890 LSB to about 0 for roughly 0.3 s and
+recovered along the AFE bias time constant, and the IR pulse amplitude
+fell from about 380 to about 90 LSB over the same sectors. Both channels
+sit on the switched AFE_3V3 rail, so that rail dropped out for a fraction
+of a second, while the MCU and both IMUs ran on (no reset, no IMU gap).
+The user was at the dock inspecting slot 1 at that moment, so a touch on
+A002 in slot 3 is the likeliest trigger; the mechanism (AFE_EN line, the
+P-FET Q2 or its 1 µF, the mic bias network) is unknown. Single event in
+12 h; logged for the inventory and to watch for undocked.
+
+**Idle timeout verified** (v0.1-172): the host tool's last READ was at
+16:55:45, STATUS at 16:56:09 still said `state=offload`, and at 16:56:50
+A002 was `state=idle` with `up_s=7`: it rebooted itself 58 s after the
+last command, with no REBOOT sent.
 
 Every one of the 30 mismatches in the RTT window was probed (tally by
 `host/rtt_pair_slow.py` on the log):
