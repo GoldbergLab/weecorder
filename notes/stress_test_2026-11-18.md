@@ -304,6 +304,66 @@ and the card counters. Expected end: the card (2.7 V minimum) fails before
 the cell protection cuts, which exercises the new refused-write ladder and
 should end the session cleanly with `card_dead=1` while BLE still answers.
 
+## 2026-11-24: first undocked session, the card wedges, the recovery holds
+
+Session 9, A002 on v0.1-181, undocked under the emitter from 13:32, cell
+at 4145 mV / 98 %, STATUS polled every 30 min
+(`~/WeecorderData/f818e387/poll_s009_undocked_20261124.csv`). Intended to
+run to battery cut-off; the card ended it first.
+
+| time | state | batt_mv | SoC | written | card_prev | card_fix |
+|---|---|---|---|---|---|---|
+| 13:32 | recording | 4145 | 98.4 % | 2 MiB | 18 | 1 |
+| 14:32 | recording | 4001 | 82.4 % | 340 MiB | 39 | 3 |
+| 15:32 | recording | 3953 | 76.0 % | 677 MiB | 53 | 6 |
+| 16:32 | recording | 3885 | 68.5 % | 1014 MiB | 78 | 6 |
+| 17:02 | recording | 3873 | 63.7 % | 1183 MiB | 84 | 6 |
+| 17:32 | **idle, card_dead=1**, 170 overruns | 3785 | 56.9 % | | 89 | 7 |
+| 18:02 | idle, card_dead=1 | 3665 | 42.4 % | | 89 | 7 |
+| 18:20 | after REBOOT: idle, **disk_mib=0** | 3510 | 27.0 % | | 0 | 0 |
+
+(Counters are per boot: subtract 18 and 1 for the docked hour before.)
+
+**The card wedged at about 17:30**, 4 h into the run, cell at 3.87 V, after
+about 96 re-inits since boot (71 preventive, 6 for mismatches). This is
+A001's failure mode (11-17, 11-18) on A002 for the first time. It took the
+new ladder in `write_recovering()` as designed: the refused write was
+retried after three re-inits (each wait bounded by the SD driver's 5 s
+data timeout, hence 170 overruns, about 60 s of acquisition into full
+buffers), then `card_dead`, session ended, acquisition stopped, idle with
+BLE answering and STATUS saying why. No fatal halt, no "recording" with a
+dead writer. Session 9 is on the card up to the last periodic directory
+update, within 48 s of the wedge: about 4 h, 1.2 GB.
+
+**A wedged card draws heavy current.** While recording the cell fell
+about 30 mV per half hour. From the wedge on, idle, it fell 90, then 120,
+then 155 mV per 18 min: tens of milliamps where idle should be one or
+two. That also explains A001 on 11-18, which drained from 79 % to 36 %
+"recording" on the dock after its wedge; the slot-2 charger was not at
+fault, the card was outdrawing it.
+
+**REBOOT does not clear it.** After the BLE REBOOT at 18:19 the board came
+up with `disk_mib=0`: CMD0 fails, as on A001. The card's VDD is always on
+in v1, so only removing the cell (or the cell's protection cutting at
+about 3.0 V, which it will do within the hour at this drain) power-cycles
+the card. Battery life while recording, from the slope before the wedge,
+projects to about 10 h at this cell, in line with the spec estimate.
+
+Consequences:
+
+- **v2 PCB: a switchable card supply** (P-FET from 3V3 like AFE_3V3, or
+  the LDO's EN) so the firmware can power-cycle a wedged card instead of
+  waiting for the cell to die. Added to §17.1.
+- **Firmware**: nothing more it can do on v1 once the card is wedged, but
+  the ladder's bound should be tighter: 4 × 15 s of SD timeouts before
+  giving up is 60 s of dropped audio for nothing, since a wedged card
+  never comes back without power. One re-init attempt and a 1 s data
+  timeout would end the session within a few seconds.
+- **The wedge is the card problem that matters for a bird.** The
+  displacement is repaired and mostly prevented; the wedge ends the day.
+  Rate so far on A002: 1 in about 17 h of recording and 130 re-inits. The
+  other card brand test is now also a wedge test.
+
 ## Other observations
 
 - Both IMUs' sample counts differ by 0.7 % over the same wall time (head

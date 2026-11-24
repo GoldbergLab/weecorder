@@ -1124,6 +1124,13 @@ None of these block v1; they are what a respin should pick up.
   preheat and nothing to protect. On v1 the LDO is bottom-side, so the
   pre-card gate is meter-only and A004 was docked for a flash before it
   could possibly answer (§13.2).
+- **Switchable card supply** (2026-11-24): a wedged microSD controller
+  (no response to CMD0, seen on A001 twice and on A002 undocked after 4 h)
+  draws tens of mA until it loses power, and in v1 its VDD is always on,
+  so a wedge drains the cell to protection cut-off and a BLE REBOOT cannot
+  help. A P-FET on the card's VDD (like AFE_3V3) or a gated LDO lets the
+  firmware power-cycle the card in a second and resume. Also measure the
+  wedged card's current when it next happens on the bench.
 - **VBUS off the top layer at module pad 12** through an inner-block via,
   and no track beside a pad window in the LGA channels: the v1 escape
   threads between GND pads 14 and 15 with a 0.04 mm mask dam and shorted
