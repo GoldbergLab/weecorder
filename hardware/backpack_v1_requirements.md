@@ -1041,14 +1041,16 @@ practiced on scrap before the backpack build.
 
 ## 17. Open items
 
-- **VBUS escape beside GND pad 14 (found 2026-11-23, A003 and A004 shorted
-  VBUS to GND under the module):** the 0.1 mm VBUS track from pad 12 runs
-  0.10 mm from pad 14's copper, leaving a 0.05 mm mask dam to the pad's
-  mask window, inside fab registration tolerance. Next revision: leave the
-  top layer at pad 12 through an inner-block via (as the other fixed
-  escapes do) or route between pads 10 and 12; no track beside a pad
-  window in the LGA channels. Interim: inspect the pad 14 window for
-  exposed copper before placing the module (`notes/vbus_short_a003_a004.md`).
+- **VBUS escape beside GND pads 14 and 15 (A003 and A004 shorted VBUS to
+  GND under the module; confirmed on A004 2026-11-24 as solder spilled
+  from pad 15 onto the track):** the 0.1 mm VBUS track from pad 12 threads
+  between pads 14 and 15 and along the top of pad 15 with 0.087 mm of
+  copper gap, a 0.04 mm mask dam to the pad window, inside fab registration
+  tolerance. Next revision: leave the top layer at pad 12 through an
+  inner-block via (as the other fixed escapes do) or route between pads 10
+  and 12; no track beside a pad window in the LGA channels. Interim: no
+  paste on pads 14 and 15, both ground and neither needed
+  (`notes/vbus_short_a003_a004.md`).
 - **Validate the soldered-microSD process on the spin-0 coupon** (low-temp
   paste, 0.15 mm stencil, pad recess bridging, read-back, soak test)
   before the backpack build; measure the chosen card's idle current.
