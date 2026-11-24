@@ -534,16 +534,16 @@ flowchart LR
     <li><strong>Top side, 217 °C paste (SAC).</strong> Stencil (0.12 mm), inspect the print between the module pads under the microscope, populate. Set the module down once, lightly, from straight above; do not press or slide it (reflow self-aligns an LGA; pressing and nudging are how a clean print turns into a bridge at 0.65 mm pitch).</li>
     <li><strong>Reflow with a profile, not a ramp.</strong> Hot plate to 150 °C and hold a minute (flux activates, volatiles leave), then 250 to 260 °C; a thermocouple taped to the board beside the module should read 240 °C for 30 to 60 s. The module is molten when a gentle nudge with tweezers makes it float back. A 230 °C plate leaves the board at the melting point for minutes, which is when paste slumps and bridges.</li>
     <li><strong>Cool in place.</strong> Plate off (or slide the board onto a cold aluminium block); lift only once the joints are dull and solid. Lifting a board with liquid joints shifts the module.</li>
-    <li><strong>Gate, before any low-temperature paste touches the board:</strong>
+    <li><strong>Gate, before any low-temperature paste touches the board.</strong> The LDO (U5), the gauge and the card are all bottom-side parts, so at this point the board has no 3V3 of its own and the dock cannot see it; the gate is what the meter and, if one is to hand, a bench supply can do:
       <ul>
-        <li>meter: VBUS to GND, 3V3 to GND, BAT+ to GND, all open or capacitor-like, never ohms;</li>
-        <li>battery (or 3.7 V on the battery pads through a current meter): a few hundred µA idle, 3.3 V on the 3V3 pad;</li>
-        <li>dock in slot 1, flash the current release, run CHECK over BLE. The firmware tolerates the missing card (boots, advertises, STATUS shows <code>disk_mib=0</code>, START refused), so mic, IR, body IMU and the device ID for the inventory are all checked with nothing low-temp on the board. A fault found here is reworked with a proper 180 °C preheat.</li>
+        <li>meter: VBUS to GND, 3V3 to GND, BAT+ to GND, all open or capacitor-like, never ohms. This is the check that would have caught A003 and A004 with nothing low-temp on the board, and a bridge found here is reworked with a proper 180 °C preheat;</li>
+        <li>optional, with a current-limited supply (3.3 V, 100 mA limit) on the 3V3 test pad: the module runs without the LDO, so the dock's J-Link can flash it and CHECK over BLE exercises mic, IR and body IMU and gives the device ID. Without the supply this part of the gate moves to step 6;</li>
         <li>clean (IPA) and the §13.1 top-side inspection.</li>
       </ul>
     </li>
-    <li><strong>Bottom side, Sn42/Bi58 paste.</strong> Stencil, hand-dispense the eight card pads (§5) and inspect them for bridges before placing the card, populate, board top-side-down on the copper standoff, plate 150 °C (thermocouple on the top side: stay under 165 °C so the SAC joints keep a margin), cool in place.</li>
-    <li>§13.1 bottom-side inspection; card mounts (STATUS <code>disk_mib</code>); head cable; first recording.</li>
+    <li><strong>Bottom side without the card, Sn42/Bi58 paste.</strong> Stencil, populate everything on the bottom except the card, board top-side-down on the copper standoff, plate 150 °C (thermocouple on the top side: stay under 165 °C so the SAC joints keep a margin), cool in place.</li>
+    <li><strong>Power gate.</strong> Battery (through a current meter): a few hundred µA idle, 3.3 V on the 3V3 pad; dock in slot 1 (docked LED lights from the backpack's 3V3), flash the current release, STATUS for the device ID (<code>disk_mib=0</code>, START refused, both expected with no card), CHECK over BLE. A module fault found here still has only small bottom parts to protect; a rework then uses the hot plate at 130 °C plus hot air, or accepts re-melting the SnBi parts with the board top-side-up (they sit on the underside, held by surface tension, and are inspected after).</li>
+    <li><strong>Card pass.</strong> Hand-dispense the eight card pads (§5), inspect them for bridges, place the card, 150 °C again on the standoff (the other SnBi parts re-melt in place, card side up), cool in place. §13.1 bottom-side inspection; card mounts (STATUS <code>disk_mib</code>); head cable; first recording.</li>
   </ol>
 
   <h3><span class="num">13.1</span>Post-reflow manual inspection list (rev 0.4 board as fabricated)</h3>
