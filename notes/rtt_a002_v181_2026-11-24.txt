@@ -1,0 +1,136 @@
+[03:07:19.590,789] [0m<inf> udc_nrf: SUSPEND state detected[0m
+[03:07:19.608,123] [0m<inf> udc_nrf: Reset[0m
+[03:07:19.608,215] [0m<inf> udc_nrf: RESUMING from suspend[0m
+[03:07:19.608,367] [0m<inf> usbd_cdc_acm: Configuration disabled[0m
+[03:07:19.608,367] [0m<inf> usbd_core: Actual device speed 1[0m
+[03:07:19.608,398] [1;33m<wrn> usbd_cdc_acm: request ep 0x01, len 0 cancelled[0m
+[03:07:34.660,156] [0m<inf> udc_nrf: SUSPEND state detected[0m
+[03:07:34.821,044] [0m<inf> udc_nrf: Reset[0m
+[03:07:34.821,075] [0m<inf> udc_nrf: RESUMING from suspend[0m
+[03:07:34.821,166] [0m<inf> usbd_core: Actual device speed 1[0m
+[03:07:34.881,439] [0m<inf> udc_nrf: Reset[0m
+[03:07:34.881,469] [0m<inf> usbd_core: Actual device speed 1[0m
+[03:07:34.964,569] [0m<inf> usbd_cdc_acm: Configuration enabled[0m
+[03:07:34.964,569] [0m<inf> usbd_cdc_acm: rx_en: trigger rx_fifo_work[0m
+[03:20:16.227,325] [1;33m<wrn> storage: slow chunk write: 169 ms at sector 6027764 (attempt 0, 65 sectors)[0m[00:00:26.297,149] [0m<inf> ble_ctrl: BLE connected[0m
+[00:00:26.983,337] [0m<inf> ble_ctrl: BLE cmd: CHECK[0m
+[00:00:26.983,825] [0m<inf> weecorder: head board: 1 (1 present, 0 absent, <0 not fitted)[0m
+[00:00:26.983,825] [0m<inf> weecorder: sensor check[0m
+[00:00:29.521,942] [0m<inf> check: sending 98304 + 7621 bytes[0m
+[00:00:31.093,475] [0m<inf> check: check sent in 1572 ms[0m
+[00:00:31.093,505] [0m<inf> weecorder: check finished: 0[0m
+[00:00:31.093,505] [0m<inf> weecorder: idle; waiting for START[0m
+[00:00:34.288,787] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[00:00:39.021,331] [0m<inf> ble_ctrl: BLE connected[0m
+[00:00:39.811,553] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[00:00:42.961,761] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[00:01:31.670,501] [0m<inf> ble_ctrl: BLE connected[0m
+[00:01:32.387,054] [0m<inf> ble_ctrl: BLE cmd: START 1795541029[0m
+[00:01:32.387,542] [0m<inf> weecorder: head board: 1 (1 present, 0 absent, <0 not fitted)[0m
+[00:01:33.461,639] [0m<inf> storage: session 8 starting at sector 6538989 (55794963 sectors free)[0m
+[00:01:33.510,620] [0m<inf> weecorder: recording[0m
+[00:01:35.627,166] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[00:09:51.330,017] [1;33m<wrn> storage: slow chunk write: 130 ms at sector 6634485 (attempt 0, 65 sectors)[0m
+[00:09:51.331,237] [1;33m<wrn> storage: preventive card re-init after the 130 ms write (#1)[0m
+[00:09:51.331,268] [1;31m<err> storage: card re-init[0m
+[00:09:51.375,976] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:10:19.534,301] [1;33m<wrn> storage: slow chunk write: 82 ms at sector 6639910 (attempt 0, 65 sectors)[0m
+[00:10:19.535,552] [1;33m<wrn> storage: preventive card re-init after the 82 ms write (#2)[0m
+[00:10:19.535,552] [1;31m<err> storage: card re-init[0m
+[00:10:19.580,291] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:12:22.279,632] [1;33m<wrn> storage: slow chunk write: 158 ms at sector 6663455 (attempt 0, 65 sectors)[0m
+[00:12:22.280,853] [1;33m<wrn> storage: preventive card re-init after the 158 ms write (#3)[0m
+[00:12:22.280,883] [1;31m<err> storage: card re-init[0m
+[00:12:22.325,592] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:13:22.467,376] [1;33m<wrn> storage: slow chunk write: 127 ms at sector 6675015 (attempt 0, 65 sectors)[0m
+[00:13:22.468,597] [1;33m<wrn> storage: preventive card re-init after the 127 ms write (#4)[0m
+[00:13:22.468,627] [1;31m<err> storage: card re-init[0m
+[00:13:22.513,244] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:16:35.738,494] [0m<inf> ble_ctrl: BLE connected[0m
+[00:16:36.516,662] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[00:16:39.666,839] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[00:20:21.726,074] [1;33m<wrn> storage: slow chunk write: 81 ms at sector 6755505 (attempt 0, 65 sectors)[0m
+[00:20:21.727,508] [1;33m<wrn> storage: preventive card re-init after the 81 ms write (#5)[0m
+[00:20:21.727,508] [1;31m<err> storage: card re-init[0m
+[00:20:21.783,843] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:22:35.631,439] [1;33m<wrn> storage: slow chunk write: 165 ms at sector 6781190 (attempt 0, 65 sectors)[0m
+[00:22:35.632,659] [1;33m<wrn> storage: preventive card re-init after the 165 ms write (#6)[0m
+[00:22:35.632,659] [1;31m<err> storage: card re-init[0m
+[00:22:35.677,459] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:31:32.005,004] [1;33m<wrn> storage: slow chunk write: 140 ms at sector 6884160 (attempt 0, 65 sectors)[0m
+[00:31:32.006,286] [1;33m<wrn> storage: preventive card re-init after the 140 ms write (#7)[0m
+[00:31:32.006,286] [1;31m<err> storage: card re-init[0m
+[00:31:32.051,177] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:31:44.701,538] [0m<inf> ble_ctrl: BLE connected[0m
+[00:31:47.801,849] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[00:31:50.576,782] [1;33m<wrn> storage: slow chunk write: 125 ms at sector 6887725 (attempt 0, 65 sectors)[0m
+[00:31:50.578,155] [1;33m<wrn> storage: preventive card re-init after the 125 ms write (#8)[0m
+[00:31:50.578,155] [1;31m<err> storage: card re-init[0m
+[00:31:50.634,460] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:31:50.998,291] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[00:33:09.796,661] [1;33m<wrn> storage: slow chunk write: 168 ms at sector 6902925 (attempt 0, 65 sectors)[0m
+[00:33:09.797,882] [1;33m<wrn> storage: preventive card re-init after the 168 ms write (#9)[0m
+[00:33:09.797,882] [1;31m<err> storage: card re-init[0m
+[00:33:09.854,187] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:36:04.049,560] [1;33m<wrn> storage: slow chunk write: 82 ms at sector 6936390 (attempt 0, 65 sectors)[0m
+[00:36:04.050,811] [1;33m<wrn> storage: preventive card re-init after the 82 ms write (#10)[0m
+[00:36:04.050,811] [1;31m<err> storage: card re-init[0m
+[00:36:04.095,520] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:38:44.265,472] [1;33m<wrn> storage: slow chunk write: 85 ms at sector 6967145 (attempt 0, 65 sectors)[0m
+[00:38:44.266,906] [1;33m<wrn> storage: preventive card re-init after the 85 ms write (#11)[0m
+[00:38:44.266,937] [1;31m<err> storage: card re-init[0m
+[00:38:44.311,737] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:40:13.158,050] [1;33m<wrn> storage: slow chunk write: 136 ms at sector 6984200 (attempt 0, 65 sectors)[0m
+[00:40:13.159,301] [1;33m<wrn> storage: preventive card re-init after the 136 ms write (#12)[0m
+[00:40:13.159,301] [1;31m<err> storage: card re-init[0m
+[00:40:13.215,637] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:41:42.765,350] [1;33m<wrn> storage: slow chunk write: 157 ms at sector 7001395 (attempt 0, 65 sectors)[0m
+[00:41:42.766,571] [1;33m<wrn> storage: preventive card re-init after the 157 ms write (#13)[0m
+[00:41:42.766,571] [1;31m<err> storage: card re-init[0m
+[00:41:42.811,309] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:44:51.525,451] [1;33m<wrn> storage: slow chunk write: 81 ms at sector 7037645 (attempt 0, 65 sectors)[0m
+[00:44:51.526,885] [1;33m<wrn> storage: preventive card re-init after the 81 ms write (#14)[0m
+[00:44:51.526,916] [1;31m<err> storage: card re-init[0m
+[00:44:51.571,685] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:46:53.595,214] [0m<inf> ble_ctrl: BLE connected[0m
+[00:46:54.286,773] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[00:46:57.451,965] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[00:48:56.495,300] [1;33m<wrn> storage: slow chunk write: 85 ms at sector 7084665 (attempt 0, 65 sectors)[0m
+[00:48:56.496,551] [1;33m<wrn> storage: preventive card re-init after the 85 ms write (#15)[0m
+[00:48:56.496,551] [1;31m<err> storage: card re-init[0m
+[00:48:56.541,442] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:50:58.794,403] [1;33m<wrn> storage: slow chunk write: 86 ms at sector 7108145 (attempt 0, 65 sectors)[0m
+[00:50:58.795,837] [1;33m<wrn> storage: preventive card re-init after the 86 ms write (#16)[0m
+[00:50:58.795,867] [1;31m<err> storage: card re-init[0m
+[00:50:58.840,576] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:51:12.621,246] [1;33m<wrn> storage: slow chunk write: 159 ms at sector 7110785 (attempt 0, 65 sectors)[0m
+[00:51:12.622,467] [1;33m<wrn> storage: preventive card re-init after the 159 ms write (#17)[0m
+[00:51:12.622,467] [1;31m<err> storage: card re-init[0m
+[00:51:12.678,802] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:52:55.869,842] [1;31m<err> storage: chunk header at sector 7130620 read back wrong (word0 00000000), attempt 0[0m
+[00:52:55.872,161] [1;31m<err> storage: probe: re-read 1 of sector 7130620: word0 00000000[0m
+[00:52:55.874,481] [1;31m<err> storage: probe: re-read 2 of sector 7130620: word0 00000000[0m
+[00:52:55.876,800] [1;31m<err> storage: probe: re-read 3 of sector 7130620: word0 00000000[0m
+[00:52:55.878,051] [1;31m<err> storage: probe: N+1 (first payload sector) 7130621: word0 00000000[0m
+[00:52:55.879,302] [1;31m<err> storage: probe: sector after the payload 7130685: word0 00300763[0m
+[00:52:55.939,147] [1;31m<err> storage: chunk header at sector 7130620 read back wrong (word0 00000000), attempt 1[0m
+[00:52:55.939,178] [1;31m<err> storage: card re-init[0m
+[00:52:55.995,361] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[00:52:56.058,990] [1;31m<err> storage: chunk header at sector 7130620 fixed after card re-init[0m
+[01:01:48.194,000] [1;33m<wrn> storage: slow chunk write: 83 ms at sector 7232805 (attempt 0, 65 sectors)[0m
+[01:01:48.195,465] [1;33m<wrn> storage: preventive card re-init after the 83 ms write (#18)[0m
+[01:01:48.195,495] [1;31m<err> storage: card re-init[0m
+[01:01:48.240,051] [0m<inf> sd: Maximum SD clock is under 25MHz, using clock of 8000000Hz[0m
+[01:02:03.430,023] [0m<inf> ble_ctrl: BLE connected[0m
+[01:02:04.161,865] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[01:02:07.342,071] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[01:02:49.485,046] [0m<inf> ble_ctrl: BLE connected[0m
+[01:02:50.184,387] [0m<inf> ble_ctrl: BLE cmd: STATUS[0m
+[01:02:53.349,609] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m
+[01:03:02.205,993] [0m<inf> ble_ctrl: BLE connected[0m
+[01:03:02.996,337] [0m<inf> ble_ctrl: BLE cmd: STOP[0m
+[01:03:03.557,891] [0m<inf> storage: session 8 finalized: 708365 sectors, 9927 audio chunks, 12622 IMU chunks, 0 overruns[0m
+[01:03:03.557,891] [0m<inf> storage: card: 1 header mismatches (0 fixed by rewrite alone), 0 faults, 18 slow writes (18 preventive re-inits), 0 refused writes recovered[0m
+[01:03:03.557,922] [0m<inf> weecorder: session closed[0m
+[01:03:03.557,922] [0m<inf> weecorder: idle; waiting for START[0m
+[01:03:06.581,573] [0m<inf> ble_ctrl: BLE disconnected (0x13)[0m

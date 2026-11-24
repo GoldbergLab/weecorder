@@ -274,6 +274,36 @@ Consequences:
   for the diagnostic value until the mitigation run, then drop it so the
   repair is 50 ms faster.
 
+## 2026-11-24: v0.1-181 docked check, the preventive re-init works
+
+A002 flashed to v0.1-181 at 12:21 (preventive card re-init after any
+chunk write over 80 ms; bounded recovery for refused writes; card
+counters in STATUS). Session 8, 12:24 to 13:25, docked in slot 1 with RTT
+(`notes/rtt_a002_v181_2026-11-24.txt`): 3700 s, 9927 audio and 12 622 IMU
+chunks, 0 overruns, finalized cleanly.
+
+| | v0.1-172 (session 7, per hour) | v0.1-181 (session 8, 1 h) |
+|---|---|---|
+| slow writes | about 11 | 18 (threshold 80 ms instead of 100; 8 of the 18 were 81 to 86 ms) |
+| preventive re-inits | none (did not exist) | 18, one after every slow write |
+| header mismatches (`card_fix`) | about 7.5 | **1** |
+| `card_bad`, overruns | 0, 0 | 0, 0 |
+
+The one remaining mismatch (00:52:55 in the log) had no slow write before
+it, so either a pause under 80 ms or a second, rarer trigger; its ladder
+went rewrite (wrong again) then re-init (fixed), as every event has. So
+the preventive re-init removes about 85 % of the displacements, as the
+25-of-30 pairing predicted, at a cost of one 50 ms pause every 3 min. The
+threshold could come down further (the 81 to 86 ms writes were real
+pauses, normal is 45 ms), but the read-back repairs what is left, and the
+real fix is the next card.
+
+A002 is cleared for the first undocked session: run to battery cut-off,
+polled every 30 min with `host/weecorder_poll.py` for the discharge curve
+and the card counters. Expected end: the card (2.7 V minimum) fails before
+the cell protection cuts, which exercises the new refused-write ladder and
+should end the session cleanly with `card_dead=1` while BLE still answers.
+
 ## Other observations
 
 - Both IMUs' sample counts differ by 0.7 % over the same wall time (head

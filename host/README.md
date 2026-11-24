@@ -218,6 +218,20 @@ shows where in the session the shadowing happened.
 The emitter is `../firmware/sync_emitter/sync_emitter.ino` (any Arduino,
 always on).
 
+## weecorder_poll.py — STATUS log for long unattended runs
+
+```powershell
+python weecorder_poll.py WEEC-f818e387 --minutes 30 --out C:\Users\GoldbergLab\WeecorderData\f818e387\poll_s009.csv
+```
+
+Polls STATUS over BLE every N minutes and appends every `key=value` field
+as a CSV column (time first; a failed poll gets its error in the `error`
+column). Stops after `--give-up` consecutive failures (default 4), which is
+how a run to battery cut-off ends. Sends nothing but STATUS, so it is safe
+on a recording board. Built for the first undocked endurance run
+(2026-11-24): discharge curve from `batt_mv`/`soc`, card counters
+(`card_fix`, `card_prev`, `card_dead`) and the time the board went quiet.
+
 ## rtt_card_events.py, rtt_pair_slow.py — card diagnostics from an RTT log
 
 Both read a backpack RTT log captured through the dock's slot-1 J-Link
