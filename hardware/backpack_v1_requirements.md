@@ -1115,6 +1115,19 @@ None of these block v1; they are what a respin should pick up.
   plate; a copper spreader is planned for the next build, but a layout
   that puts the card and the regulator on the same face as the module
   would remove the problem.
+- **Everything the module needs to boot on the module's face** (Brian,
+  2026-11-24): LDO U5 at least, ideally the gauge and the battery
+  connection too, with only the card (and whatever else must be
+  low-temp) on the other face. Then the first reflow pass yields a board
+  that powers up, docks, flashes and passes CHECK before any low-temp
+  paste is applied, and a module fault is reworked with a full 180 °C
+  preheat and nothing to protect. On v1 the LDO is bottom-side, so the
+  pre-card gate is meter-only and A004 was docked for a flash before it
+  could possibly answer (§13.2).
+- **VBUS off the top layer at module pad 12** through an inner-block via,
+  and no track beside a pad window in the LGA channels: the v1 escape
+  threads between GND pads 14 and 15 with a 0.04 mm mask dam and shorted
+  A003 and A004 (§17 first item, `notes/vbus_short_a003_a004.md`).
 - **I2C pull-ups 4.99 k instead of 10 k (R12, R13; same part as R9).** At 400 kHz the
   10 k pull-ups cannot meet the fast-mode rise time once the head cable's
   capacitance is on the bus: the head IMU and the fuel gauge stopped
