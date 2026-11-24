@@ -157,6 +157,13 @@ when a test changes what we know; the dated history is the audit trail.
   threshold) each followed by a preventive re-init, 1 header mismatch
   repaired by re-init (v0.1-172: about 7.5 per hour). Preventive re-init
   confirmed; cleared for the undocked endurance run.
+- 2026-11-24 13:32: **first undocked session (9)** started under the
+  emitter on the bench, battery 4155 mV / 99 %, to run to battery cut-off.
+  STATUS logged every 30 min to
+  `~/WeecorderData/f818e387/poll_s009_undocked_20261124.csv`
+  (`host/weecorder_poll.py`). Expected: the card fails first (2.7 V
+  minimum) and the new refused-write ladder ends the session with
+  `card_dead=1` while BLE still answers, then the cell protection cuts.
 
 ## Head boards
 
