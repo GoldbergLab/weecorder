@@ -181,7 +181,20 @@ Two traps seen on the bench (2026-11-17):
   and the device sits in IDLE refusing START until a reboot or power-cycle.
   Everything up to the last periodic directory update is on the card. This
   replaces the `leds_fatal(WEE_WRITE_ERR)` that left A001 "recording" with a
-  halted writer for hours on 2026-11-17 and 2026-11-18.
+  halted writer for hours on 2026-11-17 and 2026-11-18. Since 2026-11-25
+  `card_reinit()` waits for the card to report ready before CMD0 (the three
+  wedges seen all followed a re-init sent right after a housekeeping
+  pause), the ladder is two attempts and `CONFIG_SD_DATA_TIMEOUT` is 1 s,
+  so a wedge costs under 10 s of audio.
+- Low-battery policy (`src/main.c`, 2026-11-25): the gauge's cell voltage
+  is read every 30 s. Under 3400 mV while recording (two readings) the
+  session is ended as by STOP and `lowbat=` in STATUS counts it; under
+  3300 mV while idle and undocked the chip enters System OFF, which only
+  VBUS (docking) ends; START is refused under 3450 mV. The first undocked
+  run showed the cell's protection circuit tripping at 2.9 V under a
+  wedged card's load but letting an idle board drain the cell to 2.46 V.
+  The BLE `OFF` command enters System OFF from IDLE on demand (test the
+  dock wake, or park a backpack).
 
 
 ## State machine
@@ -207,6 +220,9 @@ performs them, so every entry and exit sequence runs in one place.
 | RECORDING | first USB command (docked) | IMU stop; SAADC stop; finalize as for STOP; serve the disk | OFFLOAD |
 | IDLE or CHECK | first USB command | a running check finishes (and returns to the caller) first; serve the disk | OFFLOAD |
 | OFFLOAD | USB VBUS removed, or 60 s without a host command, or BLE `REBOOT` | cold reboot | IDLE (via reset) |
+| RECORDING | cell under 3400 mV on two 30 s gauge readings | as STOP; `lowbat=` in STATUS counts it | IDLE |
+| IDLE | cell under 3300 mV, no VBUS (undocked), confirmed 2 s later; or BLE `OFF` | System OFF (microamps); VBUS on the dock wakes it with a reset | OFF, then IDLE via reset |
+| IDLE | `START` with the cell under 3450 mV | refused, `ERR low battery` | IDLE |
 | RECORDING | writer stalls (card busy) | oldest unwritten buffer is reused, overrun counter incremented, amber warning latched; recording continues | RECORDING |
 | any | card write failure, disk full, SAADC/timer init failure | halt, blink the `enum wee_err` code | FATAL |
 
