@@ -349,6 +349,22 @@ about 3.0 V, which it will do within the hour at this drain) power-cycles
 the card. Battery life while recording, from the slope before the wedge,
 projects to about 10 h at this cell, in line with the spec estimate.
 
+**The data (offloaded 11-25, 1257 MiB, parsed with 929fc36's parser):**
+
+| | A002 session 9, v0.1-181, undocked |
+|---|---|
+| duration | 13 416 s (3 h 44 min), ends at the wedge |
+| SAADC buffers | 36 093, 0 dropped, 0 sequence gaps, 0 damaged headers |
+| channel slips | 0 of 36 093 |
+| head IMU | 2 797 912 samples, 0 lost, 0 overrun or partial chunks |
+| body IMU | 2 817 033 samples, 0 lost, 0 overrun or partial chunks |
+| IR sync | 41 998 of 41 925 expected frames, 100 % of minutes, longest gap 1.9 s |
+| sector scan | 2.3 M audio sectors, 0 mic-zero sectors (the 11-23 AFE dropout did not recur with nobody near the board), 0 unknown IMU tags |
+
+Off the dock the recorder is as clean as on it, through 3 h 44 min on
+battery. The directory's last update was within 48 s of the stall, and
+the file ends there. The wedge is the only thing wrong with the day.
+
 **Overnight (poll log to 03:35):**
 
 | time | state | batt_mv | disk_mib | note |
