@@ -30,6 +30,7 @@ STATUS_HELP = {
     "card_prev": "preventive card re-inits done right after a slow write, before the next chunk could land one sector late (fw v0.1-181+)",
     "card_rec": "refused writes that a card re-init brought back (fw v0.1-176+)",
     "card_dead": "1 = the card stopped answering and the session was ended; reboot or power-cycle (fw v0.1-176+)",
+    "lowbat": "sessions ended by the low-battery policy since boot (STOP under 3.4 V; idle and undocked under 3.3 V the board powers off until docked) (fw v0.1-184+)",
     "buf": "SAADC buffers summarised in the statistics below",
     "stats_age_s": "age of the statistics",
     "audio_dc": "audio DC level, ADC LSB (0..4095 = 0..3.6 V)",

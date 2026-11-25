@@ -116,6 +116,13 @@ static bool sector_matches(uint32_t sector, const uint8_t *expect, size_t n)
 
 static void card_reinit(void)
 {
+    /* Never send CMD0 to a card that may still be busy: the SD spec leaves
+     * a command during busy undefined, and all three wedges seen (A001
+     * twice, A002 once) followed a re-init issued right after one of the
+     * card's housekeeping pauses. SYNC waits for the card to report ready
+     * (bounded by CONFIG_SD_DATA_TIMEOUT), then a short settle. */
+    (void)disk_access_ioctl(DISK_NAME, DISK_IOCTL_CTRL_SYNC, NULL);
+    k_msleep(50);
     LOG_ERR("card re-init");
     (void)disk_access_ioctl(DISK_NAME, DISK_IOCTL_CTRL_DEINIT, NULL);
     k_msleep(10);
@@ -137,7 +144,11 @@ static void card_reinit(void)
  */
 static int write_recovering(const void *buf, uint32_t sector, uint32_t count)
 {
-    static const uint32_t pause_ms[] = { 10, 100, 500 };
+    /* Two attempts, not three: a wedged card never answers again without a
+     * power cycle (2026-11-24), so each extra attempt only buys dropped
+     * audio. With CONFIG_SD_DATA_TIMEOUT at 1 s the whole ladder is under
+     * 10 s (it was 60 s). */
+    static const uint32_t pause_ms[] = { 50, 300 };
 
     if (card_dead) {
         return -EIO;

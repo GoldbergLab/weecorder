@@ -25,6 +25,8 @@
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/sys/poweroff.h>
+#include <hal/nrf_power.h>
 
 #include "weecorder.h"
 #include "app.h"
@@ -60,6 +62,118 @@ static volatile enum app_request pending_request;
 static uint32_t battery_mv;
 static int64_t battery_sampled_at;
 
+/*
+ * Low-battery policy (2026-11-25). On the first undocked run the cell's
+ * protection circuit tripped at 2.9 V under a wedged card's load but let the
+ * idle board run the cell down to 2.46 V, a deep discharge. The gauge's cell
+ * voltage is read every 30 s: while recording, two readings under
+ * LOW_BATT_STOP_MV end the session cleanly (STOP, finalize); while idle and
+ * undocked (no VBUS), a reading under LOW_BATT_OFF_MV puts the chip into
+ * System OFF (microamps), from which VBUS on the dock wakes it with a reset.
+ * START is refused under LOW_BATT_START_MV. STATUS lowbat= counts the
+ * sessions the policy ended since boot.
+ */
+#define LOW_BATT_STOP_MV  3400
+#define LOW_BATT_OFF_MV   3300
+#define LOW_BATT_START_MV 3450
+#define LOW_BATT_POLL_S   30
+static uint32_t low_battery_stops;
+
+static bool vbus_present(void)
+{
+    return (nrf_power_usbregstatus_get(NRF_POWER) & NRF_POWER_USBREGSTATUS_VBUSDETECT_MASK) != 0;
+}
+
+/* Cell voltage from the fuel gauge, 0 if it did not answer. */
+static uint32_t read_cell_mv(void)
+{
+    uint32_t mv;
+    uint16_t soc;
+
+    if (gauge_read(&mv, &soc) == 0) {
+        return mv;
+    }
+    return 0;
+}
+
+static void power_off_now(const char *why, uint32_t mv)
+{
+    LOG_WRN("System OFF: %s (%u mV); docking (VBUS) wakes the board", why, mv);
+    k_msleep(100); /* let the log line out over RTT */
+    sys_poweroff();
+}
+
+static void batt_monitor_fn(struct k_work *work);
+static K_WORK_DELAYABLE_DEFINE(batt_monitor, batt_monitor_fn);
+
+/* Runs on the system workqueue every LOW_BATT_POLL_S while recording. */
+static void batt_monitor_fn(struct k_work *work)
+{
+    static int low_count;
+
+    ARG_UNUSED(work);
+    if (state != APP_RECORDING) {
+        low_count = 0;
+        return;
+    }
+    uint32_t mv = read_cell_mv();
+
+    if (mv > 0 && mv < LOW_BATT_STOP_MV) {
+        if (++low_count >= 2) {
+            low_count = 0;
+            low_battery_stops++;
+            LOG_WRN("battery %u mV: ending the session (low-battery policy)", mv);
+            leds_warn();
+            app_request_stop();
+            return;
+        }
+    } else {
+        low_count = 0;
+    }
+    k_work_reschedule(&batt_monitor, K_SECONDS(LOW_BATT_POLL_S));
+}
+
+/* Called from the idle loop every 30 s. */
+static void idle_low_battery_check(void)
+{
+    uint32_t mv = read_cell_mv();
+
+    if (mv == 0 || mv >= LOW_BATT_OFF_MV || vbus_present()) {
+        return;
+    }
+    k_msleep(2000); /* a second reading before anything drastic */
+    mv = read_cell_mv();
+    if (mv == 0 || mv >= LOW_BATT_OFF_MV || vbus_present()) {
+        return;
+    }
+    power_off_now("battery low and undocked", mv);
+}
+
+static void off_request_fn(struct k_work *work)
+{
+    ARG_UNUSED(work);
+    if (state == APP_IDLE) {
+        power_off_now("OFF command", read_cell_mv());
+    }
+}
+
+static K_WORK_DELAYABLE_DEFINE(off_request, off_request_fn);
+
+int app_request_off(void)
+{
+    if (state != APP_IDLE) {
+        return -EBUSY;
+    }
+    /* Delayed so the BLE reply gets out first. */
+    k_work_schedule(&off_request, K_MSEC(300));
+    return 0;
+}
+
+uint32_t app_low_battery_stops(void)
+{
+    return low_battery_stops;
+}
+
 enum app_state app_state_get(void)
 {
     return state;
@@ -83,6 +197,11 @@ int app_request_start(uint32_t epoch)
     }
     if (!storage_ready()) {
         return -ENODEV;
+    }
+    uint32_t mv = read_cell_mv();
+
+    if (mv > 0 && mv < LOW_BATT_START_MV) {
+        return -EACCES; /* low battery: a session would end within minutes */
     }
     pending_epoch = epoch;
     pending_request = REQ_START;
@@ -231,6 +350,7 @@ int main(void)
                 goto offload;
             }
             sample_battery();
+            idle_low_battery_check(); /* may not return (System OFF) */
         }
 
         sample_battery();
@@ -314,11 +434,13 @@ int main(void)
         state = APP_RECORDING;
         leds_set_state(LEDS_RECORDING);
         LOG_INF("recording");
+        k_work_reschedule(&batt_monitor, K_SECONDS(LOW_BATT_POLL_S));
 
         /* The main thread is the writer for the whole session: this call
          * returns only after STOP (or a USB command) has asked storage to
          * finalize and the queue has been drained to the card. */
         storage_run(); /* returns once a stop/offload request drains it */
+        k_work_cancel_delayable(&batt_monitor);
         if (storage_card_dead()) {
             /* The writer gave up on the card (storage.c write_recovering)
              * and ended the session itself; do what STOP would have done.

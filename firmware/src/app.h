@@ -39,6 +39,12 @@ int app_request_stop(void);
 /* Called from the USB offload thread on the first host command. */
 void app_enter_offload(void);
 
+/* BLE OFF command: System OFF from IDLE (wake by docking). -EBUSY if not idle. */
+int app_request_off(void);
+
+/* Sessions ended by the low-battery policy since boot (STATUS lowbat=). */
+uint32_t app_low_battery_stops(void);
+
 /* Most recent battery measurement (taken while idle / at session start). */
 uint32_t app_battery_mv(uint32_t *age_seconds);
 

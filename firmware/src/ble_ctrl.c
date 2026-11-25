@@ -244,7 +244,8 @@ static void handle_status(struct bt_conn *conn)
              "disk_mib=%u written_mib=%u session=%u overruns=%u imu_chunks=%u "
              "buf=%u stats_age_s=%u audio_dc=%d audio_rms=%u audio_min=%d audio_max=%d "
              "ir_dc=%d ir_rms=%u ir_min=%d ir_max=%d body_imu=%s head_imu=%s imu_ovr=%u "
-             "card_fix=%u card_bad=%u card_rw=%u slow_w=%u card_prev=%u card_rec=%u card_dead=%u\nOK\n",
+             "card_fix=%u card_bad=%u card_rw=%u slow_w=%u card_prev=%u card_rec=%u card_dead=%u "
+             "lowbat=%u\nOK\n",
              app_state_str(), storage_device_id(), WEE_FW_VERSION,
              k_uptime_get() / 1000, batt, batt_age, chg_str, head_str, soc_str,
              (uint32_t)((uint64_t)st.disk_sectors * 512 / (1024 * 1024)),
@@ -255,7 +256,7 @@ static void handle_status(struct bt_conn *conn)
              ws.ch[1].mean, ws.ch[1].rms, ws.ch[1].min, ws.ch[1].max, body_s, head_s,
              ws.imu[0].overruns + ws.imu[1].overruns, st.card_reinits, st.write_faults,
              st.card_rewrites_only, st.slow_writes, st.preventive_reinits, st.card_recoveries,
-             st.card_dead ? 1 : 0);
+             st.card_dead ? 1 : 0, app_low_battery_stops());
     reply(conn, buf);
 }
 
@@ -282,7 +283,10 @@ static void received(struct bt_conn *conn, const uint8_t *const data,
 
         int rc = app_request_start(epoch);
 
-        reply(conn, rc == 0 ? "OK\n" : rc == -ENODEV ? "ERR no disk\n" : "ERR not idle\n");
+        reply(conn, rc == 0 ? "OK\n" : rc == -ENODEV ? "ERR no disk\n"
+                                     : rc == -EACCES ? "ERR low battery\n" : "ERR not idle\n");
+    } else if (strcmp(line, "OFF") == 0) {
+        reply(conn, app_request_off() == 0 ? "OK powering off; dock to wake\n" : "ERR not idle\n");
     } else if (strcmp(line, "PINTEST") == 0) {
         if (app_state_get() != APP_IDLE) {
             reply(conn, "ERR not idle\n");
