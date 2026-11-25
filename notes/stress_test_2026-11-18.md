@@ -349,8 +349,32 @@ about 3.0 V, which it will do within the hour at this drain) power-cycles
 the card. Battery life while recording, from the slope before the wedge,
 projects to about 10 h at this cell, in line with the spec estimate.
 
+**Overnight (poll log to 03:35):**
+
+| time | state | batt_mv | disk_mib | note |
+|---|---|---|---|---|
+| 18:20 | idle after REBOOT | 3510 | 0 | card still wedged, draining |
+| 18:32 | idle, up 829 s | **2920** | 0 | cell sagging under the wedged card's load |
+| 19:03, 19:33 | not found | | | cell protection cut under load |
+| 20:03 | idle, **up 1659 s** | 3030 | **30436** | board rebooted at about 19:36 as the unloaded cell recovered; **the power cut cleared the wedge, card mounted** |
+| 20:03 to 22:03 | idle | 3042 → 3001 | 30436 | idle drain, about 20 mV/h on the flat part of the curve |
+| 22:03 to 01:34 | idle | 3001 → **2463** | 30436 | down the knee at idle current, 110 mV per half hour at the end |
+| 02:04 onwards | not found | | | protection finally cut for good at about 2.4 V |
+
+So the protection circuit trips at a terminal voltage near 2.9 V under the
+wedged card's load but lets an idle board run the cell down to about
+2.4 V, which is deep discharge for a LiPo. One such event is survivable;
+a fleet that does this every time a backpack is left off the dock is not.
+The card, once power-cycled by the protection cut, came back normally.
+
 Consequences:
 
+- **Firmware: a low-battery policy, before any fleet deployment.** Below
+  about 3.4 V while recording: STOP and finalize cleanly (the directory
+  update is the only thing a cut-off costs, but a clean file is better).
+  Below about 3.3 V while idle: enter System OFF (microamps) and wake on
+  VBUS, so an undocked backpack never drags its cell below 3 V. The gauge
+  and the SAADC battery sampler already give the voltage.
 - **v2 PCB: a switchable card supply** (P-FET from 3V3 like AFE_3V3, or
   the LDO's EN) so the firmware can power-cycle a wedged card instead of
   waiting for the cell to die. Added to §17.1.
