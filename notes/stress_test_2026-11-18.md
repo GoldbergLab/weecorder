@@ -391,6 +391,13 @@ Consequences:
   Below about 3.3 V while idle: enter System OFF (microamps) and wake on
   VBUS, so an undocked backpack never drags its cell below 3 V. The gauge
   and the SAADC battery sampler already give the voltage.
+- **Verified 2026-11-30 (v0.1-198 on A002):** `OFF` over BLE with the
+  board undocked put it into System OFF (gone from the BLE scan within
+  seconds); docking it in slot 1 woke it, STATUS answering with 17 s of
+  uptime. So the idle low-battery branch does what it claims: an undocked
+  backpack under 3.3 V parks itself in microamps and comes back on the
+  dock. The recording branch (STOP under 3.4 V) is still to be seen on a
+  real discharge.
 - **v2 PCB: a switchable card supply** (P-FET from 3V3 like AFE_3V3, or
   the LDO's EN) so the firmware can power-cycle a wedged card instead of
   waiting for the cell to die. Added to §17.1.
