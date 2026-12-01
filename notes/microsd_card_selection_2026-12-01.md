@@ -48,3 +48,21 @@ ATP); the sub-$50 cards are TLC with an industrial temperature rating, i.e.
 the same class as the card we are replacing. The cheap, well-documented
 pSLC option (Silicon Power) is not at DigiKey at all; it surfaced through
 a distributor PDF found while looking for AMP's datasheet.
+
+## Ordered (2026-12-01)
+
+Delkin S308CWMY2-U3000-3 (8 GB pSLC) and Flexxon FDMM004GPG-1001 (4 GB
+SLC) from DigiKey. Silicon Power was not obtainable from the US: RS UK
+ships only within the UK, RS US does not list it, and Avnet and Symmetry
+Electronics had no stock. AMP's datasheet is still awaited.
+
+Where they go: **A004** gets a Delkin card at its card pass (the board
+already carries the 22 µF C12), so it becomes the first alternative-card
+board with no SanDisk history. A **Flexxon** goes onto **A001**, the bench
+board, by lifting its SanDisk at the 138 °C low-temp pass; A001's long
+record of wedges and displacements on the SanDisk makes it the best
+before-and-after comparison. **A002 keeps its SanDisk** as the reference
+and the bird candidate. Acceptance per card: two undocked sessions to
+cut-off (now ended cleanly by the low-battery STOP) with zero `card_dead`
+and the parser clean; `card_fix` and `card_prev` tell whether the pauses
+and displacements exist at all on pSLC.
