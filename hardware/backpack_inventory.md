@@ -176,6 +176,10 @@ when a test changes what we know; the dated history is the audit trail.
   both IMUs). STATUS shows `fw=v0.1-198`, `lowbat=0`. 12:05: undocked,
   `OFF` sent, board gone from BLE; re-docked, awake with up_s=17: the
   System OFF / VBUS-wake path of the low-battery policy works.
+- 2026-12-01 15:49 to 15:56: current measurement undocked, 1 Ω shunt and
+  scope: idle 2.3 mA, recording 17.7 mA average (baseline about 7 mA, a
+  chunk write about 50 mA for 15 ms then 30 mA for 50 ms). Session 10 on
+  the card, 7 min, test data only (spec §2.2).
 - 2026-11-24 18:32 to 11-25 02:00: protection cut under load at about
   2.9 V, board off 19:03 to 19:33, rebooted about 19:36 with the card
   mounted again (`disk_mib=30436`: the power cut cleared the wedge). Idle

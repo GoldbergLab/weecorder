@@ -105,6 +105,25 @@ below 3.5 V (fuel-gauge alert or SOC < 10 %).
 Idle (advertising, everything else gated off) should sit near 50 µA, i.e.
 months on a charge, so **no power switch**.
 
+**Measured on A002, 2026-12-01** (1 Ω shunt in the battery lead, TDS2014
+in 128-sweep average mode, free-running, mean over the record; firmware
+v0.1-198, SanDisk High Endurance 32 GB card, head board 2 fitted):
+
+| | measured |
+|---|---:|
+| idle, advertising, undocked | **2.3 mA** (not 50 µA: the card's idle current and the always-on LDO path; the System OFF low-battery policy exists because of this) |
+| recording, average | **17.7 mA** (estimate above was 7 to 11) |
+| recording, baseline between card writes | about 7 mA |
+| one audio chunk write (65 sectors) | about 50 mA for 15 ms, then about 30 mA for 50 ms, then back to baseline |
+
+So the card accounts for roughly 6 mA of the average at this chunk rate
+and the rest of the system for about 7 mA, above the table's estimate for
+the MCU and front end. On the 150 mAh cell 17.7 mA is 8.5 h to empty and
+about 7.5 h to the 3.4 V low-battery STOP; the first undocked run's gauge
+slope had suggested 10 h, so the gauge is optimistic or the cell is larger
+than its rating. Measure each new card the same way: the write burst
+shape is the card's signature.
+
 ### 2.3 Storage
 
 Data rate per stream as built (layout v2, §16: 16-bit samples, IR at
