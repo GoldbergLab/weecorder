@@ -114,7 +114,7 @@ v0.1-198, SanDisk High Endurance 32 GB card, head board 2 fitted):
 | idle, advertising, undocked | **2.3 mA** before a session; 2.9 mA right after STOP, 2.6 mA a minute later, still falling (the card's post-write housekeeping; the IMUs are powered down at STOP). Not the 50 µA hoped for: the card's idle current and the always-on LDO path. The System OFF low-battery policy exists because of this |
 | recording, average | **17.7 mA** (estimate above was 7 to 11) |
 | recording, baseline between card writes | about 7 mA |
-| one audio chunk write (65 sectors) | about 50 mA for 15 ms, then about 30 mA for 50 ms, then back to baseline |
+| one audio chunk write (65 sectors) | a spike to about 65 mA, then about 48 mA for 15 ms, then about 31 mA for 50 ms, then a staircase back to baseline over another 40 ms (`notes/A002_power_draw.jpg`, triggered 128-sweep average, 10 mV and 10 ms per division; its mean of 28.4 mV is the triggered record, not the average draw) |
 
 So the card accounts for roughly 6 mA of the average at this chunk rate
 and the rest of the system for about 7 mA, above the table's estimate for
