@@ -85,3 +85,6 @@ __pycache__/
 
 # Ignore Visual Studio cruft
 .vs/
+
+# Vendor datasheets collected while choosing parts (copyrighted PDFs, not ours to redistribute)
+notes/parts search/
